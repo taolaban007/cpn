@@ -13,7 +13,6 @@ docs/
 ├── README.md                           # 📖 File này: Mục lục tổng quan toàn bộ tài liệu
 ├── CHUC-NANG-THEO-TUNG-ACTOR.md        # 👥 Đặc tả toàn bộ chức năng theo từng Actor & Bảng phân loại
 ├── PROJECT-OVERVIEW.md                 # 🏗️ [GỐC] Bức tranh kỹ thuật chi tiết 15 microservices & 6 client apps
-├── AI-REPORT-HANDOFF.md                # ✍️ [GỐC] Cẩm nang viết báo cáo khóa luận không sai lệch kiến trúc
 ├── demo-script.md                      # 🎬 Kịch bản thực hành demo hệ thống
 │
 ├── architecture/                       # 🏛️ Thiết kế kiến trúc, microservices & sơ đồ tuần tự
@@ -75,7 +74,6 @@ docs/
 | **Danh sách toàn bộ chức năng theo từng Actor** | [`docs/CHUC-NANG-THEO-TUNG-ACTOR.md`](CHUC-NANG-THEO-TUNG-ACTOR.md) |
 | **Tổng quan hệ thống NEXUS** | [`docs/PROJECT-OVERVIEW.md`](PROJECT-OVERVIEW.md) |
 | **Bản vẽ chi tiết 15 microservices & 6 client apps** | [`docs/PROJECT-OVERVIEW.md`](PROJECT-OVERVIEW.md) |
-| **Cẩm nang viết báo cáo khóa luận không sai lệch kiến trúc** | [`docs/AI-REPORT-HANDOFF.md`](AI-REPORT-HANDOFF.md) |
 | **Báo cáo chuyên sâu phân hệ AI Chatbot RAG (Port 3013)** | [`docs/architecture/ai-chatbot-service-architecture.md`](architecture/ai-chatbot-service-architecture.md) |
 | **Động cơ định giá đa nền tảng (Unified Pricing Engine)** | [`docs/PROJECT-OVERVIEW.md#155-chuẩn-hóa-định-giá-đa-nền-tảng-unified-multi-platform-pricing-engine`](PROJECT-OVERVIEW.md) |
 | **Phân tầng khách hàng (3-Tier) & Cước hoàn tự động** | [`docs/business-sop/CHINH-SACH-PHAN-TANG-MERCHANT-VA-CUOC-CHUYEN-HOAN.md`](business-sop/CHINH-SACH-PHAN-TANG-MERCHANT-VA-CUOC-CHUYEN-HOAN.md) |

@@ -686,7 +686,6 @@ Các tài liệu nên đọc tiếp khi viết báo cáo hoặc phát triển t�
 | File/thư mục | Nội dung |
 | --- | --- |
 | `docs/PROJECT-OVERVIEW.md` | Tổng quan hệ thống, sơ đồ kiến trúc tổng thể và cổng vận hành. |
-| `docs/AI-REPORT-HANDOFF.md` | Cẩm nang viết báo cáo khóa luận/kỹ thuật không sai lệch kiến trúc. |
 | `docs/architecture/ai-chatbot-service-architecture.md` | Báo cáo chuyên sâu kiến trúc Hybrid RAG, 5 Dynamic Tools và Vector Store. |
 | `docs/architecture/system-design-summary.md` | Tóm tắt nguyên tắc kiến trúc & quyền sở hữu dữ liệu 15 services. |
 | `docs/architecture/diagrams/` | Bộ sưu tập sơ đồ Mermaid chi tiết cho 5 nhóm đối tượng người dùng. |

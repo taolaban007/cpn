@@ -1,0 +1,10 @@
+services:
+  gateway-bff:
+    ports: !override
+      - "127.0.0.1:3000:3000"
+  payment-service:
+    ports: !override
+      - "127.0.0.1:3011:3011"
+  pricing-service:
+    ports: !override
+      - "127.0.0.1:3012:3012"

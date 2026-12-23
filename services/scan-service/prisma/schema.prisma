@@ -1,0 +1,143 @@
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "windows"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ScanType {
+  PICKUP
+  INBOUND
+  OUTBOUND
+}
+
+enum OutboxStatus {
+  PENDING
+  PUBLISHED
+  FAILED
+}
+
+enum LocationSource {
+  GPS
+  MANUAL
+  SCAN
+}
+
+model ScanEvent {
+  id             String   @id @default(cuid())
+  shipmentCode   String
+  scanType       ScanType
+  locationCode   String?
+  manifestCode   String?
+  actor          String?
+  note           String?
+  idempotencyKey String   @unique
+  occurredAt     DateTime
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model IdempotencyRecord {
+  id             String   @id @default(cuid())
+  idempotencyKey String   @unique
+  scope          String
+  responsePayload Json
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model CurrentLocation {
+  id             String    @id @default(cuid())
+  shipmentCode   String    @unique
+  locationCode   String?
+  lastScanType   ScanType?
+  lastScanEventId String?
+  lastScannedAt  DateTime?
+  manifestCode   String?
+  courierId      String?
+  taskId         String?
+  latitude       Float?
+  longitude      Float?
+  accuracy       Float?
+  capturedAt     DateTime?
+  source         LocationSource @default(SCAN)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model CourierCurrentLocation {
+  id           String         @id @default(cuid())
+  courierId    String         @unique
+  taskId       String?
+  shipmentCode String?
+  latitude     Float
+  longitude    Float
+  accuracy     Float?
+  capturedAt   DateTime
+  source       LocationSource @default(GPS)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@index([taskId])
+  @@index([shipmentCode])
+  @@index([capturedAt])
+}
+
+model CourierLocationHistory {
+  id           String         @id @default(cuid())
+  courierId    String
+  taskId       String?
+  shipmentCode String?
+  latitude     Float
+  longitude    Float
+  accuracy     Float?
+  capturedAt   DateTime
+  source       LocationSource @default(GPS)
+  createdAt    DateTime       @default(now())
+
+  @@index([courierId])
+  @@index([taskId])
+  @@index([shipmentCode])
+  @@index([capturedAt])
+}
+
+
+model OutboxEvent {
+  id            String       @id @default(cuid())
+  eventId       String       @unique
+  eventType     String
+  routingKey    String
+  aggregateType String
+  aggregateId   String
+  payload       Json
+  status        OutboxStatus @default(PENDING)
+  retryCount    Int          @default(0)
+  occurredAt    DateTime
+  publishedAt   DateTime?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}
+
+model OpsAuditLog {
+  id            String   @id @default(cuid())
+  actorId       String?
+  actorUsername String?
+  action        String
+  targetType    String
+  targetId      String?
+  before        Json?
+  after         Json?
+  requestId     String?
+  ipAddress     String?
+  userAgent     String?
+  createdAt     DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([actorId])
+  @@index([action])
+  @@index([targetType, targetId])
+  @@map("ops_audit_logs")
+}

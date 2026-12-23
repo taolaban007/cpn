@@ -1,0 +1,34 @@
+{
+  "name": "@NEXUS/gateway-bff",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "start:dev": "ts-node src/main.ts",
+    "test:chat": "node --test -r ts-node/register src/api/chat/chat.service.spec.ts",
+    "test:couriers": "node --test -r ts-node/register src/api/customer/shipment-couriers*.spec.ts",
+    "test:customer-tickets": "node --test -r ts-node/register src/api/customer/customer-tickets.http.spec.ts src/common/guards/ops-redelivery-scope.spec.ts",
+    "test:integrations": "node --test -r ts-node/register src/api/merchant/integrations/marketplace-integrations.service.spec.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.712.0",
+    "@aws-sdk/s3-request-presigner": "^3.712.0",
+    "@nestjs/common": "^10.4.15",
+    "@nestjs/core": "^10.4.15",
+    "@nestjs/platform-express": "^10.4.15",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.21.0",
+    "redis": "^4.7.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.20.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  }
+}

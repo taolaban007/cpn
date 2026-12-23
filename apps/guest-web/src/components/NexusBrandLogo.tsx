@@ -137,7 +137,7 @@ export const NexusBrandLogo: React.FC<NexusBrandLogoProps> = ({
                   isDark ? 'text-emerald-100' : 'text-slate-500'
                 }`}
               >
-                Đồ Án Tốt Nghiệp Kỹ Sư CNTT
+                Bưu Chính Văn Minh
               </span>
             </div>
           )}

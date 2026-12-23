@@ -470,7 +470,7 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
                   TRẠM DỊCH VỤ BƯU CHÍNH ĐIỆN TỬ NEXUS EXPRESS
                   <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 text-[9px] font-bold bg-white/20 text-white border border-white/30">
                     <span className="h-1.5 w-1.5 bg-emerald-300 animate-pulse" />
-                    Đồ Án Kỹ Sư CNTT 2026
+                    Bưu Chính Văn Minh
                   </span>
                 </h3>
                 <p className="text-[10px] text-emerald-100 font-medium">Mô hình điều phối trung tâm khai thác bưu phẩm • Tra cứu hành trình thời gian thực • Mạng lưới 34 Hubs</p>

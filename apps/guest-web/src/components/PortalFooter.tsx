@@ -5,7 +5,6 @@ import {
   Mail,
   MapPin,
   ExternalLink,
-  GraduationCap,
   Cpu,
 } from 'lucide-react';
 import { ZaloIcon } from './ZaloIcon';
@@ -21,18 +20,14 @@ export const PortalFooter: React.FC = () => {
       {/* Compact Main Grid */}
       <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-7 lg:py-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Column 1 (4 cols): Brand & Concise Academic Capstone Summary */}
+          {/* Brand and company summary */}
           <div className="lg:col-span-4 space-y-3">
             <div className="flex flex-wrap items-center gap-2.5">
               <NexusBrandLogo size="sm" variant="dark" showSlogan={false} />
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide bg-white/15 text-blue-50 border border-white/25 rounded-full">
-                <GraduationCap className="h-3 w-3 text-amber-300" />
-                Khóa Luận CNTT 2026
-              </span>
             </div>
 
             <p className="text-xs text-emerald-100/95 leading-relaxed">
-              <strong className="text-white">Hệ thống Quản lý Bưu chính &amp; Logistics thông minh</strong> — mô phỏng điều phối mạng lưới 34 Hub toàn quốc, đối soát COD tự động và trợ lý AI RAG CSKH thời gian thực (dự án nghiên cứu học thuật phi thương mại).
+              <strong className="text-white">Bưu Chính Văn Minh</strong> — dịch vụ bưu chính và logistics, theo dõi vận đơn, hỗ trợ khách hàng và đối soát COD.
             </p>
 
             <div className="inline-flex flex-wrap items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0C7D41]/25 border border-[#00923F]/50 text-[11px] text-emerald-100">
@@ -158,7 +153,7 @@ export const PortalFooter: React.FC = () => {
       {/* Slim Copyright Strip */}
       <div className="w-full border-t border-white/10 bg-[#182227] py-2.5 text-[11px] text-slate-300">
         <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 flex flex-col sm:flex-row items-center justify-between gap-1.5">
-          <p>© 2026 Nexus Logistics Management System — Đồ án Khóa Luận Tốt Nghiệp Kỹ Sư CNTT.</p>
+          <p>© 2026 Bưu Chính Văn Minh. Bảo lưu mọi quyền.</p>
           <div className="flex items-center gap-3">
             <RouterLink to="/terms-of-service" className="hover:text-[#FEE800] transition">
               Quy Chuẩn

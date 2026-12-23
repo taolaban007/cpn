@@ -598,7 +598,7 @@ function TrackingPage() {
                   {searchResult.order?.serviceType === 'EXPRESS' ? 'HỎA TỐC 24H' : 'TIÊU CHUẨN'}
                 </span>
                 <span className="text-[10px] font-bold text-[#166534] bg-[#ECFDF3] px-2.5 py-1 border border-[#BBF7D0] rounded-full">
-                  ĐỒ ÁN KHOÁ LUẬN CNTT
+                  BƯU CHÍNH VĂN MINH
                 </span>
               </div>
             </div>

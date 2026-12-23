@@ -115,7 +115,7 @@ export const PortalHeader: React.FC = () => {
             </a>
 
             <span className="hidden xl:inline text-emerald-100/95 font-medium">
-              🎓 Đồ Án Khóa Luận Tốt Nghiệp Kỹ Sư CNTT • Hệ Thống Quản Lý Bưu Chính Nexus
+              BƯU CHÍNH VĂN MINH • DỊCH VỤ BƯU CHÍNH &amp; LOGISTICS
             </span>
           </div>
 
@@ -149,7 +149,7 @@ export const PortalHeader: React.FC = () => {
           className="flex items-center gap-1 text-[#FEE800] hover:text-white"
         >
           <span className="h-1.5 w-1.5 bg-[#FFF300] animate-pulse rounded-full" />
-          <span>Khóa Luận CNTT</span>
+          <span>Bưu Chính Văn Minh</span>
         </a>
       </div>
 

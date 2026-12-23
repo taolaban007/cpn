@@ -353,7 +353,7 @@ export function AdminHubGeofenceMapPage(): React.JSX.Element {
     if (coverageLayer === 'REGIONS' || coverageLayer === 'ALL_LAYERS') {
       VIETNAM_REGION_BOUNDARIES.forEach((reg) => {
         const isSelected = selectedItem?.code === reg.code;
-        const regColor = reg.colorHex || '#2563eb';
+        const regColor = reg.colorHex || '#0C7D41';
 
         const regPoly = L.polygon(reg.polygon, {
           color: isSelected ? '#ffffff' : regColor,
@@ -468,7 +468,7 @@ export function AdminHubGeofenceMapPage(): React.JSX.Element {
           `<div style="font-weight:bold; color:${wardColor}; font-size:13px;">🏣 ${ward.name}</div>
            <div style="font-size:11px; color:#475569;">${ward.district}, ${ward.province}</div>
            <div style="font-size:10px; color:#64748b;">${ward.areaKm2} km² • Mã bưu chính: ${ward.postalCode || 'N/A'}</div>
-           <div style="font-size:10px; color:#0052cc; font-weight:700; margin-top:2px;">✓ GeoJSON chuẩn quốc gia (${ward.originalVertices} đỉnh gốc → ${ward.boundaryPolygon.length} đỉnh)</div>`,
+           <div style="font-size:10px; color:#0C7D41; font-weight:700; margin-top:2px;">✓ GeoJSON chuẩn quốc gia (${ward.originalVertices} đỉnh gốc → ${ward.boundaryPolygon.length} đỉnh)</div>`,
           { sticky: true },
         );
 
@@ -527,22 +527,22 @@ export function AdminHubGeofenceMapPage(): React.JSX.Element {
     });
 
     // ----------------------------------------------------
-    // ACTIVE HIGHLIGHT: ĐƯỜNG BIÊN PHÁT SÁNG CHO ĐƠN VỊ ĐANG CHỌN (Xanh Chủ Đạo #0052cc)
+    // ACTIVE HIGHLIGHT: ĐƯỜNG BIÊN PHÁT SÁNG CHO ĐƠN VỊ ĐANG CHỌN (Xanh Chủ Đạo #0C7D41)
     // ----------------------------------------------------
     if (selectedItem && (selectedItem as any).polygon) {
       const activePoly = L.polygon((selectedItem as any).polygon, {
-        color: '#0052cc',
+        color: '#0C7D41',
         weight: 4,
-        fillColor: '#0052cc',
+        fillColor: '#0C7D41',
         fillOpacity: 0.2,
         dashArray: '6, 6',
       });
       activeSelectionLayerRef.current.addLayer(activePoly);
     } else if (selectedItem && (selectedItem as any).boundaryPolygon) {
       const activePoly = L.polygon((selectedItem as any).boundaryPolygon, {
-        color: '#0052cc',
+        color: '#0C7D41',
         weight: 4,
-        fillColor: '#0052cc',
+        fillColor: '#0C7D41',
         fillOpacity: 0.22,
         dashArray: '6, 6',
       });

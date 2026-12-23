@@ -9,7 +9,7 @@ import {
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { colors, shadows, spacing } from '../../../theme';
 
-const nexusHeroBannerImg = require('../../../../assets/nexus-hero-banner.jpg');
+const nexusHeroBannerImg = require('../../../../assets/vanminh/vm-banner-1.webp');
 
 interface HomeHeaderProps {
   userName: string;
@@ -49,7 +49,7 @@ export function HomeHeader({
                 <Ionicons
                   name="checkmark-circle"
                   size={17}
-                  color="#38BDF8"
+                  color="#FEE800"
                   style={styles.verifiedBadge}
                 />
               </View>
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   heroBackground: {
-    backgroundColor: '#0B4AB8',
+    backgroundColor: '#0C7D41',
     paddingTop: spacing.xl + 20,
     paddingHorizontal: 0,
     paddingBottom: spacing.xxl + 24,
@@ -232,9 +232,9 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#10B981',
+    backgroundColor: '#FEE800',
     borderWidth: 1.5,
-    borderColor: '#0B4AB8',
+    borderColor: '#0C7D41',
   },
   badgeDot: {
     position: 'absolute',

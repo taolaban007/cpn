@@ -1180,7 +1180,7 @@ Kiến nghị: Yêu cầu Hub gửi và Tài xế xe tải kiểm tra kho bãi/t
               <button
                 type="button"
                 className="ops-shipment-drawer__btn--secondary"
-                style={{ color: 'var(--ops-primary, #0052cc)', borderColor: '#bfdbfe', background: '#eff6ff', fontWeight: 700 }}
+                style={{ color: 'var(--ops-primary, #0C7D41)', borderColor: '#bfdbfe', background: '#eff6ff', fontWeight: 700 }}
                 onClick={() => {
                   window.location.href = `/app/function-groups/service-quality/tra-cuu-tich-hop?shipmentCode=${encodeURIComponent(inspectingShipment.shipmentCode)}`;
                 }}

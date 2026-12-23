@@ -29,7 +29,7 @@ const SERVICES: LogisticsServiceItem[] = [
   {
     id: 'standard',
     badge: 'TIẾT KIỆM TỐI ĐA',
-    badgeColor: 'bg-blue-100 text-blue-800 border-blue-200',
+    badgeColor: 'bg-[#D1FAE5] text-[#15241C] border-[#BBF7D0]',
     title: 'Nexus Standard Express',
     highlight: 'Chuyển Phát Tiêu Chuẩn Toàn Quốc',
     description:
@@ -41,14 +41,13 @@ const SERVICES: LogisticsServiceItem[] = [
     ],
     actionLabel: 'Tạo Vận Đơn Tiết Kiệm',
     actionTo: '/create',
-    image:
-      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
+    image: '/images/vanminh/vm-banner-3.webp',
   },
   {
     id: 'fast',
     badge: 'HỎA TỐC 24H',
     badgeColor: 'bg-amber-100 text-amber-800 border-amber-200',
-    title: 'Nexus Fast Air-Express',
+    title: 'Văn Minh Hỏa Tốc',
     highlight: 'Chặng Bay IATA Bắc - Nam 24 Giờ',
     description:
       'Ưu tiên kết nối các chuyến bay chuyên dụng của các hãng hàng không hàng đầu, giao nhận hỏa tốc Hà Nội ⇄ TP.HCM trong ngày.',
@@ -59,14 +58,13 @@ const SERVICES: LogisticsServiceItem[] = [
     ],
     actionLabel: 'Giao Hỏa Tốc Ngay',
     actionTo: '/create',
-    image:
-      'https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=800&q=80',
+    image: '/images/vanminh/vm-banner-4.webp',
   },
   {
     id: 'cargo',
     badge: 'AN TOÀN TUYỆT ĐỐI',
     badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-    title: 'Nexus Heavy & Secure',
+    title: 'Văn Minh Hàng Nặng & Seal X8',
     highlight: 'Hàng Cồng Kềnh & Niêm Phong Seal X8',
     description:
       'Quy chuẩn đóng gói bọc lót chống sốc 3 lớp, kẹp chì niêm phong điện tử Seal X8 chống thất thoát, bảo hiểm đền bù 100% giá trị bưu kiện.',
@@ -77,14 +75,13 @@ const SERVICES: LogisticsServiceItem[] = [
     ],
     actionLabel: 'Dự Toán Cước Hàng Lớn',
     actionTo: '#fee-calculator-section',
-    image:
-      'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=800&q=80',
+    image: '/images/vanminh/vm-news-2.webp',
   },
   {
     id: 'cod',
     badge: 'ĐẶC QUYỀN SHOP',
     badgeColor: 'bg-purple-100 text-purple-800 border-purple-200',
-    title: 'Nexus COD & Fulfillment',
+    title: 'Văn Minh COD & Fulfillment',
     highlight: 'Thu Hộ 0 Đồng • Đối Soát T+1 Mỗi Sáng',
     description:
       'Giải pháp tối ưu dòng tiền kinh doanh hàng đầu cho nhà bán hàng: Chuyển khoản tiền thu hộ COD tự động mỗi sáng lúc 09:00.',
@@ -95,8 +92,7 @@ const SERVICES: LogisticsServiceItem[] = [
     ],
     actionLabel: 'Đăng Ký Nhận Ưu Đãi',
     actionTo: '/create',
-    image:
-      'https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=800&q=80',
+    image: '/images/vanminh/vm-news-3.webp',
   },
 ];
 
@@ -119,8 +115,8 @@ export const JtServicesShowcase: React.FC = () => {
     <section id="flagship-services" className="space-y-6 pt-4" aria-label="Dịch vụ chuyển phát chủ lực">
       {/* Section Header (J&T style) */}
       <div className="text-center max-w-3xl mx-auto space-y-2">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 rounded-full">
-          <Truck className="h-3.5 w-3.5 text-blue-600" />
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-black uppercase tracking-wider bg-[#ECFDF3] text-[#166534] border border-[#BBF7D0] rounded-full">
+          <Truck className="h-3.5 w-3.5 text-[#0C7D41]" />
           Dịch Vụ Bưu Chính & Chuyển Phát Chủ Lực
         </span>
         <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -149,7 +145,7 @@ export const JtServicesShowcase: React.FC = () => {
               }}
               className={`group bg-white border rounded-2xl shadow-xs transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer select-none relative ${
                 isSelected
-                  ? 'border-blue-600 ring-2 ring-blue-600 shadow-xl -translate-y-1.5'
+                  ? 'border-[#0C7D41] ring-2 ring-[#0C7D41] shadow-xl -translate-y-1.5'
                   : 'border-slate-200 hover:shadow-xl hover:border-blue-400 hover:-translate-y-0.5'
               }`}
             >
@@ -169,7 +165,7 @@ export const JtServicesShowcase: React.FC = () => {
                     {svc.badge}
                   </span>
                   {isSelected && (
-                    <span className="px-2.5 py-1 text-[10px] font-black uppercase tracking-wider bg-blue-600 text-white shadow-md rounded-full border border-blue-400 animate-fade-in">
+                    <span className="px-2.5 py-1 text-[10px] font-black uppercase tracking-wider bg-[#0C7D41] text-white shadow-md rounded-full border border-blue-400 animate-fade-in">
                       Đang chọn
                     </span>
                   )}
@@ -179,7 +175,7 @@ export const JtServicesShowcase: React.FC = () => {
                   <h3 className="font-black text-lg tracking-tight leading-snug drop-shadow-xs">
                     {svc.title}
                   </h3>
-                  <p className="text-xs text-sky-300 font-bold mt-0.5 truncate">
+                  <p className="text-xs text-[#FEE800] font-bold mt-0.5 truncate">
                     {svc.highlight}
                   </p>
                 </div>
@@ -194,7 +190,7 @@ export const JtServicesShowcase: React.FC = () => {
                 <div className="space-y-2.5 pt-3 border-t border-slate-100">
                   {svc.features.map((feat, fIdx) => (
                     <div key={fIdx} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
-                      <CheckCircle2 className="h-4 w-4 text-blue-600 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-4 w-4 text-[#0C7D41] shrink-0 mt-0.5" />
                       <span className="font-semibold leading-tight">{feat}</span>
                     </div>
                   ))}
@@ -209,8 +205,8 @@ export const JtServicesShowcase: React.FC = () => {
                   }}
                   className={`w-full mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 font-bold text-xs uppercase tracking-wider border rounded-xl transition active:scale-95 cursor-pointer group/btn shadow-xs ${
                     isSelected
-                      ? 'bg-blue-600 text-white border-blue-600 shadow-md'
-                      : 'bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 hover:border-blue-600'
+                      ? 'bg-[#0C7D41] text-white border-[#0C7D41] shadow-md'
+                      : 'bg-[#ECFDF3] hover:bg-[#0C7D41] text-[#166534] hover:text-white border border-[#BBF7D0] hover:border-[#0C7D41]'
                   }`}
                 >
                   <span>{isSelected ? `${svc.actionLabel} • Đã Chọn` : svc.actionLabel}</span>

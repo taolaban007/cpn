@@ -599,7 +599,7 @@ export function HubManagementPage(): React.JSX.Element {
                     </div>
                     <div style={{ borderLeft: '1px solid #e2e8f0', paddingLeft: '16px' }}>
                       <div style={{ fontSize: '11px', color: '#64748b', textTransform: 'uppercase' }}>Bưu Cục Tỉnh</div>
-                      <div style={{ fontSize: '20px', fontWeight: 700, color: '#2563eb' }}>{region.branchHubsCount} Bưu cục</div>
+                      <div style={{ fontSize: '20px', fontWeight: 700, color: '#0C7D41' }}>{region.branchHubsCount} Bưu cục</div>
                     </div>
                   </div>
 
@@ -611,7 +611,7 @@ export function HubManagementPage(): React.JSX.Element {
                       padding: '8px',
                       fontSize: '12px',
                       fontWeight: 600,
-                      color: '#2563eb',
+                      color: '#0C7D41',
                       backgroundColor: '#eff6ff',
                       border: '1px solid #bfdbfe',
                       borderRadius: '6px',
@@ -1175,7 +1175,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   codeCell: {
     fontFamily: 'var(--admin-font-mono, monospace)',
-    color: 'var(--admin-primary, #0052cc)',
+    color: 'var(--admin-primary, #0C7D41)',
     fontWeight: 700,
     userSelect: 'text',
     cursor: 'text',

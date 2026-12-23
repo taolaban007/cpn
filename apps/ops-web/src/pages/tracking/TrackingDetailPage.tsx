@@ -51,7 +51,7 @@ export function TrackingDetailPage(): React.JSX.Element {
             gap: '6px',
             fontSize: '13px',
             fontWeight: 700,
-            color: '#1d4ed8',
+            color: '#166534',
             background: '#eff6ff',
             border: '1px solid #bfdbfe',
             borderRadius: '6px',

@@ -81,7 +81,7 @@
   height: 36px;
   border-radius: 8px;
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #166534;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -128,7 +128,7 @@
 .ndr-btn-primary {
   background: #1e40af;
   color: #ffffff;
-  border-color: #1d4ed8;
+  border-color: #166534;
 }
 
 .ndr-btn-primary:hover:not(:disabled) {
@@ -639,7 +639,7 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--ops-primary, #0052cc);
+  color: var(--ops-primary, #0C7D41);
   text-decoration: none;
   cursor: text;
   user-select: text !important;
@@ -685,7 +685,7 @@ tr:hover .ndr-copy-btn {
   border: 1px solid #bfdbfe;
   border-radius: 4px;
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #166534;
   font-size: 11px;
   font-weight: 600;
   text-decoration: none;
@@ -769,7 +769,7 @@ tr:hover .ndr-copy-btn {
 }
 
 .ndr-action-btn--reschedule {
-  color: #1d4ed8;
+  color: #166534;
   border-color: #bfdbfe;
   background: #f0f7ff;
 }

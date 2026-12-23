@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Image,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -188,9 +189,13 @@ export function LoginScreen({ navigation }: Props): React.JSX.Element {
       >
         <View style={styles.headerArea}>
           <View style={styles.logoBadge}>
-            <Ionicons name="cube" size={38} color={colors.surface} />
+            <Image
+              source={require('../../../assets/vanminh/logo_VM.png')}
+              style={{ width: 64, height: 56 }}
+              resizeMode="contain"
+            />
           </View>
-          <Text style={styles.brandTitle}>NEXUS Express</Text>
+          <Text style={styles.brandTitle}>BƯU CHÍNH VĂN MINH</Text>
           <Text style={styles.brandSub}>Ứng dụng Giao nhận Khách hàng Cá nhân</Text>
         </View>
 
@@ -331,19 +336,21 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xxl,
   },
   logoBadge: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
-    backgroundColor: colors.primary,
+    width: 84,
+    height: 76,
+    borderRadius: 20,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1.5,
+    borderColor: '#DEE5E0',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: spacing.md,
   },
   brandTitle: {
-    fontSize: 26,
+    fontSize: 24,
     fontWeight: '800',
     color: colors.primary,
-    letterSpacing: 0.5,
+    letterSpacing: 0.4,
   },
   brandSub: {
     fontSize: 13,
@@ -352,10 +359,10 @@ const styles = StyleSheet.create({
   },
   card: {
     backgroundColor: colors.surface,
-    borderRadius: 18,
+    borderRadius: 20,
     padding: spacing.xl,
     borderWidth: 1,
-    borderColor: colors.borderSubtle,
+    borderColor: colors.border,
   },
   cardTitle: {
     fontSize: 20,
@@ -414,22 +421,22 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   demoChip: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     paddingVertical: 5,
     paddingHorizontal: 10,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
     alignItems: 'center',
   },
   demoChipName: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#1D4ED8',
+    color: '#0C7D41',
   },
   demoChipPhone: {
     fontSize: 10,
-    color: '#3B82F6',
+    color: '#166534',
   },
   registerRow: {
     flexDirection: 'row',

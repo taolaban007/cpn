@@ -901,7 +901,7 @@ const styles = StyleSheet.create({
     lineHeight: 16,
   },
   resetText: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontWeight: '800',
     fontSize: 12,
   },
@@ -940,9 +940,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
     borderWidth: 1,
-    borderColor: '#DBEAFE',
+    borderColor: '#D1FAE5',
     borderRadius: 10,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     padding: 10,
   },
   vehicleScanIcon: {
@@ -1046,7 +1046,7 @@ const styles = StyleSheet.create({
   },
   listItemSelected: {
     borderColor: '#93C5FD',
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
   },
   checkbox: {
     width: 22,

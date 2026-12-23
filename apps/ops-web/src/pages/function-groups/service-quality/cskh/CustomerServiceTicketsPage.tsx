@@ -526,7 +526,7 @@ export function CustomerServiceTicketsPage(): React.JSX.Element {
           {operatorScopeLabel && (
             <div
               className="cskh-inbound-live-badge"
-              style={{ background: '#eff6ff', borderColor: '#bfdbfe', color: '#1d4ed8' }}
+              style={{ background: '#eff6ff', borderColor: '#bfdbfe', color: '#166534' }}
               title="Phạm vi bưu cục được phân quyền xử lý khiếu nại"
             >
               <Building2 size={13} />
@@ -856,7 +856,7 @@ export function CustomerServiceTicketsPage(): React.JSX.Element {
                       fontSize: '17px',
                       fontWeight: 800,
                       fontFamily: 'monospace',
-                      color: '#1d4ed8',
+                      color: '#166534',
                     }}
                   >
                     {selectedTicket.ticketCode}
@@ -961,7 +961,7 @@ export function CustomerServiceTicketsPage(): React.JSX.Element {
                     <a
                       href={`tel:${selectedTicket.customerPhone}`}
                       style={{
-                        color: '#2563eb',
+                        color: '#0C7D41',
                         fontSize: '11.5px',
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -981,7 +981,7 @@ export function CustomerServiceTicketsPage(): React.JSX.Element {
                     <strong style={{ color: '#0f172a', display: 'block', marginTop: '2px' }}>
                       {selectedTicket.assignedHubName}
                       {selectedTicket.assignedHubCode ? (
-                        <span style={{ marginLeft: 6, fontSize: 11, fontFamily: 'monospace', color: '#1d4ed8' }}>
+                        <span style={{ marginLeft: 6, fontSize: 11, fontFamily: 'monospace', color: '#166534' }}>
                           ({selectedTicket.assignedHubCode})
                         </span>
                       ) : null}

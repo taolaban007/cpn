@@ -369,7 +369,7 @@
 .ops-branch-order-create__sender-toggle input[type='checkbox'] {
   width: 16px;
   height: 16px;
-  accent-color: var(--ops-primary, #2563eb);
+  accent-color: var(--ops-primary, #0C7D41);
   cursor: pointer;
 }
 
@@ -381,7 +381,7 @@
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   border-radius: 6px;
-  color: #1d4ed8;
+  color: #166534;
   font-size: 12px;
   font-weight: 600;
 }
@@ -593,13 +593,13 @@
 .ops-branch-order-create__preset-chip:hover {
   background: #eff6ff;
   border-color: #3b82f6;
-  color: #1d4ed8;
+  color: #166534;
 }
 
 .ops-branch-order-create__preset-chip--active {
   background: #dbeafe;
-  border-color: #2563eb;
-  color: #1d4ed8;
+  border-color: #0C7D41;
+  color: #166534;
   font-weight: 700;
   box-shadow: 0 1px 2px rgba(37, 99, 235, 0.1);
 }
@@ -644,9 +644,9 @@
 }
 
 .ops-branch-order-create__tier-card--selected {
-  border-color: #2563eb;
+  border-color: #0C7D41;
   background: #f0f7ff;
-  box-shadow: 0 0 0 1px #2563eb, 0 4px 12px rgba(37, 99, 235, 0.08);
+  box-shadow: 0 0 0 1px #0C7D41, 0 4px 12px rgba(37, 99, 235, 0.08);
 }
 
 .ops-branch-order-create__tier-top {
@@ -667,7 +667,7 @@
 }
 
 .ops-branch-order-create__tier-title input[type='radio'] {
-  accent-color: #2563eb;
+  accent-color: #0C7D41;
   width: 16px;
   height: 16px;
   cursor: pointer;
@@ -689,7 +689,7 @@
   padding: 3px 8px;
   border-radius: 5px;
   background: #eff6ff;
-  color: #2563eb;
+  color: #0C7D41;
   letter-spacing: 0.2px;
 }
 
@@ -803,7 +803,7 @@
 .ops-branch-order-create__total-val {
   font-size: 18px;
   font-weight: 800;
-  color: #2563eb;
+  color: #0C7D41;
 }
 
 /* ==========================================================================
@@ -849,7 +849,7 @@
   grid-column: 1 / -1;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
-  border-left: 3px solid #2563eb;
+  border-left: 3px solid #0C7D41;
   border-radius: 8px;
   padding: 12px 14px;
   display: flex;
@@ -906,7 +906,7 @@
 }
 
 .ops-branch-order-create__weight-item--highlight .ops-branch-order-create__weight-item-val {
-  color: #1d4ed8;
+  color: #166534;
   font-size: 16px;
 }
 
@@ -968,7 +968,7 @@
 .ops-branch-order-create__formula-toggle-badge {
   font-size: 11px;
   font-weight: 600;
-  color: #2563eb;
+  color: #0C7D41;
   background: #eff6ff;
   border: 1px solid #dbeafe;
   padding: 2px 8px;
@@ -986,7 +986,7 @@
 
 .ops-branch-order-create__tier-policy--comprehensive {
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #166534;
   font-weight: 600;
 }
 
@@ -1126,7 +1126,7 @@
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   border-radius: 6px;
-  color: #1d4ed8;
+  color: #166534;
   font-size: 11.5px;
   font-weight: 600;
 }
@@ -1189,7 +1189,7 @@
   gap: 6px;
   font-size: 11.5px;
   font-weight: 700;
-  color: #1d4ed8;
+  color: #166534;
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   border-radius: 6px;
@@ -1319,13 +1319,13 @@
 }
 
 .ops-branch-order-create__payer-opt--selected {
-  border-color: #2563eb;
+  border-color: #0C7D41;
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #166534;
 }
 
 .ops-branch-order-create__payer-opt input[type='radio'] {
-  accent-color: #2563eb;
+  accent-color: #0C7D41;
   cursor: pointer;
 }
 
@@ -1355,7 +1355,7 @@
 .ops-branch-order-create__side-total-label {
   font-size: 12px;
   font-weight: 700;
-  color: #1d4ed8;
+  color: #166534;
   text-transform: uppercase;
   letter-spacing: 0.3px;
 }
@@ -1370,7 +1370,7 @@
 .ops-branch-order-create__submit-btn {
   width: 100%;
   min-height: 44px;
-  background: #2563eb;
+  background: #0C7D41;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -1386,7 +1386,7 @@
 }
 
 .ops-branch-order-create__submit-btn:hover:not(:disabled) {
-  background: #1d4ed8;
+  background: #166534;
   box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
 }
 
@@ -1439,7 +1439,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: #1d4ed8;
+  background: #166534;
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
@@ -1453,7 +1453,7 @@
   align-items: center;
   gap: 4px;
   background: #ffffff;
-  color: #1d4ed8;
+  color: #166534;
   border: 1px solid #93c5fd;
   border-radius: 4px;
   padding: 3px 8px;
@@ -1555,7 +1555,7 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 11px;
   font-weight: 700;
-  color: #1d4ed8;
+  color: #166534;
 }
 
 .ops-branch-order-create__vietqr-copy-btn {
@@ -1569,12 +1569,12 @@
 }
 
 .ops-branch-order-create__vietqr-copy-btn:hover {
-  color: #1d4ed8;
+  color: #166534;
 }
 
 .ops-branch-order-create__vietqr-footer-hint {
   font-size: 10.5px;
-  color: #2563eb;
+  color: #0C7D41;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -1761,7 +1761,7 @@
 .ops-branch-order-create__vietqr-modal-confirm-btn {
   width: 100%;
   height: 40px;
-  background: #2563eb;
+  background: #0C7D41;
   color: #ffffff;
   border: none;
   border-radius: 6px;
@@ -1776,7 +1776,7 @@
 }
 
 .ops-branch-order-create__vietqr-modal-confirm-btn:hover {
-  background: #1d4ed8;
+  background: #166534;
 }
 
 

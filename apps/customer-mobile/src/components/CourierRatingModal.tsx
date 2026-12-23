@@ -355,7 +355,7 @@ const styles = StyleSheet.create({
     borderColor: '#E2E8F0',
   },
   tagChipActive: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderColor: '#0052CC',
   },
   tagText: {

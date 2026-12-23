@@ -418,7 +418,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -544,7 +544,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   badgeTypeNew: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
   },
   badgeTypeTransfer: {
     backgroundColor: '#FEF3C7',

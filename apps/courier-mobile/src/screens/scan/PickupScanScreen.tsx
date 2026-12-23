@@ -1069,7 +1069,7 @@ const styles = StyleSheet.create({
     gap: 12,
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
     borderRadius: 12,
     padding: 14,
     ...theme.shadow.sm,
@@ -1080,7 +1080,7 @@ const styles = StyleSheet.create({
     borderRadius: 23,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
   },
   taskReceiveBody: {
     flex: 1,
@@ -1239,7 +1239,7 @@ const styles = StyleSheet.create({
   },
   listItemSelected: {
     borderColor: '#93C5FD',
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
   },
   checkbox: {
     width: 22,

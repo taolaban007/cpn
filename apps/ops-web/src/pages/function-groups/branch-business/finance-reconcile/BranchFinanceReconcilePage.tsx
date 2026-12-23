@@ -1030,7 +1030,7 @@ export function BranchFinanceReconcilePage(): React.JSX.Element {
                     </td>
                     <td className="ops-finance-reconcile__td num" style={{ width: widths.feeTotal, maxWidth: widths.feeTotal }}>
                       <div className="ops-finance-reconcile__cell-primary">
-                        <strong style={{ color: '#2563eb' }}>{formatBranchCurrency(row.feeTotal)}</strong>
+                        <strong style={{ color: '#0C7D41' }}>{formatBranchCurrency(row.feeTotal)}</strong>
                       </div>
                       <div className="ops-finance-reconcile__cell-subline ops-finance-reconcile__cell-subline--num">
                         Tỷ lệ: {feeRatio}% COD
@@ -1133,7 +1133,7 @@ export function BranchFinanceReconcilePage(): React.JSX.Element {
                 </td>
                 <td className="ops-finance-reconcile__td num" style={{ width: widths.feeTotal }}>
                   <div className="ops-finance-reconcile__cell-primary">
-                    <strong style={{ color: '#2563eb' }}>{formatBranchCurrency(totals.feeTotal)}</strong>
+                    <strong style={{ color: '#0C7D41' }}>{formatBranchCurrency(totals.feeTotal)}</strong>
                   </div>
                   <div className="ops-finance-reconcile__cell-subline ops-finance-reconcile__cell-subline--num">
                     Cước TB: {formatBranchCurrency(totals.avgFee)}
@@ -1496,7 +1496,7 @@ export function BranchFinanceReconcilePage(): React.JSX.Element {
               </div>
               <div className="ops-finance-drilldown-stat">
                 <small>Cước dịch vụ chuyển phát</small>
-                <strong style={{ color: '#2563eb' }}>{formatBranchCurrency(inspectingRow.feeTotal)}</strong>
+                <strong style={{ color: '#0C7D41' }}>{formatBranchCurrency(inspectingRow.feeTotal)}</strong>
                 <span>Doanh thu bưu cục</span>
               </div>
               <div className="ops-finance-drilldown-stat">
@@ -1542,7 +1542,7 @@ export function BranchFinanceReconcilePage(): React.JSX.Element {
                         </strong>
                       </td>
                       <td className="num">
-                        <strong style={{ color: '#2563eb' }}>
+                        <strong style={{ color: '#0C7D41' }}>
                           {formatBranchCurrency(s.shippingFee ?? 0)}
                         </strong>
                       </td>

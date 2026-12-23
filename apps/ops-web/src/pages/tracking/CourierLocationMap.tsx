@@ -87,7 +87,7 @@ export function CourierLocationMap({
       // Create polyline trail for history
       const latlngs = getHistoryLatLngs();
       trailRef.current = L.polyline(latlngs, {
-        color: '#2563eb',
+        color: '#0C7D41',
         weight: 4,
         opacity: 0.6,
         dashArray: '5, 10',

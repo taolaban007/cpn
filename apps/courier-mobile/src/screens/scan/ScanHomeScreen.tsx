@@ -97,13 +97,13 @@ export function ScanHomeScreen(_: Props): React.JSX.Element {
         </Card>
       ) : null}
 
-      <Card style={{ backgroundColor: '#eff6ff', borderColor: '#bfdbfe' }}>
+      <Card style={{ backgroundColor: '#ECFDF3', borderColor: '#A7F3D0' }}>
         <View style={styles.rowBetween}>
           <View style={{ flex: 1 }}>
-            <Text style={{ color: '#1e40af', fontSize: 16, fontWeight: '700' }}>
+            <Text style={{ color: '#166534', fontSize: 16, fontWeight: '700' }}>
               📬 Yêu cầu nhận chuyển đơn mới
             </Text>
-            <Text style={{ color: '#1d4ed8', fontSize: 13, marginTop: 4 }}>
+            <Text style={{ color: '#0C7D41', fontSize: 13, marginTop: 4 }}>
               Courier 30000001 (Nguyễn Văn Minh) chuyển giao 1 đơn hàng (NXS000001) cho bạn.
             </Text>
           </View>

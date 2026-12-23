@@ -86,7 +86,7 @@ export function CustomerComplaintsPage(): React.JSX.Element {
     };
   }, [token, code, category]);
 
-  if (!token) return <main className="max-w-4xl mx-auto px-4 py-12"><h1 className="text-2xl font-bold">Khiếu nại của tôi</h1><p className="mt-3">Đăng nhập để tạo và xem lại phiếu trên mọi thiết bị.</p><Link className="text-blue-700 underline" to="/login?redirect=/complaints">Đăng nhập</Link></main>;
+  if (!token) return <main className="max-w-4xl mx-auto px-4 py-12"><h1 className="text-2xl font-bold">Khiếu nại của tôi</h1><p className="mt-3">Đăng nhập để tạo và xem lại phiếu trên mọi thiết bị.</p><Link className="text-[#166534] underline" to="/login?redirect=/complaints">Đăng nhập</Link></main>;
   const visible = tickets.filter((ticket) => (status === 'ALL' || ticket.status === status) && (!keyword.trim() || [ticket.ticketCode, ticket.shipmentCode, ticket.title].join(' ').toLowerCase().includes(keyword.trim().toLowerCase())));
 
   const submit = async (event: React.FormEvent) => {
@@ -126,11 +126,11 @@ export function CustomerComplaintsPage(): React.JSX.Element {
         <div className="flex gap-2"><input aria-label="Tìm phiếu" className={inputClass} placeholder="Tìm mã phiếu, vận đơn, tiêu đề" value={keyword} onChange={(e) => setKeyword(e.target.value)} /><select aria-label="Trạng thái phiếu" className={inputClass} value={status} onChange={(e) => setStatus(e.target.value)}><option value="ALL">Tất cả trạng thái</option>{Object.entries(labels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></div>
         {error && <p role="alert" className="p-3 bg-rose-50 text-rose-800 rounded-lg">{error} <button className="underline" onClick={refresh}>Thử lại</button></p>}
         {loading ? <p role="status">Đang tải phiếu khiếu nại...</p> : !error && visible.length === 0 ? <p className="p-6 bg-slate-50 rounded-lg">Chưa có phiếu phù hợp.</p> : visible.map((ticket) => <article key={ticket.id} className="border border-slate-200 rounded-xl p-4 bg-white space-y-2">
-          <div className="flex justify-between gap-3"><strong className="font-mono text-blue-700">{ticket.ticketCode}</strong><span className="text-sm">{ticket.status === 'CLOSED' && ticket.resolutionSummary?.includes('rút khiếu nại') ? 'Đã rút khiếu nại' : (labels[ticket.status] || ticket.status)}</span></div>
+          <div className="flex justify-between gap-3"><strong className="font-mono text-[#166534]">{ticket.ticketCode}</strong><span className="text-sm">{ticket.status === 'CLOSED' && ticket.resolutionSummary?.includes('rút khiếu nại') ? 'Đã rút khiếu nại' : (labels[ticket.status] || ticket.status)}</span></div>
           <h2 className="font-semibold">{ticket.title}</h2><p className="text-sm text-slate-600">Vận đơn: {ticket.shipmentCode} · {new Date(ticket.createdAt).toLocaleString('vi-VN')}</p><p className="text-sm whitespace-pre-wrap">{ticket.description}</p><p className="text-xs font-medium text-slate-700">{ticket.assignedHubName || 'Đang xác định bưu cục tiếp nhận'}{ticket.assignedHubCode ? ` (${ticket.assignedHubCode})` : ''}</p>
-          {ticket.routingReason && <p className="text-xs text-blue-800 bg-blue-50 border border-blue-100 rounded-lg px-2.5 py-1.5">{ticket.routingReason}</p>}
+          {ticket.routingReason && <p className="text-xs text-[#15241C] bg-[#ECFDF3] border border-[#DEE5E0] rounded-lg px-2.5 py-1.5">{ticket.routingReason}</p>}
           {ticket.resolutionSummary && <p className="p-3 rounded-lg bg-emerald-50 text-sm">Phản hồi: {ticket.resolutionSummary}</p>}
-          {ticket.attachments?.map((image, index) => <a key={image.id || index} href={image.url} target="_blank" rel="noreferrer" className="inline-block mr-2 text-sm text-blue-700 underline">{image.fileName || 'Ảnh bằng chứng ' + (index + 1)}</a>)}
+          {ticket.attachments?.map((image, index) => <a key={image.id || index} href={image.url} target="_blank" rel="noreferrer" className="inline-block mr-2 text-sm text-[#166534] underline">{image.fileName || 'Ảnh bằng chứng ' + (index + 1)}</a>)}
           {['NEW', 'IN_PROGRESS', 'WAITING_CUSTOMER'].includes(ticket.status) && (
             <div className="pt-2 border-t border-slate-100">
               {confirmWithdrawId === ticket.id ? (
@@ -153,18 +153,18 @@ export function CustomerComplaintsPage(): React.JSX.Element {
         <label className="block text-sm">Mã vận đơn<input required maxLength={100} className={inputClass} value={code} onChange={(e) => { setCode(e.target.value); requestId.current = newTicketRequestId(); }} /></label>
         <label className="block text-sm">Loại khiếu nại<select className={inputClass} value={category} onChange={(e) => { setCategory(e.target.value); requestId.current = newTicketRequestId(); }}><option value="GENERAL_INQUIRY">Hỗ trợ chung</option><option value="DAMAGE_COMPLAINT">Hàng bể vỡ / hư hỏng</option><option value="LOST_IN_TRANSIT">Thất lạc / mất hàng</option><option value="DELIVERY_EXPEDITE">Chậm giao / yêu cầu giao</option><option value="ADDRESS_CHANGE">Đổi địa chỉ / SĐT người nhận</option><option value="COURIER_ATTITUDE">Thái độ bưu tá</option><option value="COD_DISCREPANCY">Sai lệch COD</option></select></label>
         {routingPreview && (
-          <div className="rounded-lg border border-blue-200 bg-blue-50/80 p-3 text-xs text-blue-900 space-y-1">
+          <div className="rounded-lg border border-[#BBF7D0] bg-[#ECFDF3]/80 p-3 text-xs text-[#15241C] space-y-1">
             <div className="font-semibold">
               Đơn vị tiếp nhận: {routingPreview.assignedHubName} ({routingPreview.assignedHubCode})
             </div>
-            {routingPreview.routingReason && <p className="text-blue-800 leading-relaxed">{routingPreview.routingReason}</p>}
+            {routingPreview.routingReason && <p className="text-[#15241C] leading-relaxed">{routingPreview.routingReason}</p>}
           </div>
         )}
         <label className="block text-sm">Mô tả<textarea required maxLength={10000} rows={5} className={inputClass} value={description} onChange={(e) => { setDescription(e.target.value); requestId.current = newTicketRequestId(); }} /></label>
         <label className="block text-sm">Ảnh bằng chứng (tối đa 8 ảnh)<input type="file" accept="image/jpeg,image/png,image/webp" onChange={upload} disabled={uploading || busy || images.length >= 8} /></label>
         {images.map((image, index) => <div className="flex justify-between gap-2 text-xs" key={image.url}><span>{image.fileName}</span><button type="button" disabled={busy} onClick={() => { setImages((current) => current.filter((_, i) => i !== index)); requestId.current = newTicketRequestId(); }}>Bỏ ảnh</button></div>)}
         {formError && <p role="alert" className="text-sm text-rose-700">{formError}</p>}
-        <button type="submit" disabled={busy || uploading} className="w-full p-3 rounded-lg bg-blue-700 text-white font-semibold disabled:opacity-50">{uploading ? 'Đang tải ảnh...' : busy ? 'Đang gửi phiếu...' : 'Gửi phiếu khiếu nại'}</button>
+        <button type="submit" disabled={busy || uploading} className="w-full p-3 rounded-lg bg-[#166534] text-white font-semibold disabled:opacity-50">{uploading ? 'Đang tải ảnh...' : busy ? 'Đang gửi phiếu...' : 'Gửi phiếu khiếu nại'}</button>
       </form>
     </div>
   </main>;

@@ -23,7 +23,7 @@ export function NotificationBanner({
       style={({ pressed }) => [styles.container, pressed && styles.pressed]}
     >
       <View style={styles.iconWrap}>
-        <Ionicons name="megaphone-outline" size={18} color="#1D4ED8" />
+        <Ionicons name="megaphone-outline" size={18} color="#0C7D41" />
       </View>
 
       <View style={styles.textWrap}>
@@ -49,10 +49,10 @@ export function NotificationBanner({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderRadius: theme.radius.lg,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
     padding: theme.spacing.sm,
     flexDirection: 'row',
     alignItems: 'center',

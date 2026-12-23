@@ -1199,7 +1199,7 @@ export function LinehaulTripManagementPage(): React.JSX.Element {
                 </div>
                 <div>
                   <span>Mã Seal xuất bến</span>
-                  <strong style={{ color: '#1d4ed8' }}>{receiveForm.trip.sealCode || 'Không có mã'}</strong>
+                  <strong style={{ color: '#166534' }}>{receiveForm.trip.sealCode || 'Không có mã'}</strong>
                 </div>
                 <div>
                   <span>Biển số xe & Tài xế</span>
@@ -1333,7 +1333,7 @@ export function LinehaulTripManagementPage(): React.JSX.Element {
                 </div>
                 <div>
                   <span>Mã Seal niêm phong</span>
-                  <strong style={{ color: '#1d4ed8' }}>{viewHandoverTrip.sealCode || 'N/A'}</strong>
+                  <strong style={{ color: '#166534' }}>{viewHandoverTrip.sealCode || 'N/A'}</strong>
                 </div>
                 <div>
                   <span>Phương tiện & Tài xế</span>

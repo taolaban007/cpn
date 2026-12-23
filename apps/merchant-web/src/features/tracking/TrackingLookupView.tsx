@@ -575,7 +575,7 @@ export function TrackingLookupView({
                                   >
                                     <span
                                       className="material-symbols-outlined"
-                                      style={{ fontSize: '15px', color: '#2563eb' }}
+                                      style={{ fontSize: '15px', color: '#0C7D41' }}
                                     >
                                       image
                                     </span>
@@ -590,7 +590,7 @@ export function TrackingLookupView({
                                     style={{
                                       fontSize: '11px',
                                       fontWeight: 700,
-                                      color: '#2563eb',
+                                      color: '#0C7D41',
                                       backgroundColor: '#eff6ff',
                                       padding: '2px 8px',
                                       borderRadius: '4px',

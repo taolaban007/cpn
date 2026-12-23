@@ -141,7 +141,7 @@ export function DownloadCenterPage(): React.JSX.Element {
                         {task.moduleName}
                       </span>
                     </td>
-                    <td style={{ padding: '14px 16px', fontWeight: 600, color: '#2563eb' }}>
+                    <td style={{ padding: '14px 16px', fontWeight: 600, color: '#0C7D41' }}>
                       {task.recordCount.toLocaleString('vi-VN')} bản ghi
                     </td>
                     <td style={{ padding: '14px 16px', color: '#64748b' }}>{formatFileSize(task.fileSizeBytes)}</td>
@@ -175,7 +175,7 @@ export function DownloadCenterPage(): React.JSX.Element {
                             style={{
                               padding: '6px 12px',
                               borderRadius: '6px',
-                              backgroundColor: '#2563eb',
+                              backgroundColor: '#0C7D41',
                               color: '#ffffff',
                               textDecoration: 'none',
                               fontSize: '12px',

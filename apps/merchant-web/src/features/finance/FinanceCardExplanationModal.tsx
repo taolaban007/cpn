@@ -108,7 +108,7 @@ export function FinanceCardExplanationModal({
             className={`finance-explain-tab-btn ${activeTab === 'deliveredCod' ? 'active' : ''}`}
             onClick={() => setActiveTab('deliveredCod')}
           >
-            <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#0052cc' }}>
+            <span className="material-symbols-outlined" style={{ fontSize: '18px', color: '#0C7D41' }}>
               payments
             </span>
             <span>COD đã thu</span>
@@ -229,7 +229,7 @@ export function FinanceCardExplanationModal({
               {/* Bảng ví dụ thực tế */}
               <div className="finance-simulation-box">
                 <div className="simulation-header">
-                  <span className="material-symbols-outlined" style={{ color: '#0052cc' }}>
+                  <span className="material-symbols-outlined" style={{ color: '#0C7D41' }}>
                     calculate
                   </span>
                   <strong>Ví dụ thực tế dễ hiểu cho Chủ shop:</strong>
@@ -263,7 +263,7 @@ export function FinanceCardExplanationModal({
                           <span className="sim-status sim-status--delivered">Giao thành công</span>
                         </td>
                         <td style={{ color: '#ba1a1a', fontWeight: 600 }}>0 đ (Giảm -400k)</td>
-                        <td style={{ color: '#0052cc', fontWeight: 700 }}>+400.000 đ</td>
+                        <td style={{ color: '#0C7D41', fontWeight: 700 }}>+400.000 đ</td>
                         <td style={{ color: '#ba1a1a', fontWeight: 600 }}>+30.000 đ</td>
                         <td style={{ color: '#127a56', fontWeight: 800, fontSize: '14px' }}>
                           +370.000 đ (400k - 30k)

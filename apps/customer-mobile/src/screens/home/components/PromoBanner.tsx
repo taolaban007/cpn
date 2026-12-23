@@ -10,9 +10,9 @@ import {
 } from 'react-native';
 import { colors, shadows, spacing } from '../../../theme';
 
-const promoRefundImg = require('../../../../assets/promo-refund.png');
-const promoGlobalImg = require('../../../../assets/promo-global.png');
-const promoOversizedImg = require('../../../../assets/promo-oversized.png');
+const promoRefundImg = require('../../../../assets/vanminh/vm-banner-2.webp');
+const promoGlobalImg = require('../../../../assets/vanminh/vm-banner-3.webp');
+const promoOversizedImg = require('../../../../assets/vanminh/vm-banner-4.webp');
 
 interface PromoBannerProps {
   onPressPromo?: () => void;
@@ -27,7 +27,7 @@ const PROMO_SLIDES = [
   {
     id: 'p2',
     image: promoGlobalImg,
-    title: 'Cùng NEXUS Express tiến bước toàn cầu',
+    title: 'Cùng Bưu Chính Văn Minh kết nối mọi miền',
   },
   {
     id: 'p3',

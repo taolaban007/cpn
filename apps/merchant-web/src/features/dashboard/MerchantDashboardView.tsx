@@ -265,7 +265,7 @@ export function MerchantDashboardView({
             <div className="merchant-location-label">
               <span
                 className="material-symbols-outlined"
-                style={{ fontSize: '16px', color: '#2563eb' }}
+                style={{ fontSize: '16px', color: '#0C7D41' }}
               >
                 domain
               </span>
@@ -278,7 +278,7 @@ export function MerchantDashboardView({
                 className="badge"
                 style={{
                   backgroundColor: '#eff6ff',
-                  color: '#1d4ed8',
+                  color: '#166534',
                   border: '1px solid #bfdbfe',
                   fontWeight: 700,
                 }}
@@ -320,7 +320,7 @@ export function MerchantDashboardView({
         >
           <div
             className="dashboard-launchpad-icon"
-            style={{ background: '#e7efff', color: '#0052cc' }}
+            style={{ background: '#ECFDF3', color: '#0C7D41' }}
           >
             <span className="material-symbols-outlined">add_circle</span>
           </div>
@@ -361,7 +361,7 @@ export function MerchantDashboardView({
         <div className="dashboard-launchpad-card" onClick={() => onNavigateView('print')}>
           <div
             className="dashboard-launchpad-icon"
-            style={{ background: '#f1f4ff', color: '#0059b8' }}
+            style={{ background: '#F1F6F3', color: '#0059b8' }}
           >
             <span className="material-symbols-outlined">print</span>
           </div>

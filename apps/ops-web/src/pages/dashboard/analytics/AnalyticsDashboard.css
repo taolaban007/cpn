@@ -48,8 +48,8 @@
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  border: 1px solid var(--ops-border, #dbe2f0);
-  border-top: 3px solid var(--ops-primary, #0052cc);
+  border: 1px solid var(--ops-border, #DEE5E0);
+  border-top: 3px solid var(--ops-primary, #0C7D41);
   border-radius: 12px;
   background: #ffffff;
   padding: 18px 22px;
@@ -60,7 +60,7 @@
   margin: 0;
   font-size: clamp(19px, 2vw, 22px);
   font-weight: 700;
-  color: var(--ops-text, #102548);
+  color: var(--ops-text, #15241C);
   letter-spacing: -0.01em;
   display: flex;
   align-items: center;
@@ -71,9 +71,9 @@
   width: 38px;
   height: 38px;
   border-radius: 9px;
-  background: #e7efff;
+  background: #ECFDF3;
   border: 1px solid #c4d8ff;
-  color: var(--ops-primary, #0052cc);
+  color: var(--ops-primary, #0C7D41);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -86,17 +86,17 @@
 
 .analytics-dash__subtitle {
   margin: 4px 0 0;
-  color: var(--ops-text-muted, #5b6b86);
+  color: var(--ops-text-muted, #52616B);
   font-size: 13px;
   line-height: 1.45;
 }
 
 .analytics-dash__date-badge {
-  border: 1px solid var(--ops-border, #dbe2f0);
+  border: 1px solid var(--ops-border, #DEE5E0);
   border-radius: 8px;
-  background: var(--ops-surface-soft, #f1f4ff);
+  background: var(--ops-surface-soft, #F1F6F3);
   padding: 6px 12px;
-  color: var(--ops-text-muted, #5b6b86);
+  color: var(--ops-text-muted, #52616B);
   font-size: 12px;
   font-weight: 600;
   display: inline-flex;
@@ -111,7 +111,7 @@
   align-items: center;
   gap: 8px;
   background: #ffffff;
-  border: 1px solid var(--ops-border, #dbe2f0);
+  border: 1px solid var(--ops-border, #DEE5E0);
   border-radius: 10px;
   padding: 8px 12px;
   flex-wrap: wrap;
@@ -123,13 +123,13 @@
   gap: 4px;
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--ops-text, #102548);
+  color: var(--ops-text, #15241C);
   margin-right: 4px;
 }
 
 .analytics-dash__scope-label .material-symbols-outlined {
   font-size: 16px;
-  color: var(--ops-primary, #0052cc);
+  color: var(--ops-primary, #0C7D41);
 }
 
 .analytics-scope-tab {
@@ -142,20 +142,20 @@
   border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
-  color: var(--ops-text-muted, #5b6b86);
+  color: var(--ops-text-muted, #52616B);
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .analytics-scope-tab:hover {
-  background: var(--ops-surface-soft, #f1f4ff);
-  color: var(--ops-text, #102548);
+  background: var(--ops-surface-soft, #F1F6F3);
+  color: var(--ops-text, #15241C);
 }
 
 .analytics-scope-tab--active {
-  background: #e7efff;
+  background: #ECFDF3;
   border-color: #c4d8ff;
-  color: var(--ops-primary, #0052cc);
+  color: var(--ops-primary, #0C7D41);
   font-weight: 700;
 }
 
@@ -172,7 +172,7 @@
 
 .analytics-region-card {
   background: #ffffff;
-  border: 1px solid var(--ops-border, #dbe2f0);
+  border: 1px solid var(--ops-border, #DEE5E0);
   border-radius: 10px;
   padding: 14px 16px;
   display: flex;
@@ -182,7 +182,7 @@
 }
 
 .analytics-region-card:hover {
-  border-color: var(--ops-primary, #0052cc);
+  border-color: var(--ops-primary, #0C7D41);
 }
 
 .analytics-region-card__header {
@@ -221,8 +221,8 @@
 }
 
 .analytics-region-card--cod .analytics-region-card__icon-box {
-  background: #e7efff;
-  color: #0052cc;
+  background: #ECFDF3;
+  color: #0C7D41;
 }
 
 .analytics-region-card__tag {
@@ -230,23 +230,23 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.3px;
-  color: var(--ops-text-muted, #5b6b86);
+  color: var(--ops-text-muted, #52616B);
 }
 
 .analytics-region-card__title {
   font-size: 16px;
   font-weight: 700;
-  color: var(--ops-text, #102548);
+  color: var(--ops-text, #15241C);
 }
 
 .analytics-region-card__meta {
   font-size: 12.5px;
-  color: var(--ops-text-muted, #5b6b86);
+  color: var(--ops-text-muted, #52616B);
 }
 
 .analytics-region-card__metric {
   font-size: 12.5px;
-  color: var(--ops-text, #102548);
+  color: var(--ops-text, #15241C);
   margin-top: 2px;
 }
 
@@ -292,7 +292,7 @@
 }
 
 .analytics-kpi-card {
-  border: 1px solid var(--ops-border, #dbe2f0);
+  border: 1px solid var(--ops-border, #DEE5E0);
   border-radius: 10px;
   background: #ffffff;
   padding: 14px 16px;
@@ -307,7 +307,7 @@
 }
 
 .analytics-kpi-card:hover {
-  border-color: var(--ops-primary, #0052cc);
+  border-color: var(--ops-primary, #0C7D41);
   box-shadow: 0 3px 12px rgba(0, 82, 204, 0.08);
   text-decoration: none;
 }
@@ -332,8 +332,8 @@
 }
 
 .analytics-kpi-card--primary .analytics-kpi-card__icon-box {
-  background: #e7efff;
-  color: #0052cc;
+  background: #ECFDF3;
+  color: #0C7D41;
 }
 
 .analytics-kpi-card--info .analytics-kpi-card__icon-box {
@@ -352,7 +352,7 @@
 }
 
 .analytics-kpi-card__label {
-  color: var(--ops-text-muted, #5b6b86);
+  color: var(--ops-text-muted, #52616B);
   font-size: 12.5px;
   font-weight: 600;
   text-transform: none;
@@ -516,8 +516,8 @@
   width: 28px;
   height: 28px;
   border-radius: 6px;
-  background: var(--ops-surface-soft, #f1f4ff);
-  color: var(--ops-primary, #0052cc);
+  background: var(--ops-surface-soft, #F1F6F3);
+  color: var(--ops-primary, #0C7D41);
   display: inline-flex;
   align-items: center;
   justify-content: center;

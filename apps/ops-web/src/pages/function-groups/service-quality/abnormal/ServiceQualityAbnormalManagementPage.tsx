@@ -511,7 +511,7 @@ export function ServiceQualityAbnormalManagementPage(): React.JSX.Element {
               padding: '8px 16px',
               fontSize: '13px',
               fontWeight: currentTab === 'abnormal' ? 700 : 500,
-              color: currentTab === 'abnormal' ? '#1d4ed8' : '#64748b',
+              color: currentTab === 'abnormal' ? '#166534' : '#64748b',
               background: currentTab === 'abnormal' ? '#eff6ff' : 'transparent',
               border: currentTab === 'abnormal' ? '1px solid #bfdbfe' : '1px solid transparent',
               borderRadius: '6px 6px 0 0',
@@ -520,7 +520,7 @@ export function ServiceQualityAbnormalManagementPage(): React.JSX.Element {
               borderBottomColor: currentTab === 'abnormal' ? '#ffffff' : 'transparent',
             }}
           >
-            <AlertTriangle size={14} style={{ color: currentTab === 'abnormal' ? '#2563eb' : '#64748b' }} />
+            <AlertTriangle size={14} style={{ color: currentTab === 'abnormal' ? '#0C7D41' : '#64748b' }} />
             <span>Sự cố & Hàng bất thường</span>
           </button>
           <button
@@ -533,7 +533,7 @@ export function ServiceQualityAbnormalManagementPage(): React.JSX.Element {
               padding: '8px 16px',
               fontSize: '13px',
               fontWeight: currentTab === 'sla-radar' ? 700 : 500,
-              color: currentTab === 'sla-radar' ? '#1d4ed8' : '#64748b',
+              color: currentTab === 'sla-radar' ? '#166534' : '#64748b',
               background: currentTab === 'sla-radar' ? '#eff6ff' : 'transparent',
               border: currentTab === 'sla-radar' ? '1px solid #bfdbfe' : '1px solid transparent',
               borderRadius: '6px 6px 0 0',
@@ -542,7 +542,7 @@ export function ServiceQualityAbnormalManagementPage(): React.JSX.Element {
               borderBottomColor: currentTab === 'sla-radar' ? '#ffffff' : 'transparent',
             }}
           >
-            <Activity size={14} style={{ color: currentTab === 'sla-radar' ? '#2563eb' : '#64748b' }} />
+            <Activity size={14} style={{ color: currentTab === 'sla-radar' ? '#0C7D41' : '#64748b' }} />
             <span>Radar Cảnh báo SLA Chủ động</span>
           </button>
         </div>

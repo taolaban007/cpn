@@ -110,7 +110,7 @@ export function TermsOfServicePage(): React.JSX.Element {
         {/* Loading State */}
         {loading && (
           <div className="flex flex-col items-center justify-center py-32 space-y-4">
-            <Loader2 className="w-10 h-10 text-blue-600 animate-spin" />
+            <Loader2 className="w-10 h-10 text-[#0C7D41] animate-spin" />
             <p className="text-sm font-medium text-slate-500">
               Đang tải danh mục điều khoản & chính sách...
             </p>
@@ -130,7 +130,7 @@ export function TermsOfServicePage(): React.JSX.Element {
             <button
               type="button"
               onClick={fetchPolicies}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0C7D41] hover:bg-[#166534] text-white text-xs font-bold rounded-lg transition shadow-sm"
             >
               <RefreshCw className="w-4 h-4" />
               <span>Thử lại</span>
@@ -166,7 +166,7 @@ export function TermsOfServicePage(): React.JSX.Element {
           type="button"
           onClick={handleScrollToTop}
           aria-label="Cuộn lên đầu trang"
-          className="fixed bottom-8 right-8 z-40 p-3 bg-blue-600 hover:bg-blue-700 text-white border border-blue-700 rounded-full shadow-lg transition duration-200 focus:outline-none"
+          className="fixed bottom-8 right-8 z-40 p-3 bg-[#0C7D41] hover:bg-[#166534] text-white border border-blue-700 rounded-full shadow-lg transition duration-200 focus:outline-none"
         >
           <ArrowUp className="w-5 h-5" />
         </button>

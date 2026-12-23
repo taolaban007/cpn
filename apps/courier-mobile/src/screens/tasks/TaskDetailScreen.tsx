@@ -797,8 +797,8 @@ const styles = StyleSheet.create({
     color: theme.colors.textMuted,
   },
   heroCard: {
-    backgroundColor: '#EFF6FF',
-    borderColor: '#BFDBFE',
+    backgroundColor: '#ECFDF3',
+    borderColor: '#A7F3D0',
     gap: theme.spacing.sm,
   },
   heroTopRow: {
@@ -825,7 +825,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: theme.spacing.xs,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
     borderRadius: theme.radius.md,
     backgroundColor: '#FFFFFF',
     paddingHorizontal: theme.spacing.sm,
@@ -934,7 +934,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   callActionButton: {
-    backgroundColor: '#1D4ED8',
+    backgroundColor: '#0C7D41',
   },
   midActionButton: {
     backgroundColor: '#0F766E',

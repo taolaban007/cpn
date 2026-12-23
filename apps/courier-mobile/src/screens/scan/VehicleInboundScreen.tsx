@@ -693,7 +693,7 @@ export function VehicleInboundScreen(): React.JSX.Element {
             onPress={() => setIsCameraCollapsed(false)}
             style={styles.collapsedCameraBar}
           >
-            <Ionicons name="camera-outline" size={20} color="#1D4ED8" />
+            <Ionicons name="camera-outline" size={20} color="#0C7D41" />
             <Text style={styles.collapsedCameraBarText}>Bật camera để quét/chụp</Text>
             <Ionicons name="chevron-down" size={16} color="#64748B" style={styles.expandIcon} />
           </Pressable>
@@ -963,7 +963,7 @@ export function VehicleInboundScreen(): React.JSX.Element {
                     <Ionicons
                       name="scan-outline"
                       size={16}
-                      color={currentStep === 'SEAL' ? '#FFFFFF' : '#1D4ED8'}
+                      color={currentStep === 'SEAL' ? '#FFFFFF' : '#0C7D41'}
                     />
                     <Text
                       style={[
@@ -1114,7 +1114,7 @@ export function VehicleInboundScreen(): React.JSX.Element {
         >
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
-              <Ionicons name="car-outline" size={24} color="#1D4ED8" />
+              <Ionicons name="car-outline" size={24} color="#0C7D41" />
               <Text style={styles.modalTitle}>Cập nhật biển số xe</Text>
             </View>
             <Text style={styles.modalDescription}>
@@ -1313,7 +1313,7 @@ const styles = StyleSheet.create({
     borderColor: '#0F766E',
   },
   sealModeButtonText: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontSize: 12,
     fontWeight: '700',
   },
@@ -1407,7 +1407,7 @@ const styles = StyleSheet.create({
     color: '#0F172A',
   },
   resetText: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontWeight: '800',
     fontSize: 12,
   },
@@ -1430,7 +1430,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   resetVehicleText: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontWeight: '800',
     fontSize: 12,
   },
@@ -1458,7 +1458,7 @@ const styles = StyleSheet.create({
   addButton: {
     minHeight: 40,
     borderRadius: 8,
-    backgroundColor: '#1D4ED8',
+    backgroundColor: '#0C7D41',
     paddingHorizontal: 14,
     justifyContent: 'center',
     alignItems: 'center',
@@ -1509,7 +1509,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   infoValuePlate: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
   },
   infoValueMissing: {
     color: '#D97706',
@@ -1583,7 +1583,7 @@ const styles = StyleSheet.create({
     flex: 1,
     minHeight: 44,
     borderRadius: 10,
-    backgroundColor: '#1D4ED8',
+    backgroundColor: '#0C7D41',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -1613,8 +1613,8 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   proofCardReady: {
-    borderColor: '#BFDBFE',
-    backgroundColor: '#EFF6FF',
+    borderColor: '#A7F3D0',
+    backgroundColor: '#ECFDF3',
   },
   proofHeader: {
     flexDirection: 'row',
@@ -1623,7 +1623,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   proofReadyText: {
-    color: '#1E40AF',
+    color: '#166534',
     fontSize: 12,
     fontWeight: '700',
   },
@@ -1711,7 +1711,7 @@ const styles = StyleSheet.create({
   },
   listItemSelected: {
     borderColor: '#93C5FD',
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
   },
   checkbox: {
     width: 22,
@@ -1818,7 +1818,7 @@ const styles = StyleSheet.create({
     ...theme.shadow.sm,
   },
   collapsedCameraBarText: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontWeight: '700',
     fontSize: 14,
   },

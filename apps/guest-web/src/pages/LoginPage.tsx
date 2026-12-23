@@ -163,7 +163,7 @@ export default function LoginPage() {
     <div className="flex min-h-[80vh] items-center justify-center px-4 py-8">
       <div className="w-full max-w-md bg-white p-8 md:p-10 border border-slate-300 rounded-2xl shadow-xl space-y-6">
         <div className="text-center space-y-3">
-          <div className="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto border border-blue-200 shadow-sm">
+          <div className="w-14 h-14 bg-[#ECFDF3] text-[#0C7D41] rounded-2xl flex items-center justify-center mx-auto border border-[#BBF7D0] shadow-sm">
             <Shield className="w-7 h-7" strokeWidth={1.75} />
           </div>
           <h1 className="text-2xl font-black text-slate-900 tracking-tight">Tài khoản Khách hàng</h1>
@@ -174,10 +174,10 @@ export default function LoginPage() {
 
         {/* THẺ BÁO GIÁ ĐƯỢC GIỮ CHỖ TỪ TRƯỚC */}
         {savedQuote && (
-          <div className="border border-blue-200 bg-blue-50/70 p-4 rounded-xl space-y-2 text-xs text-blue-900 shadow-sm">
+          <div className="border border-[#BBF7D0] bg-[#ECFDF3]/70 p-4 rounded-xl space-y-2 text-xs text-[#15241C] shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1.5 font-extrabold text-blue-700 uppercase text-[10px] tracking-wide">
-                <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" />
+              <span className="flex items-center gap-1.5 font-extrabold text-[#166534] uppercase text-[10px] tracking-wide">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#0C7D41]" />
                 Đang lưu báo giá ước tính của bạn
               </span>
               <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 border border-emerald-200 rounded-full">
@@ -186,17 +186,17 @@ export default function LoginPage() {
             </div>
             <div className="flex items-center justify-between font-bold text-slate-800">
               <span className="flex items-center gap-1.5">
-                <Package className="w-3.5 h-3.5 text-blue-600" />
+                <Package className="w-3.5 h-3.5 text-[#0C7D41]" />
                 {savedQuote.originProvince} → {savedQuote.destProvince}
               </span>
-              <span className="font-mono text-blue-700 text-sm font-extrabold">
+              <span className="font-mono text-[#166534] text-sm font-extrabold">
                 {savedQuote.estimatedFee ? `${savedQuote.estimatedFee.toLocaleString('vi-VN')} đ` : ''}
               </span>
             </div>
             <p className="text-[11px] text-slate-500 font-medium">
               Kiện hàng: <b>{savedQuote.weightKg} kg</b> • Kích thước: <b>{savedQuote.lengthCm}×{savedQuote.widthCm}×{savedQuote.heightCm} cm</b>
             </p>
-            <p className="text-[10px] text-blue-700 pt-1.5 border-t border-blue-200 font-medium flex items-center gap-1">
+            <p className="text-[10px] text-[#166534] pt-1.5 border-t border-[#BBF7D0] font-medium flex items-center gap-1">
               <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
               Sau khi hoàn tất {tab === 'login' ? 'đăng nhập' : 'đăng ký'}, hệ thống sẽ chuyển thẳng vào đơn hàng với dữ liệu này!
             </p>
@@ -213,7 +213,7 @@ export default function LoginPage() {
             }}
             className={`py-2.5 flex items-center justify-center gap-1.5 rounded-lg transition-all ${
               tab === 'login'
-                ? 'bg-white text-blue-700 shadow-sm border border-slate-200'
+                ? 'bg-white text-[#166534] shadow-sm border border-slate-200'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -228,7 +228,7 @@ export default function LoginPage() {
             }}
             className={`py-2.5 flex items-center justify-center gap-1.5 rounded-lg transition-all ${
               tab === 'register'
-                ? 'bg-white text-blue-700 shadow-sm border border-slate-200'
+                ? 'bg-white text-[#166534] shadow-sm border border-slate-200'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -266,7 +266,7 @@ export default function LoginPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="0912 345 678"
-                className="w-full border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900 outline-none rounded-lg transition focus:bg-white focus:border-blue-600"
+                className="w-full border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900 outline-none rounded-lg transition focus:bg-white focus:border-[#0C7D41]"
                 autoFocus
                 required
               />
@@ -285,7 +285,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900 outline-none rounded-lg transition focus:bg-white focus:border-blue-600"
+                className="w-full border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-900 outline-none rounded-lg transition focus:bg-white focus:border-[#0C7D41]"
                 required
               />
             </div>
@@ -293,7 +293,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 font-bold text-xs uppercase tracking-wider rounded-lg shadow-md disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full bg-[#0C7D41] hover:bg-[#166534] text-white py-3.5 font-bold text-xs uppercase tracking-wider rounded-lg shadow-md disabled:opacity-50 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               {loading ? 'Đang xác thực...' : 'Đăng nhập ngay'}
               <ArrowRight className="w-4 h-4" strokeWidth={2} />
@@ -314,7 +314,7 @@ export default function LoginPage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Nguyễn Văn A"
-                className="w-full border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-900 outline-none rounded-lg transition focus:bg-white focus:border-blue-600"
+                className="w-full border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-900 outline-none rounded-lg transition focus:bg-white focus:border-[#0C7D41]"
                 required
               />
             </div>
@@ -332,7 +332,7 @@ export default function LoginPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="0912 345 678"
-                className="w-full border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-900 outline-none rounded-lg transition focus:bg-white focus:border-blue-600"
+                className="w-full border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-900 outline-none rounded-lg transition focus:bg-white focus:border-[#0C7D41]"
                 required
               />
             </div>
@@ -350,7 +350,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-900 outline-none rounded-lg transition focus:bg-white focus:border-blue-600"
+                className="w-full border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-900 outline-none rounded-lg transition focus:bg-white focus:border-[#0C7D41]"
                 required
               />
             </div>
@@ -368,7 +368,7 @@ export default function LoginPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-900 outline-none rounded-lg transition focus:bg-white focus:border-blue-600"
+                className="w-full border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-900 outline-none rounded-lg transition focus:bg-white focus:border-[#0C7D41]"
                 required
               />
             </div>
@@ -376,7 +376,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 font-bold text-xs uppercase tracking-wider rounded-lg shadow-md disabled:opacity-50 transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer"
+              className="w-full bg-[#0C7D41] hover:bg-[#166534] text-white py-3.5 font-bold text-xs uppercase tracking-wider rounded-lg shadow-md disabled:opacity-50 transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer"
             >
               {loading ? 'Đang khởi tạo...' : 'Đăng ký tài khoản'}
               <CheckCircle2 className="w-4 h-4" strokeWidth={2} />

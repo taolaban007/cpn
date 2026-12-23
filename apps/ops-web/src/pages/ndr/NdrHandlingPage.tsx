@@ -450,7 +450,7 @@ export function NdrHandlingPage(): React.JSX.Element {
             <span>Đã hẹn phát lại</span>
             <CalendarClock size={15} color="#3b82f6" />
           </span>
-          <span className="ndr-kpi-value" style={{ color: '#1d4ed8' }}>
+          <span className="ndr-kpi-value" style={{ color: '#166534' }}>
             {stats.rescheduled}
           </span>
           <span className="ndr-kpi-subtext">Đã xếp lịch cho ca giao tiếp theo</span>
@@ -587,7 +587,7 @@ export function NdrHandlingPage(): React.JSX.Element {
               <div className="ndr-modal-header-title">
                 {modalMode === 'RESCHEDULE' ? (
                   <>
-                    <CalendarClock size={18} color="#1d4ed8" />
+                    <CalendarClock size={18} color="#166534" />
                     <span>Hẹn phát lại bưu kiện: {modalItem.shipmentCode}</span>
                   </>
                 ) : (

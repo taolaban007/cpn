@@ -446,13 +446,13 @@ export function MerchantFinanceView({
               <span className="material-symbols-outlined">payments</span>
             </div>
           </div>
-          <div className="finance-kpi-card__value" style={{ color: '#0052cc' }}>
+          <div className="finance-kpi-card__value" style={{ color: '#0C7D41' }}>
             {formatCurrency(effectiveMetrics.deliveredCod)}
           </div>
           <div className="finance-kpi-card__footer">
             <span
               className="material-symbols-outlined"
-              style={{ fontSize: '15px', color: '#0052cc' }}
+              style={{ fontSize: '15px', color: '#0C7D41' }}
             >
               verified
             </span>
@@ -597,7 +597,7 @@ export function MerchantFinanceView({
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <span
                     className="material-symbols-outlined"
-                    style={{ color: '#0052cc', fontSize: '24px' }}
+                    style={{ color: '#0C7D41', fontSize: '24px' }}
                   >
                     sync
                   </span>
@@ -652,7 +652,7 @@ export function MerchantFinanceView({
                   <div className="muted" style={{ fontSize: '12px', textTransform: 'uppercase' }}>
                     Số lượng đơn
                   </div>
-                  <div style={{ fontSize: '18px', fontWeight: 700, color: '#102548' }}>
+                  <div style={{ fontSize: '18px', fontWeight: 700, color: '#15241C' }}>
                     {settlementBatches[0].orderCount} đơn
                   </div>
                 </div>
@@ -676,7 +676,7 @@ export function MerchantFinanceView({
                   <div className="muted" style={{ fontSize: '12px', textTransform: 'uppercase' }}>
                     Thực nhận về tài khoản
                   </div>
-                  <div style={{ fontSize: '20px', fontWeight: 800, color: '#0052cc' }}>
+                  <div style={{ fontSize: '20px', fontWeight: 800, color: '#0C7D41' }}>
                     {formatCurrency(settlementBatches[0].netPayout)}
                   </div>
                 </div>
@@ -695,7 +695,7 @@ export function MerchantFinanceView({
           {/* Quy định & Chính sách đối soát */}
           <div className="finance-section-card">
             <h3 className="finance-section-title">
-              <span className="material-symbols-outlined" style={{ color: '#0052cc' }}>
+              <span className="material-symbols-outlined" style={{ color: '#0C7D41' }}>
                 policy
               </span>
               <span>Chính sách đối soát & Bảo toàn tiền hàng</span>
@@ -717,7 +717,7 @@ export function MerchantFinanceView({
               <div className="finance-rule-item">
                 <span
                   className="material-symbols-outlined"
-                  style={{ color: '#0052cc', fontSize: '22px' }}
+                  style={{ color: '#0C7D41', fontSize: '22px' }}
                 >
                   calendar_month
                 </span>
@@ -775,7 +775,7 @@ export function MerchantFinanceView({
         <div className="finance-section-card">
           <div className="finance-section-header">
             <h3 className="finance-section-title">
-              <span className="material-symbols-outlined" style={{ color: '#0052cc' }}>
+              <span className="material-symbols-outlined" style={{ color: '#0C7D41' }}>
                 fact_check
               </span>
               <span>Danh sách các kỳ đối soát COD</span>
@@ -854,7 +854,7 @@ export function MerchantFinanceView({
                       <td>{batch.orderCount} đơn</td>
                       <td className="money-plus">+{formatCurrency(batch.codTotal)}</td>
                       <td className="money-minus">-{formatCurrency(batch.feeTotal)}</td>
-                      <td style={{ fontWeight: 800, fontSize: '14px', color: '#102548' }}>
+                      <td style={{ fontWeight: 800, fontSize: '14px', color: '#15241C' }}>
                         {formatCurrency(batch.netPayout)}
                       </td>
                       <td>
@@ -930,7 +930,7 @@ export function MerchantFinanceView({
         <div className="finance-section-card">
           <div className="finance-section-header">
             <h3 className="finance-section-title">
-              <span className="material-symbols-outlined" style={{ color: '#0052cc' }}>
+              <span className="material-symbols-outlined" style={{ color: '#0C7D41' }}>
                 history_edu
               </span>
               <span>Sổ cái biến động số dư thời gian thực</span>
@@ -1089,7 +1089,7 @@ export function MerchantFinanceView({
                           textAlign: 'right',
                           fontWeight: 700,
                           whiteSpace: 'nowrap',
-                          color: '#102548',
+                          color: '#15241C',
                         }}
                       >
                         {formatCurrency(entry.balanceAfter)}
@@ -1111,7 +1111,7 @@ export function MerchantFinanceView({
           {/* Cột 1: Thẻ tài khoản ngân hàng */}
           <div className="finance-section-card">
             <h3 className="finance-section-title">
-              <span className="material-symbols-outlined" style={{ color: '#0052cc' }}>
+              <span className="material-symbols-outlined" style={{ color: '#0C7D41' }}>
                 credit_card
               </span>
               <span>Tài khoản ngân hàng nhận tiền COD</span>
@@ -1190,7 +1190,7 @@ export function MerchantFinanceView({
           {/* Cột 2: Thông tin Hợp đồng & Pháp lý */}
           <div className="finance-section-card">
             <h3 className="finance-section-title">
-              <span className="material-symbols-outlined" style={{ color: '#0052cc' }}>
+              <span className="material-symbols-outlined" style={{ color: '#0C7D41' }}>
                 assignment
               </span>
               <span>Hợp đồng dịch vụ & Hạn mức</span>
@@ -1205,7 +1205,7 @@ export function MerchantFinanceView({
                 }}
               >
                 <span className="muted">Gói hợp đồng:</span>
-                <strong style={{ color: '#0052cc' }}>
+                <strong style={{ color: '#0C7D41' }}>
                   HỢP ĐỒNG TIÊU CHUẨN (STANDARD MERCHANT)
                 </strong>
               </div>
@@ -1264,7 +1264,7 @@ export function MerchantFinanceView({
                 }}
               >
                 <span className="muted">Nâng cấp Hợp đồng Doanh nghiệp (VIP):</span>
-                <span style={{ color: '#0052cc', fontWeight: 600 }}>
+                <span style={{ color: '#0C7D41', fontWeight: 600 }}>
                   Liên hệ KAM để hưởng T+1 và Hạn mức 50.000.000đ
                 </span>
               </div>
@@ -1284,7 +1284,7 @@ export function MerchantFinanceView({
               <strong>Hỗ trợ kế toán đối soát:</strong> Nếu phát hiện sai lệch số tiền thu hộ COD
               hoặc cước phí so với thực tế, quý khách vui lòng tạo khiếu nại tại mục{' '}
               <strong>Khiếu nại & Bồi thường</strong> hoặc gửi email về{' '}
-              <a href="mailto:finance@nexuslogistics.vn" style={{ color: '#0052cc' }}>
+              <a href="mailto:finance@nexuslogistics.vn" style={{ color: '#0C7D41' }}>
                 finance@nexuslogistics.vn
               </a>{' '}
               kèm mã phiên đối soát.

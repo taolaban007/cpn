@@ -147,7 +147,7 @@ export function MerchantSidebar({
         </div>
       ) : (
         <div className="merchant-scope-card--mini" title={`${shopDisplayName} (${hubDisplayName})`}>
-          <span className="material-symbols-outlined" style={{ fontSize: '20px', color: '#0052cc' }}>
+          <span className="material-symbols-outlined" style={{ fontSize: '20px', color: '#0C7D41' }}>
             storefront
           </span>
           <span className="merchant-scope-pulse" aria-hidden="true" />

@@ -30,9 +30,9 @@ export const NexusBrandMark: React.FC<NexusBrandMarkProps> = ({
     <div
       className={`relative ${sizeMap[size]} ${
         isDark
-          ? 'bg-white text-blue-600 shadow-xs border border-white'
-          : 'bg-blue-600 text-white shadow-xs'
-      } flex items-center justify-center shrink-0 group-hover:scale-105 transition-all duration-200 select-none overflow-hidden ${className}`}
+          ? 'bg-white text-[#0C7D41] shadow-xs border border-white'
+          : 'bg-[#0C7D41] text-white shadow-xs'
+      } flex items-center justify-center shrink-0 group-hover:scale-105 transition-all duration-200 select-none overflow-hidden rounded-lg ${className}`}
     >
       {/* Crisp Unified Letter N Monogram */}
       <svg
@@ -42,13 +42,13 @@ export const NexusBrandMark: React.FC<NexusBrandMarkProps> = ({
         className="w-full h-full p-1.5"
         aria-hidden="true"
       >
-        {/* Bold Letter N: Inverted on dark variant */}
+        {/* Bold Letter N: Văn Minh Green on light, White on dark */}
         <path
           d="M58 154V56h28l36 52V56h28v98h-28L86 102v52H58Z"
-          fill={isDark ? '#2563EB' : '#FFFFFF'}
+          fill={isDark ? '#0C7D41' : '#FFFFFF'}
         />
-        {/* Signature Cyan Accent Dot */}
-        <circle cx="156" cy="154" r="7.5" fill={isDark ? '#0284C7' : '#93C5FD'} />
+        {/* Văn Minh Yellow Accent Dot */}
+        <circle cx="156" cy="154" r="8.5" fill="#FEE800" />
       </svg>
     </div>
   );
@@ -98,14 +98,14 @@ export const NexusBrandLogo: React.FC<NexusBrandLogoProps> = ({
           <div className="flex items-center gap-1.5 leading-none">
             <span
               className={`font-black tracking-tight ${textSizes[size]} ${
-                isDark ? 'text-white' : 'text-slate-900'
+                isDark ? 'text-white' : 'text-[#15241C]'
               } transition-colors font-sans`}
             >
               NEXUS
             </span>
             <span
-              className={`inline-flex items-center font-black uppercase tracking-wider italic ${
-                isDark ? 'bg-white text-blue-700' : 'bg-blue-600 text-white'
+              className={`inline-flex items-center font-black uppercase tracking-wider italic rounded-sm ${
+                isDark ? 'bg-[#FEE800] text-[#15241C]' : 'bg-[#0C7D41] text-white'
               } ${badgeSizes[size]}`}
             >
               EXPRESS
@@ -120,7 +120,7 @@ export const NexusBrandLogo: React.FC<NexusBrandLogoProps> = ({
             >
               <span
                 className={`text-[9px] font-black uppercase tracking-widest whitespace-nowrap ${
-                  isDark ? 'text-sky-200' : 'text-blue-600'
+                  isDark ? 'text-[#FEE800]' : 'text-[#0C7D41]'
                 }`}
               >
                 Hệ Thống Bưu Chính & Logistics
@@ -134,7 +134,7 @@ export const NexusBrandLogo: React.FC<NexusBrandLogoProps> = ({
                 className={`${
                   compactSlogan ? 'hidden 2xl:inline-block' : 'hidden sm:inline-block'
                 } text-[8px] font-bold uppercase tracking-wider whitespace-nowrap ${
-                  isDark ? 'text-blue-100' : 'text-slate-500'
+                  isDark ? 'text-emerald-100' : 'text-slate-500'
                 }`}
               >
                 Đồ Án Tốt Nghiệp Kỹ Sư CNTT

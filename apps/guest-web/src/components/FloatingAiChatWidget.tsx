@@ -125,10 +125,10 @@ const InlineOrderPaymentQrCard: React.FC<{
   };
 
   return (
-    <div className="mt-3 p-3.5 bg-gradient-to-b from-blue-50/90 to-white border border-blue-200 rounded-2xl space-y-2.5 text-xs shadow-xs">
-      <div className="flex items-center justify-between gap-2 pb-2 border-b border-blue-200/70">
-        <div className="flex items-center gap-1.5 font-bold text-blue-900">
-          <QrCode className="h-4 w-4 text-blue-600 shrink-0" />
+    <div className="mt-3 p-3.5 bg-gradient-to-b from-blue-50/90 to-white border border-[#BBF7D0] rounded-2xl space-y-2.5 text-xs shadow-xs">
+      <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#BBF7D0]/70">
+        <div className="flex items-center gap-1.5 font-bold text-[#15241C]">
+          <QrCode className="h-4 w-4 text-[#0C7D41] shrink-0" />
           <span>Thanh toán cước VietQR</span>
         </div>
         {resolved === 'PAID' ? (
@@ -147,9 +147,9 @@ const InlineOrderPaymentQrCard: React.FC<{
       </div>
 
       {/* Amount summary */}
-      <div className="p-2.5 rounded-xl bg-blue-600 text-white flex items-center justify-between gap-2">
+      <div className="p-2.5 rounded-xl bg-[#0C7D41] text-white flex items-center justify-between gap-2">
         <div>
-          <span className="text-[10px] uppercase tracking-wider text-blue-100 block font-semibold">
+          <span className="text-[10px] uppercase tracking-wider text-emerald-100 block font-semibold">
             Cước người gửi thanh toán
           </span>
           <span className="text-base font-extrabold font-mono">
@@ -157,7 +157,7 @@ const InlineOrderPaymentQrCard: React.FC<{
           </span>
         </div>
         <div className="text-right">
-          <span className="text-[10px] text-blue-100 block">Người nhận trả khi giao</span>
+          <span className="text-[10px] text-emerald-100 block">Người nhận trả khi giao</span>
           <span className="text-[11px] font-bold font-mono">
             {Number(qr.codAmount || 0) > 0
               ? `${Number(qr.codAmount).toLocaleString('vi-VN')} đ (COD)`
@@ -195,7 +195,7 @@ const InlineOrderPaymentQrCard: React.FC<{
                 <button
                   type="button"
                   onClick={() => handleCopy(qr.accountNumber, 'acc')}
-                  className="p-1 rounded bg-white border border-slate-200 hover:bg-blue-50 text-slate-600 hover:text-blue-700 transition cursor-pointer"
+                  className="p-1 rounded bg-white border border-slate-200 hover:bg-[#ECFDF3] text-slate-600 hover:text-[#166534] transition cursor-pointer"
                   title="Sao chép số tài khoản"
                 >
                   {copiedField === 'acc' ? (
@@ -214,14 +214,14 @@ const InlineOrderPaymentQrCard: React.FC<{
               <span className="text-[10px] font-semibold uppercase text-slate-500 block mb-1">
                 Nội dung chuyển khoản (bắt buộc giữ nguyên)
               </span>
-              <div className="flex items-center justify-between gap-2 bg-white border border-blue-200 rounded-lg px-2 py-1.5">
-                <code className="font-mono font-extrabold text-blue-700 text-[11px] break-all">
+              <div className="flex items-center justify-between gap-2 bg-white border border-[#BBF7D0] rounded-lg px-2 py-1.5">
+                <code className="font-mono font-extrabold text-[#166534] text-[11px] break-all">
                   {qr.transferMemo}
                 </code>
                 <button
                   type="button"
                   onClick={() => handleCopy(qr.transferMemo, 'memo')}
-                  className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-600 hover:text-blue-800 shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[10px] font-bold text-[#0C7D41] hover:text-[#15241C] shrink-0 cursor-pointer"
                 >
                   {copiedField === 'memo' ? (
                     <>
@@ -345,10 +345,10 @@ const InlineRedeliveryCalendarForm: React.FC<{
     `Bưu cục phát giữ đơn miễn phí tối đa 0${maxHoldDays} ngày (từ ${formatIsoDateVi(minDate)} đến ${formatIsoDateVi(maxDate)}), hỗ trợ tối đa 03 lần phát miễn phí (0 VNĐ).`;
 
   return (
-    <div className="mt-3 p-3 bg-blue-50/70 border border-blue-200/90 rounded-2xl space-y-2.5 text-xs shadow-xs">
-      <div className="font-semibold text-blue-900 flex items-center justify-between pb-1.5 border-b border-blue-200/60">
+    <div className="mt-3 p-3 bg-[#ECFDF3]/70 border border-[#BBF7D0]/90 rounded-2xl space-y-2.5 text-xs shadow-xs">
+      <div className="font-semibold text-[#15241C] flex items-center justify-between pb-1.5 border-b border-[#BBF7D0]/60">
         <span className="flex items-center gap-1.5">
-          <Calendar className="h-4 w-4 text-blue-600" />
+          <Calendar className="h-4 w-4 text-[#0C7D41]" />
           Chọn lịch &amp; xác nhận hẹn giao lại
         </span>
         <span
@@ -399,17 +399,17 @@ const InlineRedeliveryCalendarForm: React.FC<{
       </div>
 
       {resolved ? (
-        <div className="pt-1.5 border-t border-blue-100 space-y-1">
+        <div className="pt-1.5 border-t border-[#DEE5E0] space-y-1">
           <div>
             Lịch hẹn:{' '}
-            <span className="font-semibold text-blue-800">
+            <span className="font-semibold text-[#15241C]">
               {confirmedSummary || conf.preferredTime}
             </span>
           </div>
           <div className="font-semibold text-emerald-700">Phí phát lại: {conf.feePolicy}</div>
         </div>
       ) : (
-        <div className="space-y-2.5 pt-1 border-t border-blue-200/60">
+        <div className="space-y-2.5 pt-1 border-t border-[#BBF7D0]/60">
           {/* Bước 1: Chọn ngày trong phạm vi chính sách */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
@@ -428,8 +428,8 @@ const InlineRedeliveryCalendarForm: React.FC<{
                     onClick={() => setSelectedDate(d.isoDate)}
                     className={`py-1.5 px-2 rounded-lg border text-center transition cursor-pointer ${
                       active
-                        ? 'bg-blue-600 border-blue-600 text-white font-semibold shadow-xs'
-                        : 'bg-white border-slate-200 text-slate-700 hover:border-blue-300 hover:bg-blue-50/60'
+                        ? 'bg-[#0C7D41] border-[#0C7D41] text-white font-semibold shadow-xs'
+                        : 'bg-white border-slate-200 text-slate-700 hover:border-[#86EFAC] hover:bg-[#ECFDF3]/60'
                     }`}
                   >
                     <div className="text-[10px] opacity-90">{d.weekday}</div>
@@ -445,7 +445,7 @@ const InlineRedeliveryCalendarForm: React.FC<{
               value={selectedDate}
               disabled={disabled}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg border border-blue-200 bg-white text-slate-800 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"
+              className="w-full px-2.5 py-1.5 rounded-lg border border-[#BBF7D0] bg-white text-slate-800 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-400"
             />
             {!isDateInRange && (
               <p className="mt-1 text-[11px] text-rose-600 font-medium">
@@ -470,8 +470,8 @@ const InlineRedeliveryCalendarForm: React.FC<{
                     onClick={() => setSelectedTimeSlot(slot)}
                     className={`py-1.5 px-2 rounded-lg border text-[11px] text-left transition cursor-pointer ${
                       active
-                        ? 'bg-blue-600 border-blue-600 text-white font-semibold shadow-xs'
-                        : 'bg-white border-slate-200 text-slate-700 hover:border-blue-300 hover:bg-blue-50/60'
+                        ? 'bg-[#0C7D41] border-[#0C7D41] text-white font-semibold shadow-xs'
+                        : 'bg-white border-slate-200 text-slate-700 hover:border-[#86EFAC] hover:bg-[#ECFDF3]/60'
                     }`}
                   >
                     {slot}
@@ -482,10 +482,10 @@ const InlineRedeliveryCalendarForm: React.FC<{
           </div>
 
           {/* Tóm tắt lịch chuẩn bị xác nhận */}
-          <div className="p-2 rounded-xl bg-white/90 border border-blue-100 space-y-0.5">
+          <div className="p-2 rounded-xl bg-white/90 border border-[#DEE5E0] space-y-0.5">
             <div className="text-[11px] text-slate-600">
               Lịch đã chọn:{' '}
-              <span className="font-semibold text-blue-800">
+              <span className="font-semibold text-[#15241C]">
                 {isDateInRange ? selectedFormatted : 'Chưa hợp lệ'}
               </span>
             </div>
@@ -506,7 +506,7 @@ const InlineRedeliveryCalendarForm: React.FC<{
                   preferredTime: selectedFormatted,
                 })
               }
-              className="flex-1 py-2 px-3 bg-blue-600 hover:bg-blue-700 active:scale-95 disabled:opacity-50 text-white rounded-lg font-semibold text-center shadow-xs transition cursor-pointer"
+              className="flex-1 py-2 px-3 bg-[#0C7D41] hover:bg-[#166534] active:scale-95 disabled:opacity-50 text-white rounded-lg font-semibold text-center shadow-xs transition cursor-pointer"
             >
               Xác nhận hẹn giao lại
             </button>
@@ -740,7 +740,7 @@ const FormattedChatMessage: React.FC<{ text: string; isUser: boolean }> = ({ tex
             key={`link-${match.index}`}
             href={match[2]}
             {...(!isInternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            className="text-blue-600 hover:text-blue-800 underline font-semibold inline-block break-all"
+            className="text-[#0C7D41] hover:text-[#15241C] underline font-semibold inline-block break-all"
           >
             {match[1]}
           </a>
@@ -866,7 +866,7 @@ const FormattedChatMessage: React.FC<{ text: string; isUser: boolean }> = ({ tex
         if (numberedMatch) {
           return (
             <div key={`num-${bIdx}`} className="flex items-start gap-2 pl-0.5 py-0.5">
-              <span className="font-bold text-blue-600 text-[12px] min-w-[16px] shrink-0 mt-0.5">
+              <span className="font-bold text-[#0C7D41] text-[12px] min-w-[16px] shrink-0 mt-0.5">
                 {numberedMatch[1]}.
               </span>
               <div className="flex-1">{renderInlineFormatted(numberedMatch[2])}</div>
@@ -909,7 +909,7 @@ const InteractiveShipmentCards: React.FC<{
     <div className="mt-3 pt-2.5 border-t border-slate-100 space-y-2">
       <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500 uppercase tracking-wide px-0.5">
         <span>Vận đơn liên quan ({cards.length})</span>
-        <span className="text-[10px] text-blue-600 font-normal lowercase">nhấp để tra cứu</span>
+        <span className="text-[10px] text-[#0C7D41] font-normal lowercase">nhấp để tra cứu</span>
       </div>
 
       <div className="flex flex-col gap-2">
@@ -921,7 +921,7 @@ const InteractiveShipmentCards: React.FC<{
           >
             <div className="flex items-center justify-between gap-1.5 mb-1.5">
               <div className="flex items-center gap-1.5">
-                <span className="font-mono font-bold text-blue-700 text-xs tracking-tight">
+                <span className="font-mono font-bold text-[#166534] text-xs tracking-tight">
                   #{card.code}
                 </span>
                 <button
@@ -937,7 +937,7 @@ const InteractiveShipmentCards: React.FC<{
                   )}
                 </button>
               </div>
-              <span className="px-2.5 py-0.5 text-[10px] font-semibold border border-blue-100 bg-blue-50/80 text-blue-700 rounded-full shrink-0">
+              <span className="px-2.5 py-0.5 text-[10px] font-semibold border border-[#DEE5E0] bg-[#ECFDF3]/80 text-[#166534] rounded-full shrink-0">
                 {card.statusText || card.status || 'Đang xử lý'}
               </span>
             </div>
@@ -958,7 +958,7 @@ const InteractiveShipmentCards: React.FC<{
               )}
             </div>
 
-            <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-blue-600 font-semibold group-hover:text-blue-700">
+            <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#0C7D41] font-semibold group-hover:text-[#166534]">
               <span>Xem tiến trình vận chuyển</span>
               <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
             </div>
@@ -1268,9 +1268,9 @@ const OrderCreationForm: React.FC<{
       <div className="flex items-center justify-between pb-2 border-b border-slate-200 font-semibold text-slate-800">
         <div>
           <span className="text-[13px] font-bold text-slate-900 block">Biểu mẫu tạo đơn hàng</span>
-          <span className="text-[10px] text-blue-600 font-normal">Lấy hàng tận nơi • Gán bưu cục điều phối tự động</span>
+          <span className="text-[10px] text-[#0C7D41] font-normal">Lấy hàng tận nơi • Gán bưu cục điều phối tự động</span>
         </div>
-        <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-medium">
+        <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#ECFDF3] text-[#166534] border border-[#BBF7D0] font-medium">
           63 Tỉnh Thành
         </span>
       </div>
@@ -1294,8 +1294,8 @@ const OrderCreationForm: React.FC<{
         initialData?.weightKg ||
         (initialData?.codAmount && initialData.codAmount > 0),
       ) && (
-        <div className="flex items-center gap-2 px-3 py-2 bg-gradient-to-r from-blue-50/90 to-indigo-50/90 border border-blue-200/80 rounded-xl text-blue-900 text-[11px] font-medium">
-          <Sparkles className="h-3.5 w-3.5 text-blue-600 shrink-0" />
+        <div className="flex items-center gap-2 px-3 py-2 bg-gradient-to-r from-blue-50/90 to-indigo-50/90 border border-[#BBF7D0]/80 rounded-xl text-[#15241C] text-[11px] font-medium">
+          <Sparkles className="h-3.5 w-3.5 text-[#0C7D41] shrink-0" />
           <span>AI đã tự động điền thông tin từ tin nhắn của bạn. Vui lòng kiểm tra lại trước khi gửi.</span>
         </div>
       )}
@@ -1304,7 +1304,7 @@ const OrderCreationForm: React.FC<{
       <div className="space-y-1.5">
         <div className="font-semibold text-slate-700 text-[11px] uppercase tracking-wide flex items-center justify-between">
           <span>1. Người gửi & Địa chỉ lấy hàng</span>
-          <span className="text-[10px] text-blue-600 font-medium lowercase">bưu tá lấy tận nhà</span>
+          <span className="text-[10px] text-[#0C7D41] font-medium lowercase">bưu tá lấy tận nhà</span>
         </div>
         <div className="grid grid-cols-2 gap-1.5">
           <input
@@ -1312,14 +1312,14 @@ const OrderCreationForm: React.FC<{
             placeholder="Họ tên người gửi *"
             value={senderName}
             onChange={(e) => setSenderName(e.target.value)}
-            className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-xs"
+            className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-xs"
           />
           <input
             type="tel"
             placeholder="SĐT người gửi *"
             value={senderPhone}
             onChange={(e) => setSenderPhone(e.target.value)}
-            className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-xs"
+            className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-xs"
           />
         </div>
         {/* Phân cấp Tỉnh/Thành -> Phường/Xã -> Số nhà/Tên đường */}
@@ -1329,7 +1329,7 @@ const OrderCreationForm: React.FC<{
             <select
               value={senderCity}
               onChange={(e) => setSenderCity(e.target.value)}
-              className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-[11px] font-medium text-slate-700"
+              className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-[11px] font-medium text-slate-700"
             >
               {VIETNAM_63_PROVINCES.map((p) => (
                 <option key={p} value={p}>
@@ -1343,7 +1343,7 @@ const OrderCreationForm: React.FC<{
             <select
               value={senderWard}
               onChange={(e) => setSenderWard(e.target.value)}
-              className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-[11px] font-medium text-slate-700"
+              className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-[11px] font-medium text-slate-700"
             >
               {!senderWard && <option value="">-- Chọn Phường / Xã --</option>}
               {senderWard && !senderWardList.some((w) => (w.displayName || w.name) === senderWard) && (
@@ -1362,10 +1362,10 @@ const OrderCreationForm: React.FC<{
           placeholder="Số nhà, tên đường (Địa chỉ nhà lấy hàng) *"
           value={senderAddress}
           onChange={(e) => setSenderAddress(e.target.value)}
-          className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-xs"
+          className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-xs"
         />
         {/* Hub điều phối badge */}
-        <div className="px-2 py-1 bg-blue-50/70 border border-blue-200/60 rounded-md text-[10px] text-blue-800 flex items-center justify-between">
+        <div className="px-2 py-1 bg-[#ECFDF3]/70 border border-[#BBF7D0]/60 rounded-md text-[10px] text-[#15241C] flex items-center justify-between">
           <span className="truncate">
             <span className="font-semibold">Bưu cục điều phối lấy hàng:</span> [{senderHub.hubCode}] {senderHub.hubName}
           </span>
@@ -1385,14 +1385,14 @@ const OrderCreationForm: React.FC<{
             placeholder="Họ tên người nhận *"
             value={receiverName}
             onChange={(e) => setReceiverName(e.target.value)}
-            className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-xs"
+            className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-xs"
           />
           <input
             type="tel"
             placeholder="SĐT người nhận *"
             value={receiverPhone}
             onChange={(e) => setReceiverPhone(e.target.value)}
-            className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-xs"
+            className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-xs"
           />
         </div>
         {/* Phân cấp Tỉnh/Thành -> Phường/Xã -> Số nhà/Tên đường */}
@@ -1402,7 +1402,7 @@ const OrderCreationForm: React.FC<{
             <select
               value={receiverCity}
               onChange={(e) => setReceiverCity(e.target.value)}
-              className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-[11px] font-medium text-slate-700"
+              className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-[11px] font-medium text-slate-700"
             >
               {VIETNAM_63_PROVINCES.map((p) => (
                 <option key={p} value={p}>
@@ -1416,7 +1416,7 @@ const OrderCreationForm: React.FC<{
             <select
               value={receiverWard}
               onChange={(e) => setReceiverWard(e.target.value)}
-              className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-[11px] font-medium text-slate-700"
+              className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-[11px] font-medium text-slate-700"
             >
               {!receiverWard && <option value="">-- Chọn Phường / Xã --</option>}
               {receiverWard && !receiverWardList.some((w) => (w.displayName || w.name) === receiverWard) && (
@@ -1435,14 +1435,14 @@ const OrderCreationForm: React.FC<{
           placeholder="Số nhà, tên đường (Địa chỉ nhà giao hàng) *"
           value={receiverAddress}
           onChange={(e) => setReceiverAddress(e.target.value)}
-          className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-xs"
+          className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-xs"
         />
         {/* Hub phát tuyến badge */}
-        <div className="px-2 py-1 bg-indigo-50/70 border border-indigo-200/60 rounded-md text-[10px] text-indigo-800 flex items-center justify-between">
+        <div className="px-2 py-1 bg-[#ECFDF3]/70 border border-[#BBF7D0]/60 rounded-md text-[10px] text-indigo-800 flex items-center justify-between">
           <span className="truncate">
             <span className="font-semibold">Bưu cục phát tuyến:</span> [{receiverHub.hubCode}] {receiverHub.hubName}
           </span>
-          <span className="shrink-0 ml-1 inline-block w-1.5 h-1.5 rounded-full bg-blue-500" />
+          <span className="shrink-0 ml-1 inline-block w-1.5 h-1.5 rounded-full bg-[#00923F]" />
         </div>
       </div>
 
@@ -1454,7 +1454,7 @@ const OrderCreationForm: React.FC<{
           placeholder="Tên hàng hóa (ví dụ: Quần áo, tài liệu, đồ gia dụng...) *"
           value={itemName}
           onChange={(e) => setItemName(e.target.value)}
-          className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-xs"
+          className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-xs"
         />
         <div className="grid grid-cols-2 gap-1.5">
           <div>
@@ -1465,7 +1465,7 @@ const OrderCreationForm: React.FC<{
               min="0.1"
               value={weightKg}
               onChange={(e) => setWeightKg(e.target.value)}
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-xs"
+              className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-xs"
             />
           </div>
           <div>
@@ -1476,7 +1476,7 @@ const OrderCreationForm: React.FC<{
               min="0"
               value={codAmount}
               onChange={(e) => setCodAmount(e.target.value)}
-              className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-xs"
+              className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-xs"
             />
           </div>
         </div>
@@ -1495,7 +1495,7 @@ const OrderCreationForm: React.FC<{
               placeholder="Dài (cm)"
               value={lengthCm}
               onChange={(e) => setLengthCm(e.target.value)}
-              className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-xs text-center font-mono"
+              className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-xs text-center font-mono"
             />
             <input
               type="number"
@@ -1504,7 +1504,7 @@ const OrderCreationForm: React.FC<{
               placeholder="Rộng (cm)"
               value={widthCm}
               onChange={(e) => setWidthCm(e.target.value)}
-              className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-xs text-center font-mono"
+              className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-xs text-center font-mono"
             />
             <input
               type="number"
@@ -1513,16 +1513,16 @@ const OrderCreationForm: React.FC<{
               placeholder="Cao (cm)"
               value={heightCm}
               onChange={(e) => setHeightCm(e.target.value)}
-              className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-xs text-center font-mono"
+              className="w-full px-2 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-xs text-center font-mono"
             />
           </div>
           {/* Volumetric Weight & Bulky / Ceiling status */}
           <div className="mt-1 flex items-center justify-between px-2 py-1 bg-slate-100/90 border border-slate-200 rounded-md text-[10px]">
             <span className="text-slate-600">
               Quy đổi IATA: <strong className="text-slate-800">{volW} kg</strong>
-              {isVolApplied && <span className="text-blue-700 ml-1 font-semibold">(Áp dụng cước)</span>}
+              {isVolApplied && <span className="text-[#166534] ml-1 font-semibold">(Áp dụng cước)</span>}
             </span>
-            <span className="font-semibold text-blue-700">
+            <span className="font-semibold text-[#166534]">
               Tính cước: {chargeableW} kg
             </span>
           </div>
@@ -1546,7 +1546,7 @@ const OrderCreationForm: React.FC<{
             placeholder="Ví dụ: Cho xem hàng, gọi trước khi giao..."
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 text-xs"
+            className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#00923F] text-xs"
           />
         </div>
 
@@ -1558,7 +1558,7 @@ const OrderCreationForm: React.FC<{
               onClick={() => setPayer('RECEIVER')}
               className={`py-1 px-2 rounded-lg border text-center transition ${
                 payer === 'RECEIVER'
-                  ? 'bg-blue-50 border-blue-500 text-blue-700 font-semibold'
+                  ? 'bg-[#ECFDF3] border-[#00923F] text-[#166534] font-semibold'
                   : 'bg-white border-slate-200 text-slate-600'
               }`}
             >
@@ -1569,7 +1569,7 @@ const OrderCreationForm: React.FC<{
               onClick={() => setPayer('SENDER')}
               className={`py-1 px-2 rounded-lg border text-center transition ${
                 payer === 'SENDER'
-                  ? 'bg-blue-50 border-blue-500 text-blue-700 font-semibold'
+                  ? 'bg-[#ECFDF3] border-[#00923F] text-[#166534] font-semibold'
                   : 'bg-white border-slate-200 text-slate-600'
               }`}
             >
@@ -1589,7 +1589,7 @@ const OrderCreationForm: React.FC<{
       <div className="flex items-center gap-2 pt-2 border-t border-slate-200">
         <button
           type="submit"
-          className="flex-1 py-1.5 px-3 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold rounded-lg shadow-sm transition cursor-pointer text-center"
+          className="flex-1 py-1.5 px-3 bg-[#0C7D41] hover:bg-[#166534] active:scale-95 text-white font-semibold rounded-lg shadow-sm transition cursor-pointer text-center"
         >
           Xác nhận gửi thông tin
         </button>
@@ -1756,23 +1756,23 @@ const ClaimTicketFormCard: React.FC<{
         </span>
       </div>
 
-      <div className="mt-2.5 p-2 rounded-lg bg-blue-50/90 border border-blue-200 space-y-1">
+      <div className="mt-2.5 p-2 rounded-lg bg-[#ECFDF3]/90 border border-[#BBF7D0] space-y-1">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-blue-900 font-semibold text-[11px] min-w-0">
-            <Building2 className="h-3.5 w-3.5 text-blue-600 shrink-0" />
+          <div className="flex items-center gap-1.5 text-[#15241C] font-semibold text-[11px] min-w-0">
+            <Building2 className="h-3.5 w-3.5 text-[#0C7D41] shrink-0" />
             <span className="shrink-0">Đơn vị tiếp nhận:</span>
-            <strong className="text-blue-700 truncate">
+            <strong className="text-[#166534] truncate">
               {resolvedHubName || 'Tự động định tuyến theo chặng vận đơn'}
             </strong>
           </div>
           {resolvedHubCode && (
-            <span className="text-[10px] text-blue-600 bg-blue-100/80 px-1.5 py-0.5 rounded font-mono shrink-0">
+            <span className="text-[10px] text-[#0C7D41] bg-[#D1FAE5]/80 px-1.5 py-0.5 rounded font-mono shrink-0">
               {resolvedHubCode}
             </span>
           )}
         </div>
         {routingReason && (
-          <p className="text-[10.5px] text-blue-800/85 leading-snug">
+          <p className="text-[10.5px] text-[#15241C]/85 leading-snug">
             {routingReason}
           </p>
         )}
@@ -1794,7 +1794,7 @@ const ClaimTicketFormCard: React.FC<{
             </label>
             <input
               type="text"
-              className="w-full h-8 px-2.5 text-xs font-mono font-bold text-blue-700 rounded-lg border border-slate-300 focus:border-rose-500 focus:ring-1 focus:ring-rose-500 uppercase bg-slate-50"
+              className="w-full h-8 px-2.5 text-xs font-mono font-bold text-[#166534] rounded-lg border border-slate-300 focus:border-rose-500 focus:ring-1 focus:ring-rose-500 uppercase bg-slate-50"
               value={shipmentCode}
               onChange={(e) => setShipmentCode(e.target.value)}
               placeholder="VD: 09412832109"
@@ -2055,7 +2055,7 @@ const CustomerTicketsView: React.FC<{
             className="w-full max-w-[320px] bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm space-y-3"
           >
             <div className="text-center space-y-1">
-              <div className="mx-auto w-10 h-10 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center">
+              <div className="mx-auto w-10 h-10 rounded-xl bg-[#ECFDF3] border border-[#DEE5E0] text-[#0C7D41] flex items-center justify-center">
                 <Lock className="h-5 w-5" />
               </div>
               <h4 className="text-sm font-extrabold text-slate-800">Đăng nhập để xem khiếu nại</h4>
@@ -2077,7 +2077,7 @@ const CustomerTicketsView: React.FC<{
                     onChange={(e) => setLoginPhone(e.target.value)}
                     placeholder="VD: 0869500573"
                     autoComplete="tel"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white pl-8 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white pl-8 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-[#00923F] focus:ring-2 focus:ring-[#0C7D41]/15 transition"
                   />
                 </div>
               </div>
@@ -2094,7 +2094,7 @@ const CustomerTicketsView: React.FC<{
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="Nhập mật khẩu tài khoản"
                     autoComplete="current-password"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white pl-8 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:bg-white pl-8 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-[#00923F] focus:ring-2 focus:ring-[#0C7D41]/15 transition"
                   />
                 </div>
               </div>
@@ -2109,7 +2109,7 @@ const CustomerTicketsView: React.FC<{
             <button
               type="submit"
               disabled={loginBusy}
-              className="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer"
+              className="w-full py-2.5 px-3 rounded-xl bg-[#0C7D41] hover:bg-[#166534] disabled:opacity-60 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer"
             >
               {loginBusy ? (
                 <RefreshCw className="h-3.5 w-3.5 animate-spin" />
@@ -2123,7 +2123,7 @@ const CustomerTicketsView: React.FC<{
               Chưa có tài khoản?{' '}
               <Link
                 to="/login?tab=register&redirect=/"
-                className="font-bold text-blue-600 hover:text-blue-700 hover:underline"
+                className="font-bold text-[#0C7D41] hover:text-[#166534] hover:underline"
               >
                 Đăng ký ngay
               </Link>
@@ -2164,7 +2164,7 @@ const CustomerTicketsView: React.FC<{
             type="button"
             onClick={onRefresh}
             disabled={isLoading}
-            className="p-1 text-slate-500 hover:text-blue-600 rounded-lg hover:bg-slate-100 transition cursor-pointer"
+            className="p-1 text-slate-500 hover:text-[#0C7D41] rounded-lg hover:bg-slate-100 transition cursor-pointer"
             title="Làm mới danh sách"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} />
@@ -2184,7 +2184,7 @@ const CustomerTicketsView: React.FC<{
       <div className="flex-1 min-h-0 p-3.5 overflow-y-auto space-y-3">
         {isLoading ? (
           <div className="py-10 flex flex-col items-center justify-center gap-2 text-xs text-slate-500" role="status">
-            <RefreshCw className="h-5 w-5 text-blue-600 animate-spin" />
+            <RefreshCw className="h-5 w-5 text-[#0C7D41] animate-spin" />
             <span>Đang tải phiếu khiếu nại...</span>
           </div>
         ) : error ? (
@@ -2219,11 +2219,11 @@ const CustomerTicketsView: React.FC<{
           tickets.map((t) => (
             <div
               key={t.id || t.ticketCode}
-              className="p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-2 hover:border-blue-300 transition-colors"
+              className="p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-2 hover:border-[#86EFAC] transition-colors"
             >
               <div className="min-w-0 flex flex-wrap items-center justify-between gap-1.5 pb-1.5 border-b border-slate-100">
                 <div className="min-w-0 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-                  <span className="font-mono font-bold text-xs text-blue-700 break-all">{t.ticketCode || t.code}</span>
+                  <span className="font-mono font-bold text-xs text-[#166534] break-all">{t.ticketCode || t.code}</span>
                   <span className="text-[11px] text-slate-400">·</span>
                   <span className="font-mono text-[11px] font-semibold text-slate-700">
                     {t.shipmentCode}
@@ -2246,7 +2246,7 @@ const CustomerTicketsView: React.FC<{
               </div>
 
               {t.routingReason && (
-                <p className="text-[10.5px] text-blue-800 bg-blue-50/70 border border-blue-100 rounded-lg px-2.5 py-1.5 leading-snug">
+                <p className="text-[10.5px] text-[#15241C] bg-[#ECFDF3]/70 border border-[#DEE5E0] rounded-lg px-2.5 py-1.5 leading-snug">
                   {t.routingReason}
                 </p>
               )}
@@ -2786,12 +2786,12 @@ export const FloatingAiChatWidget: React.FC = () => {
         {/* Chat Launcher with Modern Callout Pill */}
         <div className="flex items-center gap-2 relative">
           {!isOpen && showCallout && (
-            <div className="hidden sm:flex items-center gap-2 bg-white/95 backdrop-blur-md text-slate-800 shadow-[0_8px_24px_-4px_rgba(37,99,235,0.18)] border border-blue-100 pl-3 pr-2 py-1.5 rounded-full transition-all duration-200">
+            <div className="hidden sm:flex items-center gap-2 bg-white/95 backdrop-blur-md text-slate-800 shadow-[0_8px_24px_-4px_rgba(37,99,235,0.18)] border border-[#DEE5E0] pl-3 pr-2 py-1.5 rounded-full transition-all duration-200">
               <span
-                className="text-xs font-semibold cursor-pointer text-slate-800 hover:text-blue-600 flex items-center gap-1.5"
+                className="text-xs font-semibold cursor-pointer text-slate-800 hover:text-[#0C7D41] flex items-center gap-1.5"
                 onClick={() => setIsOpen(true)}
               >
-                <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-blue-100 text-blue-700 flex items-center gap-1 uppercase tracking-wider">
+                <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold bg-[#D1FAE5] text-[#166534] flex items-center gap-1 uppercase tracking-wider">
                   <Bot className="h-3 w-3" />
                   AI BOT
                 </span>
@@ -2818,7 +2818,7 @@ export const FloatingAiChatWidget: React.FC = () => {
             className={`relative group flex items-center justify-center w-14 h-14 rounded-full shadow-[0_8px_25px_-3px_rgba(37,99,235,0.45)] hover:shadow-[0_12px_32px_-2px_rgba(37,99,235,0.6)] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer border border-white/30 ${
               isOpen
                 ? 'bg-slate-900 text-white'
-                : 'bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-600 text-white'
+                : 'bg-gradient-to-br from-[#0C7D41] via-[#0C7D41] to-indigo-600 text-white'
             }`}
             title={isOpen ? 'Thu nhỏ chat' : 'Mở trợ lý trực tuyến Robot AI'}
             aria-label={isOpen ? 'Đóng chat' : 'Mở chat'}
@@ -2842,7 +2842,7 @@ export const FloatingAiChatWidget: React.FC = () => {
       {isOpen && (
         <div className="fixed bottom-[96px] right-4 sm:right-6 z-[9999] w-[calc(100vw-32px)] sm:w-[410px] h-[610px] max-h-[calc(100vh-116px)] bg-slate-50/98 backdrop-blur-2xl border border-slate-200/90 rounded-3xl shadow-[0_20px_60px_-15px_rgba(15,23,42,0.22),0_0_0_1px_rgba(226,232,240,0.8)] flex flex-col overflow-hidden font-sans animate-chat-in">
           {/* Header with Signature Nexus Blue Gradient */}
-          <header className="px-4 py-3 bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white flex flex-col gap-2.5 shadow-sm relative overflow-hidden shrink-0">
+          <header className="px-4 py-3 bg-gradient-to-r from-[#166534] via-[#0C7D41] to-[#166534] text-white flex flex-col gap-2.5 shadow-sm relative overflow-hidden shrink-0">
             <div className="absolute -right-8 -top-8 w-28 h-28 bg-white/10 rounded-full blur-xl pointer-events-none" />
 
             <div className="flex items-center justify-between gap-2 relative z-10">
@@ -2858,7 +2858,7 @@ export const FloatingAiChatWidget: React.FC = () => {
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
                     </span>
                   </div>
-                  <p className="truncate text-[10.5px] text-blue-100 mt-1 leading-none font-normal">
+                  <p className="truncate text-[10.5px] text-emerald-100 mt-1 leading-none font-normal">
                     Trợ lý robot bưu chính trực tuyến 24/7
                   </p>
                 </div>
@@ -2869,7 +2869,7 @@ export const FloatingAiChatWidget: React.FC = () => {
                   onClick={handleClearChat}
                   title="Làm mới cuộc trò chuyện"
                   aria-label="Làm mới cuộc trò chuyện"
-                  className="p-1.5 text-blue-100 hover:text-white hover:bg-white/15 transition rounded-lg"
+                  className="p-1.5 text-emerald-100 hover:text-white hover:bg-white/15 transition rounded-lg"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
@@ -2878,7 +2878,7 @@ export const FloatingAiChatWidget: React.FC = () => {
                   onClick={() => setIsOpen(false)}
                   title="Thu nhỏ"
                   aria-label="Thu nhỏ khung chat"
-                  className="p-1.5 text-blue-100 hover:text-white hover:bg-white/15 transition rounded-lg"
+                  className="p-1.5 text-emerald-100 hover:text-white hover:bg-white/15 transition rounded-lg"
                 >
                   <ChevronDown className="h-4 w-4" />
                 </button>
@@ -2952,7 +2952,7 @@ export const FloatingAiChatWidget: React.FC = () => {
                 type="button"
                 onClick={() => handleSendMessage(item.query)}
                 disabled={isLoading}
-                className="shrink-0 px-3 py-1 rounded-full bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-300 text-[11.5px] text-slate-700 hover:text-blue-700 font-medium transition cursor-pointer active:scale-95 disabled:opacity-50 whitespace-nowrap shadow-xs"
+                className="shrink-0 px-3 py-1 rounded-full bg-slate-50 hover:bg-[#ECFDF3] border border-slate-200/80 hover:border-[#86EFAC] text-[11.5px] text-slate-700 hover:text-[#166534] font-medium transition cursor-pointer active:scale-95 disabled:opacity-50 whitespace-nowrap shadow-xs"
               >
                 {item.label}
               </button>
@@ -2967,7 +2967,7 @@ export const FloatingAiChatWidget: React.FC = () => {
                 className={`flex gap-2.5 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
               >
                 {msg.sender === 'bot' && (
-                  <div className="shrink-0 h-7 w-7 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center font-bold text-[11px] mt-0.5 shadow-sm shadow-blue-500/25">
+                  <div className="shrink-0 h-7 w-7 rounded-lg bg-gradient-to-br from-[#0C7D41] to-indigo-600 text-white flex items-center justify-center font-bold text-[11px] mt-0.5 shadow-sm shadow-blue-500/25">
                     <Bot className="h-4 w-4 text-white" strokeWidth={2.2} />
                   </div>
                 )}
@@ -2979,15 +2979,15 @@ export const FloatingAiChatWidget: React.FC = () => {
                 >
                   {msg.sender === 'user' ? (
                     /* User Inquiry: Sleek Brand Gradient Capsule */
-                    <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl rounded-br-sm px-4 py-2.5 text-[13px] leading-relaxed shadow-md shadow-blue-500/20 font-medium">
+                    <div className="bg-gradient-to-r from-[#0C7D41] to-indigo-600 text-white rounded-2xl rounded-br-sm px-4 py-2.5 text-[13px] leading-relaxed shadow-md shadow-blue-500/20 font-medium">
                       <div className="whitespace-pre-wrap">{msg.text}</div>
                     </div>
                   ) : (
                     /* Assistant Answer: Clean Structured Tech Card */
                     <div className="bg-white border border-slate-200/90 rounded-2xl p-4 text-[13px] leading-relaxed text-slate-800 shadow-[0_3px_14px_-3px_rgba(0,0,0,0.05)] w-full">
                       <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-slate-100">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold bg-blue-50 text-blue-700 border border-blue-100/90 shadow-2xs">
-                          <Bot className="h-3.5 w-3.5 text-blue-600" strokeWidth={2.2} />
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold bg-[#ECFDF3] text-[#166534] border border-[#DEE5E0]/90 shadow-2xs">
+                          <Bot className="h-3.5 w-3.5 text-[#0C7D41]" strokeWidth={2.2} />
                           Trợ lý Robot Nexus AI
                         </span>
                         <span className="text-[10px] font-medium text-slate-400">{msg.time}</span>
@@ -3018,10 +3018,10 @@ export const FloatingAiChatWidget: React.FC = () => {
 
                       {/* Order Confirmation Card */}
                       {msg.orderConfirmation && (
-                        <div className="mt-3 p-3 bg-blue-50/70 border border-blue-200/90 rounded-2xl space-y-2 text-xs shadow-xs">
-                          <div className="font-semibold text-blue-900 flex items-center justify-between pb-1.5 border-b border-blue-200/60">
+                        <div className="mt-3 p-3 bg-[#ECFDF3]/70 border border-[#BBF7D0]/90 rounded-2xl space-y-2 text-xs shadow-xs">
+                          <div className="font-semibold text-[#15241C] flex items-center justify-between pb-1.5 border-b border-[#BBF7D0]/60">
                             <span className="flex items-center gap-1.5">
-                              <Package className="h-4 w-4 text-blue-600" />
+                              <Package className="h-4 w-4 text-[#0C7D41]" />
                               Đơn hàng chờ xác nhận
                             </span>
                             <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-medium">Chưa tạo đơn</span>
@@ -3035,11 +3035,11 @@ export const FloatingAiChatWidget: React.FC = () => {
                                 {msg.orderConfirmation.senderWard ? `, ${msg.orderConfirmation.senderWard}` : ''}
                                 {msg.orderConfirmation.senderCity ? `, ${msg.orderConfirmation.senderCity}` : ''}
                               </div>
-                              <div className="text-[10px] text-blue-700 font-medium mt-0.5">
+                              <div className="text-[10px] text-[#166534] font-medium mt-0.5">
                                 Điều phối bưu tá: [{msg.orderConfirmation.senderHubCode || '07904W001'}] {msg.orderConfirmation.senderHubName || 'Bưu cục Phường An Nhơn'}
                               </div>
                             </div>
-                            <div className="pt-1.5 border-t border-blue-100">
+                            <div className="pt-1.5 border-t border-[#DEE5E0]">
                               <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wide block">Người nhận:</span>
                               <span className="font-medium text-slate-800">{msg.orderConfirmation.receiverName} ({msg.orderConfirmation.receiverPhone})</span>
                               <div className="text-[11px] text-slate-700">
@@ -3047,11 +3047,11 @@ export const FloatingAiChatWidget: React.FC = () => {
                                 {msg.orderConfirmation.receiverWard ? `, ${msg.orderConfirmation.receiverWard}` : ''}
                                 {msg.orderConfirmation.receiverCity ? `, ${msg.orderConfirmation.receiverCity}` : ''}
                               </div>
-                              <div className="text-[10px] text-indigo-700 font-medium mt-0.5">
+                              <div className="text-[10px] text-[#166534] font-medium mt-0.5">
                                 Bưu cục phát tuyến: [{msg.orderConfirmation.receiverHubCode || 'HUB-HN-001'}] {msg.orderConfirmation.receiverHubName || 'Bưu cục Khai thác'}
                               </div>
                             </div>
-                            <div className="pt-1.5 border-t border-blue-100">
+                            <div className="pt-1.5 border-t border-[#DEE5E0]">
                               <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wide block">Hàng hóa:</span>
                               <div className="font-medium text-slate-800">
                                 {msg.orderConfirmation.itemName} ({msg.orderConfirmation.weightKg} kg • {msg.orderConfirmation.lengthCm || 10}x{msg.orderConfirmation.widthCm || 10}x{msg.orderConfirmation.heightCm || 10} cm)
@@ -3061,7 +3061,7 @@ export const FloatingAiChatWidget: React.FC = () => {
                               </div>
                               <div className="flex justify-between pt-1 font-semibold text-slate-800">
                                 <span>Thu hộ COD: {Number(msg.orderConfirmation.codAmount || 0).toLocaleString('vi-VN')} đ</span>
-                                <span className="text-blue-700">Cước tạm tính: {Number(msg.orderConfirmation.shippingFee || 21500).toLocaleString('vi-VN')} đ</span>
+                                <span className="text-[#166534]">Cước tạm tính: {Number(msg.orderConfirmation.shippingFee || 21500).toLocaleString('vi-VN')} đ</span>
                               </div>
                               <div className="flex items-center justify-between pt-1 text-[11px]">
                                 <span className="text-slate-500">Người trả cước:</span>
@@ -3102,7 +3102,7 @@ export const FloatingAiChatWidget: React.FC = () => {
                                     { action: 'CONFIRM_ORDER' },
                                   );
                                 }}
-                                className="flex-1 py-1.5 px-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-60 active:scale-95 text-white rounded-lg font-semibold text-center shadow-xs transition cursor-pointer"
+                                className="flex-1 py-1.5 px-3 bg-[#0C7D41] hover:bg-[#166534] disabled:opacity-60 active:scale-95 text-white rounded-lg font-semibold text-center shadow-xs transition cursor-pointer"
                               >
                                 {msg.orderConfirmation.payer === 'SENDER'
                                   ? 'Xác nhận & Lấy mã QR thanh toán'
@@ -3288,14 +3288,14 @@ export const FloatingAiChatWidget: React.FC = () => {
                                 chip.label === 'Xác nhận hẹn giao lại'
                                   ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
                                   : chip.label === 'Tạo đơn ngay'
-                                  ? 'bg-blue-600 hover:bg-blue-700 text-white'
+                                  ? 'bg-[#0C7D41] hover:bg-[#166534] text-white'
                                   : chip.label === 'Tạo phiếu khiếu nại'
                                   ? 'bg-rose-600 hover:bg-rose-700 text-white'
                                   : chip.label === 'Khiếu nại của tôi'
                                   ? 'bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200'
                                   : chip.label === 'Hủy tạo đơn' || chip.label === 'Hủy thanh toán'
                                   ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
-                                  : 'bg-blue-50/70 hover:bg-blue-100/90 text-blue-700 border border-blue-200/80'
+                                  : 'bg-[#ECFDF3]/70 hover:bg-[#D1FAE5]/90 text-[#166534] border border-[#BBF7D0]/80'
                               }`}
                             >
                               {chip.label}
@@ -3314,7 +3314,7 @@ export const FloatingAiChatWidget: React.FC = () => {
                 </div>
 
                 {msg.sender === 'user' && (
-                  <div className="shrink-0 h-7 w-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center mt-0.5 border border-blue-200">
+                  <div className="shrink-0 h-7 w-7 rounded-lg bg-[#D1FAE5] text-[#166534] flex items-center justify-center mt-0.5 border border-[#BBF7D0]">
                     <User className="h-3.5 w-3.5" />
                   </div>
                 )}
@@ -3324,14 +3324,14 @@ export const FloatingAiChatWidget: React.FC = () => {
             {/* High-Tech Typing Indicator */}
             {isLoading && (
               <div className="flex gap-2.5 justify-start items-center">
-                <div className="shrink-0 h-7 w-7 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shadow-blue-500/25">
+                <div className="shrink-0 h-7 w-7 rounded-lg bg-gradient-to-br from-[#0C7D41] to-indigo-600 text-white flex items-center justify-center shadow-sm shadow-blue-500/25">
                   <Bot className="h-4 w-4 text-white" strokeWidth={2.2} />
                 </div>
                 <div className="bg-white border border-slate-200/80 px-4 py-2.5 shadow-sm flex items-center gap-1.5 rounded-2xl">
                   <span className="text-[11px] font-medium text-slate-400 mr-1">Nexus Robot đang soạn</span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-600 animate-bounce [animation-delay:-0.3s]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-600 animate-bounce [animation-delay:-0.15s]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-600 animate-bounce" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0C7D41] animate-bounce [animation-delay:-0.3s]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0C7D41] animate-bounce [animation-delay:-0.15s]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#0C7D41] animate-bounce" />
                 </div>
               </div>
             )}
@@ -3345,7 +3345,7 @@ export const FloatingAiChatWidget: React.FC = () => {
                 e.preventDefault();
                 handleSendMessage();
               }}
-              className="flex items-center gap-2 bg-slate-50 focus-within:bg-white border border-slate-200 focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-500/10 rounded-2xl pl-3.5 pr-1.5 py-1.5 transition-all shadow-xs"
+              className="flex items-center gap-2 bg-slate-50 focus-within:bg-white border border-slate-200 focus-within:border-[#00923F] focus-within:ring-4 focus-within:ring-[#0C7D41]/10 rounded-2xl pl-3.5 pr-1.5 py-1.5 transition-all shadow-xs"
             >
               <input
                 ref={inputRef}
@@ -3359,7 +3359,7 @@ export const FloatingAiChatWidget: React.FC = () => {
               <button
                 type="submit"
                 disabled={!inputMessage.trim() || isLoading}
-                className="h-8 w-8 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:opacity-30 disabled:pointer-events-none text-white shadow-md shadow-blue-500/25 flex items-center justify-center transition active:scale-95 cursor-pointer shrink-0"
+                className="h-8 w-8 rounded-xl bg-gradient-to-r from-[#0C7D41] to-indigo-600 hover:from-[#166534] hover:to-[#166534] disabled:opacity-30 disabled:pointer-events-none text-white shadow-md shadow-blue-500/25 flex items-center justify-center transition active:scale-95 cursor-pointer shrink-0"
                 title="Gửi"
               >
                 <ArrowUp className="h-4 w-4" />

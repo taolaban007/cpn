@@ -29,7 +29,7 @@ interface AdminDashboardChartsProps {
   formatCount: (value: number) => string;
 }
 
-const USER_ROLE_COLORS = ['#0052cc', '#008da6', '#d97706'];
+const USER_ROLE_COLORS = ['#0C7D41', '#008da6', '#d97706'];
 const STATUS_COLORS = ['#127a56', '#ba1a1a'];
 
 export function AdminDashboardCharts({

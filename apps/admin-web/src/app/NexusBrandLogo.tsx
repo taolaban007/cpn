@@ -45,11 +45,11 @@ export function NexusBrandLogo({
           width: size,
           height: size,
           borderRadius: Math.round(size * 0.28),
-          background: 'linear-gradient(135deg, #0052cc 0%, #0747a6 100%)',
+          background: 'linear-gradient(135deg, #0C7D41 0%, #166534 100%)',
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
-          boxShadow: '0 2px 8px rgba(0, 82, 204, 0.35)',
+          boxShadow: '0 2px 8px rgba(12, 125, 65, 0.35)',
           flexShrink: 0,
         }}
         aria-hidden="true"
@@ -68,7 +68,7 @@ export function NexusBrandLogo({
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="19.5" cy="5" r="2.2" fill="#93c5fd" />
+          <circle cx="19.5" cy="5" r="2.2" fill="#FEE800" />
         </svg>
       </span>
 

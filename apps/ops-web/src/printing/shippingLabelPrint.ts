@@ -92,7 +92,7 @@ function buildQrSvg(value: string): string {
 function resolveInspectionPolicyDisplay(policy?: string): { text: string; bg: string; color: string } {
   switch (policy) {
     case 'VIEW_ONLY':
-      return { text: 'CHO XEM HÀNG - KHÔNG CHO THỬ', bg: '#eff6ff', color: '#1d4ed8' };
+      return { text: 'CHO XEM HÀNG - KHÔNG CHO THỬ', bg: '#eff6ff', color: '#166534' };
     case 'TRY_ON':
       return { text: 'CHO THỬ HÀNG / CẮM ĐIỆN KIỂM TRA', bg: '#f0fdf4', color: '#15803d' };
     case 'NONE':

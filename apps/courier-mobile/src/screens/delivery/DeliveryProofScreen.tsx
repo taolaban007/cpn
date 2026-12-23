@@ -707,7 +707,7 @@ export function DeliveryProofScreen({ navigation, route }: Props): React.JSX.Ele
                 </Text>
               </Pressable>
               <Pressable onPress={applyInstantProofPhoto} style={styles.instantProofButton}>
-                <Ionicons name="flash-outline" size={18} color="#1D4ED8" />
+                <Ionicons name="flash-outline" size={18} color="#0C7D41" />
                 <Text style={styles.instantProofButtonText}>Chụp nhanh minh chứng</Text>
               </Pressable>
               {photoUri ? (
@@ -831,9 +831,9 @@ export function DeliveryProofScreen({ navigation, route }: Props): React.JSX.Ele
               </Pressable>
               <Pressable
                 onPress={applyInstantProofPhoto}
-                style={[styles.cameraSecondaryButton, { backgroundColor: '#EFF6FF', borderColor: '#BFDBFE' }]}
+                style={[styles.cameraSecondaryButton, { backgroundColor: '#ECFDF3', borderColor: '#A7F3D0' }]}
               >
-                <Text style={[styles.cameraSecondaryButtonText, { color: '#1D4ED8' }]}>Chụp nhanh</Text>
+                <Text style={[styles.cameraSecondaryButtonText, { color: '#0C7D41' }]}>Chụp nhanh</Text>
               </Pressable>
               <Pressable
                 disabled={capturing}
@@ -957,11 +957,11 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.md,
     paddingHorizontal: theme.spacing.md,
     paddingVertical: 10,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
   },
   instantProofButtonText: {
     ...theme.typography.body.sm,
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontWeight: '600',
   },
   secondaryButton: {
@@ -1005,8 +1005,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   messageCardNeutral: {
-    borderColor: '#BFDBFE',
-    backgroundColor: '#EFF6FF',
+    borderColor: '#A7F3D0',
+    backgroundColor: '#ECFDF3',
   },
   messageCardResult: {
     borderColor: '#BBF7D0',
@@ -1031,7 +1031,7 @@ const styles = StyleSheet.create({
   },
   toggleButtonActive: {
     borderColor: theme.colors.primary,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
   },
   toggleButtonText: {
     ...theme.typography.body.sm,
@@ -1142,7 +1142,7 @@ const styles = StyleSheet.create({
   },
   bankDetailMemoText: {
     ...theme.typography.body.sm,
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontWeight: '800',
   },
   bankPendingBox: {

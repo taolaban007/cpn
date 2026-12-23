@@ -55,8 +55,8 @@ export function CreateOrderScreen({ navigation, route }: Props): React.JSX.Eleme
 
   const [step, setStep] = useState<number>(1);
   const [submitting, setSubmitting] = useState(false);
-  const [liveFee, setLiveFee] = useState<number>(18000);
-  const [liveQuote, setLiveQuote] = useState<PricingQuoteResponse | null>(null);
+  const [quotesByService, setQuotesByService] = useState<Record<string, PricingQuoteResponse>>({});
+  const [feesByService, setFeesByService] = useState<Record<string, number>>({});
   const [isCalculatingFee, setIsCalculatingFee] = useState<boolean>(false);
   const [showFormulaHelp, setShowFormulaHelp] = useState<boolean>(false);
 
@@ -510,72 +510,111 @@ export function CreateOrderScreen({ navigation, route }: Props): React.JSX.Eleme
     }
   }, [route.params, allHubs]);
 
-  // Calculate pricing quote dynamically from live backend pricing-service with debounce
+  const fallbackFeesByService = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const srv of MOCK_SHIPPING_SERVICES) {
+      map[srv.id] = computeFallbackPricing({
+        serviceType: srv.id,
+        senderProvince: senderAddress?.province,
+        receiverProvince: receiverAddress?.province,
+        weightKg: Number(weightKg) || 0.5,
+        lengthCm: Number(lengthCm) || 10,
+        widthCm: Number(widthCm) || 10,
+        heightCm: Number(heightCm) || 5,
+        codAmount: hasCod ? Number(codAmount) || 0 : 0,
+        declaredValue: Number(declaredValue) || 0,
+      });
+    }
+    return map;
+  }, [
+    weightKg,
+    lengthCm,
+    widthCm,
+    heightCm,
+    declaredValue,
+    hasCod,
+    codAmount,
+    senderAddress?.province,
+    receiverAddress?.province,
+  ]);
+
+  const liveQuote = quotesByService[serviceId] ?? null;
+  const liveFee = feesByService[serviceId] ?? fallbackFeesByService[serviceId] ?? 18000;
+
+  // Calculate pricing quotes for all delivery services together so switching modes never flickers or jumps
   useEffect(() => {
     let isMounted = true;
+    if (!senderAddress || !receiverAddress) {
+      setQuotesByService({});
+      setFeesByService({});
+      setIsCalculatingFee(false);
+      return;
+    }
+
     setIsCalculatingFee(true);
 
     const debounceTimer = setTimeout(async () => {
-      if (!senderAddress || !receiverAddress) {
-        if (isMounted) setIsCalculatingFee(false);
-        return;
-      }
-
       try {
-        const quote = await pricingApi.calculateQuote({
-          serviceType: serviceId,
-          sender: {
-            province: senderAddress.province,
-            hubCode: senderAddress.hubCode,
-          },
-          receiver: {
-            province: receiverAddress.province,
-            hubCode: receiverAddress.hubCode,
-          },
-          package: {
-            weightKg: Number(weightKg) || 0.5,
-            dimensionsCm: {
-              length: Number(lengthCm) || 10,
-              width: Number(widthCm) || 10,
-              height: Number(heightCm) || 5,
-            },
-            declaredValue: Number(declaredValue) || 0,
-          },
-          codAmount: hasCod ? Number(codAmount) || 0 : 0,
+        const results = await Promise.allSettled(
+          MOCK_SHIPPING_SERVICES.map((srv) =>
+            pricingApi.calculateQuote({
+              serviceType: srv.id,
+              sender: {
+                province: senderAddress.province,
+                hubCode: senderAddress.hubCode,
+              },
+              receiver: {
+                province: receiverAddress.province,
+                hubCode: receiverAddress.hubCode,
+              },
+              package: {
+                weightKg: Number(weightKg) || 0.5,
+                dimensionsCm: {
+                  length: Number(lengthCm) || 10,
+                  width: Number(widthCm) || 10,
+                  height: Number(heightCm) || 5,
+                },
+                declaredValue: Number(declaredValue) || 0,
+              },
+              codAmount: hasCod ? Number(codAmount) || 0 : 0,
+            }),
+          ),
+        );
+
+        if (!isMounted) return;
+
+        const nextQuotes: Record<string, PricingQuoteResponse> = {};
+        const nextFees: Record<string, number> = {};
+
+        MOCK_SHIPPING_SERVICES.forEach((srv, idx) => {
+          const res = results[idx];
+          if (res.status === 'fulfilled' && res.value?.totalFee) {
+            nextQuotes[srv.id] = res.value;
+            nextFees[srv.id] = res.value.totalFee;
+          } else {
+            nextFees[srv.id] = fallbackFeesByService[srv.id] ?? srv.fee;
+          }
         });
 
-        if (isMounted && quote?.totalFee) {
-          setLiveFee(quote.totalFee);
-          setLiveQuote(quote);
-        }
+        setQuotesByService(nextQuotes);
+        setFeesByService(nextFees);
       } catch {
-        const fallback = computeFallbackPricing({
-          serviceType: serviceId,
-          senderProvince: senderAddress?.province,
-          receiverProvince: receiverAddress?.province,
-          weightKg: Number(weightKg) || 0.5,
-          lengthCm: Number(lengthCm) || 10,
-          widthCm: Number(widthCm) || 10,
-          heightCm: Number(heightCm) || 5,
-          codAmount: hasCod ? Number(codAmount) || 0 : 0,
-          declaredValue: Number(declaredValue) || 0,
-        });
         if (isMounted) {
-          setLiveFee(fallback);
+          setQuotesByService({});
+          setFeesByService({ ...fallbackFeesByService });
         }
       } finally {
         if (isMounted) {
           setIsCalculatingFee(false);
         }
       }
-    }, 300);
+    }, 250);
 
     return () => {
       isMounted = false;
       clearTimeout(debounceTimer);
     };
   }, [
-    serviceId,
     weightKg,
     lengthCm,
     widthCm,
@@ -587,6 +626,7 @@ export function CreateOrderScreen({ navigation, route }: Props): React.JSX.Eleme
     senderAddress?.hubCode,
     receiverAddress?.province,
     receiverAddress?.hubCode,
+    fallbackFeesByService,
   ]);
 
   const [modalConfig, setModalConfig] = useState<{
@@ -1342,6 +1382,7 @@ export function CreateOrderScreen({ navigation, route }: Props): React.JSX.Eleme
 
               {MOCK_SHIPPING_SERVICES.map((srv) => {
                 const isSelected = serviceId === srv.id;
+                const srvFee = feesByService[srv.id] ?? fallbackFeesByService[srv.id] ?? srv.fee;
                 return (
                   <TouchableOpacity
                     key={srv.id}
@@ -1359,7 +1400,7 @@ export function CreateOrderScreen({ navigation, route }: Props): React.JSX.Eleme
                         </Text>
                       </View>
                       <Text style={styles.serviceFee}>
-                        {isSelected ? (isCalculatingFee ? 'Đang tính...' : formatVnd(liveFee)) : formatVnd(srv.fee)}
+                        {isCalculatingFee && !feesByService[srv.id] ? 'Đang tính...' : formatVnd(srvFee)}
                       </Text>
                     </View>
                     <Text style={styles.serviceEst}>{srv.estimatedHours}</Text>
@@ -2478,7 +2519,7 @@ const styles = StyleSheet.create({
   },
   payerCardActive: {
     borderColor: colors.primary,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
   },
   payerHeaderRow: {
     flexDirection: 'row',
@@ -2499,9 +2540,9 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
   },
   payMethodBox: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
     borderRadius: 12,
     padding: 12,
     gap: 8,
@@ -2509,7 +2550,7 @@ const styles = StyleSheet.create({
   payMethodTitle: {
     fontSize: 11,
     fontWeight: '800',
-    color: '#1E40AF',
+    color: '#166534',
   },
   payMethodRow: {
     flexDirection: 'row',
@@ -2542,7 +2583,7 @@ const styles = StyleSheet.create({
   },
   payMethodHint: {
     fontSize: 11,
-    color: '#1E40AF',
+    color: '#166534',
     lineHeight: 16,
   },
   receiverPayNotice: {

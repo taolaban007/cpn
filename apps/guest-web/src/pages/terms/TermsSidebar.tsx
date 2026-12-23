@@ -24,7 +24,7 @@ export function TermsSidebar({
       <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-5 space-y-4">
         {/* Header */}
         <div className="flex items-center gap-3 pb-3 border-b border-slate-100">
-          <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0 border border-blue-100">
+          <div className="w-10 h-10 bg-[#ECFDF3] text-[#0C7D41] rounded-lg flex items-center justify-center shrink-0 border border-[#DEE5E0]">
             <BookOpen className="w-5 h-5" />
           </div>
           <div>
@@ -44,7 +44,7 @@ export function TermsSidebar({
             value={searchTerm}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Tìm kiếm quy định..."
-            className="w-full pl-9 pr-3 py-2 bg-slate-50 hover:bg-slate-100 focus:bg-white border border-slate-300 rounded-lg text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+            className="w-full pl-9 pr-3 py-2 bg-slate-50 hover:bg-slate-100 focus:bg-white border border-slate-300 rounded-lg text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
           />
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
@@ -60,8 +60,8 @@ export function TermsSidebar({
                 onClick={() => onSelectSection(policy.slug)}
                 className={`w-full text-left px-3.5 py-2.5 text-xs font-semibold rounded-lg flex items-start justify-between gap-2 transition group ${
                   isActive
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'text-slate-700 hover:bg-slate-50 hover:text-blue-600'
+                    ? 'bg-[#0C7D41] text-white shadow-sm'
+                    : 'text-slate-700 hover:bg-slate-50 hover:text-[#0C7D41]'
                 }`}
               >
                 <div className="flex items-start gap-2.5 min-w-0">
@@ -69,7 +69,7 @@ export function TermsSidebar({
                     className={`shrink-0 w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-bold ${
                       isActive
                         ? 'bg-white/20 text-white'
-                        : 'bg-slate-100 text-slate-500 group-hover:bg-blue-50 group-hover:text-blue-600'
+                        : 'bg-slate-100 text-slate-500 group-hover:bg-[#ECFDF3] group-hover:text-[#0C7D41]'
                     }`}
                   >
                     {idx + 1}
@@ -78,7 +78,7 @@ export function TermsSidebar({
                     <p className="truncate leading-snug">{policy.title}</p>
                     <span
                       className={`text-[10px] font-medium block mt-0.5 ${
-                        isActive ? 'text-blue-100' : 'text-slate-400'
+                        isActive ? 'text-emerald-100' : 'text-slate-400'
                       }`}
                     >
                       {CATEGORY_NAMES[policy.category] || policy.category}
@@ -87,7 +87,7 @@ export function TermsSidebar({
                 </div>
                 <ChevronRight
                   className={`w-3.5 h-3.5 shrink-0 mt-0.5 transition ${
-                    isActive ? 'text-white' : 'text-slate-300 group-hover:text-blue-600'
+                    isActive ? 'text-white' : 'text-slate-300 group-hover:text-[#0C7D41]'
                   }`}
                 />
               </button>
@@ -104,7 +104,7 @@ export function TermsSidebar({
         {/* Support Callout */}
         <div className="pt-3 border-t border-slate-100">
           <div className="p-3 bg-slate-50 border border-slate-200 flex items-center gap-3">
-            <ShieldCheck className="w-6 h-6 text-blue-600 shrink-0" />
+            <ShieldCheck className="w-6 h-6 text-[#0C7D41] shrink-0" />
             <div className="text-[11px]">
               <p className="font-bold text-slate-900">Bảo vệ quyền lợi</p>
               <p className="text-slate-500 text-[10px] leading-tight">

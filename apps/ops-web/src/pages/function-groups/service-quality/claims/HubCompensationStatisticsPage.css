@@ -354,7 +354,7 @@
 .hub-name-cell .hub-code-badge {
   display: inline-block;
   font-weight: 700;
-  color: #2563eb;
+  color: #0C7D41;
   font-size: 12px;
   background: #eff6ff;
   padding: 2px 6px;
@@ -467,9 +467,9 @@
 }
 
 .btn-view-hub-claims:hover {
-  background: #2563eb;
+  background: #0C7D41;
   color: #ffffff;
-  border-color: #2563eb;
+  border-color: #0C7D41;
 }
 
 /* Modal detail for Hub */

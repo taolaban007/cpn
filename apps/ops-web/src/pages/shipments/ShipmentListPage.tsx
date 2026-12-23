@@ -1706,7 +1706,7 @@ export function ShipmentListPage(): React.JSX.Element {
                   ...styles.btnSolidSystem,
                   backgroundColor: '#eff6ff',
                   borderColor: '#bfdbfe',
-                  color: '#1d4ed8',
+                  color: '#166534',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
@@ -1748,10 +1748,10 @@ export function ShipmentListPage(): React.JSX.Element {
               style={{
                 padding: '3px 8px',
                 borderRadius: '6px',
-                border: '1px solid var(--ops-border, #dbe2f0)',
+                border: '1px solid var(--ops-border, #DEE5E0)',
                 background: '#ffffff',
                 fontSize: '12px',
-                color: 'var(--ops-text, #102548)',
+                color: 'var(--ops-text, #15241C)',
               }}
             >
               <option value="ALL">
@@ -1922,7 +1922,7 @@ export function ShipmentListPage(): React.JSX.Element {
                   rel="noreferrer"
                   style={{
                     fontSize: '12.5px',
-                    color: '#2563eb',
+                    color: '#0C7D41',
                     fontWeight: 700,
                     textDecoration: 'none',
                     display: 'inline-flex',
@@ -1970,7 +1970,7 @@ export function ShipmentListPage(): React.JSX.Element {
                         fontSize: '11px',
                         fontWeight: 700,
                         backgroundColor: '#eff6ff',
-                        color: '#1d4ed8',
+                        color: '#166534',
                         border: '1px solid #bfdbfe',
                         borderRadius: '4px',
                       }}
@@ -2272,7 +2272,7 @@ export function ShipmentListPage(): React.JSX.Element {
             >
               <div>
                 <span style={{ fontSize: '13px', color: '#475569' }}>Cước phí dự kiến: </span>
-                <strong style={{ fontSize: '18px', color: '#1d4ed8' }}>{formatCurrency(estimatedFee)}</strong>
+                <strong style={{ fontSize: '18px', color: '#166534' }}>{formatCurrency(estimatedFee)}</strong>
               </div>
 
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
@@ -2288,8 +2288,8 @@ export function ShipmentListPage(): React.JSX.Element {
                   style={{
                     ...styles.btnPrimaryApply,
                     padding: '0 24px',
-                    backgroundColor: isWalkInOverCeiling ? '#94a3b8' : '#2563eb',
-                    borderColor: isWalkInOverCeiling ? '#94a3b8' : '#2563eb',
+                    backgroundColor: isWalkInOverCeiling ? '#94a3b8' : '#0C7D41',
+                    borderColor: isWalkInOverCeiling ? '#94a3b8' : '#0C7D41',
                     cursor: isWalkInOverCeiling ? 'not-allowed' : 'pointer',
                   }}
                   disabled={isWalkInSubmitting || isWalkInOverCeiling}
@@ -2578,7 +2578,7 @@ const styles: Record<string, React.CSSProperties> = {
   batchToggleBtn: {
     border: '1px solid #cbd5e1',
     background: '#ffffff',
-    color: '#2563eb',
+    color: '#0C7D41',
     fontSize: 11,
     fontWeight: 600,
     borderRadius: 4,
@@ -2588,7 +2588,7 @@ const styles: Record<string, React.CSSProperties> = {
   batchHelperNotice: {
     marginTop: 4,
     fontSize: 11,
-    color: '#2563eb',
+    color: '#0C7D41',
     backgroundColor: '#eff6ff',
     padding: '3px 8px',
     borderRadius: 6,

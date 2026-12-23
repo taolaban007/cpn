@@ -241,7 +241,7 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
             onPress={() => setIsChatOpen(true)}
           >
             <View style={styles.tagBadge}>
-              <MaterialCommunityIcons name="robot" size={12} color="#1D4ED8" />
+              <MaterialCommunityIcons name="robot" size={12} color="#0C7D41" />
               <Text style={styles.tagBadgeText}>AI BOT</Text>
             </View>
             <Text style={styles.floatingTagText}>Hỗ trợ tra cứu vận đơn 24/7</Text>
@@ -255,7 +255,7 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
           <View style={styles.botIconWrapper}>
             <MaterialCommunityIcons name="robot" size={20} color="#FFFFFF" />
           </View>
-          <Text style={styles.floatingBtnText}>Nexus AI Robot</Text>
+          <Text style={styles.floatingBtnText}>Văn Minh AI</Text>
           <View style={styles.onlineBadge}>
             <View style={styles.onlineDot} />
           </View>
@@ -305,36 +305,36 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#DBEAFE',
+    borderColor: '#A7F3D0',
     gap: 6,
     ...shadows.md,
   },
   tagBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
     gap: 3,
   },
   tagBadgeText: {
     fontSize: 9.5,
     fontWeight: '800',
-    color: '#1D4ED8',
+    color: '#0C7D41',
     letterSpacing: 0.5,
   },
   floatingTagText: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#334155',
+    color: '#15241C',
   },
   floatingBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1D4ED8',
+    backgroundColor: '#0C7D41',
     paddingLeft: 8,
     paddingRight: 16,
     paddingVertical: 8,

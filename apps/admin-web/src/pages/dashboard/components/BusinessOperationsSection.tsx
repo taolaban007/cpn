@@ -47,15 +47,15 @@ interface HubPerformanceItem {
 }
 
 const DONUT_COLORS = [
-  '#0052cc', // CREATED
+  '#0C7D41', // CREATED
   '#008da6', // PICKUP_COMPLETED
-  '#2b6fe3', // SCAN_INBOUND
+  '#00923F', // SCAN_INBOUND
   '#0284c7', // IN_TRANSIT
   '#4338ca', // READY_FOR_DELIVERY
   '#127a56', // DELIVERED
   '#ba1a1a', // NDR_CREATED
   '#d97706', // RETURN_COMPLETED
-  '#5b6b86', // CANCELLED
+  '#52616B', // CANCELLED
 ];
 
 const DEFAULT_HUBS = [

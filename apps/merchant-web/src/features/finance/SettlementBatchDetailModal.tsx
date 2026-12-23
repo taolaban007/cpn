@@ -86,7 +86,7 @@ export function SettlementBatchDetailModal({
             <div className="muted" style={{ fontSize: '11px', textTransform: 'uppercase' }}>
               Thực nhận
             </div>
-            <div style={{ fontWeight: 800, fontSize: '16px', color: '#0052cc' }}>
+            <div style={{ fontWeight: 800, fontSize: '16px', color: '#0C7D41' }}>
               {formatCurrency(batch.netPayout)}
             </div>
           </div>

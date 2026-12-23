@@ -514,7 +514,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#bfdbfe',
+    borderColor: '#A7F3D0',
   },
   gpsMapPickerBtnText: {
     fontSize: 13.5,

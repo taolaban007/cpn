@@ -28,7 +28,7 @@ const variantStyles: Record<StatusVariant, { backgroundColor: string; color: str
     color: '#991B1B',
   },
   info: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     color: '#1E3A8A',
   },
 };

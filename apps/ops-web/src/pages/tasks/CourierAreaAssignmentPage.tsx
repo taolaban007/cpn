@@ -54,7 +54,7 @@ import './CourierAreaAssignmentPage.css';
 
 // Preset Colors for Courier Route Recognition
 const COURIER_COLOR_PRESETS = [
-  '#2563eb', // Blue
+  '#0C7D41', // Blue
   '#10b981', // Emerald
   '#8b5cf6', // Violet
   '#f59e0b', // Amber
@@ -100,9 +100,9 @@ const HUB_COORDINATE_MAP: Record<string, { lat: number; lng: number; name: strin
 // Realistic Default Pre-assigned Couriers for Production Demo
 const DEFAULT_REALISTIC_ASSIGNMENTS: Record<string, Array<{ ward: string; courierId: string; colorHex: string; zoneName: string }>> = {
   'HCM-001': [
-    { ward: 'Phường 13', courierId: '30002019', colorHex: '#2563eb', zoneName: 'Tuyến Tân Bình A - Cộng Hòa / E-Town' },
-    { ward: 'Phường 12', courierId: '30002019', colorHex: '#2563eb', zoneName: 'Tuyến Tân Bình A - Hoàng Hoa Thám' },
-    { ward: 'Phường 14', courierId: '30002019', colorHex: '#2563eb', zoneName: 'Tuyến Tân Bình A - Bàu Cát / Đồng Đen' },
+    { ward: 'Phường 13', courierId: '30002019', colorHex: '#0C7D41', zoneName: 'Tuyến Tân Bình A - Cộng Hòa / E-Town' },
+    { ward: 'Phường 12', courierId: '30002019', colorHex: '#0C7D41', zoneName: 'Tuyến Tân Bình A - Hoàng Hoa Thám' },
+    { ward: 'Phường 14', courierId: '30002019', colorHex: '#0C7D41', zoneName: 'Tuyến Tân Bình A - Bàu Cát / Đồng Đen' },
     { ward: 'Phường 2', courierId: '30002020', colorHex: '#10b981', zoneName: 'Tuyến Tân Bình B - Sân Bay Tân Sơn Nhất' },
     { ward: 'Phường 15', courierId: '30002020', colorHex: '#10b981', zoneName: 'Tuyến Tân Bình B - Phan Huy Ích / Tân Trụ' },
     { ward: 'Phường 1', courierId: '30002021', colorHex: '#8b5cf6', zoneName: 'Tuyến Tân Bình C - Hoàng Văn Thụ / Lăng Cha Cả' },
@@ -114,9 +114,9 @@ const DEFAULT_REALISTIC_ASSIGNMENTS: Record<string, Array<{ ward: string; courie
     // Phường 8, 9, 10, 11 are unassigned by default so the user can demonstrate assigning in real-time!
   ],
   '07913W001': [
-    { ward: 'Phường 13', courierId: '30002019', colorHex: '#2563eb', zoneName: 'Tuyến Tân Bình A - Cộng Hòa / E-Town' },
-    { ward: 'Phường 12', courierId: '30002019', colorHex: '#2563eb', zoneName: 'Tuyến Tân Bình A - Hoàng Hoa Thám' },
-    { ward: 'Phường 14', courierId: '30002019', colorHex: '#2563eb', zoneName: 'Tuyến Tân Bình A - Bàu Cát / Đồng Đen' },
+    { ward: 'Phường 13', courierId: '30002019', colorHex: '#0C7D41', zoneName: 'Tuyến Tân Bình A - Cộng Hòa / E-Town' },
+    { ward: 'Phường 12', courierId: '30002019', colorHex: '#0C7D41', zoneName: 'Tuyến Tân Bình A - Hoàng Hoa Thám' },
+    { ward: 'Phường 14', courierId: '30002019', colorHex: '#0C7D41', zoneName: 'Tuyến Tân Bình A - Bàu Cát / Đồng Đen' },
     { ward: 'Phường 2', courierId: '30002020', colorHex: '#10b981', zoneName: 'Tuyến Tân Bình B - Sân Bay Tân Sơn Nhất' },
     { ward: 'Phường 15', courierId: '30002020', colorHex: '#10b981', zoneName: 'Tuyến Tân Bình B - Phan Huy Ích / Tân Trụ' },
     { ward: 'Phường 1', courierId: '30002021', colorHex: '#8b5cf6', zoneName: 'Tuyến Tân Bình C - Hoàng Văn Thụ / Lăng Cha Cả' },
@@ -624,7 +624,7 @@ export function CourierAreaAssignmentPage(): React.JSX.Element {
     // Hub Coverage Circle
     const radiusCircle = L.circle([currentHubInfo.lat, currentHubInfo.lng], {
       radius: currentHubInfo.radiusKm * 1000,
-      color: '#2563eb',
+      color: '#0C7D41',
       weight: 1.5,
       dashArray: '6, 6',
       fillColor: '#3b82f6',
@@ -632,7 +632,7 @@ export function CourierAreaAssignmentPage(): React.JSX.Element {
     }).addTo(hubMarkerGroupRef.current);
 
     radiusCircle.bindTooltip(
-      `<div style="font-weight:700; color:#1d4ed8;">Bán kính phục vụ: ${currentHubInfo.radiusKm} km</div>`,
+      `<div style="font-weight:700; color:#166534;">Bán kính phục vụ: ${currentHubInfo.radiusKm} km</div>`,
       { sticky: true }
     );
 
@@ -642,7 +642,7 @@ export function CourierAreaAssignmentPage(): React.JSX.Element {
       html: `
         <div style="
           position: relative; display: flex; align-items: center; justify-content: center;
-          width: 36px; height: 36px; border-radius: 9999px; background: #1d4ed8; color: #ffffff;
+          width: 36px; height: 36px; border-radius: 9999px; background: #166534; color: #ffffff;
           box-shadow: 0 4px 14px rgba(29, 78, 216, 0.4); border: 2.5px solid #ffffff; cursor: pointer;
         ">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -995,7 +995,7 @@ export function CourierAreaAssignmentPage(): React.JSX.Element {
       simLineRef.current.setLatLngs([[lat, lng], hubCenter]);
     } else {
       simLineRef.current = L.polyline([[lat, lng], hubCenter], {
-        color: '#2563eb',
+        color: '#0C7D41',
         weight: 2,
         dashArray: '6, 6',
         opacity: 0.75,
@@ -1231,7 +1231,7 @@ export function CourierAreaAssignmentPage(): React.JSX.Element {
       <div className="hub-geofence-header">
         <div className="hub-geofence-title-area">
           <h2>
-            <Compass size={28} style={{ color: '#2563eb' }} />
+            <Compass size={28} style={{ color: '#0C7D41' }} />
             Quản lý Phân vùng Nội bộ & Phân công Tuyến Shipper
           </h2>
           <p className="hub-geofence-subtitle">
@@ -1278,7 +1278,7 @@ export function CourierAreaAssignmentPage(): React.JSX.Element {
               type="checkbox"
               checked={filterByActiveHub}
               onChange={(e) => setFilterByActiveHub(e.target.checked)}
-              style={{ accentColor: '#2563eb' }}
+              style={{ accentColor: '#0C7D41' }}
             />
             <span>
               Chỉ lọc Shipper thuộc Hub <strong>{activeHubCode}</strong> (
@@ -1294,7 +1294,7 @@ export function CourierAreaAssignmentPage(): React.JSX.Element {
         <div className="hub-kpi-card">
           <div className="hub-kpi-header">
             <span>Tổng Phường / Tuyến Hub</span>
-            <div className="hub-kpi-icon" style={{ background: '#eff6ff', color: '#2563eb' }}>
+            <div className="hub-kpi-icon" style={{ background: '#eff6ff', color: '#0C7D41' }}>
               <MapPin size={18} />
             </div>
           </div>
@@ -1504,7 +1504,7 @@ export function CourierAreaAssignmentPage(): React.JSX.Element {
             <div className="hub-map-floating-legend">
               <div className="hub-legend-title">Chú giải Bản đồ Phân vùng</div>
               <div className="hub-legend-item">
-                <div className="hub-legend-color-box" style={{ background: '#2563eb' }} />
+                <div className="hub-legend-color-box" style={{ background: '#0C7D41' }} />
                 <span>Tâm bưu cục & Bán kính phục vụ</span>
               </div>
               <div className="hub-legend-item">
@@ -1651,7 +1651,7 @@ export function CourierAreaAssignmentPage(): React.JSX.Element {
                 <div className="hub-panel-title">
                   <span>Phân công Tuyến Bưu tá (Theo Phường)</span>
                   {selectedWard && (
-                    <span style={{ fontSize: '11px', color: '#2563eb', fontWeight: 600 }}>
+                    <span style={{ fontSize: '11px', color: '#0C7D41', fontWeight: 600 }}>
                       {selectedWard.name}
                     </span>
                   )}
@@ -2203,7 +2203,7 @@ export function CourierAreaAssignmentPage(): React.JSX.Element {
                           style={{
                             padding: '4px 10px',
                             background: '#eff6ff',
-                            color: '#2563eb',
+                            color: '#0C7D41',
                             border: '1px solid #bfdbfe',
                             borderRadius: 6,
                             fontSize: 12,
@@ -2254,7 +2254,7 @@ export function CourierAreaAssignmentPage(): React.JSX.Element {
                   return assignment?.courierId === courier.courierId && assignment.isActive;
                 });
 
-                const courierColor = courierColorMap.get(courier.courierId) || '#2563eb';
+                const courierColor = courierColorMap.get(courier.courierId) || '#0C7D41';
 
                 return (
                   <div

@@ -40,7 +40,7 @@
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   border-radius: 4px;
-  color: #1d4ed8;
+  color: #166534;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -90,7 +90,7 @@
 .ops-abnormal-refresh-btn:hover:not(:disabled) {
   background: #eff6ff;
   border-color: #93c5fd;
-  color: #0052cc;
+  color: #0C7D41;
 }
 
 .ops-abnormal-refresh-btn:disabled {
@@ -210,8 +210,8 @@
 }
 
 .ops-abnormal-tab--active {
-  color: #0052cc !important;
-  border-bottom-color: #0052cc !important;
+  color: #0C7D41 !important;
+  border-bottom-color: #0C7D41 !important;
   font-weight: 700;
   background: #ffffff;
 }
@@ -235,7 +235,7 @@
 
 .ops-abnormal-tab--active .ops-abnormal-tab__count {
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #166534;
 }
 
 .ops-abnormal-tab__count--danger {
@@ -281,7 +281,7 @@
 
 .ops-abnormal-filter-item input:focus,
 .ops-abnormal-filter-item select:focus {
-  border-color: #0052cc;
+  border-color: #0C7D41;
   box-shadow: 0 0 0 2px rgba(0, 82, 204, 0.15);
 }
 
@@ -409,7 +409,7 @@
 .ops-abnormal-code-text {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
   font-weight: 700;
-  color: var(--ops-primary, #0052cc);
+  color: var(--ops-primary, #0C7D41);
   user-select: text !important;
   -webkit-user-select: text !important;
   cursor: text;
@@ -430,7 +430,7 @@
 .ops-abnormal-cat-badge--ndr {
   background: #eff6ff;
   border: 1px solid #bfdbfe;
-  color: #1d4ed8;
+  color: #166534;
 }
 
 .ops-abnormal-cat-badge--delivery_failed {
@@ -520,9 +520,9 @@
 }
 
 .ops-abnormal-act-btn--primary {
-  background: #0052cc;
+  background: #0C7D41;
   color: #ffffff !important;
-  border: 1px solid #0052cc;
+  border: 1px solid #0C7D41;
 }
 
 .ops-abnormal-act-btn--primary:hover {
@@ -539,7 +539,7 @@
 .ops-abnormal-act-btn--secondary:hover {
   background: #eff6ff;
   border-color: #93c5fd;
-  color: #0052cc !important;
+  color: #0C7D41 !important;
 }
 
 /* Empty Cell */
@@ -611,7 +611,7 @@
 .ops-abnormal-page-btn:hover:not(:disabled) {
   background: #eff6ff;
   border-color: #93c5fd;
-  color: #0052cc;
+  color: #0C7D41;
 }
 
 .ops-abnormal-page-btn:disabled {

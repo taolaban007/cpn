@@ -478,7 +478,7 @@
 .ops-linehaul-dashboard__badge--sealed {
   border-color: #bfdbfe;
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #166534;
 }
 
 .ops-linehaul-dashboard__badge--arrived,
@@ -609,7 +609,7 @@
   margin-top: 3px;
 }
 .ops-linehaul-dashboard__check-option--selected {
-  border-color: #2563eb;
+  border-color: #0C7D41;
   background: #eff6ff;
 }
 

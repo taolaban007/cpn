@@ -9,47 +9,49 @@
   --admin-font-weight-bold: 700;
   --admin-font-weight-black: 800;
 
-  /* Clean Neutral Enterprise Palette */
-  --admin-bg: #f8fafc;
+  /* Văn Minh Enterprise Admin Palette */
+  --admin-bg: #f6f8f7;
   --admin-surface: #ffffff;
-  --admin-surface-soft: #f8fafc;
-  --admin-surface-muted: #f1f5f9;
+  --admin-surface-soft: #f6f8f7;
+  --admin-surface-muted: #eef3ef;
   --admin-surface-card: #ffffff;
-  --admin-hover-bg: #f1f5f9;
-  --admin-text: #0f172a;
-  --admin-muted: #475569;
-  --admin-faint: #64748b;
-  --admin-border: #e2e8f0;
-  --admin-border-strong: #cbd5e1;
-  --admin-primary: #1d4ed8;
-  --admin-primary-dark: #1e40af;
-  --admin-primary-light: #2563eb;
-  --admin-primary-soft: #eff6ff;
-  --admin-success: #127a56;
-  --admin-success-soft: #e8f7f0;
-  --admin-warning: #8b5f07;
-  --admin-warning-soft: #fff4d9;
-  --admin-danger: #ba1a1a;
-  --admin-danger-soft: #ffebe8;
-  --admin-info: #0059b8;
-  --admin-info-soft: #e9f2ff;
-  --admin-shadow: 0 1px 3px rgba(16, 37, 72, 0.05);
-  --admin-shadow-md: 0 4px 16px rgba(16, 37, 72, 0.06);
-  --admin-shadow-lg: 0 12px 28px rgba(16, 37, 72, 0.09);
+  --admin-hover-bg: #ecfdf3;
+  --admin-text: #15241c;
+  --admin-muted: #52616b;
+  --admin-faint: #78858c;
+  --admin-border: #dee5e0;
+  --admin-border-strong: #c3d0c8;
+  --admin-primary: #0c7d41;
+  --admin-primary-dark: #166534;
+  --admin-primary-light: #00923f;
+  --admin-primary-soft: #ecfdf3;
+  --admin-yellow: #fee800;
+  --admin-cream: #fffde7;
+  --admin-success: #166534;
+  --admin-success-soft: #ecfdf3;
+  --admin-warning: #854d0e;
+  --admin-warning-soft: #fff7df;
+  --admin-danger: #b42318;
+  --admin-danger-soft: #fef3f2;
+  --admin-info: #175c99;
+  --admin-info-soft: #eff6ff;
+  --admin-shadow: 0 1px 3px rgba(21, 36, 28, 0.05);
+  --admin-shadow-md: 0 4px 16px rgba(21, 36, 28, 0.06);
+  --admin-shadow-lg: 0 12px 28px rgba(21, 36, 28, 0.09);
 
-  /* Stitch Design Tokens mapped to Admin variables */
-  --stitch-surface: #faf9ff;
-  --stitch-surface-dim: #ccdaff;
-  --stitch-surface-bright: #faf9ff;
+  /* Stitch Design Tokens mapped to Văn Minh Admin variables */
+  --stitch-surface: #f6f8f7;
+  --stitch-surface-dim: #dee5e0;
+  --stitch-surface-bright: #ffffff;
   --stitch-surface-container-lowest: #ffffff;
-  --stitch-surface-container-low: #f1f3ff;
-  --stitch-surface-container: #e9edff;
-  --stitch-surface-container-high: #e1e8ff;
-  --stitch-surface-container-highest: #d8e2ff;
+  --stitch-surface-container-low: #f1f6f3;
+  --stitch-surface-container: #e6efe9;
+  --stitch-surface-container-high: #d5e5db;
+  --stitch-surface-container-highest: #c3d0c8;
   --stitch-on-surface: var(--admin-text);
   --stitch-on-surface-variant: var(--admin-muted);
-  --stitch-inverse-surface: #1d3054;
-  --stitch-inverse-on-surface: #edf0ff;
+  --stitch-inverse-surface: #212d33;
+  --stitch-inverse-on-surface: #f6f8f7;
   --stitch-outline: var(--admin-border-strong);
   --stitch-outline-variant: var(--admin-border);
   --stitch-surface-tint: var(--admin-primary);
@@ -57,7 +59,7 @@
   --stitch-on-primary: #ffffff;
   --stitch-primary-container: var(--admin-primary-dark);
   --stitch-on-primary-container: var(--admin-primary-soft);
-  --stitch-inverse-primary: #b2c5ff;
+  --stitch-inverse-primary: #fee800;
   --stitch-secondary: var(--admin-primary-light);
   --stitch-on-secondary: #ffffff;
   --stitch-secondary-container: var(--admin-primary-soft);
@@ -431,7 +433,7 @@ tr:hover td {
 
 .admin-nav-link:hover {
   text-decoration: none;
-  background: #f1f4ff;
+  background: #F1F6F3;
   color: var(--admin-primary);
 }
 
@@ -515,7 +517,7 @@ tr:hover td {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #0052cc 0%, #0747a6 100%);
+  background: linear-gradient(135deg, #0C7D41 0%, #166534 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -576,7 +578,7 @@ tr:hover td {
   padding: 5px 10px;
   font-size: 10.5px;
   font-weight: 800;
-  color: #0747a6;
+  color: #166534;
   background: #deebff;
   letter-spacing: 0.03em;
   display: inline-flex;
@@ -592,7 +594,7 @@ tr:hover td {
 
 .admin-tag--scope {
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #166534;
   border-color: #bfdbfe;
 }
 
@@ -682,7 +684,7 @@ tr:hover td {
   border-radius: 999px;
   background: #eff6ff;
   border: 1px solid #bfdbfe;
-  color: #1d4ed8;
+  color: #166534;
   font-size: 10px;
   font-weight: 750;
 }
@@ -2066,7 +2068,7 @@ tr:hover td {
   justify-content: center;
   gap: 8px;
   padding: 12px 20px;
-  background: var(--admin-primary, #0052cc);
+  background: var(--admin-primary, #0C7D41);
   color: #ffffff;
   border: none;
   border-radius: 12px;
@@ -2079,7 +2081,7 @@ tr:hover td {
 }
 
 .ops-login-error-btn:hover {
-  background: var(--admin-primary-dark, #0747a6);
+  background: var(--admin-primary-dark, #166534);
 }
 
 .ops-login-error-btn:active {
@@ -2153,7 +2155,7 @@ tr:hover td {
 .nexus-brand-logistics {
   font-size: 15px;
   font-weight: 500;
-  color: #0052cc;
+  color: #0C7D41;
   letter-spacing: -0.01em;
 }
 

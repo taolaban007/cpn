@@ -65,7 +65,7 @@ class AppErrorBoundary extends Component<
                 border: '1px solid #e2e8f0',
               }}
             >
-              <div style={{ display: 'inline-flex', padding: 12, borderRadius: '50%', background: '#eff6ff', color: '#2563eb', marginBottom: 14 }}>
+              <div style={{ display: 'inline-flex', padding: 12, borderRadius: '50%', background: '#eff6ff', color: '#0C7D41', marginBottom: 14 }}>
                 <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
                 </svg>
@@ -80,7 +80,7 @@ class AppErrorBoundary extends Component<
                 type="button"
                 onClick={() => window.location.reload()}
                 style={{
-                  background: '#2563eb',
+                  background: '#0C7D41',
                   color: '#ffffff',
                   border: 'none',
                   borderRadius: 8,

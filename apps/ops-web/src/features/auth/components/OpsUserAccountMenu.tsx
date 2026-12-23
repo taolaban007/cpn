@@ -446,7 +446,7 @@ export function OpsUserAccountMenu({
             <div className="ops-modal-body">
               <div className="ops-notif-list">
                 <div className="ops-notif-item ops-notif-item--unread">
-                  <div className="ops-notif-icon-box" style={{ backgroundColor: '#eff6ff', color: '#2563eb' }}>
+                  <div className="ops-notif-icon-box" style={{ backgroundColor: '#eff6ff', color: '#0C7D41' }}>
                     <Truck size={18} aria-hidden="true" />
                   </div>
                   <div className="ops-notif-content">

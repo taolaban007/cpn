@@ -181,7 +181,7 @@ export function PolicyTable({
                         width: 32,
                         height: 32,
                         borderRadius: 8,
-                        backgroundColor: '#2563eb',
+                        backgroundColor: '#0C7D41',
                         border: 'none',
                         cursor: 'pointer',
                         transition: 'opacity 0.2s',

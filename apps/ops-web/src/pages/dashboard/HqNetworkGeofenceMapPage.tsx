@@ -151,7 +151,7 @@ export function HqNetworkGeofenceMapPage(): React.JSX.Element {
     // Bám sát khít nhau 100% và snap đường ranh giới tolerance để không lọt đơn
     const matchedWard = findWardForCoordinate(lat, lng);
     if (matchedWard) {
-      const wardColor = matchedWard.colorHex || '#0052cc';
+      const wardColor = matchedWard.colorHex || '#0C7D41';
       setSimResult({
         lat,
         lng,
@@ -182,7 +182,7 @@ export function HqNetworkGeofenceMapPage(): React.JSX.Element {
         matchedProvince.center[0],
         matchedProvince.center[1],
         `Hub ${matchedProvince.name}`,
-        '#0052cc',
+        '#0C7D41',
       );
       return;
     }
@@ -227,7 +227,7 @@ export function HqNetworkGeofenceMapPage(): React.JSX.Element {
       className: 'sim-order-icon',
       html: `
         <div style="
-          width: 28px; height: 28px; background: #0052cc; border: 3px solid #ffffff;
+          width: 28px; height: 28px; background: #0C7D41; border: 3px solid #ffffff;
           border-radius: 50%; box-shadow: 0 2px 10px rgba(0, 82, 204, 0.4);
           display: flex; align-items: center; justify-content: center; color: #ffffff; font-weight: bold; font-size: 14px;
         "><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
@@ -238,9 +238,9 @@ export function HqNetworkGeofenceMapPage(): React.JSX.Element {
 
     simMarkerRef.current = L.marker([orderLat, orderLng], { icon: orderIcon }).addTo(mapRef.current);
     simMarkerRef.current.bindPopup(`
-      <div style="font-size:13px; font-weight:bold; color:#0052cc;">Vị trí đơn hàng kiểm tra GPS</div>
-      <div style="font-size:12px; color:#5b6b86;">Tọa độ: ${orderLat.toFixed(5)}, ${orderLng.toFixed(5)}</div>
-      <div style="font-size:12px; color:#102548; margin-top:4px;">Điều phối về: <strong>${hubName}</strong></div>
+      <div style="font-size:13px; font-weight:bold; color:#0C7D41;">Vị trí đơn hàng kiểm tra GPS</div>
+      <div style="font-size:12px; color:#52616B;">Tọa độ: ${orderLat.toFixed(5)}, ${orderLng.toFixed(5)}</div>
+      <div style="font-size:12px; color:#15241C; margin-top:4px;">Điều phối về: <strong>${hubName}</strong></div>
       <div style="font-size:11px; color:#059669; font-weight:600; margin-top:3px;">Đã khớp vùng khít - Không lọt đơn</div>
     `).openPopup();
 
@@ -356,7 +356,7 @@ export function HqNetworkGeofenceMapPage(): React.JSX.Element {
     if (coverageLayer === 'REGIONS' || coverageLayer === 'ALL_LAYERS') {
       VIETNAM_REGION_BOUNDARIES.forEach((reg) => {
         const isSelected = selectedHub?.code === reg.code;
-        const regColor = reg.colorHex || '#2563eb';
+        const regColor = reg.colorHex || '#0C7D41';
 
         const regPoly = L.polygon(reg.polygon, {
           color: isSelected ? '#ffffff' : regColor,
@@ -470,7 +470,7 @@ export function HqNetworkGeofenceMapPage(): React.JSX.Element {
           `<div style="font-weight:bold; color:${wardColor}; font-size:13px;">${ward.name}</div>
            <div style="font-size:11px; color:#475569;">${ward.district}, ${ward.province}</div>
            <div style="font-size:10px; color:#64748b;">${ward.areaKm2} km² • Mã bưu chính: ${ward.postalCode || 'N/A'}</div>
-           <div style="font-size:10px; color:#0052cc; font-weight:700; margin-top:2px;">GeoJSON chuẩn quốc gia (${ward.originalVertices} đỉnh gốc → ${ward.boundaryPolygon.length} đỉnh)</div>`,
+           <div style="font-size:10px; color:#0C7D41; font-weight:700; margin-top:2px;">GeoJSON chuẩn quốc gia (${ward.originalVertices} đỉnh gốc → ${ward.boundaryPolygon.length} đỉnh)</div>`,
           { sticky: true },
         );
 
@@ -503,22 +503,22 @@ export function HqNetworkGeofenceMapPage(): React.JSX.Element {
     }
 
     // ----------------------------------------------------
-    // ACTIVE HIGHLIGHT: ĐƯỜNG BIÊN PHÁT SÁNG CHO ĐƠN VỊ ĐANG CHỌN (Xanh Chuẩn #0052cc)
+    // ACTIVE HIGHLIGHT: ĐƯỜNG BIÊN PHÁT SÁNG CHO ĐƠN VỊ ĐANG CHỌN (Xanh Chuẩn #0C7D41)
     // ----------------------------------------------------
     if (selectedHub && (selectedHub as any).polygon) {
       const activePoly = L.polygon((selectedHub as any).polygon, {
-        color: '#0052cc',
+        color: '#0C7D41',
         weight: 4,
-        fillColor: '#0052cc',
+        fillColor: '#0C7D41',
         fillOpacity: 0.2,
         dashArray: '6, 6',
       });
       activeSelectionLayerRef.current.addLayer(activePoly);
     } else if (selectedHub && (selectedHub as any).boundaryPolygon) {
       const activePoly = L.polygon((selectedHub as any).boundaryPolygon, {
-        color: '#0052cc',
+        color: '#0C7D41',
         weight: 4,
-        fillColor: '#0052cc',
+        fillColor: '#0C7D41',
         fillOpacity: 0.22,
         dashArray: '6, 6',
       });
@@ -738,7 +738,7 @@ export function HqNetworkGeofenceMapPage(): React.JSX.Element {
           {/* Floating Order Simulation Widget */}
           <div className="hq-map-simulator-panel">
             <div className="hq-map-simulator-title">
-              <Crosshair size={16} style={{ color: '#0052cc' }} />
+              <Crosshair size={16} style={{ color: '#0C7D41' }} />
               <span>Công Cụ Thử Nghiệm Bắt Đơn GPS (100% Bao Phủ)</span>
             </div>
             <p className="hq-map-simulator-desc">
@@ -789,7 +789,7 @@ export function HqNetworkGeofenceMapPage(): React.JSX.Element {
               <div className="hq-map-detail-card">
                 <div className="hq-map-detail-row">
                   <span className="hq-map-detail-label">Tên Vùng/Hub</span>
-                  <span className="hq-map-detail-val" style={{ color: '#0052cc' }}>{selectedHub.name}</span>
+                  <span className="hq-map-detail-val" style={{ color: '#0C7D41' }}>{selectedHub.name}</span>
                 </div>
                 <div className="hq-map-detail-row">
                   <span className="hq-map-detail-label">Mã định danh</span>
@@ -811,7 +811,7 @@ export function HqNetworkGeofenceMapPage(): React.JSX.Element {
                   <>
                     <div className="hq-map-detail-row">
                       <span className="hq-map-detail-label">Ranh giới nét cao</span>
-                      <span className="hq-map-detail-val" style={{ color: '#0052cc' }}>
+                      <span className="hq-map-detail-val" style={{ color: '#0C7D41' }}>
                         {selectedStats.verticesCount} đỉnh tọa độ khép kín
                       </span>
                     </div>

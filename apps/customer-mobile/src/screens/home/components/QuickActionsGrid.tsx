@@ -62,7 +62,7 @@ export function QuickActionsGrid({
       id: 'hubs_help',
       title: 'Tìm bưu cục & trợ giúp',
       icon: 'help-circle-outline',
-      iconColor: '#3B82F6',
+      iconColor: '#00923F',
       onPress: onPressTracking,
     },
   ];

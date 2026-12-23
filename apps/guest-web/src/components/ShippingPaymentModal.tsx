@@ -119,13 +119,13 @@ export const ShippingPaymentModal: React.FC<ShippingPaymentModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-blue-700 to-blue-600 px-5 py-4 text-white flex items-center justify-between">
+        <div className="bg-gradient-to-r from-[#166534] to-blue-600 px-5 py-4 text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
               <QrCode className="w-5 h-5 text-white" />
             </div>
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-blue-100">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-100">
                 VietQR Napas 247 — Quét mã chuyển khoản tự động
               </p>
               <h3 className="text-sm font-black tracking-tight">
@@ -155,7 +155,7 @@ export const ShippingPaymentModal: React.FC<ShippingPaymentModalProps> = ({
               <p className="text-xs text-slate-600 max-w-sm mx-auto leading-relaxed">
                 Hệ thống đã tự động nhận tiền cước{' '}
                 <span className="font-bold text-emerald-700">{formatVnd(shippingFee)}</span> cho đơn hàng{' '}
-                <span className="font-mono font-bold text-blue-700">#{orderCode}</span> và kích hoạt luồng vận hành.
+                <span className="font-mono font-bold text-[#166534]">#{orderCode}</span> và kích hoạt luồng vận hành.
                 {codAmount === 0
                   ? ' Người nhận sẽ nhận hàng với tổng tiền thanh toán 0 đ.'
                   : ` Khi giao hàng, bưu tá chỉ thu hộ đúng ${formatVnd(codAmount)} tiền hàng COD.`}
@@ -163,7 +163,7 @@ export const ShippingPaymentModal: React.FC<ShippingPaymentModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-2 inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition"
+                className="mt-2 inline-flex items-center justify-center gap-2 bg-[#0C7D41] hover:bg-[#166534] text-white px-6 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider transition"
               >
                 <Check className="w-4 h-4" />
                 Hoàn tất
@@ -183,12 +183,12 @@ export const ShippingPaymentModal: React.FC<ShippingPaymentModalProps> = ({
               </div>
 
               {/* Amount Banner */}
-              <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-between">
+              <div className="p-3.5 rounded-xl bg-[#ECFDF3] border border-[#BBF7D0] flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 block">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#0C7D41] block">
                     Số tiền cước cần chuyển khoản
                   </span>
-                  <span className="text-xl font-black font-mono text-blue-900">
+                  <span className="text-xl font-black font-mono text-[#15241C]">
                     {formatVnd(shippingFee)}
                   </span>
                 </div>
@@ -229,7 +229,7 @@ export const ShippingPaymentModal: React.FC<ShippingPaymentModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleCopy(bankInfo.accountNumber, 'acc')}
-                        className="p-1 rounded bg-white border border-slate-200 hover:bg-blue-50 text-slate-600 hover:text-blue-700 transition"
+                        className="p-1 rounded bg-white border border-slate-200 hover:bg-[#ECFDF3] text-slate-600 hover:text-[#166534] transition"
                         title="Sao chép số tài khoản"
                       >
                         {copiedField === 'acc' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -244,12 +244,12 @@ export const ShippingPaymentModal: React.FC<ShippingPaymentModalProps> = ({
                     <span className="text-[10px] font-bold uppercase text-slate-500 block mb-1">
                       Nội dung chuyển khoản (giữ nguyên để tự động xác nhận)
                     </span>
-                    <div className="flex items-center justify-between gap-2 bg-white border border-blue-200 rounded-lg px-2.5 py-2">
-                      <code className="font-mono font-extrabold text-blue-700 text-xs">{memo}</code>
+                    <div className="flex items-center justify-between gap-2 bg-white border border-[#BBF7D0] rounded-lg px-2.5 py-2">
+                      <code className="font-mono font-extrabold text-[#166534] text-xs">{memo}</code>
                       <button
                         type="button"
                         onClick={() => handleCopy(memo, 'memo')}
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-800 shrink-0"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0C7D41] hover:text-[#15241C] shrink-0"
                       >
                         {copiedField === 'memo' ? (
                           <>

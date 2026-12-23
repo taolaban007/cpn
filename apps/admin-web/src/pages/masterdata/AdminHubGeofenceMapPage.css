@@ -36,7 +36,7 @@
   width: 36px;
   height: 36px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #0052cc 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #0C7D41 0%, #0C7D41 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -95,7 +95,7 @@
 }
 
 .admin-geofence-layer-tab.active {
-  background: #0052cc;
+  background: #0C7D41;
   color: #ffffff;
   box-shadow: 0 2px 8px rgba(0, 82, 204, 0.28);
 }
@@ -120,11 +120,11 @@
 }
 
 .admin-geofence-btn-action.primary {
-  background: #0052cc;
+  background: #0C7D41;
   color: #ffffff;
 }
 .admin-geofence-btn-action.primary:hover {
-  background: #003d9b;
+  background: #166534;
   box-shadow: 0 4px 12px rgba(0, 82, 204, 0.25);
 }
 
@@ -194,7 +194,7 @@
 }
 
 .admin-geofence-input-wrap input:focus {
-  border-color: #0052cc;
+  border-color: #0C7D41;
   background: #ffffff;
   box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.12);
 }
@@ -223,12 +223,12 @@
 }
 
 .admin-geofence-region-tab:hover {
-  color: #0052cc;
+  color: #0C7D41;
 }
 
 .admin-geofence-region-tab.active {
-  background: #e7efff;
-  color: #0052cc;
+  background: #ECFDF3;
+  color: #0C7D41;
   border-color: #bfdbfe;
   font-weight: 700;
 }
@@ -263,7 +263,7 @@
 
 .admin-geofence-hub-item.selected {
   background: #eff6ff;
-  border-color: #0052cc;
+  border-color: #0C7D41;
   box-shadow: 0 2px 8px rgba(0, 82, 204, 0.12);
 }
 
@@ -342,7 +342,7 @@
   gap: 6px;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #0052cc;
+  color: #0C7D41;
   margin-bottom: 4px;
 }
 
@@ -364,13 +364,13 @@
 }
 
 .admin-geofence-api-form input:focus {
-  border-color: #0052cc;
+  border-color: #0C7D41;
   background: #ffffff;
 }
 
 .admin-geofence-api-form button {
   padding: 6px 12px;
-  background: #0052cc;
+  background: #0C7D41;
   color: #ffffff;
   border: none;
   border-radius: 6px;
@@ -382,7 +382,7 @@
 }
 
 .admin-geofence-api-form button:hover {
-  background: #003d9b;
+  background: #166534;
 }
 
 .admin-geofence-api-result {
@@ -410,7 +410,7 @@
   width: 100%;
   margin-top: 6px;
   padding: 6px;
-  background: #0052cc;
+  background: #0C7D41;
   color: #ffffff;
   border: none;
   border-radius: 6px;
@@ -421,7 +421,7 @@
 }
 
 .admin-geofence-btn-apply:hover {
-  background: #003d9b;
+  background: #166534;
 }
 
 /* Floating Drawing Toolbar */
@@ -431,7 +431,7 @@
   right: 14px;
   width: 320px;
   background: rgba(255, 255, 255, 0.98);
-  border: 1px solid #0052cc;
+  border: 1px solid #0C7D41;
   border-radius: 10px;
   box-shadow: 0 10px 25px -5px rgba(0, 82, 204, 0.18);
   padding: 12px 14px;
@@ -445,7 +445,7 @@
   justify-content: space-between;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #0052cc;
+  color: #0C7D41;
   margin-bottom: 8px;
 }
 
@@ -457,7 +457,7 @@
   background: #eff6ff;
   padding: 6px 8px;
   border-radius: 6px;
-  border-left: 3px solid #0052cc;
+  border-left: 3px solid #0C7D41;
 }
 
 .admin-geofence-drawing-form-group {
@@ -486,7 +486,7 @@
 
 .admin-geofence-drawing-form-group select:focus,
 .admin-geofence-drawing-form-group input:focus {
-  border-color: #0052cc;
+  border-color: #0C7D41;
   background: #ffffff;
 }
 
@@ -588,12 +588,12 @@
   margin: 0;
   font-size: 0.85rem;
   font-weight: 700;
-  color: #0052cc;
+  color: #0C7D41;
 }
 
 .admin-geofence-btn-add-zone {
   padding: 4px 8px;
-  background: #0052cc;
+  background: #0C7D41;
   color: #ffffff;
   border: none;
   border-radius: 4px;

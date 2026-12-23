@@ -290,7 +290,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 px-6 py-5 text-white flex items-center justify-between shrink-0">
+        <div className="bg-gradient-to-r from-[#166534] via-[#0C7D41] to-[#166534] px-6 py-5 text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <div className="h-12 w-12 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center text-white font-extrabold text-lg shadow-inner">
               {displayName.charAt(0).toUpperCase()}
@@ -303,7 +303,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                   Đã xác thực
                 </span>
               </div>
-              <p className="text-xs text-blue-100/90 flex items-center gap-1.5 mt-0.5">
+              <p className="text-xs text-emerald-100/90 flex items-center gap-1.5 mt-0.5">
                 <Phone className="h-3 w-3" />
                 <span>{displayPhone}</span>
               </p>
@@ -327,7 +327,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
             onClick={() => setActiveTab('profile')}
             className={`flex items-center gap-2 py-3 px-3 text-xs font-bold border-b-2 transition cursor-pointer shrink-0 ${
               activeTab === 'profile'
-                ? 'border-blue-600 text-blue-700 bg-white shadow-2xs'
+                ? 'border-[#0C7D41] text-[#166534] bg-white shadow-2xs'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -340,7 +340,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
             onClick={() => setActiveTab('addresses')}
             className={`flex items-center gap-2 py-3 px-3 text-xs font-bold border-b-2 transition cursor-pointer shrink-0 ${
               activeTab === 'addresses'
-                ? 'border-blue-600 text-blue-700 bg-white shadow-2xs'
+                ? 'border-[#0C7D41] text-[#166534] bg-white shadow-2xs'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -356,7 +356,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
             onClick={() => setActiveTab('bank')}
             className={`flex items-center gap-2 py-3 px-3 text-xs font-bold border-b-2 transition cursor-pointer shrink-0 ${
               activeTab === 'bank'
-                ? 'border-blue-600 text-blue-700 bg-white shadow-2xs'
+                ? 'border-[#0C7D41] text-[#166534] bg-white shadow-2xs'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -423,7 +423,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
 
                 <div className="flex items-center justify-between py-1 border-b border-slate-200/80">
                   <span className="text-slate-500">Loại tài khoản:</span>
-                  <span className="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-[10px]">
+                  <span className="px-2 py-0.5 rounded bg-[#D1FAE5] text-[#15241C] font-bold text-[10px]">
                     Khách Hàng Bưu Chính ({displayRole})
                   </span>
                 </div>
@@ -449,14 +449,14 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                 <RouterLink
                   to="/orders"
                   onClick={onClose}
-                  className="p-3.5 rounded-xl border border-blue-200 bg-blue-50/70 hover:bg-blue-100/80 transition flex flex-col justify-between group"
+                  className="p-3.5 rounded-xl border border-[#BBF7D0] bg-[#ECFDF3]/70 hover:bg-[#D1FAE5]/80 transition flex flex-col justify-between group"
                 >
-                  <div className="flex items-center justify-between text-blue-700 mb-2">
+                  <div className="flex items-center justify-between text-[#166534] mb-2">
                     <Package className="h-5 w-5" />
                     <ExternalLink className="h-3.5 w-3.5 opacity-60 group-hover:opacity-100" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-slate-900 group-hover:text-blue-700">Đơn hàng của tôi</h4>
+                    <h4 className="font-bold text-slate-900 group-hover:text-[#166534]">Đơn hàng của tôi</h4>
                     <p className="text-[11px] text-slate-500 mt-0.5">Theo dõi lịch sử đơn gửi & nhận</p>
                   </div>
                 </RouterLink>
@@ -478,7 +478,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
               </div>
 
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-slate-600 text-[11px] leading-relaxed flex items-start gap-2">
-                <ShieldCheck className="h-4 w-4 text-blue-600 shrink-0 mt-0.5" />
+                <ShieldCheck className="h-4 w-4 text-[#0C7D41] shrink-0 mt-0.5" />
                 <span>
                   Tài khoản của bạn được mã hóa an toàn trên hệ thống Nexus Bưu Chính Quốc Gia theo chuẩn bảo mật ISO 27001.
                 </span>
@@ -500,7 +500,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                   <button
                     type="button"
                     onClick={handleOpenAddAddress}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition shadow-xs cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0C7D41] hover:bg-[#166534] text-white font-bold text-xs transition shadow-xs cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Thêm địa chỉ</span>
@@ -523,7 +523,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                         value={addressName}
                         onChange={(e) => setAddressName(e.target.value)}
                         placeholder="VD: Nguyễn Văn A"
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-[#0C7D41] focus:outline-hidden"
                       />
                     </div>
                     <div>
@@ -534,7 +534,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                         value={addressPhone}
                         onChange={(e) => setAddressPhone(e.target.value)}
                         placeholder="VD: 0901234567"
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-blue-500 focus:outline-hidden font-mono"
+                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-[#0C7D41] focus:outline-hidden font-mono"
                       />
                     </div>
                   </div>
@@ -552,7 +552,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                             setAddressWard(prov.wards[0].displayName);
                           }
                         }}
-                        className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+                        className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-[#0C7D41] focus:outline-hidden"
                       >
                         {VIETNAM_ADMINISTRATIVE_DATA.map((prov) => (
                           <option key={prov.name} value={prov.name}>
@@ -566,7 +566,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                       <select
                         value={addressWard}
                         onChange={(e) => setAddressWard(e.target.value)}
-                        className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+                        className="w-full px-2.5 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-[#0C7D41] focus:outline-hidden"
                       >
                         {(
                           VIETNAM_ADMINISTRATIVE_DATA.find((item) => item.name === addressProvince)?.wards || []
@@ -587,7 +587,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                       value={addressDetail}
                       onChange={(e) => setAddressDetail(e.target.value)}
                       placeholder="VD: 123 Nguyễn Huệ, Chung cư A, Phòng 402"
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs font-medium focus:ring-2 focus:ring-[#0C7D41] focus:outline-hidden"
                     />
                   </div>
 
@@ -596,7 +596,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                       type="checkbox"
                       checked={addressIsDefault}
                       onChange={(e) => setAddressIsDefault(e.target.checked)}
-                      className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 h-4 w-4"
+                      className="rounded border-slate-300 text-[#0C7D41] focus:ring-[#0C7D41] h-4 w-4"
                     />
                     <span className="text-xs font-bold text-slate-700">Đặt làm địa chỉ lấy hàng mặc định</span>
                   </label>
@@ -611,7 +611,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                     </button>
                     <button
                       type="submit"
-                      className="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold transition shadow-xs cursor-pointer flex items-center gap-1.5"
+                      className="px-4 py-1.5 rounded-lg bg-[#0C7D41] hover:bg-[#166534] text-white font-bold transition shadow-xs cursor-pointer flex items-center gap-1.5"
                     >
                       <Check className="h-3.5 w-3.5" />
                       <span>{editingAddressId ? 'Cập nhật địa chỉ' : 'Lưu địa chỉ'}</span>
@@ -630,7 +630,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                       <button
                         type="button"
                         onClick={handleOpenAddAddress}
-                        className="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs shadow-xs hover:bg-blue-700 transition cursor-pointer"
+                        className="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0C7D41] text-white font-bold text-xs shadow-xs hover:bg-[#166534] transition cursor-pointer"
                       >
                         <Plus className="h-3.5 w-3.5" />
                         <span>Thêm địa chỉ ngay</span>
@@ -642,7 +642,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                         key={item.id}
                         className={`p-3.5 rounded-xl border transition ${
                           item.isDefault
-                            ? 'bg-blue-50/40 border-blue-300 ring-1 ring-blue-400/30'
+                            ? 'bg-[#ECFDF3]/40 border-[#86EFAC] ring-1 ring-blue-400/30'
                             : 'bg-white border-slate-200 hover:border-slate-300'
                         }`}
                       >
@@ -653,8 +653,8 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                               <span className="text-slate-400">•</span>
                               <span className="font-mono text-slate-700 font-bold">{item.phone}</span>
                               {item.isDefault && (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-100 text-blue-800 border border-blue-200">
-                                  <Star className="h-3 w-3 fill-blue-600 text-blue-600" />
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#D1FAE5] text-[#15241C] border border-[#BBF7D0]">
+                                  <Star className="h-3 w-3 fill-blue-600 text-[#0C7D41]" />
                                   Mặc định
                                 </span>
                               )}
@@ -670,7 +670,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleSetDefaultAddress(item.id)}
-                                className="px-2 py-1 rounded-md text-[10px] font-bold text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition border border-slate-200 cursor-pointer"
+                                className="px-2 py-1 rounded-md text-[10px] font-bold text-slate-600 hover:text-[#166534] hover:bg-[#ECFDF3] transition border border-slate-200 cursor-pointer"
                                 title="Đặt làm mặc định"
                               >
                                 Đặt mặc định
@@ -679,7 +679,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                             <button
                               type="button"
                               onClick={() => handleOpenEditAddress(item)}
-                              className="p-1.5 rounded-md text-slate-400 hover:text-blue-600 hover:bg-slate-100 transition cursor-pointer"
+                              className="p-1.5 rounded-md text-slate-400 hover:text-[#0C7D41] hover:bg-slate-100 transition cursor-pointer"
                               title="Chỉnh sửa"
                             >
                               <Edit3 className="h-3.5 w-3.5" />
@@ -705,8 +705,8 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
           {/* TAB 3: TÀI KHOẢN NGÂN HÀNG */}
           {activeTab === 'bank' && (
             <div className="space-y-4">
-              <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl text-blue-900 text-[11px] leading-relaxed flex items-start gap-2">
-                <Building2 className="h-4 w-4 text-blue-600 shrink-0 mt-0.5" />
+              <div className="p-3 bg-[#ECFDF3] border border-[#BBF7D0] rounded-xl text-[#15241C] text-[11px] leading-relaxed flex items-start gap-2">
+                <Building2 className="h-4 w-4 text-[#0C7D41] shrink-0 mt-0.5" />
                 <span>
                   Tài khoản ngân hàng dùng để <strong>nhận tiền thu hộ COD</strong> khi bạn gửi hàng, hoặc <strong>nhận hoàn cước</strong> trong các trường hợp bồi thường sự cố hàng hóa.
                 </span>
@@ -714,8 +714,8 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
 
               {/* Saved Bank Account Card */}
               {bankAccount && !isEditingBank ? (
-                <div className="relative rounded-2xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 p-5 text-white shadow-xl border border-slate-700 overflow-hidden">
-                  <div className="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-blue-500/10 blur-xl pointer-events-none" />
+                <div className="relative rounded-2xl bg-gradient-to-br from-slate-900 via-[#0C7D41] to-slate-900 p-5 text-white shadow-xl border border-slate-700 overflow-hidden">
+                  <div className="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-[#00923F]/10 blur-xl pointer-events-none" />
                   <div className="absolute -left-6 -top-6 w-28 h-28 rounded-full bg-emerald-500/10 blur-xl pointer-events-none" />
 
                   <div className="flex items-center justify-between mb-4">
@@ -723,7 +723,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                       <div className="h-8 px-2.5 rounded-md bg-white/20 border border-white/30 flex items-center justify-center font-extrabold text-xs tracking-wider">
                         {bankAccount.bankCode}
                       </div>
-                      <span className="font-bold text-sm tracking-wide text-blue-100">
+                      <span className="font-bold text-sm tracking-wide text-emerald-100">
                         {bankAccount.bankName}
                       </span>
                     </div>
@@ -770,7 +770,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                           setAccountHolder(bankAccount.accountHolder);
                           setIsEditingBank(true);
                         }}
-                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-blue-200 hover:text-white text-[11px] font-semibold transition cursor-pointer"
+                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-emerald-200 hover:text-white text-[11px] font-semibold transition cursor-pointer"
                       >
                         <Edit3 className="h-3 w-3" />
                         <span>Sửa</span>
@@ -792,7 +792,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                 <form onSubmit={handleSaveBank} className="space-y-3.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
                   <div className="flex items-center justify-between pb-2 border-b border-slate-200">
                     <span className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                      <CreditCard className="h-4 w-4 text-blue-600" />
+                      <CreditCard className="h-4 w-4 text-[#0C7D41]" />
                       {bankAccount ? 'Cập nhật tài khoản ngân hàng' : 'Thêm tài khoản ngân hàng nhận tiền'}
                     </span>
                     {bankAccount && (
@@ -813,7 +813,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                     <select
                       value={selectedBankCode}
                       onChange={(e) => setSelectedBankCode(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-800 text-xs font-medium focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-800 text-xs font-medium focus:ring-2 focus:ring-[#0C7D41] focus:outline-hidden"
                     >
                       {POPULAR_BANKS.map((b) => (
                         <option key={b.code} value={b.code}>
@@ -832,7 +832,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                       placeholder="Ví dụ: 1903678912345"
                       value={accountNumber}
                       onChange={(e) => setAccountNumber(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs font-semibold focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs font-semibold focus:ring-2 focus:ring-[#0C7D41] focus:outline-hidden"
                     />
                   </div>
 
@@ -845,7 +845,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                       placeholder="Ví dụ: NGUYEN VAN A"
                       value={accountHolder}
                       onChange={(e) => setAccountHolder(e.target.value.toUpperCase())}
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs font-semibold uppercase focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-slate-900 font-mono text-xs font-semibold uppercase focus:ring-2 focus:ring-[#0C7D41] focus:outline-hidden"
                     />
                     <span className="text-[10px] text-slate-500 mt-1 block">
                       Tên chủ tài khoản phải trùng với thông tin trên thẻ ATM / ứng dụng ngân hàng.
@@ -864,7 +864,7 @@ export const CustomerAccountModal: React.FC<CustomerAccountModalProps> = ({
                     )}
                     <button
                       type="submit"
-                      className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold transition shadow-xs cursor-pointer flex items-center gap-1.5"
+                      className="px-4 py-2 rounded-lg bg-[#0C7D41] hover:bg-[#166534] text-white font-bold transition shadow-xs cursor-pointer flex items-center gap-1.5"
                     >
                       <Check className="h-3.5 w-3.5" />
                       <span>{bankAccount ? 'Cập nhật ngân hàng' : 'Lưu tài khoản'}</span>

@@ -285,7 +285,7 @@
 }
 
 .ops-data-monitor__code::selection {
-  background-color: #2563eb !important;
+  background-color: #0C7D41 !important;
   color: #ffffff !important;
 }
 
@@ -421,9 +421,9 @@
 
 .ops-inbound-pill.is-active {
   background: #eff6ff;
-  border-color: var(--ops-primary, #0052cc);
-  color: var(--ops-primary, #0052cc);
-  box-shadow: 0 0 0 1px var(--ops-primary, #0052cc);
+  border-color: var(--ops-primary, #0C7D41);
+  color: var(--ops-primary, #0C7D41);
+  box-shadow: 0 0 0 1px var(--ops-primary, #0C7D41);
 }
 
 .ops-inbound-pill__badge {
@@ -437,7 +437,7 @@
 }
 
 .ops-inbound-pill.is-active .ops-inbound-pill__badge {
-  background: var(--ops-primary, #0052cc);
+  background: var(--ops-primary, #0C7D41);
   color: #ffffff;
 }
 
@@ -610,7 +610,7 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 16px;
   font-weight: 800;
-  color: var(--ops-primary, #0052cc);
+  color: var(--ops-primary, #0C7D41);
   user-select: text;
   display: flex;
   align-items: center;
@@ -711,7 +711,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--ops-primary, #0052cc);
+  background: var(--ops-primary, #0C7D41);
   margin-top: 4px;
   flex-shrink: 0;
 }
@@ -738,7 +738,7 @@
 }
 
 .ops-shipment-drawer__btn--primary {
-  background: var(--ops-primary, #0052cc);
+  background: var(--ops-primary, #0C7D41);
   color: #ffffff;
   border: 0;
 }

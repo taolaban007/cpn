@@ -1,2 +1,5 @@
 export const ADMIN_LOGIN_HERO_IMAGE_URI =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuAH9tY3PsZjp-XCnVG-y43-sPKhb-INEfJPNHYxHTVdm69WwoXvGDiw7DfuvmU5b3DHK_888jICATCwV5G1g3uvdjTPamNKyM8KJB2Ei4T4RBJ-M4US87urT0uP9tXDcCuNPz6FtF-nTa_G-XDYI2LyIsduJvHEffTuIOfqjWvAttJm8D15E5_GNR64ZxIKkl1kwxBKH-3LgX4daJfTkFTanBTrDiE0qwHwVdRRNZ_O-PizHz0CEsugBHSQU-6tzxan_Mxrdatluq8';
+  'https://buuchinhvanminh.vn/wp-content/uploads/2026/04/3_1.webp';
+
+export const VAN_MINH_HERO_BANNER = require('../../assets/vanminh/vm-banner-1.webp');
+export const VAN_MINH_LOGO = require('../../assets/vanminh/logo_VM.png');

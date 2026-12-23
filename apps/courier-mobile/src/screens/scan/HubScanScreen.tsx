@@ -495,8 +495,8 @@ const styles = StyleSheet.create({
   },
   resultCard: {
     borderWidth: 1,
-    borderColor: '#bfdbfe',
-    backgroundColor: '#eff6ff',
+    borderColor: '#A7F3D0',
+    backgroundColor: '#ECFDF3',
     borderRadius: 10,
     padding: 12,
     marginBottom: 12,
@@ -507,7 +507,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   resultText: {
-    color: '#1e40af',
+    color: '#166534',
     marginBottom: 4,
   },
   errorText: {

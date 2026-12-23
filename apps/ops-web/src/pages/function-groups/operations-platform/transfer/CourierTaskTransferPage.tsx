@@ -242,7 +242,7 @@ export function CourierTaskTransferPage(): React.JSX.Element {
             <h4 style={{ fontSize: '14px', fontWeight: 700, margin: 0, color: '#1e293b' }}>
               Danh sách Vận đơn Khớp ({matchedShipments.length})
             </h4>
-            <div style={{ fontSize: '12px', color: '#2563eb', fontWeight: 600 }}>
+            <div style={{ fontSize: '12px', color: '#0C7D41', fontWeight: 600 }}>
               Đã chọn: {selectedCodes.length} đơn
             </div>
           </div>
@@ -499,7 +499,7 @@ export function CourierTaskTransferPage(): React.JSX.Element {
                   <td style={{ padding: '12px' }}>
                     <span style={{ fontWeight: 600 }}>{req.sourceCourierName}</span>
                     <span style={{ margin: '0 6px', color: '#94a3b8' }}>➔</span>
-                    <span style={{ fontWeight: 700, color: '#2563eb' }}>{req.targetCourierName}</span>
+                    <span style={{ fontWeight: 700, color: '#0C7D41' }}>{req.targetCourierName}</span>
                   </td>
                   <td style={{ padding: '12px', fontWeight: 700 }}>{req.shipments.length} đơn</td>
                   <td style={{ padding: '12px', color: '#64748b' }}>{req.note || 'N/A'}</td>

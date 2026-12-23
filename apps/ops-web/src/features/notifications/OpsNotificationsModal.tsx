@@ -398,7 +398,7 @@ export function OpsNotificationsModal({
       );
     }
     return (
-      <div className="ops-notif-icon-box" style={{ backgroundColor: '#eff6ff', color: '#2563eb' }}>
+      <div className="ops-notif-icon-box" style={{ backgroundColor: '#eff6ff', color: '#0C7D41' }}>
         <PackagePlus size={18} aria-hidden="true" />
       </div>
     );

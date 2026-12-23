@@ -1200,7 +1200,7 @@ function MerchantApp(): React.JSX.Element {
     const deliveryRate = totalShipments > 0 ? Math.round((dashboardStats.delivered / totalShipments) * 100) : 0;
     const issueRate = totalShipments > 0 ? Math.round((dashboardStats.failedOrReturn / totalShipments) * 100) : 0;
     const cashItems = [
-      { label: 'COD thu hộ', value: totalCod, color: '#0052cc' },
+      { label: 'COD thu hộ', value: totalCod, color: '#0C7D41' },
       { label: 'COD đã giao', value: deliveredCod, color: '#127a56' },
       { label: 'Phí vận chuyển ước tính', value: totalFee, color: '#006477' },
     ];
@@ -1209,7 +1209,7 @@ function MerchantApp(): React.JSX.Element {
     let progress = 0;
     const donutGradient =
       totalShipments === 0
-        ? '#e1e8ff'
+        ? '#D5E5DB'
         : `conic-gradient(${statusGroups
             .map((item) => {
               const start = progress;

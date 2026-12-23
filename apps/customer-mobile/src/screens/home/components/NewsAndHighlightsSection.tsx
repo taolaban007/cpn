@@ -9,11 +9,11 @@ import {
 import { colors, shadows, spacing } from '../../../theme';
 import { NewsDetailModal, type NewsArticleItem } from './NewsDetailModal';
 
-const newsTruckImg = require('../../../../assets/news-truck.png');
-const newsTrackingImg = require('../../../../assets/news-tracking.png');
-const newsProfileImg = require('../../../../assets/news-profile.png');
-const newsSecurityImg = require('../../../../assets/news-security.png');
-const newsHandoverImg = require('../../../../assets/news-handover.png');
+const newsTruckImg = require('../../../../assets/vanminh/vm-news-2.webp');
+const newsTrackingImg = require('../../../../assets/vanminh/vm-news-3.webp');
+const newsProfileImg = require('../../../../assets/vanminh/vm-news-1.webp');
+const newsSecurityImg = require('../../../../assets/vanminh/vm-banner-3.webp');
+const newsHandoverImg = require('../../../../assets/vanminh/vm-banner-4.webp');
 
 interface NewsAndHighlightsSectionProps {
   onPressCreateOrder?: () => void;
@@ -29,8 +29,8 @@ export function NewsAndHighlightsSection({
     {
       id: 'n1',
       tag: 'VẬN CHUYỂN',
-      tagBg: '#EFF6FF',
-      tagColor: '#1D4ED8',
+      tagBg: '#ECFDF3',
+      tagColor: '#0C7D41',
       title: 'Vận chuyển hàng lớn & gom hàng toàn quốc',
       desc: 'Giải pháp tối ưu cước phí dành riêng cho doanh nghiệp & shop online lớn',
       image: newsTruckImg,

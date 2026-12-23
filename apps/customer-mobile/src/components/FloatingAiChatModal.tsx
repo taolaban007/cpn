@@ -236,7 +236,7 @@ const InlineRedeliveryCalendarFormMobile: React.FC<{
       </View>
 
       {resolved ? (
-        <View style={{ marginTop: 6, paddingTop: 6, borderTopWidth: 1, borderTopColor: '#DBEAFE' }}>
+        <View style={{ marginTop: 6, paddingTop: 6, borderTopWidth: 1, borderTopColor: '#D1FAE5' }}>
           <Text style={formStyles.confLine}>
             Lịch hẹn: <Text style={formStyles.confBold}>{confirmedSummary || conf.preferredTime}</Text>
           </Text>
@@ -245,7 +245,7 @@ const InlineRedeliveryCalendarFormMobile: React.FC<{
           </Text>
         </View>
       ) : (
-        <View style={{ marginTop: 8, paddingTop: 8, borderTopWidth: 1, borderTopColor: '#DBEAFE' }}>
+        <View style={{ marginTop: 8, paddingTop: 8, borderTopWidth: 1, borderTopColor: '#D1FAE5' }}>
           <Text style={{ fontSize: 11, fontWeight: '700', color: '#1E293B', marginBottom: 6 }}>
             1. Chọn ngày giao lại ({formatIsoDateViMobile(minDate)} – {formatIsoDateViMobile(maxDate)})
           </Text>
@@ -268,7 +268,7 @@ const InlineRedeliveryCalendarFormMobile: React.FC<{
                     alignItems: 'center',
                   }}
                 >
-                  <Text style={{ fontSize: 9.5, color: active ? '#DBEAFE' : '#64748B', fontWeight: '600' }}>
+                  <Text style={{ fontSize: 9.5, color: active ? '#D1FAE5' : '#64748B', fontWeight: '600' }}>
                     {d.weekday}
                   </Text>
                   <Text style={{ fontSize: 11, color: active ? '#FFFFFF' : '#0F172A', fontWeight: '700' }}>
@@ -317,7 +317,7 @@ const InlineRedeliveryCalendarFormMobile: React.FC<{
           <View
             style={{
               backgroundColor: '#FFFFFF',
-              borderColor: '#DBEAFE',
+              borderColor: '#D1FAE5',
               borderWidth: 1,
               borderRadius: 8,
               padding: 7,
@@ -326,7 +326,7 @@ const InlineRedeliveryCalendarFormMobile: React.FC<{
           >
             <Text style={{ fontSize: 10.5, color: '#475569' }}>
               Lịch đã chọn:{' '}
-              <Text style={{ fontWeight: '700', color: '#1D4ED8' }}>{selectedFormatted}</Text>
+              <Text style={{ fontWeight: '700', color: '#0C7D41' }}>{selectedFormatted}</Text>
             </Text>
             <Text style={{ fontSize: 10.5, fontWeight: '700', color: '#15803D', marginTop: 2 }}>
               Phí phát lại: {conf.feePolicy}
@@ -381,7 +381,7 @@ const InlineOrderPaymentQrCardMobile: React.FC<{
     <View style={formStyles.qrCard}>
       <View style={formStyles.confHeader}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-          <Ionicons name="qr-code-outline" size={15} color="#1D4ED8" />
+          <Ionicons name="qr-code-outline" size={15} color="#0C7D41" />
           <Text style={formStyles.confTitle}>Thanh toán cước VietQR</Text>
         </View>
         <View
@@ -1113,7 +1113,7 @@ const OrderCreationFormMobile: React.FC<{
               setPickerSearch('');
             }}
           >
-            <Ionicons name="arrow-back" size={18} color="#1D4ED8" />
+            <Ionicons name="arrow-back" size={18} color="#0C7D41" />
             <Text style={formStyles.pickerBackText}>Quay lại</Text>
           </TouchableOpacity>
           <Text style={formStyles.pickerTitle}>{title}</Text>
@@ -1170,14 +1170,14 @@ const OrderCreationFormMobile: React.FC<{
                 <Ionicons
                   name={isSelected ? 'radio-button-on' : 'radio-button-off'}
                   size={18}
-                  color={isSelected ? '#1D4ED8' : '#94A3B8'}
+                  color={isSelected ? '#0C7D41' : '#94A3B8'}
                   style={{ marginRight: 10 }}
                 />
                 <Text style={[formStyles.pickerItemText, isSelected && formStyles.pickerItemTextActive]}>
                   {prov}
                 </Text>
                 {isSelected && (
-                  <Ionicons name="checkmark" size={18} color="#1D4ED8" style={{ marginLeft: 'auto' }} />
+                  <Ionicons name="checkmark" size={18} color="#0C7D41" style={{ marginLeft: 'auto' }} />
                 )}
               </TouchableOpacity>
             );
@@ -1222,7 +1222,7 @@ const OrderCreationFormMobile: React.FC<{
               setPickerSearch('');
             }}
           >
-            <Ionicons name="arrow-back" size={18} color="#1D4ED8" />
+            <Ionicons name="arrow-back" size={18} color="#0C7D41" />
             <Text style={formStyles.pickerBackText}>Quay lại</Text>
           </TouchableOpacity>
           <Text style={formStyles.pickerTitle} numberOfLines={1}>{title}</Text>
@@ -1266,7 +1266,7 @@ const OrderCreationFormMobile: React.FC<{
                 <Ionicons
                   name={isSelected ? 'radio-button-on' : 'radio-button-off'}
                   size={18}
-                  color={isSelected ? '#1D4ED8' : '#94A3B8'}
+                  color={isSelected ? '#0C7D41' : '#94A3B8'}
                   style={{ marginRight: 10 }}
                 />
                 <View style={{ flex: 1 }}>
@@ -1280,7 +1280,7 @@ const OrderCreationFormMobile: React.FC<{
                   )}
                 </View>
                 {isSelected && (
-                  <Ionicons name="checkmark" size={18} color="#1D4ED8" style={{ marginLeft: 'auto' }} />
+                  <Ionicons name="checkmark" size={18} color="#0C7D41" style={{ marginLeft: 'auto' }} />
                 )}
               </TouchableOpacity>
             );
@@ -1321,9 +1321,9 @@ const OrderCreationFormMobile: React.FC<{
         initialData?.weightKg ||
         (initialData?.codAmount && initialData.codAmount > 0),
       ) && (
-        <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: '#EFF6FF', borderWidth: 1, borderColor: '#BFDBFE', paddingHorizontal: 10, paddingVertical: 8, borderRadius: 8, marginTop: 4, marginBottom: 8, gap: 6 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: '#ECFDF3', borderWidth: 1, borderColor: '#A7F3D0', paddingHorizontal: 10, paddingVertical: 8, borderRadius: 8, marginTop: 4, marginBottom: 8, gap: 6 }}>
           <Ionicons name="sparkles" size={14} color="#2563EB" />
-          <Text style={{ fontSize: 11, color: '#1E40AF', flex: 1, fontWeight: '500' }}>
+          <Text style={{ fontSize: 11, color: '#166534', flex: 1, fontWeight: '500' }}>
             AI đã tự động điền sẵn thông tin từ tin nhắn của bạn. Vui lòng kiểm tra lại.
           </Text>
         </View>
@@ -1360,7 +1360,7 @@ const OrderCreationFormMobile: React.FC<{
           }}
           activeOpacity={0.8}
         >
-          <Ionicons name="location" size={15} color="#1D4ED8" style={{ marginRight: 6 }} />
+          <Ionicons name="location" size={15} color="#0C7D41" style={{ marginRight: 6 }} />
           <Text style={formStyles.provinceSelectText}>{senderCity}</Text>
           <View style={formStyles.provinceChangeBadge}>
             <Text style={formStyles.provinceChangeText}>Đổi trong 63 tỉnh ▾</Text>
@@ -1398,7 +1398,7 @@ const OrderCreationFormMobile: React.FC<{
           }}
           activeOpacity={0.8}
         >
-          <Ionicons name="business" size={15} color="#1D4ED8" style={{ marginRight: 6 }} />
+          <Ionicons name="business" size={15} color="#0C7D41" style={{ marginRight: 6 }} />
           <Text style={[formStyles.provinceSelectText, !senderWard && formStyles.wardSelectPlaceholder]} numberOfLines={1}>
             {senderWard || 'Chạm để chọn Phường / Xã ▾'}
           </Text>
@@ -1455,7 +1455,7 @@ const OrderCreationFormMobile: React.FC<{
           }}
           activeOpacity={0.8}
         >
-          <Ionicons name="location" size={15} color="#1D4ED8" style={{ marginRight: 6 }} />
+          <Ionicons name="location" size={15} color="#0C7D41" style={{ marginRight: 6 }} />
           <Text style={formStyles.provinceSelectText}>{receiverCity}</Text>
           <View style={formStyles.provinceChangeBadge}>
             <Text style={formStyles.provinceChangeText}>Đổi trong 63 tỉnh ▾</Text>
@@ -1493,7 +1493,7 @@ const OrderCreationFormMobile: React.FC<{
           }}
           activeOpacity={0.8}
         >
-          <Ionicons name="business" size={15} color="#1D4ED8" style={{ marginRight: 6 }} />
+          <Ionicons name="business" size={15} color="#0C7D41" style={{ marginRight: 6 }} />
           <Text style={[formStyles.provinceSelectText, !receiverWard && formStyles.wardSelectPlaceholder]} numberOfLines={1}>
             {receiverWard || 'Chạm để chọn Phường / Xã ▾'}
           </Text>
@@ -1732,7 +1732,7 @@ const formStyles = StyleSheet.create({
   chargeableText: {
     fontSize: 10,
     fontWeight: '700',
-    color: '#1D4ED8',
+    color: '#0C7D41',
   },
   bulkyBadge: {
     flexDirection: 'row',
@@ -1782,9 +1782,9 @@ const formStyles = StyleSheet.create({
   provinceSelectBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
     borderRadius: 8,
     paddingHorizontal: 10,
     paddingVertical: 7,
@@ -1794,17 +1794,17 @@ const formStyles = StyleSheet.create({
     flex: 1,
     fontSize: 12,
     fontWeight: '700',
-    color: '#1D4ED8',
+    color: '#0C7D41',
   },
   provinceChangeBadge: {
-    backgroundColor: '#DBEAFE',
+    backgroundColor: '#D1FAE5',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
   },
   provinceChangeText: {
     fontSize: 10,
-    color: '#1E40AF',
+    color: '#166534',
     fontWeight: '600',
   },
   citySelectorRow: {
@@ -1822,8 +1822,8 @@ const formStyles = StyleSheet.create({
     borderColor: '#CBD5E1',
   },
   cityPillActive: {
-    backgroundColor: '#EFF6FF',
-    borderColor: '#3B82F6',
+    backgroundColor: '#ECFDF3',
+    borderColor: '#00923F',
   },
   cityPillText: {
     fontSize: 10,
@@ -1831,7 +1831,7 @@ const formStyles = StyleSheet.create({
     fontWeight: '500',
   },
   cityPillTextActive: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontWeight: '700',
   },
   hubBadge: {
@@ -1880,8 +1880,8 @@ const formStyles = StyleSheet.create({
     alignItems: 'center',
   },
   payerBtnActive: {
-    backgroundColor: '#EFF6FF',
-    borderColor: '#3B82F6',
+    backgroundColor: '#ECFDF3',
+    borderColor: '#00923F',
   },
   payerText: {
     fontSize: 11,
@@ -1890,7 +1890,7 @@ const formStyles = StyleSheet.create({
     textAlign: 'center',
   },
   payerTextActive: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontWeight: '700',
   },
   errorText: {
@@ -1959,11 +1959,11 @@ const formStyles = StyleSheet.create({
     paddingVertical: 4,
     paddingHorizontal: 6,
     borderRadius: 6,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
   },
   pickerBackText: {
     fontSize: 11,
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontWeight: '700',
     marginLeft: 4,
   },
@@ -2011,8 +2011,8 @@ const formStyles = StyleSheet.create({
     borderColor: '#E2E8F0',
   },
   pickerQuickPillActive: {
-    backgroundColor: '#EFF6FF',
-    borderColor: '#3B82F6',
+    backgroundColor: '#ECFDF3',
+    borderColor: '#00923F',
   },
   pickerQuickPillText: {
     fontSize: 10,
@@ -2020,7 +2020,7 @@ const formStyles = StyleSheet.create({
     fontWeight: '500',
   },
   pickerQuickPillTextActive: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontWeight: '700',
   },
   pickerCountText: {
@@ -2041,7 +2041,7 @@ const formStyles = StyleSheet.create({
     borderBottomColor: '#F1F5F9',
   },
   pickerItemActive: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderRadius: 6,
   },
   pickerItemText: {
@@ -2049,7 +2049,7 @@ const formStyles = StyleSheet.create({
     color: '#334155',
   },
   pickerItemTextActive: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontWeight: '700',
   },
   submittedCard: {
@@ -2070,10 +2070,10 @@ const formStyles = StyleSheet.create({
   confirmationCard: {
     marginTop: 8,
     padding: 10,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
   },
   confHeader: {
     flexDirection: 'row',
@@ -2114,7 +2114,7 @@ const formStyles = StyleSheet.create({
     marginTop: 4,
     paddingTop: 4,
     borderTopWidth: 1,
-    borderTopColor: '#DBEAFE',
+    borderTopColor: '#D1FAE5',
   },
   confFee: {
     fontSize: 11,
@@ -2158,13 +2158,13 @@ const formStyles = StyleSheet.create({
     backgroundColor: '#F8FAFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
   },
   qrAmountBanner: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#1D4ED8',
+    backgroundColor: '#0C7D41',
     borderRadius: 10,
     paddingHorizontal: 10,
     paddingVertical: 8,
@@ -2173,7 +2173,7 @@ const formStyles = StyleSheet.create({
   qrAmountLabel: {
     fontSize: 9,
     fontWeight: '700',
-    color: '#DBEAFE',
+    color: '#D1FAE5',
   },
   qrAmountValue: {
     fontSize: 15,
@@ -2235,9 +2235,9 @@ const formStyles = StyleSheet.create({
     color: '#0F172A',
   },
   qrCopyChip: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
     borderRadius: 6,
     paddingHorizontal: 6,
     paddingVertical: 2,
@@ -2245,7 +2245,7 @@ const formStyles = StyleSheet.create({
   qrCopyChipText: {
     fontSize: 10,
     fontWeight: '700',
-    color: '#1D4ED8',
+    color: '#0C7D41',
   },
   qrMemoBox: {
     borderTopWidth: 1,
@@ -2265,7 +2265,7 @@ const formStyles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
     borderRadius: 8,
     paddingHorizontal: 8,
     paddingVertical: 5,
@@ -2273,7 +2273,7 @@ const formStyles = StyleSheet.create({
   qrMemoCode: {
     fontSize: 11,
     fontWeight: '800',
-    color: '#1D4ED8',
+    color: '#0C7D41',
     flex: 1,
     marginRight: 6,
   },
@@ -2727,7 +2727,7 @@ export function FloatingAiChatModal({ visible, onClose }: FloatingAiChatModalPro
                     disabled={isLoading}
                     activeOpacity={0.8}
                   >
-                    <Ionicons name={item.icon} size={13} color="#1D4ED8" />
+                    <Ionicons name={item.icon} size={13} color="#0C7D41" />
                     <Text style={styles.suggestionText}>{item.label}</Text>
                   </TouchableOpacity>
                 ))}
@@ -2771,7 +2771,7 @@ export function FloatingAiChatModal({ visible, onClose }: FloatingAiChatModalPro
                           if (!friendlyLabel) return null;
                           return (
                             <View key={tIdx} style={styles.toolBadge}>
-                              <Ionicons name="shield-checkmark-outline" size={10} color="#1D4ED8" />
+                              <Ionicons name="shield-checkmark-outline" size={10} color="#0C7D41" />
                               <Text style={styles.toolBadgeText}>{friendlyLabel}</Text>
                             </View>
                           );
@@ -3021,7 +3021,7 @@ export function FloatingAiChatModal({ visible, onClose }: FloatingAiChatModalPro
                     {/* Link Quy định & Chính sách dịch vụ */}
                     {msg.sender === 'bot' && (
                       <View style={styles.policyRowContainer}>
-                        <Ionicons name="shield-checkmark" size={13} color="#1D4ED8" style={{ marginRight: 4 }} />
+                        <Ionicons name="shield-checkmark" size={13} color="#0C7D41" style={{ marginRight: 4 }} />
                         <Text style={styles.policyRowText}>
                           Theo Quy chuẩn & Chính sách dịch vụ Nexus Logistics
                         </Text>
@@ -3076,7 +3076,7 @@ export function FloatingAiChatModal({ visible, onClose }: FloatingAiChatModalPro
                             disabled={isLoading}
                             activeOpacity={0.7}
                           >
-                            <Ionicons name={(chip.icon as any) || 'flash-outline'} size={12} color="#1D4ED8" />
+                            <Ionicons name={(chip.icon as any) || 'flash-outline'} size={12} color="#0C7D41" />
                             <Text style={styles.actionChipText}>{chip.label}</Text>
                           </TouchableOpacity>
                         ))}
@@ -3102,7 +3102,7 @@ export function FloatingAiChatModal({ visible, onClose }: FloatingAiChatModalPro
                     <MaterialCommunityIcons name="robot" size={16} color="#FFFFFF" />
                   </View>
                   <View style={[styles.messageBubble, styles.bubbleBot, styles.loadingBubble]}>
-                    <ActivityIndicator size="small" color="#1D4ED8" />
+                    <ActivityIndicator size="small" color="#0C7D41" />
                     <Text style={styles.loadingText}>Đang kết nối bưu cục & tra cứu dữ liệu...</Text>
                   </View>
                 </View>
@@ -3175,7 +3175,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   header: {
-    backgroundColor: '#1D4ED8',
+    backgroundColor: '#0C7D41',
     paddingHorizontal: 16,
     paddingTop: 12,
     paddingBottom: 0,
@@ -3321,7 +3321,7 @@ const styles = StyleSheet.create({
   },
   slaText: {
     fontSize: 11,
-    color: '#BFDBFE',
+    color: '#A7F3D0',
   },
   slaBold: {
     fontWeight: '700',
@@ -3383,7 +3383,7 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 8,
-    backgroundColor: '#1D4ED8',
+    backgroundColor: '#0C7D41',
     borderWidth: 1,
     borderColor: '#60A5FA',
     alignItems: 'center',
@@ -3398,7 +3398,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
   },
   bubbleUser: {
-    backgroundColor: '#1D4ED8',
+    backgroundColor: '#0C7D41',
     borderBottomRightRadius: 4,
   },
   bubbleBot: {
@@ -3418,9 +3418,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
@@ -3428,7 +3428,7 @@ const styles = StyleSheet.create({
   toolBadgeText: {
     fontSize: 10,
     fontWeight: '700',
-    color: '#1D4ED8',
+    color: '#0C7D41',
   },
   messageText: {
     fontSize: 13,
@@ -3462,7 +3462,7 @@ const styles = StyleSheet.create({
   numberedPrefix: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#1D4ED8',
+    color: '#0C7D41',
     minWidth: 16,
     marginTop: 1,
   },
@@ -3512,7 +3512,7 @@ const styles = StyleSheet.create({
     width: 5,
     height: 5,
     borderRadius: 3,
-    backgroundColor: '#1D4ED8',
+    backgroundColor: '#0C7D41',
     marginTop: 7,
   },
   bulletTextWrapper: {
@@ -3549,7 +3549,7 @@ const styles = StyleSheet.create({
   policyRowText: {
     fontSize: 10,
     fontWeight: '600',
-    color: '#1D4ED8',
+    color: '#0C7D41',
     flex: 1,
   },
   timestampText: {
@@ -3601,7 +3601,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#1D4ED8',
+    backgroundColor: '#0C7D41',
     alignItems: 'center',
     justifyContent: 'center',
     ...shadows.md,
@@ -3631,7 +3631,7 @@ const styles = StyleSheet.create({
   shipmentCardsTitle: {
     fontSize: 10,
     fontWeight: '700',
-    color: '#1D4ED8',
+    color: '#0C7D41',
     letterSpacing: 0.5,
   },
   shipmentCardsSub: {
@@ -3659,17 +3659,17 @@ const styles = StyleSheet.create({
     color: '#0F172A',
   },
   shipmentCardBadge: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
   },
   shipmentCardBadgeText: {
     fontSize: 9,
     fontWeight: '600',
-    color: '#1D4ED8',
+    color: '#0C7D41',
   },
   shipmentCardItemName: {
     fontSize: 11,
@@ -3692,7 +3692,7 @@ const styles = StyleSheet.create({
   shipmentCardAction: {
     fontSize: 10,
     fontWeight: '600',
-    color: '#1D4ED8',
+    color: '#0C7D41',
   },
   actionChipsContainer: {
     marginTop: 10,
@@ -3706,17 +3706,17 @@ const styles = StyleSheet.create({
   actionChipItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderRadius: 16,
     paddingVertical: 5,
     paddingHorizontal: 10,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
     gap: 4,
   },
   actionChipText: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#1D4ED8',
+    color: '#0C7D41',
   },
 });

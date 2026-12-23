@@ -162,7 +162,7 @@ export function PolicyFormModal({
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span
               className="material-symbols-outlined"
-              style={{ color: 'var(--stitch-primary, #003d9b)', fontSize: 24 }}
+              style={{ color: 'var(--stitch-primary, #166534)', fontSize: 24 }}
             >
               {isEdit ? 'edit_document' : 'post_add'}
             </span>

@@ -422,7 +422,7 @@ function buildMultiLabelHtml(payloads: ShippingLabelPrintPayload[]): string {
         flex-shrink: 0;
       }
       .btn-print {
-        background: #2563eb;
+        background: #0C7D41;
         color: #ffffff;
         border: none;
         padding: 6px 12px;
@@ -432,7 +432,7 @@ function buildMultiLabelHtml(payloads: ShippingLabelPrintPayload[]): string {
         cursor: pointer;
       }
       .btn-print:hover {
-        background: #1d4ed8;
+        background: #166534;
       }
       .btn-close {
         background: #334155;

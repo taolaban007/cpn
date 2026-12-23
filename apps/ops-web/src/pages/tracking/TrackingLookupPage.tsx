@@ -128,7 +128,7 @@ export function TrackingLookupPage(): React.JSX.Element {
                     gap: '5px',
                     fontSize: '12px',
                     fontWeight: 600,
-                    color: '#0052cc',
+                    color: '#0C7D41',
                     background: '#edf5ff',
                     border: '1px solid #cce0ff',
                     borderRadius: '6px',

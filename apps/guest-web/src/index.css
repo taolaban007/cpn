@@ -6,36 +6,53 @@
 
 @layer base {
   :root {
-    /* Fresh & Bright Modern Logistics Palette */
-    --background: 212 100% 98%; /* #F0F6FF (Fresh Sky Tint) */
-    --foreground: 222 47% 11%; /* #0F172A */
+    /* Văn Minh · Hệ thống thiết kế web (Phiên bản 1.0 - Giao diện sáng) */
+    --vm-yellow: #FEE800;
+    --vm-yellow-primary: #FFF300;
+    --vm-yellow-hover: #F2DD00;
+    --vm-yellow-pressed: #E6D200;
+    --vm-cream: #FFFDE7;
+    --vm-green: #0C7D41;
+    --vm-bright: #00923F;
+    --vm-dark: #166534;
+    --vm-ink: #15241C;
+    --vm-muted: #52616B;
+    --vm-paper: #FFFFFF;
+    --vm-canvas: #F6F8F7;
+    --vm-line: #DEE5E0;
+    --vm-control: #78858C;
+    --vm-footer: #212D33;
+    --vm-error: #B42318;
+
+    --background: 150 14% 97%; /* #F6F8F7 */
+    --foreground: 148 26% 11%; /* #15241C */
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 148 26% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 148 26% 11%;
 
-    --primary: 221 83% 53%; /* #2563EB */
+    --primary: 148 83% 27%; /* #0C7D41 */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 214 90% 96%;
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 144 20% 95%;
+    --secondary-foreground: 148 26% 11%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 144 16% 94%;
+    --muted-foreground: 204 14% 37%; /* #52616B */
 
-    --accent: 38 92% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 54 100% 50%; /* #FEE800 */
+    --accent-foreground: 148 26% 11%; /* #15241C */
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 4 76% 40%; /* #B42318 */
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 221 83% 53%;
+    --border: 140 13% 88%; /* #DEE5E0 */
+    --input: 200 7% 51%; /* #78858C */
+    --ring: 142 65% 24%; /* #166534 */
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
   }
 }
 
@@ -46,7 +63,8 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Manrope', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    background-color: #F0F6FF;
+    background-color: #F6F8F7;
+    color: #15241C;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Manrope', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
@@ -54,28 +72,28 @@
   }
 }
 
-/* Fresh & Bright Logistics Utility Classes */
+/* Văn Minh Logistics Utility Classes */
 @layer utilities {
   .logistics-card {
     background-color: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 0.75rem;
-    box-shadow: 0 4px 15px -2px rgba(37, 99, 235, 0.04), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+    border: 1px solid #DEE5E0;
+    border-radius: 0.875rem;
+    box-shadow: 0 4px 16px rgba(21, 36, 28, 0.06);
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .logistics-card-hover:hover {
-    border-color: #93C5FD;
-    box-shadow: 0 12px 28px -5px rgba(37, 99, 235, 0.1), 0 4px 10px -2px rgba(0, 0, 0, 0.03);
+    border-color: #00923F;
+    box-shadow: 0 12px 28px -5px rgba(12, 125, 65, 0.12), 0 4px 10px -2px rgba(21, 36, 28, 0.04);
   }
 
   .logistics-input {
-    @apply w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all duration-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 shadow-xs;
+    @apply w-full rounded-xl border border-[#78858C]/60 bg-white px-4 py-3 text-sm text-[#15241C] placeholder-[#52616B]/70 outline-none transition-all duration-200 focus:border-[#0C7D41] focus:ring-2 focus:ring-[#166534]/20 shadow-xs;
     font-family: 'Manrope', 'Segoe UI', sans-serif;
   }
 
   .logistics-input:disabled {
-    @apply opacity-60 cursor-not-allowed bg-slate-100 border-dashed;
+    @apply opacity-60 cursor-not-allowed bg-[#F6F8F7] border-dashed;
   }
 
   .guest-input {
@@ -91,11 +109,11 @@
     background: transparent;
   }
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    background: #BFDBFE;
+    background: #B7DEC6;
     border-radius: 9999px;
   }
   .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    background: #60A5FA;
+    background: #0C7D41;
   }
 
   @keyframes pulseGlow {
@@ -128,27 +146,26 @@
     animation: chatWindowIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  /* Header Create Order CTA: System Blue + Crisp Luminous Border + Pointing Hand Cue */
+  /* Header Create Order CTA: Văn Minh Yellow (#FEE800) + Dark Ink (#15241C) + Green Border (#166534) */
   .nexus-header-cta {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    padding: 0.55rem 1.05rem;
-    border-radius: 0.65rem;
-    border: 1.5px solid #93c5fd;
-    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-    color: #ffffff;
+    padding: 0.55rem 1.15rem;
+    border-radius: 9999px;
+    border: 1.5px solid #166534;
+    background: #FEE800;
+    color: #15241C;
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.02em;
     white-space: nowrap;
     cursor: pointer;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      0 0 0 2px rgba(37, 99, 235, 0.14),
-      0 6px 16px rgba(37, 99, 235, 0.28);
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 4px 12px rgba(21, 36, 28, 0.14);
     transition:
       transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
       background 0.2s ease,
@@ -158,12 +175,12 @@
 
   .nexus-header-cta:hover {
     transform: translateY(-1px);
-    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-    border-color: #bae6fd;
+    background: #F2DD00;
+    border-color: #0C7D41;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.4),
-      0 0 0 3px rgba(56, 189, 248, 0.24),
-      0 10px 22px rgba(37, 99, 235, 0.38);
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 0 0 3px rgba(12, 125, 65, 0.18),
+      0 8px 18px rgba(21, 36, 28, 0.18);
   }
 
   .nexus-header-cta:active {

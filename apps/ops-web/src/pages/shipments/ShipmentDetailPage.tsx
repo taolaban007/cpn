@@ -80,7 +80,7 @@ export function ShipmentDetailPage(): React.JSX.Element {
         <div style={styles.entryLinks}>
           <Link
             to={`${routePaths.serviceQualityIntegratedLookup}?shipmentCode=${encodeURIComponent(detailQuery.data.shipmentCode)}`}
-            style={{ fontWeight: 700, color: '#1d4ed8' }}
+            style={{ fontWeight: 700, color: '#166534' }}
           >
             Tra cứu tích hợp 360° (PII & Ảnh POD)
           </Link>

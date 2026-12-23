@@ -983,7 +983,7 @@ export function BranchDeliveryDispatchPage(): React.JSX.Element {
                             style={{
                               fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
                               fontWeight: 700,
-                              color: 'var(--ops-primary, #0052cc)',
+                              color: 'var(--ops-primary, #0C7D41)',
                               userSelect: 'text',
                               WebkitUserSelect: 'text',
                               cursor: 'text',
@@ -1196,7 +1196,7 @@ export function BranchDeliveryDispatchPage(): React.JSX.Element {
                                   fontWeight: 700,
                                   borderRadius: 4,
                                   backgroundColor: '#eff6ff',
-                                  color: '#1d4ed8',
+                                  color: '#166534',
                                   border: '1px solid #bfdbfe',
                                   textDecoration: 'none',
                                 }}

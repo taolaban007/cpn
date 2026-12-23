@@ -56,8 +56,8 @@
 }
 
 .ops-forecast-tab-btn.active {
-  color: #2563eb;
-  border-bottom-color: #2563eb;
+  color: #0C7D41;
+  border-bottom-color: #0C7D41;
 }
 
 /* Grids and Cards */
@@ -376,7 +376,7 @@
 }
 
 .ops-simulation-field-value {
-  color: #2563eb;
+  color: #0C7D41;
   font-family: monospace;
   font-weight: 700;
 }
@@ -396,7 +396,7 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #2563eb;
+  background: #0C7D41;
   cursor: pointer;
   transition: transform 0.1s ease;
 }

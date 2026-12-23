@@ -53,11 +53,10 @@ interface PromoSlide {
 const PROMO_SLIDES: PromoSlide[] = [
   {
     id: 0,
-    bgImage:
-      'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=80',
-    campaignBadge: '⚡ NEXUS EXPRESS • HỎA TỐC LIÊN TỈNH 24H',
+    bgImage: '/images/vanminh/vm-banner-1.webp',
+    campaignBadge: '⚡ BƯU CHÍNH VĂN MINH • HỎA TỐC LIÊN TỈNH 24H',
     badgeAccent: 'bg-white/20 text-white border-white/30',
-    headlineMain: 'HẠ TẦNG VẬN TẢI BƯU CHÍNH NEXUS',
+    headlineMain: 'HẠ TẦNG VẬN TẢI BƯU CHÍNH VĂN MINH',
     headlineHighlight: 'GIAO HỎA TỐC 24H • KẾT NỐI 34 HUBS TOÀN QUỐC',
     subDescription:
       'Mô hình điều phối trung tâm khai thác bưu phẩm thông minh kết hợp tuyến bay trục Hà Nội ⇄ TP. Hồ Chí Minh. Cam kết chuẩn SLA 99.4%, hiển thị lộ trình thời gian thực.',
@@ -83,8 +82,7 @@ const PROMO_SLIDES: PromoSlide[] = [
   },
   {
     id: 1,
-    bgImage:
-      'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=2000&q=80',
+    bgImage: '/images/vanminh/vm-banner-2.webp',
     campaignBadge: '🛡️ QUY CHUẨN AN TOÀN • BẢO HIỂM BƯU GỬI 100%',
     badgeAccent: 'bg-white/20 text-white border-white/30',
     headlineMain: 'QUY TRÌNH KIỂM SOÁT BƯU PHẨM',
@@ -113,8 +111,7 @@ const PROMO_SLIDES: PromoSlide[] = [
   },
   {
     id: 2,
-    bgImage:
-      'https://images.unsplash.com/photo-1526367790999-0150786686a2?auto=format&fit=crop&w=2000&q=80',
+    bgImage: '/images/vanminh/vm-banner-3.webp',
     campaignBadge: '📦 ĐỒNG HÀNH SHOP ONLINE • ĐỐI SOÁT COD T+1',
     badgeAccent: 'bg-white/20 text-white border-white/30',
     headlineMain: 'GIẢI PHÁP THƯƠNG MẠI ĐIỆN TỬ',
@@ -298,8 +295,8 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
         ))}
 
         {/* Professional Enterprise Directional Gradient Scrim: Rich Royal Blue with high text contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-950/95 via-blue-900/80 to-blue-950/30 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-blue-950/80 via-transparent to-blue-950/20 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#15241C]/95 via-[#0C7D41]/80 to-[#15241C]/35 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#15241C]/85 via-transparent to-[#0C7D41]/25 pointer-events-none" />
 
         {/* Content Container (Full-Width Responsive 1536px Grid) */}
         <div className="relative z-10 w-full max-w-[1536px] mx-auto px-6 sm:px-10 lg:px-12 xl:px-16 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -322,11 +319,11 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
             <div className="space-y-1.5">
               <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black tracking-tight leading-tight text-white drop-shadow-xs">
                 {slide.headlineMain}
-                <span className="block text-sky-300 font-extrabold sm:mt-1">
+                <span className="block text-[#FEE800] font-extrabold sm:mt-1">
                   {slide.headlineHighlight}
                 </span>
               </h2>
-              <p className="text-sm sm:text-base text-blue-100 font-medium leading-relaxed max-w-2xl drop-shadow-xs">
+              <p className="text-sm sm:text-base text-emerald-100 font-medium leading-relaxed max-w-2xl drop-shadow-xs">
                 {slide.subDescription}
               </p>
             </div>
@@ -393,7 +390,7 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
                     <path
                       d="M9.5 11.2V5.3a1.45 1.45 0 0 1 2.9 0v4.3m0-1.2a1.4 1.4 0 0 1 2.8 0v1.6m0-1a1.35 1.35 0 0 1 2.7 0v2.1m0-.5a1.3 1.3 0 0 1 2.6 0v3.3c0 3.4-2.4 5.9-5.8 5.9h-1.8c-2.2 0-4.1-1.1-5.2-3l-2.3-3.7a1.4 1.4 0 0 1 2.1-1.8l2 1.6V11.2Z"
                       fill="#FFFFFF"
-                      stroke="#1D4ED8"
+                      stroke="#15241C"
                       strokeWidth="1.6"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -406,10 +403,10 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
                 <button
                   type="button"
                   onClick={() => handleAction(slide.secondaryAction!.type)}
-                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-bold text-xs sm:text-sm border border-sky-200/30 hover:border-sky-200/60 transition active:scale-95 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-bold text-xs sm:text-sm border border-emerald-200/30 hover:border-[#FEE800]/60 transition active:scale-95 cursor-pointer"
                 >
                   {slide.secondaryAction.type === 'zalo' && (
-                    <PhoneCall className="h-4 w-4 text-sky-300" />
+                    <PhoneCall className="h-4 w-4 text-[#FEE800]" />
                   )}
                   <span>{slide.secondaryAction.label}</span>
                 </button>
@@ -427,7 +424,7 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
         <button
           type="button"
           onClick={handlePrev}
-          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full bg-white/80 hover:bg-white text-slate-800 hover:text-blue-600 shadow-md flex items-center justify-center transition active:scale-95 cursor-pointer"
+          className="absolute left-3 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full bg-white/80 hover:bg-white text-slate-800 hover:text-[#0C7D41] shadow-md flex items-center justify-center transition active:scale-95 cursor-pointer"
           aria-label="Slide trước"
           title="Banner trước"
         >
@@ -437,7 +434,7 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
         <button
           type="button"
           onClick={handleNext}
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full bg-white/80 hover:bg-white text-slate-800 hover:text-blue-600 shadow-md flex items-center justify-center transition active:scale-95 cursor-pointer"
+          className="absolute right-3 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full bg-white/80 hover:bg-white text-slate-800 hover:text-[#0C7D41] shadow-md flex items-center justify-center transition active:scale-95 cursor-pointer"
           aria-label="Slide tiếp theo"
           title="Banner tiếp theo"
         >
@@ -452,7 +449,7 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
               type="button"
               onClick={() => setCurrentSlide(idx)}
               className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === currentSlide
-                ? 'w-8 bg-blue-500 shadow-xs'
+                ? 'w-8 bg-[#00923F] shadow-xs'
                 : 'w-3 bg-white/50 hover:bg-white/80'
                 }`}
               aria-label={`Đi tới banner ${idx + 1}`}
@@ -464,7 +461,7 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
       {/* 2. J&T-STYLE INTEGRATED QUICK UTILITY BAR (Full-Width Responsive 1536px Layout) */}
       <div className="bg-white border-t border-slate-200 shadow-xs">
         {/* Official Station Branding Bar */}
-        <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-blue-700 text-white border-b border-blue-500/50 shadow-xs">
+        <div className="bg-gradient-to-r from-[#166534] via-[#0C7D41] to-[#166534] text-white border-b border-[#00923F]/50 shadow-xs">
           <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <NexusBrandMark size="sm" variant="dark" className="shadow-xs" />
@@ -476,14 +473,14 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
                     Đồ Án Kỹ Sư CNTT 2026
                   </span>
                 </h3>
-                <p className="text-[10px] text-blue-100 font-medium">Mô hình điều phối trung tâm khai thác bưu phẩm • Tra cứu hành trình thời gian thực • Mạng lưới 34 Hubs</p>
+                <p className="text-[10px] text-emerald-100 font-medium">Mô hình điều phối trung tâm khai thác bưu phẩm • Tra cứu hành trình thời gian thực • Mạng lưới 34 Hubs</p>
               </div>
             </div>
 
             <div className="flex items-center gap-3 text-xs font-semibold">
-              <div className="hidden sm:flex items-center gap-2 text-[11px] text-blue-100">
+              <div className="hidden sm:flex items-center gap-2 text-[11px] text-emerald-100">
                 <span>Tổng Đài Demo: <strong className="text-white font-mono">1900 0000</strong></span>
-                <span className="text-blue-300">•</span>
+                <span className="text-emerald-200">•</span>
                 <span>Zalo Trực Tuyến: <strong className="text-white font-mono">0869 500 573</strong></span>
               </div>
             </div>
@@ -497,11 +494,11 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
               type="button"
               onClick={() => setActiveTab('track')}
               className={`py-3.5 px-4 flex items-center justify-center gap-2 text-xs font-black transition cursor-pointer ${activeTab === 'track'
-                ? 'bg-white text-blue-600 border-t-2 border-blue-600 shadow-2xs'
+                ? 'bg-white text-[#0C7D41] border-t-2 border-[#0C7D41] shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/60'
                 }`}
             >
-              <Search className="h-4 w-4 text-blue-600" />
+              <Search className="h-4 w-4 text-[#0C7D41]" />
               <span>Tra Cứu Vận Đơn</span>
             </button>
 
@@ -512,7 +509,7 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
                 handleAction('calculator');
               }}
               className={`py-3.5 px-4 flex items-center justify-center gap-2 text-xs font-bold transition cursor-pointer ${activeTab === 'calc'
-                ? 'bg-white text-blue-600 border-t-2 border-blue-600 shadow-2xs'
+                ? 'bg-white text-[#0C7D41] border-t-2 border-[#0C7D41] shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/60'
                 }`}
             >
@@ -527,7 +524,7 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
                 navigate('/network');
               }}
               className={`py-3.5 px-4 flex items-center justify-center gap-2 text-xs font-bold transition cursor-pointer ${activeTab === 'network'
-                ? 'bg-white text-blue-600 border-t-2 border-blue-600 shadow-2xs'
+                ? 'bg-white text-[#0C7D41] border-t-2 border-[#0C7D41] shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/60'
                 }`}
             >
@@ -542,11 +539,11 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
                 handleAction('zalo');
               }}
               className={`py-3.5 px-4 flex items-center justify-center gap-2 text-xs font-bold transition cursor-pointer ${activeTab === 'zalo'
-                ? 'bg-white text-blue-600 border-t-2 border-blue-600 shadow-2xs'
+                ? 'bg-white text-[#0C7D41] border-t-2 border-[#0C7D41] shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/60'
                 }`}
             >
-              <PhoneCall className="h-4 w-4 text-blue-500" />
+              <PhoneCall className="h-4 w-4 text-[#00923F]" />
               <span>Hotline / Zalo 24/7</span>
             </button>
           </div>
@@ -558,13 +555,13 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
             {/* Account Status / Security Badge */}
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               {isLoggedIn ? (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 border border-blue-200 text-blue-800 font-bold text-[11px] rounded-full">
-                  <User className="h-3.5 w-3.5 text-blue-600" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#ECFDF3] border border-[#BBF7D0] text-[#15241C] font-bold text-[11px] rounded-full">
+                  <User className="h-3.5 w-3.5 text-[#0C7D41]" />
                   Tài khoản: {userDisplayName || userPhone} (Đã xác thực bảo mật)
                 </div>
               ) : (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 border border-blue-200 text-blue-800 font-bold text-[11px] rounded-full">
-                  <Lock className="h-3 w-3 text-blue-600" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#ECFDF3] border border-[#BBF7D0] text-[#15241C] font-bold text-[11px] rounded-full">
+                  <Lock className="h-3 w-3 text-[#0C7D41]" />
                   Tra cứu an toàn: Khách chưa đăng nhập vui lòng nhập Mã vận đơn & SĐT người nhận
                 </div>
               )}
@@ -573,7 +570,7 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
                 <button
                   type="button"
                   onClick={() => navigate('/login')}
-                  className="text-[11px] font-bold text-blue-600 hover:text-blue-800 underline flex items-center gap-1 ml-auto cursor-pointer"
+                  className="text-[11px] font-bold text-[#0C7D41] hover:text-[#15241C] underline flex items-center gap-1 ml-auto cursor-pointer"
                 >
                   Đăng nhập xem nhanh <ChevronRight className="h-3 w-3" />
                 </button>
@@ -583,7 +580,7 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
             {/* Tracking Input Form */}
             <form onSubmit={handleFormSubmit} className="flex flex-col sm:flex-row gap-2.5">
               <div className="relative flex-1">
-                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-xs font-black text-blue-700 bg-blue-100/70 px-2 py-0.5 border border-blue-200 rounded">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-xs font-black text-[#166534] bg-[#D1FAE5]/70 px-2 py-0.5 border border-[#BBF7D0] rounded">
                   AWB#
                 </span>
                 <input
@@ -591,7 +588,7 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
                   value={currentCode}
                   onChange={(e) => handleCodeChange(e.target.value)}
                   placeholder="Nhập mã vận đơn bưu chính (VD: 111089343576)..."
-                  className="w-full rounded-lg bg-slate-50 pl-20 pr-10 py-3 text-sm font-mono font-bold uppercase tracking-wider text-slate-900 placeholder-slate-400 outline-none focus:bg-white focus:border-blue-600 border border-slate-300 transition shadow-2xs"
+                  className="w-full rounded-lg bg-slate-50 pl-20 pr-10 py-3 text-sm font-mono font-bold uppercase tracking-wider text-slate-900 placeholder-slate-400 outline-none focus:bg-white focus:border-[#0C7D41] border border-slate-300 transition shadow-2xs"
                 />
                 {currentCode && (
                   <button
@@ -613,7 +610,7 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
                     value={receiverPhone}
                     onChange={(e) => setReceiverPhone && setReceiverPhone(e.target.value)}
                     placeholder="SĐT người nhận..."
-                    className="w-full rounded-lg bg-slate-50 pl-10 pr-3 py-3 text-sm font-bold text-slate-900 placeholder-slate-400 outline-none focus:bg-white focus:border-blue-600 border border-slate-300 transition shadow-2xs"
+                    className="w-full rounded-lg bg-slate-50 pl-10 pr-3 py-3 text-sm font-bold text-slate-900 placeholder-slate-400 outline-none focus:bg-white focus:border-[#0C7D41] border border-slate-300 transition shadow-2xs"
                   />
                 </div>
               )}
@@ -621,7 +618,7 @@ export const LogisticsAnimatedBanner: React.FC<LogisticsAnimatedBannerProps> = (
               <button
                 type="submit"
                 disabled={isSearching}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shrink-0 disabled:opacity-50 shadow-xs active:scale-95 cursor-pointer"
+                className="bg-[#FEE800] hover:bg-[#F2DD00] text-[#15241C] border border-[#166534] px-8 py-3 rounded-full font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 shrink-0 disabled:opacity-50 shadow-xs active:scale-95 cursor-pointer"
               >
                 {isSearching ? (
                   <RefreshCw className="h-4 w-4 animate-spin" />

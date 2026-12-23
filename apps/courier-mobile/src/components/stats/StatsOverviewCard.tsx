@@ -51,7 +51,7 @@ export function StatsOverviewCard({
   trendType = 'neutral',
   iconName,
   accentColor = theme.colors.primary,
-  accentBgColor = '#EFF6FF',
+  accentBgColor = '#ECFDF3',
 }: StatsOverviewCardProps): React.JSX.Element {
   const trendMeta = getTrendMeta(trendType);
 

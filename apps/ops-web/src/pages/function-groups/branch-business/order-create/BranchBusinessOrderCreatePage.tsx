@@ -1872,7 +1872,7 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
                   <span className="ops-branch-order-create__fee-label">
                     Phí bảo hiểm ({form.insuranceTier === 'COMPREHENSIVE_100' ? 'Toàn diện 100%' : 'Tiêu chuẩn'})
                   </span>
-                  <span className="ops-branch-order-create__fee-val" style={{ color: form.insuranceTier === 'COMPREHENSIVE_100' ? '#2563eb' : '#16a34a' }}>
+                  <span className="ops-branch-order-create__fee-val" style={{ color: form.insuranceTier === 'COMPREHENSIVE_100' ? '#0C7D41' : '#16a34a' }}>
                     {formatCurrency(feeBreakdown.insuranceFee)}
                   </span>
                 </div>
@@ -2040,7 +2040,7 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
                 <div className="ops-branch-order-create__vietqr-modal-info-item">
                   <span>Nội dung chuyển khoản:</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <code style={{ fontSize: '13px', fontWeight: 700, color: '#1d4ed8' }}>
+                    <code style={{ fontSize: '13px', fontWeight: 700, color: '#166534' }}>
                       {vietQrMemo}
                     </code>
                     <button

@@ -495,17 +495,17 @@ const styles = StyleSheet.create({
     maxWidth: 160,
   },
   roleTag: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     paddingHorizontal: spacing.sm + 2,
     paddingVertical: 3,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
   },
   roleTagText: {
     fontSize: 11.5,
     fontWeight: '800',
-    color: '#1D4ED8',
+    color: '#0C7D41',
   },
   statusTag: {
     flexDirection: 'row',

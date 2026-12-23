@@ -496,7 +496,7 @@ export function GoodsArrivalScreen({
             onPress={() => setIsCameraCollapsed(false)}
             style={styles.collapsedCameraBar}
           >
-            <Ionicons name="camera-outline" size={20} color="#1D4ED8" />
+            <Ionicons name="camera-outline" size={20} color="#0C7D41" />
             <Text style={styles.collapsedCameraBarText}>Bật camera để quét/chụp</Text>
             <Ionicons name="chevron-down" size={16} color="#64748B" style={styles.expandIcon} />
           </Pressable>
@@ -863,7 +863,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   resetText: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontWeight: '800',
     fontSize: 12,
   },
@@ -980,7 +980,7 @@ const styles = StyleSheet.create({
     ...theme.shadow.sm,
   },
   collapsedCameraBarText: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontWeight: '700',
     fontSize: 14,
   },
@@ -1031,7 +1031,7 @@ const styles = StyleSheet.create({
   },
   listItemSelected: {
     borderColor: '#93C5FD',
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
   },
   checkbox: {
     width: 22,

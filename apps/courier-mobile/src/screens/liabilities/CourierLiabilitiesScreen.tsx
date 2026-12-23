@@ -192,9 +192,9 @@ export function CourierLiabilitiesScreen(): React.JSX.Element {
                       <Text style={[styles.statusText, { color: '#C2410C' }]}>Chờ giải trình</Text>
                     </View>
                   ) : isAppealed ? (
-                    <View style={[styles.statusBadge, { backgroundColor: '#EFF6FF', borderColor: '#DBEAFE' }]}>
+                    <View style={[styles.statusBadge, { backgroundColor: '#ECFDF3', borderColor: '#D1FAE5' }]}>
                       <View style={[styles.statusDot, { backgroundColor: '#2563EB' }]} />
-                      <Text style={[styles.statusText, { color: '#1D4ED8' }]}>Đang kháng cáo</Text>
+                      <Text style={[styles.statusText, { color: '#0C7D41' }]}>Đang kháng cáo</Text>
                     </View>
                   ) : isDeducted ? (
                     <View style={[styles.statusBadge, { backgroundColor: '#FEF2F2', borderColor: '#FEE2E2' }]}>
@@ -704,12 +704,12 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   appealResultBox: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderRadius: 8,
     padding: 10,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
   },
   appealResultHeader: {
     flexDirection: 'row',
@@ -720,12 +720,12 @@ const styles = StyleSheet.create({
   appealResultTitle: {
     fontSize: 11.5,
     fontWeight: '700',
-    color: '#1D4ED8',
+    color: '#0C7D41',
   },
   appealReasonText: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#1E40AF',
+    color: '#166534',
   },
   appealNotesText: {
     fontSize: 11.5,
@@ -735,7 +735,7 @@ const styles = StyleSheet.create({
   },
   appealTimeText: {
     fontSize: 10,
-    color: '#3B82F6',
+    color: '#00923F',
     marginTop: 4,
   },
   cardFooter: {
@@ -848,7 +848,7 @@ const styles = StyleSheet.create({
   },
   reasonOptionSelected: {
     borderColor: '#2563EB',
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
   },
   reasonText: {
     fontSize: 12.5,
@@ -857,7 +857,7 @@ const styles = StyleSheet.create({
   },
   reasonTextSelected: {
     fontWeight: '600',
-    color: '#1D4ED8',
+    color: '#0C7D41',
   },
   modalTextarea: {
     borderWidth: 1,

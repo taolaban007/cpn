@@ -349,29 +349,21 @@ export function ScanScreen(): React.JSX.Element {
           onScanned={handleScanned}
         />
 
-        <View style={styles.headerWrap}>
-          <ImageBackground
-            source={{ uri: ADMIN_LOGIN_HERO_IMAGE_URI }}
-            resizeMode="cover"
-            style={styles.headerBackgroundImage}
-            imageStyle={styles.headerBackgroundImageInner}
-          >
-            <View style={styles.headerOverlay} />
-            <View style={styles.headerContent}>
-              <View style={styles.headerTopRow}>
-                <View style={styles.userBlock}>
-                  <Text style={styles.greeting}>Xin chào</Text>
-                  <Text style={styles.userName}>{displayName}</Text>
-                  <Text style={styles.hubName}>{hubName}</Text>
-                </View>
+        <View style={[styles.headerWrap, { backgroundColor: '#0C7D41' }]}>
+          <View style={styles.headerContent}>
+            <View style={styles.headerTopRow}>
+              <View style={styles.userBlock}>
+                <Text style={styles.greeting}>Xin chào</Text>
+                <Text style={styles.userName}>{displayName}</Text>
+                <Text style={styles.hubName}>{hubName}</Text>
+              </View>
 
-                <View style={styles.scanBadge}>
-                  <Ionicons name="scan" size={20} color="#DBEAFE" />
-                  <Text style={styles.scanBadgeText}>Scan Ops</Text>
-                </View>
+              <View style={styles.scanBadge}>
+                <Ionicons name="scan" size={20} color="#FEE800" />
+                <Text style={styles.scanBadgeText}>Scan Ops</Text>
               </View>
             </View>
-          </ImageBackground>
+          </View>
         </View>
 
         <ScrollView
@@ -446,7 +438,7 @@ const styles = StyleSheet.create({
   },
   greeting: {
     ...theme.typography.body.md,
-    color: '#DBEAFE',
+    color: '#D1FAE5',
   },
   userName: {
     ...theme.typography.title.sm,
@@ -455,7 +447,7 @@ const styles = StyleSheet.create({
   },
   hubName: {
     ...theme.typography.caption.md,
-    color: '#BFDBFE',
+    color: '#A7F3D0',
     marginTop: 4,
   },
   scanBadge: {
@@ -472,7 +464,7 @@ const styles = StyleSheet.create({
   },
   scanBadgeText: {
     ...theme.typography.caption.sm,
-    color: '#DBEAFE',
+    color: '#D1FAE5',
   },
   scrollView: {
     flex: 1,

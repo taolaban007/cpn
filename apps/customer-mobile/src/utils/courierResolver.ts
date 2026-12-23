@@ -113,7 +113,7 @@ export function resolveCourierContextForOrder(params: CourierContextParams): Cou
   if (!deliveryPhase && transitPhase) {
     return {
       ...base, role: 'IN_TRANSIT', cardTitle: 'Vận chuyển trung chuyển', badgeLabel: 'Đang chuyển Hub',
-      badgeBg: '#EFF6FF', badgeTextColor: '#1D4ED8', badgeBorder: '#BFDBFE',
+      badgeBg: '#ECFDF3', badgeTextColor: '#0C7D41', badgeBorder: '#A7F3D0',
       statusDescription: 'Kiện hàng đang luân chuyển trên mạng lưới. Thông tin bưu tá giao hàng sẽ hiển thị khi có phân công.',
       hubLabel: text(params.currentHubCode) || text(params.receiverHubCode) || 'Bưu cục trung chuyển',
       isInTransit: true, isUnassigned: false,

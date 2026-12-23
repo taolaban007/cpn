@@ -288,7 +288,7 @@ export function ColumnVisibilityPicker<K extends string = OpsColumnKey>({
               <button
                 type="button"
                 onClick={() => onSetAllColumns(true)}
-                style={{ fontSize: 11, color: '#2563eb', background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontWeight: 600 }}
+                style={{ fontSize: 11, color: '#0C7D41', background: 'none', border: 'none', cursor: 'pointer', padding: 0, fontWeight: 600 }}
               >
                 Tất cả
               </button>
@@ -324,7 +324,7 @@ export function ColumnVisibilityPicker<K extends string = OpsColumnKey>({
                     type="checkbox"
                     checked={checked}
                     onChange={() => onToggleColumn(key)}
-                    style={{ accentColor: '#2563eb', cursor: 'pointer' }}
+                    style={{ accentColor: '#0C7D41', cursor: 'pointer' }}
                   />
                   <span>{labels[key] || key}</span>
                 </label>
@@ -698,7 +698,7 @@ export function resolveInspectionPolicy(item: ShipmentListItemDto): string {
 
 export function getOpsStatusBadgeStyle(status: string): React.CSSProperties {
   let bg = '#eff6ff';
-  let color = '#1d4ed8';
+  let color = '#166534';
   let border = '#bfdbfe';
 
   if (status === 'DELIVERED') {
@@ -889,7 +889,7 @@ export function ShipmentsTable({
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#2563eb',
+                    color: '#0C7D41',
                     cursor: 'pointer',
                     fontSize: 12,
                     fontWeight: 700,
@@ -1082,7 +1082,7 @@ export function ShipmentsTable({
                         style={{
                           fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
                           fontWeight: 700,
-                          color: 'var(--ops-primary, #0052cc)',
+                          color: 'var(--ops-primary, #0C7D41)',
                           userSelect: 'text',
                           WebkitUserSelect: 'text',
                           cursor: 'text',
@@ -1591,7 +1591,7 @@ export const styles: Record<string, React.CSSProperties> = {
     padding: '1px 5px',
     borderRadius: 3,
     backgroundColor: '#eff6ff',
-    color: '#1d4ed8',
+    color: '#166534',
     border: '1px solid #bfdbfe',
     textTransform: 'uppercase',
   },

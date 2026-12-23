@@ -560,7 +560,7 @@ export function VehicleOutboundScreen(): React.JSX.Element {
             onPress={() => setIsCameraCollapsed(false)}
             style={styles.collapsedCameraBar}
           >
-            <Ionicons name="camera-outline" size={20} color="#1D4ED8" />
+            <Ionicons name="camera-outline" size={20} color="#0C7D41" />
             <Text style={styles.collapsedCameraBarText}>Bật camera để quét/chụp</Text>
             <Ionicons name="chevron-down" size={16} color="#64748B" style={styles.expandIcon} />
           </Pressable>
@@ -789,7 +789,7 @@ export function VehicleOutboundScreen(): React.JSX.Element {
                     <Ionicons
                       name="scan-outline"
                       size={16}
-                      color={currentStep === 'SEAL' ? '#FFFFFF' : '#1D4ED8'}
+                      color={currentStep === 'SEAL' ? '#FFFFFF' : '#0C7D41'}
                     />
                     <Text
                       style={[
@@ -1026,7 +1026,7 @@ const styles = StyleSheet.create({
     color: '#0F172A',
   },
   resetText: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontWeight: '800',
     fontSize: 12,
   },
@@ -1053,8 +1053,8 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   proofCardReady: {
-    borderColor: '#BFDBFE',
-    backgroundColor: '#EFF6FF',
+    borderColor: '#A7F3D0',
+    backgroundColor: '#ECFDF3',
   },
   proofHeader: {
     flexDirection: 'row',
@@ -1141,7 +1141,7 @@ const styles = StyleSheet.create({
     borderColor: '#0F766E',
   },
   sealModeButtonText: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontSize: 12,
     fontWeight: '700',
   },
@@ -1328,7 +1328,7 @@ const styles = StyleSheet.create({
   },
   listItemSelected: {
     borderColor: '#93C5FD',
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
   },
   checkbox: {
     width: 22,
@@ -1414,7 +1414,7 @@ const styles = StyleSheet.create({
     ...theme.shadow.sm,
   },
   collapsedCameraBarText: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
     fontWeight: '700',
     fontSize: 14,
   },

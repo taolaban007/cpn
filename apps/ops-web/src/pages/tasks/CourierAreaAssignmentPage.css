@@ -183,9 +183,9 @@
 }
 
 .hub-tab-btn.active {
-  background: #2563eb;
+  background: #0C7D41;
   color: #ffffff;
-  border-color: #1d4ed8;
+  border-color: #166534;
   box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
 }
 
@@ -357,7 +357,7 @@
 
 .hub-form-input:focus,
 .hub-form-select:focus {
-  border-color: #2563eb;
+  border-color: #0C7D41;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
@@ -400,7 +400,7 @@
 .hub-btn-primary {
   width: 100%;
   padding: 10px 16px;
-  background: #2563eb;
+  background: #0C7D41;
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
@@ -415,7 +415,7 @@
 }
 
 .hub-btn-primary:hover {
-  background: #1d4ed8;
+  background: #166534;
 }
 
 .hub-btn-primary:disabled {
@@ -575,7 +575,7 @@
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background: #2563eb;
+  background: #0C7D41;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -759,7 +759,7 @@
 .ward-badge-courier {
   font-size: 9.5px;
   font-weight: 700;
-  color: #2563eb;
+  color: #0C7D41;
   line-height: 1.1;
   margin-top: 1px;
 }

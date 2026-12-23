@@ -756,7 +756,7 @@ export const HubCompensationStatisticsPage: React.FC = () => {
                         {claimsForSelectedHub.map((c) => (
                           <tr key={c.id} style={{ borderBottom: '1px solid #f1f5f9' }}>
                             <td style={{ padding: '8px', fontWeight: 600 }}>{c.claimCode}</td>
-                            <td style={{ padding: '8px', color: '#2563eb' }}>{c.shipmentCode}</td>
+                            <td style={{ padding: '8px', color: '#0C7D41' }}>{c.shipmentCode}</td>
                             <td style={{ padding: '8px' }}>
                               {c.incidentType === 'DAMAGED' ? 'Bể vỡ' : 'Thất lạc'}
                             </td>

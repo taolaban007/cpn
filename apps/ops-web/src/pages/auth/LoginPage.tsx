@@ -67,7 +67,7 @@ export function LoginPage(): React.JSX.Element {
       <div className="login-layout">
         {/* Left Side: Visual Focus & Brand Identity */}
         <section className="login-hero">
-          <img className="login-hero-img" src="/images/nexus-login-hero.jpg" alt="Express Logistics Hub" />
+          <img className="login-hero-img" src="/images/vanminh/vm-banner-1.webp" alt="Bưu Chính Văn Minh Hub" />
           <div className="login-hero-overlay" />
           <div className="login-hero-content">
             <div className="login-hero-top">

@@ -4190,7 +4190,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Tân Bình - Phú Nhuận",
     latitude: 10.814,
     longitude: 106.7058,
-    colorHex: '#2563eb',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 616,
     boundaryPolygon: [
@@ -4215,7 +4215,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Tân Bình - Phú Nhuận",
     latitude: 10.8009,
     longitude: 106.6953,
-    colorHex: '#2563eb',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 521,
     boundaryPolygon: [
@@ -4241,7 +4241,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Tân Bình - Phú Nhuận",
     latitude: 10.7976,
     longitude: 106.7166,
-    colorHex: '#2563eb',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 769,
     boundaryPolygon: [
@@ -4265,7 +4265,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Tân Bình - Phú Nhuận",
     latitude: 10.7978,
     longitude: 106.6599,
-    colorHex: '#2563eb',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 298,
     boundaryPolygon: [
@@ -4294,7 +4294,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Tân Bình - Phú Nhuận",
     latitude: 10.8077,
     longitude: 106.6684,
-    colorHex: '#2563eb',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 319,
     boundaryPolygon: [
@@ -5523,7 +5523,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Củ Chi - Hóc Môn",
     latitude: 10.9853,
     longitude: 106.4801,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 664,
     boundaryPolygon: [
@@ -5564,7 +5564,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Củ Chi - Hóc Môn",
     latitude: 11.1046,
     longitude: 106.486,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 3519,
     boundaryPolygon: [
@@ -5608,7 +5608,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Củ Chi - Hóc Môn",
     latitude: 11.0325,
     longitude: 106.4936,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 1603,
     boundaryPolygon: [
@@ -5650,7 +5650,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Củ Chi - Hóc Môn",
     latitude: 11.0346,
     longitude: 106.4203,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 930,
     boundaryPolygon: [
@@ -5694,7 +5694,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Củ Chi - Hóc Môn",
     latitude: 11.0017,
     longitude: 106.5711,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 2853,
     boundaryPolygon: [
@@ -5730,7 +5730,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Củ Chi - Hóc Môn",
     latitude: 10.9843,
     longitude: 106.6121,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 4173,
     boundaryPolygon: [
@@ -5769,7 +5769,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Củ Chi - Hóc Môn",
     latitude: 10.9648,
     longitude: 106.5223,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 2029,
     boundaryPolygon: [
@@ -5803,7 +5803,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Củ Chi - Hóc Môn",
     latitude: 10.895,
     longitude: 106.5982,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 1522,
     boundaryPolygon: [
@@ -5834,7 +5834,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Củ Chi - Hóc Môn",
     latitude: 10.8996,
     longitude: 106.6354,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 3318,
     boundaryPolygon: [
@@ -5869,7 +5869,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Củ Chi - Hóc Môn",
     latitude: 10.876,
     longitude: 106.5743,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 1053,
     boundaryPolygon: [
@@ -5898,7 +5898,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Củ Chi - Hóc Môn",
     latitude: 10.8541,
     longitude: 106.5876,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 1034,
     boundaryPolygon: [
@@ -5933,7 +5933,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Củ Chi - Hóc Môn",
     latitude: 10.6968,
     longitude: 106.5663,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 754,
     boundaryPolygon: [
@@ -5965,7 +5965,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Củ Chi - Hóc Môn",
     latitude: 10.8297,
     longitude: 106.5571,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 597,
     boundaryPolygon: [
@@ -5994,7 +5994,7 @@ export const OFFICIAL_WARD_BOUNDARIES: OfficialWardBoundary[] = [
     district: "Củ Chi - Hóc Môn",
     latitude: 10.796,
     longitude: 106.5682,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     isActive: true,
     originalVertices: 979,
     boundaryPolygon: [

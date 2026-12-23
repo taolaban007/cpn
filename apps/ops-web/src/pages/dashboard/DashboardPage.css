@@ -1,11 +1,11 @@
 .ops-dashboard {
   --dash-surface: #ffffff;
-  --dash-surface-muted: var(--ops-surface-soft, #f1f4ff);
-  --dash-border: var(--ops-border, #dbe2f0);
-  --dash-text: var(--ops-text, #102548);
-  --dash-muted: var(--ops-text-muted, #5b6b86);
-  --dash-primary: var(--ops-primary, #0052cc);
-  --dash-primary-soft: var(--ops-primary-soft, #e7efff);
+  --dash-surface-muted: var(--ops-surface-soft, #F1F6F3);
+  --dash-border: var(--ops-border, #DEE5E0);
+  --dash-text: var(--ops-text, #15241C);
+  --dash-muted: var(--ops-text-muted, #52616B);
+  --dash-primary: var(--ops-primary, #0C7D41);
+  --dash-primary-soft: var(--ops-primary-soft, #ECFDF3);
   --dash-shadow: 0 1px 3px rgba(16, 37, 72, 0.05);
   display: grid;
   gap: 16px;
@@ -17,7 +17,7 @@
 
 /* 1. NEXUS Signature Dynamic Operational Hero Banner */
 .ops-dashboard__hero {
-  background: linear-gradient(135deg, #002566 0%, #0047b3 45%, #0052cc 75%, #0d6efd 100%);
+  background: linear-gradient(135deg, #002566 0%, #0047b3 45%, #0C7D41 75%, #0d6efd 100%);
   border: 1px solid rgba(0, 82, 204, 0.4);
   border-radius: 14px;
   padding: 22px 24px;
@@ -365,11 +365,11 @@
 /* 2. Real-time Telemetry & KPI Counters Strip */
 .ops-dashboard__command-bar {
   background: var(--dash-surface, #ffffff);
-  border: 1px solid var(--dash-border, #dbe2f0);
-  border-top: 3px solid var(--dash-primary, #0052cc);
+  border: 1px solid var(--dash-border, #DEE5E0);
+  border-top: 3px solid var(--dash-primary, #0C7D41);
   border-radius: 12px;
   padding: 14px 18px;
-  color: var(--dash-text, #102548);
+  color: var(--dash-text, #15241C);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -407,13 +407,13 @@
   align-items: center;
   gap: 5px;
   font-size: 12px;
-  color: var(--dash-muted, #5b6b86);
+  color: var(--dash-muted, #52616B);
   font-weight: 500;
 }
 
 .ops-sync-icon {
   font-size: 14px;
-  color: var(--dash-muted, #5b6b86);
+  color: var(--dash-muted, #52616B);
 }
 
 .ops-command-kpis {
@@ -423,8 +423,8 @@
 }
 
 .ops-command-kpi-item {
-  background: var(--ops-surface-soft, #f1f4ff);
-  border: 1px solid var(--dash-border, #dbe2f0);
+  background: var(--ops-surface-soft, #F1F6F3);
+  border: 1px solid var(--dash-border, #DEE5E0);
   border-radius: 10px;
   padding: 10px 12px;
   display: flex;
@@ -435,7 +435,7 @@
 }
 
 .ops-command-kpi-item:hover {
-  border-color: var(--dash-primary, #0052cc);
+  border-color: var(--dash-primary, #0C7D41);
   background: #ffffff;
 }
 
@@ -463,8 +463,8 @@
 }
 
 .ops-kpi-icon-box--inbox {
-  background: #e7efff;
-  color: #0052cc;
+  background: #ECFDF3;
+  color: #0C7D41;
   border: 1px solid #c4d8ff;
 }
 
@@ -496,14 +496,14 @@
 .ops-kpi-num {
   font-size: 18px;
   font-weight: 700;
-  color: var(--dash-text, #102548);
+  color: var(--dash-text, #15241C);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
 
 .ops-kpi-lbl {
   font-size: 11px;
-  color: var(--dash-muted, #5b6b86);
+  color: var(--dash-muted, #52616B);
   white-space: normal;
   line-height: 1.25;
 }
@@ -533,17 +533,17 @@
   margin-left: auto;
   font-size: 11px;
   font-weight: 600;
-  color: var(--dash-muted, #5b6b86);
+  color: var(--dash-muted, #52616B);
   background: #ffffff;
-  border: 1px solid var(--dash-border, #dbe2f0);
+  border: 1px solid var(--dash-border, #DEE5E0);
   padding: 2px 6px;
   border-radius: 5px;
   white-space: nowrap;
 }
 
 .ops-kpi-tag.standard {
-  color: var(--dash-primary, #0052cc);
-  background: #e7efff;
+  color: var(--dash-primary, #0C7D41);
+  background: #ECFDF3;
   border-color: #c4d8ff;
 }
 
@@ -556,7 +556,7 @@
 }
 
 .ops-dashboard__function-groups {
-  border: 1px solid var(--dash-border, #dbe2f0);
+  border: 1px solid var(--dash-border, #DEE5E0);
   border-radius: 12px;
   background: #ffffff;
   padding: 20px 22px;
@@ -571,12 +571,12 @@
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: var(--dash-text, #102548);
+  color: var(--dash-text, #15241C);
 }
 
 .ops-section-subtitle {
   font-size: 12.5px;
-  color: var(--dash-muted, #5b6b86);
+  color: var(--dash-muted, #52616B);
   display: block;
   margin-top: 3px;
 }
@@ -603,8 +603,8 @@
 }
 
 .ops-menu-card--branch {
-  --mod-accent: #0052cc;
-  --mod-bg: #f4f7ff;
+  --mod-accent: #0C7D41;
+  --mod-bg: #F6F8F7;
   --mod-border: #c4d8ff;
 }
 
@@ -640,8 +640,8 @@
 
 .ops-menu-card {
   background: #ffffff;
-  border: 1px solid var(--dash-border, #dbe2f0);
-  border-top: 3px solid var(--mod-border, #dbe2f0);
+  border: 1px solid var(--dash-border, #DEE5E0);
+  border-top: 3px solid var(--mod-border, #DEE5E0);
   border-radius: 12px;
   padding: 16px 18px;
   display: flex;
@@ -651,8 +651,8 @@
 }
 
 .ops-menu-card:hover {
-  border-color: var(--mod-border, #0052cc);
-  border-top-color: var(--mod-accent, #0052cc);
+  border-color: var(--mod-border, #0C7D41);
+  border-top-color: var(--mod-accent, #0C7D41);
   box-shadow: 0 4px 16px rgba(16, 37, 72, 0.08);
 }
 
@@ -670,12 +670,12 @@
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  background: var(--mod-bg, #f1f4ff);
-  color: var(--mod-accent, #0052cc);
+  background: var(--mod-bg, #F1F6F3);
+  color: var(--mod-accent, #0C7D41);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--mod-border, #dbe2f0);
+  border: 1px solid var(--mod-border, #DEE5E0);
   transition: all 0.18s ease;
   flex-shrink: 0;
 }
@@ -685,9 +685,9 @@
 }
 
 .ops-menu-card:hover .ops-menu-tile__icon-box {
-  background: var(--mod-accent, #0052cc);
+  background: var(--mod-accent, #0C7D41);
   color: #ffffff;
-  border-color: var(--mod-accent, #0052cc);
+  border-color: var(--mod-accent, #0C7D41);
   transform: scale(1.05);
 }
 
@@ -697,9 +697,9 @@
   letter-spacing: 0.4px;
   padding: 3px 8px;
   border-radius: 6px;
-  background: var(--mod-bg, #f1f4ff);
-  color: var(--mod-accent, #003d9b);
-  border: 1px solid var(--mod-border, #dbe2f0);
+  background: var(--mod-bg, #F1F6F3);
+  color: var(--mod-accent, #166534);
+  border: 1px solid var(--mod-border, #DEE5E0);
   text-transform: uppercase;
 }
 
@@ -711,25 +711,25 @@
 
 .ops-menu-card__title-link {
   text-decoration: none;
-  color: var(--dash-text, #102548);
+  color: var(--dash-text, #15241C);
   display: block;
 }
 
 .ops-menu-card__title-link strong {
   font-size: 15px;
   font-weight: 700;
-  color: var(--dash-text, #102548);
+  color: var(--dash-text, #15241C);
   transition: color 0.15s ease;
 }
 
 .ops-menu-card:hover .ops-menu-card__title-link strong {
-  color: var(--mod-accent, #0052cc);
+  color: var(--mod-accent, #0C7D41);
 }
 
 .ops-menu-card__desc {
   margin: 0;
   font-size: 12.5px;
-  color: var(--dash-muted, #5b6b86);
+  color: var(--dash-muted, #52616B);
   line-height: 1.45;
 }
 
@@ -739,7 +739,7 @@
   gap: 6px;
   margin-top: auto;
   padding-top: 10px;
-  border-top: 1px dashed var(--dash-border, #dbe2f0);
+  border-top: 1px dashed var(--dash-border, #DEE5E0);
 }
 
 .ops-menu-action-pill {
@@ -748,9 +748,9 @@
   gap: 5px;
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--dash-text, #102548);
+  color: var(--dash-text, #15241C);
   background: #ffffff;
-  border: 1px solid var(--dash-border, #dbe2f0);
+  border: 1px solid var(--dash-border, #DEE5E0);
   border-radius: 6px;
   padding: 4px 8px;
   text-decoration: none;
@@ -759,27 +759,27 @@
 
 .ops-menu-action-icon {
   font-size: 14px;
-  color: var(--dash-muted, #5b6b86);
+  color: var(--dash-muted, #52616B);
   transition: color 0.15s ease;
 }
 
 .ops-menu-action-arrow {
   font-size: 13px;
-  color: var(--dash-muted, #5b6b86);
+  color: var(--dash-muted, #52616B);
   transition: transform 0.15s ease, color 0.15s ease;
   margin-left: 2px;
 }
 
 .ops-menu-action-pill:hover {
-  background: var(--mod-bg, #f1f4ff);
-  color: var(--mod-accent, #0052cc);
-  border-color: var(--mod-border, #0052cc);
+  background: var(--mod-bg, #F1F6F3);
+  color: var(--mod-accent, #0C7D41);
+  border-color: var(--mod-border, #0C7D41);
   text-decoration: none;
 }
 
 .ops-menu-action-pill:hover .ops-menu-action-icon,
 .ops-menu-action-pill:hover .ops-menu-action-arrow {
-  color: var(--mod-accent, #0052cc);
+  color: var(--mod-accent, #0C7D41);
 }
 
 .ops-menu-action-pill:hover .ops-menu-action-arrow {
@@ -794,7 +794,7 @@
 
 /* 3. Bảng Tin Vận Hành & Mệnh Lệnh Điều Độ (Aside Notices) */
 .ops-dispatch-card {
-  border: 1px solid var(--dash-border, #dbe2f0);
+  border: 1px solid var(--dash-border, #DEE5E0);
   border-radius: 12px;
   background: #ffffff;
   padding: 18px 20px;
@@ -811,8 +811,8 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: #e7efff;
-  color: var(--dash-primary, #0052cc);
+  background: #ECFDF3;
+  color: var(--dash-primary, #0C7D41);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -826,14 +826,14 @@
   margin: 0;
   font-size: 16px;
   font-weight: 700;
-  color: var(--dash-text, #102548);
+  color: var(--dash-text, #15241C);
 }
 
 .ops-dispatch-badge {
   font-size: 11px;
   font-weight: 700;
-  color: var(--dash-primary, #0052cc);
-  background: #e7efff;
+  color: var(--dash-primary, #0C7D41);
+  background: #ECFDF3;
   border: 1px solid #c4d8ff;
   padding: 2px 8px;
   border-radius: 12px;
@@ -849,8 +849,8 @@
 }
 
 .ops-notification-item {
-  background: var(--ops-surface-soft, #f1f4ff);
-  border: 1px solid var(--dash-border, #dbe2f0);
+  background: var(--ops-surface-soft, #F1F6F3);
+  border: 1px solid var(--dash-border, #DEE5E0);
   border-radius: 8px;
   padding: 12px;
   display: flex;
@@ -860,7 +860,7 @@
 }
 
 .ops-notification-item:hover {
-  border-color: var(--dash-primary, #0052cc);
+  border-color: var(--dash-primary, #0C7D41);
   background: #ffffff;
 }
 
@@ -899,7 +899,7 @@
 
 .notice-badge--sop {
   background: #eff6ff;
-  color: #0052cc;
+  color: #0C7D41;
   border: 1px solid #bfdbfe;
 }
 
@@ -911,27 +911,27 @@
 
 .ops-notice-time {
   font-size: 11px;
-  color: var(--dash-muted, #5b6b86);
+  color: var(--dash-muted, #52616B);
 }
 
 .ops-notice-title {
   font-size: 13px;
   font-weight: 600;
-  color: var(--dash-text, #102548);
+  color: var(--dash-text, #15241C);
   line-height: 1.35;
 }
 
 .ops-notice-content {
   margin: 0;
   font-size: 12px;
-  color: var(--dash-muted, #5b6b86);
+  color: var(--dash-muted, #52616B);
   line-height: 1.45;
 }
 
 .ops-notice-footer {
   margin-top: 2px;
   font-size: 11px;
-  color: var(--dash-muted, #5b6b86);
+  color: var(--dash-muted, #52616B);
 }
 
 .ops-card {

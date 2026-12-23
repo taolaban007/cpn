@@ -6,37 +6,40 @@
   --ops-font-weight-regular: 500;
   --ops-font-weight-medium: 600;
   --ops-font-weight-bold: 700;
-  --ops-bg: #faf9ff;
+  /* Văn Minh Control Tower Palette */
+  --ops-bg: #f6f8f7;
   --ops-surface: #ffffff;
-  --ops-surface-soft: #f1f4ff;
-  --ops-surface-muted: #e9edff;
-  --ops-hover-bg: rgba(233, 237, 255, 0.54);
-  --ops-text: #102548;
-  --ops-text-muted: #5b6b86;
-  --ops-border: #dbe2f0;
-  --ops-border-strong: #c3cde3;
-  --ops-primary: #0052cc;
-  --ops-primary-dark: #003d9b;
-  --ops-primary-light: #2b6fe3;
-  --ops-primary-soft: #e7efff;
-  --ops-success: #137f5d;
-  --ops-warning: #9f6a00;
-  --ops-danger: #b12233;
+  --ops-surface-soft: #f1f6f3;
+  --ops-surface-muted: #e6efe9;
+  --ops-hover-bg: rgba(236, 253, 243, 0.72);
+  --ops-text: #15241c;
+  --ops-text-muted: #52616b;
+  --ops-border: #dee5e0;
+  --ops-border-strong: #c3d0c8;
+  --ops-primary: #0c7d41;
+  --ops-primary-dark: #166534;
+  --ops-primary-light: #00923f;
+  --ops-primary-soft: #ecfdf3;
+  --ops-yellow: #fee800;
+  --ops-cream: #fffde7;
+  --ops-success: #166534;
+  --ops-warning: #854d0e;
+  --ops-danger: #b42318;
   --ops-shadow: none;
 
-  /* Stitch Design Tokens mapped to Ops variables */
-  --stitch-surface: #faf9ff;
-  --stitch-surface-dim: #ccdaff;
-  --stitch-surface-bright: #faf9ff;
+  /* Stitch Design Tokens mapped to Văn Minh Ops variables */
+  --stitch-surface: #f6f8f7;
+  --stitch-surface-dim: #dee5e0;
+  --stitch-surface-bright: #ffffff;
   --stitch-surface-container-lowest: #ffffff;
-  --stitch-surface-container-low: #f1f3ff;
-  --stitch-surface-container: #e9edff;
-  --stitch-surface-container-high: #e1e8ff;
-  --stitch-surface-container-highest: #d8e2ff;
+  --stitch-surface-container-low: #f1f6f3;
+  --stitch-surface-container: #e6efe9;
+  --stitch-surface-container-high: #d5e5db;
+  --stitch-surface-container-highest: #c3d0c8;
   --stitch-on-surface: var(--ops-text);
   --stitch-on-surface-variant: var(--ops-text-muted);
-  --stitch-inverse-surface: #1d3054;
-  --stitch-inverse-on-surface: #edf0ff;
+  --stitch-inverse-surface: #212d33;
+  --stitch-inverse-on-surface: #f6f8f7;
   --stitch-outline: var(--ops-border-strong);
   --stitch-outline-variant: var(--ops-border);
   --stitch-surface-tint: var(--ops-primary);
@@ -44,7 +47,7 @@
   --stitch-on-primary: #ffffff;
   --stitch-primary-container: var(--ops-primary-dark);
   --stitch-on-primary-container: var(--ops-primary-soft);
-  --stitch-inverse-primary: #b2c5ff;
+  --stitch-inverse-primary: #fee800;
   --stitch-secondary: var(--ops-primary-light);
   --stitch-on-secondary: #ffffff;
   --stitch-secondary-container: var(--ops-primary-soft);
@@ -538,7 +541,7 @@ th {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #003d99 0%, #0052cc 60%, #1e88e5 100%);
+  background: linear-gradient(135deg, #003d99 0%, #0C7D41 60%, #1e88e5 100%);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -604,7 +607,7 @@ th {
 
 .ops-header-search:focus-within {
   background: #ffffff;
-  border-color: #0052cc;
+  border-color: #0C7D41;
   box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.12);
 }
 
@@ -730,7 +733,7 @@ th {
 .ops-header-icon-btn:hover {
   background: #f8fafc;
   border-color: #cbd5e1;
-  color: #0052cc;
+  color: #0C7D41;
 }
 
 .ops-header-icon-btn .material-symbols-outlined {
@@ -777,7 +780,7 @@ th {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #0052cc 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #0C7D41 0%, #0C7D41 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -1087,7 +1090,7 @@ th {
   width: 38px;
   height: 38px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #0284c7, #2563eb);
+  background: linear-gradient(135deg, #0284c7, #0C7D41);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -1382,7 +1385,7 @@ th {
   justify-content: center;
   gap: 8px;
   padding: 12px 20px;
-  background: #003d9b;
+  background: #166534;
   color: #ffffff;
   border: none;
   border-radius: 12px;
@@ -1497,7 +1500,7 @@ th {
   width: 48px;
   height: 48px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #0284c7, #1d4ed8);
+  background: linear-gradient(135deg, #0284c7, #166534);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -1622,7 +1625,7 @@ th {
   padding: 4px 10px;
   border-radius: 6px;
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #166534;
   border: 1px solid #bfdbfe;
 }
 
@@ -1975,14 +1978,14 @@ th {
   border-radius: 7px;
   border: 1px solid #bfdbfe;
   background: #eff6ff;
-  color: #2563eb;
+  color: #0C7D41;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .ops-func-sidebar-expand-btn:hover {
   background: #dbeafe;
-  color: #1d4ed8;
+  color: #166534;
   border-color: #93c5fd;
   transform: translateX(2px);
   box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
@@ -2024,7 +2027,7 @@ th {
 
 .ops-unified-sub-tab-btn--active {
   background: #eff6ff !important;
-  color: #1d4ed8 !important;
+  color: #166534 !important;
   border-color: #bfdbfe !important;
   font-weight: 700;
   box-shadow: 0 1px 2px rgba(37, 99, 235, 0.1);
@@ -2061,7 +2064,7 @@ th {
   background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
   border: 1px solid #bfdbfe;
   border-radius: 9px;
-  color: #2563eb;
+  color: #0C7D41;
   cursor: pointer;
   flex-shrink: 0;
   transition: all 0.15s ease;
@@ -2095,8 +2098,8 @@ th {
 
 .ops-func-sidebar-search-mini-btn:hover {
   background: #ffffff;
-  color: #2563eb;
-  border-color: #2563eb;
+  color: #0C7D41;
+  border-color: #0C7D41;
   box-shadow: 0 1px 4px rgba(37, 99, 235, 0.12);
 }
 
@@ -2138,7 +2141,7 @@ th {
 
 .ops-func-cluster-mini-btn--active {
   background: #eff6ff !important;
-  color: #1d4ed8 !important;
+  color: #166534 !important;
   border-color: #bfdbfe !important;
 }
 
@@ -2149,7 +2152,7 @@ th {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #2563eb;
+  background: #0C7D41;
 }
 
 /* Cluster color-specific mini highlights */
@@ -2287,7 +2290,7 @@ th {
 
 .ops-func-cluster-flyout-item--active {
   background: #eff6ff !important;
-  color: #1d4ed8 !important;
+  color: #166534 !important;
   font-weight: 600;
 }
 
@@ -2325,7 +2328,7 @@ th {
 
 .ops-func-sidebar-search:focus-within {
   background: #ffffff;
-  border-color: var(--ops-primary, #2563eb);
+  border-color: var(--ops-primary, #0C7D41);
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
 }
 
@@ -2381,7 +2384,7 @@ th {
   width: 3px;
   height: 15px;
   border-radius: 999px;
-  background: var(--ops-primary, #2563eb);
+  background: var(--ops-primary, #0C7D41);
 }
 
 .ops-func-sidebar-nav {
@@ -2480,7 +2483,7 @@ th {
 
 .ops-func-sidebar-scope-hub svg {
   flex-shrink: 0;
-  color: #2563eb;
+  color: #0C7D41;
 }
 
 .ops-func-sidebar-scope-hint {
@@ -2522,7 +2525,7 @@ th {
 }
 
 .ops-func-cluster-header--active {
-  color: var(--ops-primary, #2563eb);
+  color: var(--ops-primary, #0C7D41);
 }
 
 .ops-func-cluster-icon {
@@ -2562,7 +2565,7 @@ th {
 
 .ops-func-cluster-header--active .ops-func-cluster-badge {
   background: #eff6ff;
-  color: var(--ops-primary, #2563eb);
+  color: var(--ops-primary, #0C7D41);
 }
 
 .ops-func-cluster-chevron {
@@ -2622,14 +2625,14 @@ th {
 
 .ops-func-cluster--dispatch .ops-func-cluster-icon {
   background: #eff6ff;
-  color: #2563eb;
+  color: #0C7D41;
   border: 1px solid #bfdbfe;
 }
 .ops-func-cluster--dispatch .ops-func-cluster-header:hover {
   background: #f0f7ff;
 }
 .ops-func-cluster--dispatch .ops-func-cluster-header--active {
-  color: #1d4ed8;
+  color: #166534;
 }
 .ops-func-cluster--dispatch .ops-func-cluster-header--active .ops-func-cluster-badge {
   background: #dbeafe;
@@ -2752,7 +2755,7 @@ th {
 
 .ops-func-sidebar-item--active {
   background: #eff6ff !important;
-  color: #1d4ed8 !important;
+  color: #166534 !important;
   font-weight: 600;
 }
 
@@ -2764,7 +2767,7 @@ th {
   bottom: 4px;
   width: 3px;
   border-radius: 999px;
-  background: #2563eb;
+  background: #0C7D41;
 }
 
 .ops-func-sidebar-icon {
@@ -2847,12 +2850,12 @@ th {
 
 .ops-func-quick-tool-btn:hover {
   background: #f1f5f9;
-  color: var(--ops-primary, #2563eb);
+  color: var(--ops-primary, #0C7D41);
 }
 
 .ops-func-quick-tool-btn--active {
   background: #eff6ff;
-  color: var(--ops-primary, #2563eb);
+  color: var(--ops-primary, #0C7D41);
   font-weight: 600;
 }
 
@@ -3751,7 +3754,7 @@ th {
 
 .table-col-resizer:hover::after,
 .table-col-resizer:active::after {
-  background-color: var(--ops-primary, #0052cc);
+  background-color: var(--ops-primary, #0C7D41);
 }
 
 .ops-shipment-code-cell,
@@ -3767,7 +3770,7 @@ td[data-col-key] {
 .ops-shipment-code-text::selection,
 td[data-col-key]::selection,
 td[data-col-key] *::selection {
-  background-color: #2563eb !important;
+  background-color: #0C7D41 !important;
   color: #ffffff !important;
 }
 
@@ -3795,7 +3798,7 @@ td[data-col-key] *::selection {
 /* Strictly highlighted cells in the selected column - Bôi đen 1 cột duy nhất */
 td[data-col-active="true"],
 td.ops-col-cell-selected {
-  background-color: #0052cc !important;
+  background-color: #0C7D41 !important;
   color: #ffffff !important;
   outline: 1.5px solid #003e99 !important;
   outline-offset: -1px;
@@ -3843,7 +3846,7 @@ th:hover .ops-col-copy-btn,
 
 .ops-col-copy-btn:hover {
   background-color: #e0e7ff;
-  color: #1d4ed8;
+  color: #166534;
   transform: scale(1.1);
 }
 
@@ -3916,7 +3919,7 @@ th:hover .ops-col-copy-btn,
 .nexus-brand-logistics {
   font-size: 15px;
   font-weight: 500;
-  color: #0052cc;
+  color: #0C7D41;
   letter-spacing: -0.01em;
 }
 

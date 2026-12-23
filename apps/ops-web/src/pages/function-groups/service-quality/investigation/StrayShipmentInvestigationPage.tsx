@@ -432,7 +432,7 @@ export const StrayShipmentInvestigationPage: React.FC = () => {
                   <span
                     style={{
                       fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-                      color: 'var(--ops-primary, #0052cc)',
+                      color: 'var(--ops-primary, #0C7D41)',
                       fontWeight: 700,
                       userSelect: 'text',
                       WebkitUserSelect: 'text',

@@ -108,7 +108,7 @@ export function MerchantAccountView({
                       <div className="warehouse-header-title">
                         <span
                           className="material-symbols-outlined"
-                          style={{ fontSize: 24, color: '#0052cc' }}
+                          style={{ fontSize: 24, color: '#0C7D41' }}
                         >
                           warehouse
                         </span>
@@ -132,7 +132,7 @@ export function MerchantAccountView({
                         <span className="warehouse-info-label">
                           <span
                             className="material-symbols-outlined"
-                            style={{ fontSize: 14, color: '#0052cc' }}
+                            style={{ fontSize: 14, color: '#0C7D41' }}
                           >
                             storefront
                           </span>
@@ -147,7 +147,7 @@ export function MerchantAccountView({
                         <span className="warehouse-info-label">
                           <span
                             className="material-symbols-outlined"
-                            style={{ fontSize: 14, color: '#0052cc' }}
+                            style={{ fontSize: 14, color: '#0C7D41' }}
                           >
                             hub
                           </span>
@@ -165,7 +165,7 @@ export function MerchantAccountView({
                       <span className="warehouse-info-label">
                         <span
                           className="material-symbols-outlined"
-                          style={{ fontSize: 14, color: '#0052cc' }}
+                          style={{ fontSize: 14, color: '#0C7D41' }}
                         >
                           location_on
                         </span>

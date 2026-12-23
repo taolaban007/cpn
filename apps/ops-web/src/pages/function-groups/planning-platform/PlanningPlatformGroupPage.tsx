@@ -479,7 +479,7 @@ export function PlanningPlatformGroupPage(): React.JSX.Element {
       {/* Page Header */}
       <header className="ops-forecast-header">
         <div>
-          <small className="ops-forecast-card-label" style={{ color: '#2563eb' }}>Planning Platform</small>
+          <small className="ops-forecast-card-label" style={{ color: '#0C7D41' }}>Planning Platform</small>
           <h1>Dự báo tải vận hành & Quy hoạch Tài nguyên</h1>
           <p>
             Dự báo sản lượng đơn hàng theo ngày/khu vực/hub hỗ trợ lập kế hoạch và điều phối courier.
@@ -621,7 +621,7 @@ export function PlanningPlatformGroupPage(): React.JSX.Element {
                 <span className="ops-forecast-chart-title">Xu hướng sản lượng và Đường dự báo ngày mai</span>
                 <div className="ops-forecast-chart-legend">
                   <div className="ops-forecast-legend-item">
-                    <span className="ops-forecast-legend-dot" style={{ backgroundColor: '#2563eb' }} />
+                    <span className="ops-forecast-legend-dot" style={{ backgroundColor: '#0C7D41' }} />
                     Thực tế
                   </div>
                   <div className="ops-forecast-legend-item">
@@ -648,7 +648,7 @@ export function PlanningPlatformGroupPage(): React.JSX.Element {
                     <XAxis dataKey="dateStr" tick={{ fontSize: 10 }} stroke="#64748b" />
                     <YAxis tick={{ fontSize: 10 }} stroke="#64748b" />
                     <Tooltip contentStyle={{ borderRadius: '8px', border: '1px solid #e2e8f0' }} />
-                    <Area type="monotone" dataKey="Đơn hàng thực tế" stroke="#2563eb" strokeWidth={2.5} fillOpacity={1} fill="url(#colorOrders)" name="Sản lượng thực" />
+                    <Area type="monotone" dataKey="Đơn hàng thực tế" stroke="#0C7D41" strokeWidth={2.5} fillOpacity={1} fill="url(#colorOrders)" name="Sản lượng thực" />
                     <Line type="monotone" dataKey="Đường Moving Average" stroke="#f59e0b" strokeWidth={2} strokeDasharray="5 5" dot={{ r: 4 }} name="Baseline MA Forecast" />
                     <Line type="monotone" dataKey="Dự báo Regression" stroke="#10b981" strokeWidth={2} dot={{ r: 5 }} name="Seasonal LR Forecast" />
                   </AreaChart>

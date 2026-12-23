@@ -1291,7 +1291,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
     borderColor: theme.colors.primary,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
   },
   selfPickButtonActive: {
     backgroundColor: theme.colors.primary,
@@ -1417,9 +1417,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: theme.radius.sm,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
   },
   goToTasksText: {
     ...theme.typography.caption.md,

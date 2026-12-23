@@ -294,7 +294,7 @@ export function CodStatsScreen({ navigation }: Props): React.JSX.Element {
               <BreakdownRow
                 label={`Đã nộp (${countByStatus(cashRecords, 'REMITTED')})`}
                 value={formatVnd(cashRemitted)}
-                color="#3B82F6"
+                color="#00923F"
               />
             </View>
 
@@ -385,7 +385,7 @@ export function CodStatsScreen({ navigation }: Props): React.JSX.Element {
           <View style={s.methodSection}>
             {/* Section header */}
             <View style={s.methodHeader}>
-              <View style={[s.methodIconWrap, { backgroundColor: '#DBEAFE' }]}>
+              <View style={[s.methodIconWrap, { backgroundColor: '#D1FAE5' }]}>
                 <Ionicons name="card-outline" size={20} color="#2563EB" />
               </View>
               <View style={s.methodHeaderText}>
@@ -413,7 +413,7 @@ export function CodStatsScreen({ navigation }: Props): React.JSX.Element {
               <BreakdownRow
                 label={`Đã đối soát (${countByStatus(bankRecords, 'REMITTED')})`}
                 value={formatVnd(bankRemitted)}
-                color="#3B82F6"
+                color="#00923F"
               />
             </View>
 
@@ -655,7 +655,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
     marginTop: 8,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 8,

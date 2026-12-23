@@ -1122,9 +1122,9 @@ const styles = StyleSheet.create({
   trackButton: {
     minHeight: 32,
     borderRadius: theme.radius.pill,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
     paddingHorizontal: theme.spacing.md,
     flexDirection: 'row',
     alignItems: 'center',

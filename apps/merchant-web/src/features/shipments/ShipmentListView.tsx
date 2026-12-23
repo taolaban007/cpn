@@ -418,7 +418,7 @@ export function ShipmentListView({
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             {selectedCodes.length > 0 && (
               <>
-                <span className="badge" style={{ background: '#eff6ff', color: '#1d4ed8', fontWeight: 600 }}>
+                <span className="badge" style={{ background: '#eff6ff', color: '#166534', fontWeight: 600 }}>
                   Đã chọn {selectedCodes.length} đơn
                 </span>
                 <button

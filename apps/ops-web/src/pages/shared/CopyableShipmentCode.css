@@ -6,7 +6,7 @@
 }
 
 .ops-copy-shipment-code-text {
-  color: var(--ops-primary, #0052cc);
+  color: var(--ops-primary, #0C7D41);
   font-weight: 700;
   font-family: ui-monospace, SFMono-Regular, monospace;
   user-select: text !important;
@@ -15,7 +15,7 @@
 }
 
 .ops-copy-shipment-code-text::selection {
-  background-color: #2563eb;
+  background-color: #0C7D41;
   color: #ffffff;
 }
 
@@ -43,7 +43,7 @@
 }
 
 .ops-copy-shipment-code-btn:hover {
-  color: var(--ops-primary, #0052cc);
+  color: var(--ops-primary, #0C7D41);
   background-color: #f1f5f9;
 }
 

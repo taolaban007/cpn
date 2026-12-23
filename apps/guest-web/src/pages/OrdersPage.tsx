@@ -92,8 +92,8 @@ function getStatusBadgeDetails(status?: string): StatusBadgeInfo {
     case 'SCAN_PICKUP':
       return {
         label: 'Đã lấy hàng',
-        bg: 'bg-blue-50 text-blue-800 border-blue-200',
-        dot: 'bg-blue-500',
+        bg: 'bg-[#ECFDF3] text-[#15241C] border-[#BBF7D0]',
+        dot: 'bg-[#00923F]',
         color: '#3b82f6',
       };
     case 'IN_TRANSIT':
@@ -104,7 +104,7 @@ function getStatusBadgeDetails(status?: string): StatusBadgeInfo {
     case 'ARRIVED_DEST_HUB':
       return {
         label: 'Đang vận chuyển',
-        bg: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        bg: 'bg-[#ECFDF3] text-indigo-800 border-[#BBF7D0]',
         dot: 'bg-indigo-500',
         color: '#6366f1',
       };
@@ -241,7 +241,7 @@ export function OrdersPage(): React.JSX.Element {
     return (
       <div className="mx-auto flex min-h-[75vh] max-w-lg items-center justify-center px-4 py-8">
         <div className="w-full bg-white p-8 text-center border border-slate-300 shadow-xl space-y-6">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center bg-blue-50 text-blue-600 border border-blue-200 shadow-inner">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center bg-[#ECFDF3] text-[#0C7D41] border border-[#BBF7D0] shadow-inner">
             <Lock className="h-8 w-8" strokeWidth={1.8} />
           </div>
           <div className="space-y-2">
@@ -251,25 +251,25 @@ export function OrdersPage(): React.JSX.Element {
             </p>
           </div>
 
-          <div className="p-4 bg-blue-50/80 border border-blue-200 text-left text-xs space-y-2 text-blue-900 font-medium">
-            <div className="flex items-center gap-2 font-bold text-blue-800">
-              <ShieldCheck className="h-4 w-4 text-blue-600 shrink-0" />
+          <div className="p-4 bg-[#ECFDF3]/80 border border-[#BBF7D0] text-left text-xs space-y-2 text-[#15241C] font-medium">
+            <div className="flex items-center gap-2 font-bold text-[#15241C]">
+              <ShieldCheck className="h-4 w-4 text-[#0C7D41] shrink-0" />
               <span>Đồng bộ tài khoản Nexus:</span>
             </div>
-            <p className="pl-6 text-[11px] text-blue-700 leading-relaxed">
+            <p className="pl-6 text-[11px] text-[#166534] leading-relaxed">
               • Quản lý đồng thời <strong className="font-bold">Đơn đã gửi</strong> (do bạn tạo trên web hoặc app di động) và <strong className="font-bold">Đơn nhận</strong>.
             </p>
-            <p className="pl-6 text-[11px] text-blue-700 leading-relaxed">
+            <p className="pl-6 text-[11px] text-[#166534] leading-relaxed">
               • Cập nhật trạng thái thời gian thực từ bưu tá phân tuyến tự động.
             </p>
-            <p className="pl-6 text-[11px] text-blue-700 leading-relaxed">
+            <p className="pl-6 text-[11px] text-[#166534] leading-relaxed">
               • In phiếu gửi hàng A6 trực tiếp từ trình duyệt hoặc tra cứu GPS.
             </p>
           </div>
 
           <button
             onClick={() => navigate('/login')}
-            className="w-full inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition"
+            className="w-full inline-flex items-center justify-center gap-2 bg-[#0C7D41] hover:bg-[#166534] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition"
           >
             Đăng Nhập / Đăng Ký Ngay
             <ChevronRight className="h-4 w-4" strokeWidth={2} />
@@ -430,7 +430,7 @@ export function OrdersPage(): React.JSX.Element {
               <span className="h-2 w-2 bg-emerald-500 rounded-full animate-pulse" />
               Đồng bộ Live Mobile
             </span>
-            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200 rounded-full">
+            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 bg-[#ECFDF3] text-[#166534] text-xs font-bold border border-[#BBF7D0] rounded-full">
               <User className="h-3 w-3" />
               {phone}
             </span>
@@ -448,13 +448,13 @@ export function OrdersPage(): React.JSX.Element {
             className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold rounded-lg transition shadow-sm disabled:opacity-50"
             title="Làm mới dữ liệu từ máy chủ"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin text-blue-600' : ''}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin text-[#0C7D41]' : ''}`} />
             <span>{isRefreshing ? 'Đang tải...' : 'Làm Mới'}</span>
           </button>
           <button
             type="button"
             onClick={() => navigate('/create')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-md"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0C7D41] hover:bg-[#166534] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-md"
           >
             <PlusCircle className="h-3.5 w-3.5" />
             <span>Tạo Vận Đơn</span>
@@ -493,7 +493,7 @@ export function OrdersPage(): React.JSX.Element {
         <div className="bg-white p-3.5 border border-slate-200 rounded-xl shadow-sm space-y-1">
           <div className="flex items-center justify-between text-xs text-slate-500 font-bold">
             <span>Tổng Đơn {activeCategory === 'SENT' ? 'Gửi' : 'Nhận'}</span>
-            <Package className="h-4 w-4 text-blue-600" />
+            <Package className="h-4 w-4 text-[#0C7D41]" />
           </div>
           <p className="text-2xl font-black text-slate-900 font-mono">{stats.total}</p>
           <p className="text-[10px] text-slate-400 font-medium">Toàn bộ bưu gửi</p>
@@ -509,11 +509,11 @@ export function OrdersPage(): React.JSX.Element {
         </div>
 
         <div className="bg-white p-3.5 border border-slate-200 rounded-xl shadow-sm space-y-1">
-          <div className="flex items-center justify-between text-xs text-indigo-600 font-bold">
+          <div className="flex items-center justify-between text-xs text-[#0C7D41] font-bold">
             <span>Đang Vận Chuyển / Giao</span>
-            <Truck className="h-4 w-4 text-indigo-600" />
+            <Truck className="h-4 w-4 text-[#0C7D41]" />
           </div>
-          <p className="text-2xl font-black text-indigo-700 font-mono">{stats.inTransit}</p>
+          <p className="text-2xl font-black text-[#166534] font-mono">{stats.inTransit}</p>
           <p className="text-[10px] text-indigo-500 font-medium">Đang trên đường</p>
         </div>
 
@@ -534,7 +534,7 @@ export function OrdersPage(): React.JSX.Element {
           onClick={() => setActiveCategory('SENT')}
           className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-extrabold rounded-lg transition-all duration-200 ${
             activeCategory === 'SENT'
-              ? 'bg-white text-blue-700 shadow-sm border border-slate-200'
+              ? 'bg-white text-[#166534] shadow-sm border border-slate-200'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -543,7 +543,7 @@ export function OrdersPage(): React.JSX.Element {
           <span
             className={`px-2 py-0.5 text-[11px] font-mono font-bold border rounded-full ${
               activeCategory === 'SENT'
-                ? 'bg-blue-100 text-blue-800 border-blue-200'
+                ? 'bg-[#D1FAE5] text-[#15241C] border-[#BBF7D0]'
                 : 'bg-slate-200 text-slate-700 border-slate-300'
             }`}
           >
@@ -585,7 +585,7 @@ export function OrdersPage(): React.JSX.Element {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Tìm theo mã vận đơn #NEXUS..., tên, SĐT, địa chỉ, tên hàng..."
-              className="w-full border border-slate-300 bg-slate-50 pl-10 pr-10 py-2 text-xs font-semibold text-slate-900 placeholder-slate-400 outline-none rounded-lg focus:bg-white focus:border-blue-600 transition"
+              className="w-full border border-slate-300 bg-slate-50 pl-10 pr-10 py-2 text-xs font-semibold text-slate-900 placeholder-slate-400 outline-none rounded-lg focus:bg-white focus:border-[#0C7D41] transition"
             />
             {searchQuery && (
               <button
@@ -604,7 +604,7 @@ export function OrdersPage(): React.JSX.Element {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 outline-none rounded-lg focus:bg-white focus:border-blue-600"
+                className="w-full border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 outline-none rounded-lg focus:bg-white focus:border-[#0C7D41]"
               >
                 <option value="ALL">Tất cả trạng thái</option>
                 <option value="AWAITING_PAYMENT">Chờ thanh toán (chưa tạo)</option>
@@ -624,7 +624,7 @@ export function OrdersPage(): React.JSX.Element {
               <select
                 value={timeFilter}
                 onChange={(e) => setTimeFilter(e.target.value)}
-                className="w-full border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 outline-none rounded-lg focus:bg-white focus:border-blue-600"
+                className="w-full border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 outline-none rounded-lg focus:bg-white focus:border-[#0C7D41]"
               >
                 <option value="ALL">Tất cả thời gian</option>
                 <option value="TODAY">Hôm nay</option>
@@ -644,7 +644,7 @@ export function OrdersPage(): React.JSX.Element {
             onClick={() => setPickupTypeFilter('ALL')}
             className={`px-2.5 py-1 text-[11px] font-bold transition border rounded-md ${
               pickupTypeFilter === 'ALL'
-                ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                ? 'bg-[#0C7D41] text-white border-[#0C7D41] shadow-sm'
                 : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'
             }`}
           >
@@ -655,7 +655,7 @@ export function OrdersPage(): React.JSX.Element {
             onClick={() => setPickupTypeFilter('PICKUP')}
             className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold transition border rounded-md ${
               pickupTypeFilter === 'PICKUP'
-                ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                ? 'bg-[#0C7D41] text-white border-[#0C7D41] shadow-sm'
                 : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'
             }`}
           >
@@ -667,7 +667,7 @@ export function OrdersPage(): React.JSX.Element {
             onClick={() => setPickupTypeFilter('DROP_OFF')}
             className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold transition border rounded-md ${
               pickupTypeFilter === 'DROP_OFF'
-                ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                ? 'bg-[#0C7D41] text-white border-[#0C7D41] shadow-sm'
                 : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'
             }`}
           >
@@ -680,7 +680,7 @@ export function OrdersPage(): React.JSX.Element {
       {/* 5. ORDERS LIST / GRID */}
       {isLoading ? (
         <div className="p-16 bg-white border border-slate-200 rounded-xl text-center space-y-3 shadow-sm">
-          <RefreshCw className="h-8 w-8 text-blue-600 animate-spin mx-auto" />
+          <RefreshCw className="h-8 w-8 text-[#0C7D41] animate-spin mx-auto" />
           <p className="text-xs font-bold text-slate-700">Đang đồng bộ danh sách đơn hàng từ Nexus Cloud...</p>
           <p className="text-[11px] text-slate-400">Kết nối máy chủ thời gian thực</p>
         </div>
@@ -704,7 +704,7 @@ export function OrdersPage(): React.JSX.Element {
           {activeCategory === 'SENT' && (
             <button
               onClick={() => navigate('/create')}
-              className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-md transition inline-flex items-center gap-1.5"
+              className="px-5 py-2.5 bg-[#0C7D41] hover:bg-[#166534] text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-md transition inline-flex items-center gap-1.5"
             >
               <PlusCircle className="h-4 w-4" />
               Tạo Vận Đơn Mới
@@ -751,19 +751,19 @@ export function OrdersPage(): React.JSX.Element {
             return (
               <div
                 key={s.id || s.code}
-                className="bg-white p-4 border border-slate-200 rounded-xl shadow-sm hover:border-blue-500 hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-3.5"
+                className="bg-white p-4 border border-slate-200 rounded-xl shadow-sm hover:border-[#00923F] hover:shadow-md transition-all duration-200 flex flex-col justify-between space-y-3.5"
               >
                 {/* Header: Code + Badges */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-mono text-xs font-black text-blue-900 bg-blue-50 px-2 py-1 border border-blue-200 rounded-md">
+                      <span className="font-mono text-xs font-black text-[#15241C] bg-[#ECFDF3] px-2 py-1 border border-[#BBF7D0] rounded-md">
                         #{s.code}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleCopy(s.code)}
-                        className="p-1 text-slate-400 hover:text-blue-600 rounded-md transition"
+                        className="p-1 text-slate-400 hover:text-[#0C7D41] rounded-md transition"
                         title="Sao chép mã"
                       >
                         {copiedCode === s.code ? (
@@ -778,7 +778,7 @@ export function OrdersPage(): React.JSX.Element {
                         className={`text-[10px] font-bold px-2 py-0.5 inline-flex items-center gap-1 border rounded-full ${
                           isDropOff
                             ? 'bg-purple-50 text-purple-700 border-purple-200'
-                            : 'bg-blue-50 text-blue-700 border-blue-200'
+                            : 'bg-[#ECFDF3] text-[#166534] border-[#BBF7D0]'
                         }`}
                       >
                         {isDropOff ? (
@@ -804,7 +804,7 @@ export function OrdersPage(): React.JSX.Element {
                   {/* Route Block: Sender -> Receiver */}
                   <div className="bg-slate-50 p-2.5 border border-slate-200 rounded-lg text-xs space-y-2">
                     <div className="flex items-start gap-2">
-                      <div className="h-2 w-2 bg-blue-500 rounded-full shrink-0 mt-1" />
+                      <div className="h-2 w-2 bg-[#00923F] rounded-full shrink-0 mt-1" />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
                           <span className="text-[10px] text-slate-400 uppercase font-bold">Gửi từ:</span>
@@ -844,7 +844,7 @@ export function OrdersPage(): React.JSX.Element {
                     </div>
                     <div className="p-2 bg-slate-50 border border-slate-200 rounded-lg">
                       <span className="text-[9px] font-bold text-slate-400 uppercase block">Thu Hộ COD</span>
-                      <span className="font-bold text-blue-700 font-mono text-[11px]">{formatVnd(cod)}</span>
+                      <span className="font-bold text-[#166534] font-mono text-[11px]">{formatVnd(cod)}</span>
                     </div>
                     <div className="p-2 bg-slate-50 border border-slate-200 rounded-lg">
                       <span className="text-[9px] font-bold text-slate-400 uppercase block">
@@ -890,7 +890,7 @@ export function OrdersPage(): React.JSX.Element {
                             codAmount: cod,
                           })
                         }
-                        className="px-2.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg flex items-center gap-1 transition shadow-xs"
+                        className="px-2.5 py-1.5 bg-[#0C7D41] hover:bg-[#166534] text-white font-bold text-xs rounded-lg flex items-center gap-1 transition shadow-xs"
                         title="Thanh toán cước vận chuyển qua VietQR"
                       >
                         <QrCode className="h-3.5 w-3.5" />
@@ -938,7 +938,7 @@ export function OrdersPage(): React.JSX.Element {
                     {String(s.currentStatus || '').toUpperCase() !== 'AWAITING_PAYMENT' && (
                       <RouterLink
                         to={`/?track=${encodeURIComponent(s.code)}`}
-                        className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg flex items-center gap-1 shadow-sm transition"
+                        className="px-3 py-1.5 bg-[#0C7D41] hover:bg-[#166534] text-white font-bold text-xs rounded-lg flex items-center gap-1 shadow-sm transition"
                       >
                         <span>Hành trình</span>
                         <ChevronRight className="h-3 w-3" />
@@ -1108,7 +1108,7 @@ function OrderDetailModal({
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <Package className="h-5 w-5 text-blue-400" />
-              <span className="text-xs uppercase tracking-widest text-blue-300 font-black">
+              <span className="text-xs uppercase tracking-widest text-emerald-200 font-black">
                 Chi Tiết Vận Đơn Nexus
               </span>
             </div>
@@ -1145,10 +1145,10 @@ function OrderDetailModal({
         {/* Modal Body */}
         <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto text-xs">
           {/* Quick Hub Routing & QR Banner */}
-          <div className="p-4 bg-blue-50/60 border border-blue-200 rounded-xl flex items-center justify-between gap-4">
+          <div className="p-4 bg-[#ECFDF3]/60 border border-[#BBF7D0] rounded-xl flex items-center justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold uppercase text-blue-800 bg-blue-100 px-2 py-0.5 border border-blue-200 rounded-full">
+                <span className="text-[10px] font-bold uppercase text-[#15241C] bg-[#D1FAE5] px-2 py-0.5 border border-[#BBF7D0] rounded-full">
                   {isDropOff ? 'Gửi hàng tại bưu cục' : 'Lấy hàng tận nơi'}
                 </span>
                 <span className="text-[11px] text-slate-500 font-medium">
@@ -1163,7 +1163,7 @@ function OrderDetailModal({
                       ? resolveHubForAddress(sender.province, sender.ward, sender.district).hubCode
                       : 'HUB-HCM-001')}
                 </span>
-                <ArrowRight className="h-4 w-4 text-blue-600" />
+                <ArrowRight className="h-4 w-4 text-[#0C7D41]" />
                 <span className="px-2 py-0.5 bg-white border border-slate-300 rounded-md">
                   {receiver.hubCode ||
                     meta.receiverHubCode ||
@@ -1186,7 +1186,7 @@ function OrderDetailModal({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Sender */}
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
-              <div className="flex items-center gap-1.5 text-blue-700 font-extrabold uppercase text-[11px]">
+              <div className="flex items-center gap-1.5 text-[#166534] font-extrabold uppercase text-[11px]">
                 <MapPin className="h-3.5 w-3.5" />
                 Thông Tin Người Gửi
               </div>
@@ -1199,7 +1199,7 @@ function OrderDetailModal({
                     'Chưa có địa chỉ chi tiết'}
                 </p>
                 {sender.hubCode && (
-                  <p className="text-[11px] text-blue-600 font-semibold pt-1">
+                  <p className="text-[11px] text-[#0C7D41] font-semibold pt-1">
                     Bưu cục phụ trách: {sender.hubCode}
                   </p>
                 )}
@@ -1232,28 +1232,28 @@ function OrderDetailModal({
           {/* Courier / In-Transit Info Card */}
           {courierResolution.isInTransit || courierResolution.isUnassigned ? (
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center bg-blue-100 text-blue-700 font-bold rounded-xl shadow-sm shrink-0">
+              <div className="flex h-11 w-11 items-center justify-center bg-[#D1FAE5] text-[#166534] font-bold rounded-xl shadow-sm shrink-0">
                 <Truck className="h-5 w-5" />
               </div>
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
                   <span className="font-extrabold text-slate-900 text-sm">{courierResolution.cardTitle}</span>
-                  <span className="px-2 py-0.5 bg-blue-100 text-blue-800 text-[10px] font-bold border border-blue-200 rounded-full">
+                  <span className="px-2 py-0.5 bg-[#D1FAE5] text-[#15241C] text-[10px] font-bold border border-[#BBF7D0] rounded-full">
                     {courierResolution.badgeLabel}
                   </span>
                 </div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   {courierResolution.statusDescription}
                 </p>
-                <p className="text-[11px] text-blue-700 font-semibold pt-0.5">
+                <p className="text-[11px] text-[#166534] font-semibold pt-0.5">
                   {courierResolution.isInTransit ? 'Bưu cục kế tiếp' : 'Bưu cục phụ trách'}: {courierResolution.hubLabel}
                 </p>
               </div>
             </div>
           ) : courier ? (
-            <div className="p-4 bg-blue-50/70 border border-blue-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 bg-[#ECFDF3]/70 border border-[#BBF7D0] rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center bg-blue-600 text-white font-bold rounded-xl shadow-md">
+                <div className="flex h-11 w-11 items-center justify-center bg-[#0C7D41] text-white font-bold rounded-xl shadow-md">
                   <Truck className="h-5 w-5" />
                 </div>
                 <div className="space-y-0.5">
@@ -1273,7 +1273,7 @@ function OrderDetailModal({
                   <p className="text-[11px] text-slate-500 font-medium">
                     {courierResolution.hubLabel} • {courierResolution.isPickup ? 'Bưu cục nhận gửi' : 'Tuyến phát trọng điểm'}
                   </p>
-                  <p className="text-xs font-mono font-bold text-blue-700">
+                  <p className="text-xs font-mono font-bold text-[#166534]">
                     {courier.phone ? formatCourierPhone(courier.phone) : 'Chưa có số liên hệ'}
                   </p>
                   <p className="text-xs text-slate-600">{courierResolution.statusDescription}</p>
@@ -1313,7 +1313,7 @@ function OrderDetailModal({
                   ) : receiptStatus === 'REPORTED_NOT_RECEIVED' ? (
                     <AlertTriangle className="h-5 w-5 text-rose-600" />
                   ) : (
-                    <Package className="h-5 w-5 text-blue-600" />
+                    <Package className="h-5 w-5 text-[#0C7D41]" />
                   )}
                   <span className="text-xs font-extrabold uppercase tracking-wide text-slate-800">
                     {receiptStatus === 'CONFIRMED'
@@ -1418,7 +1418,7 @@ function OrderDetailModal({
                 <>
                   <div className="p-2.5 bg-white border border-slate-200 rounded-lg">
                     <span className="text-[10px] text-slate-400 font-bold uppercase block">Thu hộ COD</span>
-                    <span className="font-mono font-black text-blue-700 text-xs">
+                    <span className="font-mono font-black text-[#166534] text-xs">
                       {formatVnd(pay.codAmount)}
                     </span>
                   </div>
@@ -1475,7 +1475,7 @@ function OrderDetailModal({
                       <button
                         type="button"
                         onClick={() => onPayShipping(shipment, pay.shippingFee, pay.codAmount)}
-                        className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2 rounded-lg text-xs font-extrabold shadow-xs transition"
+                        className="inline-flex items-center gap-1.5 bg-[#0C7D41] hover:bg-[#166534] text-white px-3.5 py-2 rounded-lg text-xs font-extrabold shadow-xs transition"
                       >
                         <QrCode className="h-4 w-4" />
                         <span>Thanh toán VietQR</span>
@@ -1483,12 +1483,12 @@ function OrderDetailModal({
                     </div>
                   )}
 
-                  <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg flex items-center justify-between gap-3">
+                  <div className="p-3 bg-[#ECFDF3] border border-[#BBF7D0] rounded-lg flex items-center justify-between gap-3">
                     <div>
-                      <span className="text-[10px] font-extrabold uppercase text-blue-900 block">
+                      <span className="text-[10px] font-extrabold uppercase text-[#15241C] block">
                         Tổng Tiền Người Nhận Thanh Toán Cho Shipper
                       </span>
-                      <span className="text-base font-black text-blue-700 font-mono">
+                      <span className="text-base font-black text-[#166534] font-mono">
                         {pay.receiverPayableAmount > 0
                           ? formatVnd(pay.receiverPayableAmount)
                           : '0 đ (Không thu tiền)'}
@@ -1549,7 +1549,7 @@ function OrderDetailModal({
             <button
               type="button"
               onClick={() => onTrack(shipment.code)}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider rounded-lg transition shadow-md"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#0C7D41] hover:bg-[#166534] text-white font-bold text-xs uppercase tracking-wider rounded-lg transition shadow-md"
             >
               <span>Xem Lộ Trình GPS</span>
               <ChevronRight className="h-4 w-4" />

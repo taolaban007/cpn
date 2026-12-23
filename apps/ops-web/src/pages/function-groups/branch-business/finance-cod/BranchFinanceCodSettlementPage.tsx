@@ -903,7 +903,7 @@ export function BranchFinanceCodSettlementPage(): React.JSX.Element {
                 <NexusInfoCircleIcon />
               </span>
             </div>
-            <strong style={{ color: '#2563EB' }}>{formatCurrency(companyReceivedTotal)}</strong>
+            <strong style={{ color: '#0C7D41' }}>{formatCurrency(companyReceivedTotal)}</strong>
           </article>
           <article>
             <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
@@ -1052,7 +1052,7 @@ export function BranchFinanceCodSettlementPage(): React.JSX.Element {
                     <td>{summary.codOrders}</td>
                     <td className="ops-branch-cod__money">{formatCurrency(summary.codTotal)}</td>
                     <td className="ops-branch-cod__money" style={{ color: '#059669', fontWeight: 'bold' }}>{formatCurrency(summary.collectedTotal)}</td>
-                    <td className="ops-branch-cod__money" style={{ color: '#2563EB' }}>{formatCurrency(summary.remittedTotal)}</td>
+                    <td className="ops-branch-cod__money" style={{ color: '#0C7D41' }}>{formatCurrency(summary.remittedTotal)}</td>
                     <td
                       className="ops-branch-cod__money"
                       style={{

@@ -619,7 +619,7 @@ const styles = StyleSheet.create({
   },
   screenSubtitle: {
     ...theme.typography.body.sm,
-    color: '#DBEAFE',
+    color: '#D1FAE5',
     marginTop: 2,
   },
   card: {

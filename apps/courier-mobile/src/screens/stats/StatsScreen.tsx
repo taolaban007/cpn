@@ -115,7 +115,7 @@ export function StatsScreen(): React.JSX.Element {
       value: `${completedCount} nhiệm vụ`,
       iconName: 'checkmark-circle-outline' as const,
       iconColor: '#2563EB',
-      iconBgColor: '#EFF6FF',
+      iconBgColor: '#ECFDF3',
       onPress: () =>
         navigation.navigate('TaskList', {
           initialTaskType: 'ALL',
@@ -180,7 +180,7 @@ export function StatsScreen(): React.JSX.Element {
                     <View
                       style={[
                         styles.progressSegment,
-                        { backgroundColor: '#3B82F6', flex: assignedCount },
+                        { backgroundColor: '#00923F', flex: assignedCount },
                       ]}
                     />
                   ) : null}
@@ -206,7 +206,7 @@ export function StatsScreen(): React.JSX.Element {
               </View>
 
               <View style={styles.heroLegendItem}>
-                <View style={[styles.legendDot, { backgroundColor: '#3B82F6' }]} />
+                <View style={[styles.legendDot, { backgroundColor: '#00923F' }]} />
                 <Text style={styles.legendText} numberOfLines={1}>
                   Đang xử lý: {assignedCount}
                 </Text>
@@ -373,7 +373,7 @@ export function StatsScreen(): React.JSX.Element {
                   trendType={assignedCount > 0 ? 'up' : 'neutral'}
                   iconName="time"
                   accentColor="#2563EB"
-                  accentBgColor="#EFF6FF"
+                  accentBgColor="#ECFDF3"
                 />
                 <StatsOverviewCard
                   label="Đã hủy"
@@ -403,7 +403,7 @@ export function StatsScreen(): React.JSX.Element {
               <Text style={styles.sectionTitle}>Phân loại vận hành</Text>
               <View style={styles.breakdownCard}>
                 <View style={styles.breakdownRow}>
-                  <View style={[styles.breakdownIconWrap, { backgroundColor: '#EFF6FF', borderColor: '#BFDBFE' }]}>
+                  <View style={[styles.breakdownIconWrap, { backgroundColor: '#ECFDF3', borderColor: '#A7F3D0' }]}>
                     <Ionicons name="paper-plane-outline" size={16} color="#2563EB" />
                   </View>
                   <View style={styles.breakdownTextWrap}>
@@ -670,9 +670,9 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   breakdownValueBadge: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: theme.radius.pill,

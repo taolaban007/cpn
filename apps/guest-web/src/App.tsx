@@ -127,8 +127,7 @@ import {
 
 const PROVINCES = VIETNAM_ADMINISTRATIVE_DATA.map((p) => p.name);
 
-const OPS_HERO_BG =
-  'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=80';
+const OPS_HERO_BG = '/images/vanminh/vm-banner-1.webp';
 
 // Helper to render QR Code as SVG Data URL
 function generateQrDataUrl(text: string): string {
@@ -240,10 +239,10 @@ function getStatusBadgeDetails(status?: string | null) {
     return { label: 'Đã Hủy Đơn', bg: 'bg-slate-500/10 text-slate-700 border-slate-300', dot: 'bg-slate-500' };
   }
   if (s === 'DELIVERING' || s === 'OUT_FOR_DELIVERY' || s === 'READY_FOR_DELIVERY') {
-    return { label: 'Đang Phát Hàng Tận Nơi', bg: 'bg-indigo-500/10 text-indigo-700 border-indigo-300', dot: 'bg-indigo-500 animate-pulse' };
+    return { label: 'Đang Phát Hàng Tận Nơi', bg: 'bg-indigo-500/10 text-[#166534] border-indigo-300', dot: 'bg-indigo-500 animate-pulse' };
   }
   if (s === 'IN_TRANSIT' || s === 'SCAN_INBOUND' || s === 'SCAN_OUTBOUND' || s === 'SORTED' || s === 'ARRIVED_HUB' || s === 'ARRIVED_DEST_HUB') {
-    return { label: 'Đang Trung Chuyển Liên Tỉnh', bg: 'bg-blue-500/10 text-blue-700 border-blue-300', dot: 'bg-blue-500 animate-pulse' };
+    return { label: 'Đang Trung Chuyển Liên Tỉnh', bg: 'bg-[#00923F]/10 text-[#166534] border-[#86EFAC]', dot: 'bg-[#00923F] animate-pulse' };
   }
   if (s === 'PICKED_UP' || s === 'PICKUP_COMPLETED' || s === 'SCAN_PICKUP' || s === 'ARRIVED_ORIGIN_HUB') {
     return { label: 'Bưu Tá Đã Lấy Hàng', bg: 'bg-sky-500/10 text-sky-700 border-sky-300', dot: 'bg-sky-500' };
@@ -251,7 +250,7 @@ function getStatusBadgeDetails(status?: string | null) {
   if (s === 'TASK_ASSIGNED' || s === 'PICKUP_ASSIGNED') {
     return { label: 'Chờ Lấy Hàng (Đã Phân Công)', bg: 'bg-amber-500/10 text-amber-700 border-amber-300', dot: 'bg-amber-500' };
   }
-  return { label: 'Đã Tiếp Nhận (Chờ Lấy)', bg: 'bg-blue-500/10 text-blue-700 border-blue-300', dot: 'bg-blue-500' };
+  return { label: 'Đã Tiếp Nhận (Chờ Lấy)', bg: 'bg-[#00923F]/10 text-[#166534] border-[#86EFAC]', dot: 'bg-[#00923F]' };
 }
 
 function Layout() {
@@ -259,7 +258,7 @@ function Layout() {
   const isLoginPage = location.pathname === '/login';
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased flex flex-col selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased flex flex-col selection:bg-[#0C7D41] selection:text-white">
       {/* J&T Full-Width Top Header */}
       <PortalHeader />
 
@@ -574,7 +573,7 @@ function TrackingPage() {
                 />
                 <button
                   type="submit"
-                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg cursor-pointer"
+                  className="px-3 py-1.5 bg-[#0C7D41] hover:bg-[#166534] text-white font-bold text-xs rounded-lg cursor-pointer"
                 >
                   Xác Thực
                 </button>
@@ -591,14 +590,14 @@ function TrackingPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
               <NexusBrandLogo size="sm" asLink={false} />
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-blue-800 bg-blue-50 px-2.5 py-1 border border-blue-200 rounded-full flex items-center gap-1.5">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#15241C] bg-[#ECFDF3] px-2.5 py-1 border border-[#BBF7D0] rounded-full flex items-center gap-1.5">
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
                   VẬN ĐƠN BƯU CHÍNH ĐIỆN TỬ (e-AWB)
                 </span>
-                <span className="text-[10px] font-bold text-white bg-blue-600 px-2.5 py-1 rounded-full">
+                <span className="text-[10px] font-bold text-white bg-[#0C7D41] px-2.5 py-1 rounded-full">
                   {searchResult.order?.serviceType === 'EXPRESS' ? 'HỎA TỐC 24H' : 'TIÊU CHUẨN'}
                 </span>
-                <span className="text-[10px] font-bold text-blue-700 bg-blue-50 px-2.5 py-1 border border-blue-200 rounded-full">
+                <span className="text-[10px] font-bold text-[#166534] bg-[#ECFDF3] px-2.5 py-1 border border-[#BBF7D0] rounded-full">
                   ĐỒ ÁN KHOÁ LUẬN CNTT
                 </span>
               </div>
@@ -615,7 +614,7 @@ function TrackingPage() {
                   <button
                     type="button"
                     onClick={handleCopyLink}
-                    className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-md transition"
+                    className="p-1.5 text-slate-400 hover:text-[#0C7D41] hover:bg-[#ECFDF3] rounded-md transition"
                     title="Sao chép link theo dõi"
                   >
                     {copiedLink ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
@@ -623,7 +622,7 @@ function TrackingPage() {
                   <button
                     type="button"
                     onClick={() => setIsQrModalOpen(true)}
-                    className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-md transition"
+                    className="p-1.5 text-slate-400 hover:text-[#0C7D41] hover:bg-[#ECFDF3] rounded-md transition"
                     title="Xem mã QR quét điện thoại"
                   >
                     <QrCode className="h-4 w-4" />
@@ -657,7 +656,7 @@ function TrackingPage() {
             <div>
               <span className="text-[10px] uppercase font-bold text-slate-400 block">Tuyến Phân Loại (Route)</span>
               <p className="font-mono font-bold text-slate-900 mt-0.5 flex items-center gap-1">
-                <span className="text-blue-600">{originHubCode}</span> ➔ <span className="text-blue-700">{destHubCode}</span>
+                <span className="text-[#0C7D41]">{originHubCode}</span> ➔ <span className="text-[#166534]">{destHubCode}</span>
               </p>
             </div>
             <div>
@@ -692,7 +691,7 @@ function TrackingPage() {
                         <button
                           type="button"
                           onClick={() => setIsTrackingPaymentModalOpen(true)}
-                          className="inline-flex items-center gap-1 text-[10px] font-extrabold bg-blue-600 hover:bg-blue-700 text-white px-2 py-0.5 rounded-full transition"
+                          className="inline-flex items-center gap-1 text-[10px] font-extrabold bg-[#0C7D41] hover:bg-[#166534] text-white px-2 py-0.5 rounded-full transition"
                         >
                           <QrCode className="w-3 h-3" />
                           Thanh toán VietQR
@@ -704,7 +703,7 @@ function TrackingPage() {
                     <span className="text-[10px] uppercase font-bold text-slate-400 block">
                       Tổng Thu Khi Nhận ({pay.payerType === 'RECEIVER' ? 'COD + Cước' : 'COD'})
                     </span>
-                    <p className="font-mono font-extrabold text-blue-700 mt-0.5">
+                    <p className="font-mono font-extrabold text-[#166534] mt-0.5">
                       {pay.receiverPayableAmount > 0
                         ? `${pay.receiverPayableAmount.toLocaleString('vi-VN')} VNĐ`
                         : '0 VNĐ (Không Thu Tiền)'}
@@ -719,7 +718,7 @@ function TrackingPage() {
           <div className="border border-slate-200 p-4 bg-white rounded-xl space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                <Container className="w-4 h-4 text-blue-600" />
+                <Container className="w-4 h-4 text-[#0C7D41]" />
                 Tiến Trình 4 Chặng Vận Chuyển Chuẩn Chuỗi Cung Ứng
               </span>
               <span className="text-[11px] font-mono text-slate-500 font-medium">
@@ -738,9 +737,9 @@ function TrackingPage() {
                     key={leg.id}
                     className={`p-3.5 border rounded-lg transition-all ${
                       isActive
-                        ? 'bg-blue-50 border-2 border-blue-600 shadow-xs'
+                        ? 'bg-[#ECFDF3] border-2 border-[#0C7D41] shadow-xs'
                         : isCompleted
-                        ? 'bg-blue-50/60 border border-blue-200'
+                        ? 'bg-[#ECFDF3]/60 border border-[#BBF7D0]'
                         : 'bg-slate-50 border border-slate-200 opacity-70'
                     }`}
                   >
@@ -749,12 +748,12 @@ function TrackingPage() {
                         {leg.legNumber}
                       </span>
                       {isCompleted ? (
-                        <span className="text-[10px] font-bold text-blue-800 bg-blue-100 px-2 py-0.5 rounded-full flex items-center gap-1">
-                          <Check className="w-3 h-3 text-blue-600" /> ĐÃ XONG
+                        <span className="text-[10px] font-bold text-[#15241C] bg-[#D1FAE5] px-2 py-0.5 rounded-full flex items-center gap-1">
+                          <Check className="w-3 h-3 text-[#0C7D41]" /> ĐÃ XONG
                         </span>
                       ) : isActive ? (
-                        <span className="text-[10px] font-bold text-blue-800 bg-blue-100 px-2 py-0.5 rounded-full flex items-center gap-1">
-                          <RefreshCw className="w-3 h-3 animate-spin text-blue-600" /> ĐANG XỬ LÝ
+                        <span className="text-[10px] font-bold text-[#15241C] bg-[#D1FAE5] px-2 py-0.5 rounded-full flex items-center gap-1">
+                          <RefreshCw className="w-3 h-3 animate-spin text-[#0C7D41]" /> ĐANG XỬ LÝ
                         </span>
                       ) : (
                         <span className="text-[10px] font-medium text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">
@@ -767,7 +766,7 @@ function TrackingPage() {
                       <div
                         className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
                           isActive || isCompleted
-                            ? 'bg-blue-600 text-white'
+                            ? 'bg-[#0C7D41] text-white'
                             : 'bg-slate-200 text-slate-500'
                         }`}
                       >
@@ -790,7 +789,7 @@ function TrackingPage() {
             <div className="lg:col-span-7 space-y-3">
               <div className="flex items-center justify-between border-b border-slate-200 pb-2">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase text-slate-900">
-                  <Clock className="h-4 w-4 text-blue-600" />
+                  <Clock className="h-4 w-4 text-[#0C7D41]" />
                   Nhật Ký Quét Kiểm Soát Bưu Phẩm (Scan Audit Trail)
                 </div>
                 <span className="text-[11px] font-bold text-slate-500 font-mono">
@@ -810,13 +809,13 @@ function TrackingPage() {
                         key={ev.id || i}
                         className={`p-3.5 border rounded-lg transition-all ${
                           isLatest
-                            ? 'bg-blue-50 border border-blue-200 shadow-xs'
+                            ? 'bg-[#ECFDF3] border border-[#BBF7D0] shadow-xs'
                             : 'bg-slate-50 border border-slate-200 hover:bg-white'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex items-start gap-2.5">
-                            <div className={`mt-0.5 p-1.5 rounded-lg shrink-0 ${isLatest ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-700'}`}>
+                            <div className={`mt-0.5 p-1.5 rounded-lg shrink-0 ${isLatest ? 'bg-[#0C7D41] text-white' : 'bg-slate-200 text-slate-700'}`}>
                               <Truck className="h-4 w-4" />
                             </div>
                             <div className="flex-1 space-y-1">
@@ -825,7 +824,7 @@ function TrackingPage() {
                                   {formatted.title}
                                 </p>
                                 {formatted.badgeText && (
-                                  <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200 rounded-full">
+                                  <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold bg-[#D1FAE5] text-[#15241C] border border-[#BBF7D0] rounded-full">
                                     {formatted.badgeText}
                                   </span>
                                 )}
@@ -864,14 +863,14 @@ function TrackingPage() {
                                   <div className="mt-2.5 pt-2 border-t border-slate-200">
                                     <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                                       <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase text-slate-600">
-                                        <Camera className="h-3.5 w-3.5 text-blue-600 shrink-0" />
+                                        <Camera className="h-3.5 w-3.5 text-[#0C7D41] shrink-0" />
                                         <span>{proofLabel}</span>
                                       </div>
                                       <a
                                         href={ev.proofImageUrl}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-800 hover:underline bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-md border border-blue-200 transition"
+                                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0C7D41] hover:text-[#15241C] hover:underline bg-[#ECFDF3] hover:bg-[#D1FAE5] px-2.5 py-1 rounded-md border border-[#BBF7D0] transition"
                                         title="Mở link xem hình ảnh đầy đủ trong tab mới"
                                       >
                                         <span>Link xem hình</span>
@@ -937,7 +936,7 @@ function TrackingPage() {
               {/* Consignor & Consignee Card */}
               <div className="border border-slate-200 p-4 bg-slate-50/60 rounded-xl space-y-3">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase text-slate-800">
-                  <UserCheck className="h-4 w-4 text-blue-600" />
+                  <UserCheck className="h-4 w-4 text-[#0C7D41]" />
                   Bưu Phẩm Giao Nhận (Consignor & Consignee)
                 </div>
 
@@ -945,7 +944,7 @@ function TrackingPage() {
                   <div className="p-3 bg-white border border-slate-200 rounded-lg shadow-2xs">
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-[10px] font-mono font-bold text-slate-400 uppercase">Người Gửi (Consignor)</span>
-                      <span className="text-[10px] font-mono text-blue-600 font-bold bg-blue-50 px-1.5 py-0.5 rounded-md">{originHubCode}</span>
+                      <span className="text-[10px] font-mono text-[#0C7D41] font-bold bg-[#ECFDF3] px-1.5 py-0.5 rounded-md">{originHubCode}</span>
                     </div>
                     <p className="font-bold text-slate-900">{searchResult.order?.sender?.name || 'Chủ hàng / Shop đối tác'}</p>
                     <p className="text-slate-600 text-[11px] mt-0.5">
@@ -970,10 +969,10 @@ function TrackingPage() {
               <div className="border border-slate-200 p-4 bg-white rounded-xl space-y-3.5 shadow-xs">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                    <Camera className="w-3.5 h-3.5 text-blue-600" />
+                    <Camera className="w-3.5 h-3.5 text-[#0C7D41]" />
                     Minh Chứng Hình Ảnh Khi Lấy & Giao Hàng
                   </span>
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-full">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 bg-[#ECFDF3] text-[#166534] border border-[#BBF7D0] rounded-full">
                     CHỨNG THỰC BƯU CHÍNH
                   </span>
                 </div>
@@ -1045,7 +1044,7 @@ function TrackingPage() {
                         href={searchResult.proofPhotos.pickupPhotoUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="w-full py-1.5 px-2 bg-blue-50 hover:bg-blue-100 text-blue-700 hover:text-blue-900 border border-blue-200 rounded-md text-[11px] font-bold flex items-center justify-center gap-1 transition"
+                        className="w-full py-1.5 px-2 bg-[#ECFDF3] hover:bg-[#D1FAE5] text-[#166534] hover:text-[#15241C] border border-[#BBF7D0] rounded-md text-[11px] font-bold flex items-center justify-center gap-1 transition"
                         title="Mở ảnh gốc trong tab mới"
                       >
                         <span>Link xem hình lấy hàng</span>
@@ -1120,7 +1119,7 @@ function TrackingPage() {
                         href={searchResult.proofPhotos.deliveryPhotoUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="w-full py-1.5 px-2 bg-blue-50 hover:bg-blue-100 text-blue-700 hover:text-blue-900 border border-blue-200 rounded-md text-[11px] font-bold flex items-center justify-center gap-1 transition"
+                        className="w-full py-1.5 px-2 bg-[#ECFDF3] hover:bg-[#D1FAE5] text-[#166534] hover:text-[#15241C] border border-[#BBF7D0] rounded-md text-[11px] font-bold flex items-center justify-center gap-1 transition"
                         title="Mở ảnh gốc trong tab mới"
                       >
                         <span>Link xem hình giao hàng</span>
@@ -1135,7 +1134,7 @@ function TrackingPage() {
               <div className="border border-slate-200 p-4 bg-white rounded-xl space-y-3.5 shadow-xs">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                    <Scale className="w-3.5 h-3.5 text-blue-600" />
+                    <Scale className="w-3.5 h-3.5 text-[#0C7D41]" />
                     Thông Số Đo Đạc Kỹ Thuật (IATA Specs)
                   </span>
                   <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 bg-slate-100 text-slate-700 border border-slate-200 rounded-full">
@@ -1161,14 +1160,14 @@ function TrackingPage() {
 
                     <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg">
                       <span className="text-[10px] font-bold text-slate-400 uppercase block">Quy Đổi Thể Tích</span>
-                      <p className="font-bold text-blue-700 font-mono text-sm mt-0.5">
+                      <p className="font-bold text-[#166534] font-mono text-sm mt-0.5">
                         {pkgVolumetricWeight} kg
                       </p>
                     </div>
 
-                    <div className="p-2.5 bg-blue-50 border border-blue-200 rounded-lg">
-                      <span className="text-[10px] font-bold text-blue-600 uppercase block">Tính Cước</span>
-                      <p className="font-bold text-blue-900 font-mono text-sm mt-0.5">
+                    <div className="p-2.5 bg-[#ECFDF3] border border-[#BBF7D0] rounded-lg">
+                      <span className="text-[10px] font-bold text-[#0C7D41] uppercase block">Tính Cước</span>
+                      <p className="font-bold text-[#15241C] font-mono text-sm mt-0.5">
                         {pkgChargeableWeight} kg
                       </p>
                     </div>
@@ -1224,7 +1223,7 @@ function TrackingPage() {
                               <button
                                 type="button"
                                 onClick={() => setIsTrackingPaymentModalOpen(true)}
-                                className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg text-[11px] font-extrabold shadow-xs transition shrink-0"
+                                className="inline-flex items-center gap-1.5 bg-[#0C7D41] hover:bg-[#166534] text-white px-3 py-1.5 rounded-lg text-[11px] font-extrabold shadow-xs transition shrink-0"
                               >
                                 <QrCode className="w-3.5 h-3.5" />
                                 Thanh toán VietQR
@@ -1234,17 +1233,17 @@ function TrackingPage() {
                         </div>
 
                         {/* COD & Collector Box */}
-                        <div className="p-3.5 bg-blue-50 border border-blue-200 rounded-lg flex items-center justify-between gap-2 shadow-2xs">
+                        <div className="p-3.5 bg-[#ECFDF3] border border-[#BBF7D0] rounded-lg flex items-center justify-between gap-2 shadow-2xs">
                           <div>
-                            <span className="text-[10px] font-bold text-blue-700 uppercase tracking-wider block">
+                            <span className="text-[10px] font-bold text-[#166534] uppercase tracking-wider block">
                               Tổng Tiền Người Nhận Thanh Toán Khi Giao
                             </span>
-                            <p className="text-lg font-black text-blue-900 font-mono mt-0.5">
+                            <p className="text-lg font-black text-[#15241C] font-mono mt-0.5">
                               {pay.receiverPayableAmount > 0
                                 ? `${pay.receiverPayableAmount.toLocaleString('vi-VN')} VNĐ`
                                 : '0 VNĐ (Không Thu Tiền)'}
                             </p>
-                            <p className="text-[10px] text-blue-700/80 font-medium mt-0.5">
+                            <p className="text-[10px] text-[#166534]/80 font-medium mt-0.5">
                               {pay.payerType === 'RECEIVER'
                                 ? `Gồm tiền hàng COD (${formatVnd(pay.codAmount)}) + Cước vận chuyển (${formatVnd(pay.shippingFee)})`
                                 : pay.codAmount > 0
@@ -1252,7 +1251,7 @@ function TrackingPage() {
                                   : 'Người gửi thanh toán cước & không thu hộ COD'}
                             </p>
                           </div>
-                          <span className="text-[11px] font-bold text-blue-700 bg-white px-2.5 py-1 border border-blue-200 rounded-full shrink-0">
+                          <span className="text-[11px] font-bold text-[#166534] bg-white px-2.5 py-1 border border-[#BBF7D0] rounded-full shrink-0">
                             {pay.receiverPayableAmount > 0 ? 'Thanh toán Shipper' : '0 đ'}
                           </span>
                         </div>
@@ -1264,11 +1263,11 @@ function TrackingPage() {
 
               {/* Live GPS Driver Position Badge */}
               {searchResult.gpsPosition && (
-                <div className="p-3.5 bg-blue-50 border border-blue-200 rounded-lg flex items-center gap-3">
-                  <Navigation className="h-5 w-5 text-blue-600 shrink-0" />
+                <div className="p-3.5 bg-[#ECFDF3] border border-[#BBF7D0] rounded-lg flex items-center gap-3">
+                  <Navigation className="h-5 w-5 text-[#0C7D41] shrink-0" />
                   <div className="text-xs">
-                    <p className="font-bold text-blue-900">Vị Trí GPS Bưu Tá Trực Tiếp</p>
-                    <p className="text-[11px] text-blue-700 font-mono">
+                    <p className="font-bold text-[#15241C]">Vị Trí GPS Bưu Tá Trực Tiếp</p>
+                    <p className="text-[11px] text-[#166534] font-mono">
                       Lat: {searchResult.gpsPosition.latitude.toFixed(4)}, Lng: {searchResult.gpsPosition.longitude.toFixed(4)}
                     </p>
                   </div>
@@ -1287,7 +1286,7 @@ function TrackingPage() {
         {/* Rate Estimator (6 cols) */}
         <div className="lg:col-span-6 bg-white border border-slate-200 p-6 rounded-2xl shadow-xs flex flex-col justify-between space-y-4">
           <div>
-            <div className="flex items-center gap-2 text-blue-600 font-bold text-xs uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-[#0C7D41] font-bold text-xs uppercase tracking-wider">
               <Scale className="h-4 w-4" strokeWidth={2.2} />
               Bảng Dự Toán Cước Bưu Chính Chuẩn IATA
             </div>
@@ -1302,7 +1301,7 @@ function TrackingPage() {
                 <select
                   value={calcOrigin}
                   onChange={(e) => setCalcOrigin(e.target.value)}
-                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-900 outline-none rounded-lg focus:border-blue-600 focus:bg-white"
+                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-900 outline-none rounded-lg focus:border-[#0C7D41] focus:bg-white"
                 >
                   {PROVINCES.map((p) => (
                     <option key={p} value={p}>{p}</option>
@@ -1314,7 +1313,7 @@ function TrackingPage() {
                 <select
                   value={calcDest}
                   onChange={(e) => setCalcDest(e.target.value)}
-                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-900 outline-none rounded-lg focus:border-blue-600 focus:bg-white"
+                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-900 outline-none rounded-lg focus:border-[#0C7D41] focus:bg-white"
                 >
                   {PROVINCES.map((p) => (
                     <option key={p} value={p}>{p}</option>
@@ -1338,7 +1337,7 @@ function TrackingPage() {
                     value={calcWeight || ''}
                     onChange={(e) => setCalcWeight(Math.max(0.1, parseFloat(e.target.value) || 0.1))}
                     placeholder="VD: 1.0"
-                    className="w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-900 outline-none rounded-lg focus:border-blue-600 focus:bg-white"
+                    className="w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-900 outline-none rounded-lg focus:border-[#0C7D41] focus:bg-white"
                   />
                   <span className="absolute right-3 top-2 text-xs text-slate-400 font-semibold">kg</span>
                 </div>
@@ -1350,8 +1349,8 @@ function TrackingPage() {
                       onClick={() => setCalcWeight(w)}
                       className={`px-2.5 py-2 text-xs font-bold border rounded-md transition ${
                         calcWeight === w
-                          ? 'bg-blue-600 text-white border-blue-600'
-                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-blue-50'
+                          ? 'bg-[#0C7D41] text-white border-[#0C7D41]'
+                          : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-[#ECFDF3]'
                       }`}
                     >
                       {w}k
@@ -1374,7 +1373,7 @@ function TrackingPage() {
                     value={calcLength || ''}
                     onChange={(e) => setCalcLength(Math.max(0, parseFloat(e.target.value) || 0))}
                     placeholder="Dài"
-                    className="w-full border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-900 outline-none rounded-lg focus:border-blue-600 focus:bg-white text-center"
+                    className="w-full border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-900 outline-none rounded-lg focus:border-[#0C7D41] focus:bg-white text-center"
                   />
                   <span className="absolute right-2 top-2 text-[10px] text-slate-400">cm</span>
                 </div>
@@ -1385,7 +1384,7 @@ function TrackingPage() {
                     value={calcWidth || ''}
                     onChange={(e) => setCalcWidth(Math.max(0, parseFloat(e.target.value) || 0))}
                     placeholder="Rộng"
-                    className="w-full border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-900 outline-none rounded-lg focus:border-blue-600 focus:bg-white text-center"
+                    className="w-full border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-900 outline-none rounded-lg focus:border-[#0C7D41] focus:bg-white text-center"
                   />
                   <span className="absolute right-2 top-2 text-[10px] text-slate-400">cm</span>
                 </div>
@@ -1396,7 +1395,7 @@ function TrackingPage() {
                     value={calcHeight || ''}
                     onChange={(e) => setCalcHeight(Math.max(0, parseFloat(e.target.value) || 0))}
                     placeholder="Cao"
-                    className="w-full border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-900 outline-none rounded-lg focus:border-blue-600 focus:bg-white text-center"
+                    className="w-full border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-900 outline-none rounded-lg focus:border-[#0C7D41] focus:bg-white text-center"
                   />
                   <span className="absolute right-2 top-2 text-[10px] text-slate-400">cm</span>
                 </div>
@@ -1410,14 +1409,14 @@ function TrackingPage() {
                 </div>
                 <div className="flex justify-between items-center text-slate-700 font-bold">
                   <span>Trọng lượng tính cước (Chargeable Weight):</span>
-                  <span className="font-mono text-blue-700">{calcChargeableWeight} kg</span>
+                  <span className="font-mono text-[#166534]">{calcChargeableWeight} kg</span>
                 </div>
                 {calcVolumetricWeight > calcWeight ? (
-                  <p className="text-[10px] text-blue-700 font-medium">
+                  <p className="text-[10px] text-[#166534] font-medium">
                     ⚠️ Hàng cồng kềnh: Tính cước theo thể tích quy đổi ({calcVolumetricWeight} kg &gt; {calcWeight} kg).
                   </p>
                 ) : (
-                  <p className="text-[10px] text-blue-700 font-medium">
+                  <p className="text-[10px] text-[#166534] font-medium">
                     ✓ Kiện hàng gọn: Tính cước theo cân nặng thực tế ({calcWeight} kg).
                   </p>
                 )}
@@ -1429,7 +1428,7 @@ function TrackingPage() {
               <select
                 value={calcService}
                 onChange={(e) => setCalcService(e.target.value as any)}
-                className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-900 outline-none rounded-lg focus:border-blue-600 focus:bg-white"
+                className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-900 outline-none rounded-lg focus:border-[#0C7D41] focus:bg-white"
               >
                 <option value="STANDARD">Giao Chuẩn Standard (24 - 48h)</option>
                 <option value="EXPRESS">Giao Hỏa Tốc Express (2 - 6h)</option>
@@ -1440,7 +1439,7 @@ function TrackingPage() {
             <button
               type="submit"
               disabled={isCalculating}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 font-black text-xs uppercase tracking-wider rounded-lg shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95 disabled:opacity-50"
+              className="w-full bg-[#0C7D41] hover:bg-[#166534] text-white py-3.5 font-black text-xs uppercase tracking-wider rounded-lg shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95 disabled:opacity-50"
             >
               {isCalculating ? (
                 <>
@@ -1459,16 +1458,16 @@ function TrackingPage() {
 
         {/* Right Column (6 cols): Official Rate Quotation Certificate Card OR Transparency Guide */}
         {quoteResult ? (
-          <div className="lg:col-span-6 bg-gradient-to-b from-blue-50/70 via-white to-slate-50 border-2 border-blue-200/90 p-6 sm:p-7 rounded-2xl shadow-xs flex flex-col justify-between space-y-5">
+          <div className="lg:col-span-6 bg-gradient-to-b from-blue-50/70 via-white to-slate-50 border-2 border-[#BBF7D0]/90 p-6 sm:p-7 rounded-2xl shadow-xs flex flex-col justify-between space-y-5">
             {/* Certificate Header */}
-            <div className="flex items-center justify-between pb-3.5 border-b border-blue-100">
+            <div className="flex items-center justify-between pb-3.5 border-b border-[#DEE5E0]">
               <div className="flex items-center gap-2.5">
                 <NexusBrandMark size="xs" />
-                <span className="text-xs font-black uppercase tracking-wider text-blue-900">
+                <span className="text-xs font-black uppercase tracking-wider text-[#15241C]">
                   PHIẾU DỰ TOÁN CƯỚC TẠM TÍNH
                 </span>
               </div>
-              <span className="text-[10px] font-mono font-black text-blue-700 bg-white px-2.5 py-1 border border-blue-200 rounded-full shadow-2xs">
+              <span className="text-[10px] font-mono font-black text-[#166534] bg-white px-2.5 py-1 border border-[#BBF7D0] rounded-full shadow-2xs">
                 NEXUS-QUOTE
               </span>
             </div>
@@ -1477,14 +1476,14 @@ function TrackingPage() {
             <div className="p-4 bg-white border border-slate-200 rounded-xl shadow-2xs space-y-2">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-extrabold text-slate-500 uppercase text-[10px]">Lộ trình vận chuyển:</span>
-                <span className="font-black text-blue-700 text-xs bg-blue-50 px-2 py-0.5 border border-blue-100 rounded-full">
+                <span className="font-black text-[#166534] text-xs bg-[#ECFDF3] px-2 py-0.5 border border-[#DEE5E0] rounded-full">
                   {calcService === 'EXPRESS' ? 'Hỏa Tốc 2-24H' : 'Tiêu Chuẩn 24-48H'}
                 </span>
               </div>
               <div className="flex items-center justify-between font-mono font-black text-xs text-slate-800">
-                <span className="text-blue-700 truncate max-w-[150px]">{calcOrigin}</span>
+                <span className="text-[#166534] truncate max-w-[150px]">{calcOrigin}</span>
                 <span className="text-slate-400">➔</span>
-                <span className="text-blue-700 truncate max-w-[150px]">{calcDest}</span>
+                <span className="text-[#166534] truncate max-w-[150px]">{calcDest}</span>
               </div>
             </div>
 
@@ -1496,11 +1495,11 @@ function TrackingPage() {
               </div>
               <div className="p-3 bg-white border border-slate-200 rounded-lg shadow-2xs">
                 <span className="text-[10px] font-bold text-slate-400 uppercase block">Quy đổi IATA</span>
-                <span className="font-mono font-black text-blue-700 text-sm mt-0.5 block">{calcVolumetricWeight} kg</span>
+                <span className="font-mono font-black text-[#166534] text-sm mt-0.5 block">{calcVolumetricWeight} kg</span>
               </div>
-              <div className="p-3 bg-blue-100/70 border border-blue-300 rounded-lg shadow-2xs">
-                <span className="text-[10px] font-black text-blue-800 uppercase block">Tính cước</span>
-                <span className="font-mono font-black text-blue-900 text-sm mt-0.5 block">
+              <div className="p-3 bg-[#D1FAE5]/70 border border-[#86EFAC] rounded-lg shadow-2xs">
+                <span className="text-[10px] font-black text-[#15241C] uppercase block">Tính cước</span>
+                <span className="font-mono font-black text-[#15241C] text-sm mt-0.5 block">
                   {quoteResult.chargeableWeightKg || calcChargeableWeight} kg
                 </span>
               </div>
@@ -1546,7 +1545,7 @@ function TrackingPage() {
                   <span className="font-black text-xs text-slate-900 uppercase block">TỔNG CƯỚC TẠM TÍNH</span>
                   <span className="text-[10px] text-slate-400 font-medium">(Đã bao gồm VAT 8%)</span>
                 </div>
-                <span className="text-2xl sm:text-3xl font-black text-blue-600 font-mono tracking-tight">
+                <span className="text-2xl sm:text-3xl font-black text-[#0C7D41] font-mono tracking-tight">
                   {quoteResult.totalFee.toLocaleString('vi-VN')} VNĐ
                 </span>
               </div>
@@ -1573,7 +1572,7 @@ function TrackingPage() {
                   } catch {}
                   navigate('/create', { state: draft });
                 }}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 text-xs font-black uppercase tracking-wider rounded-lg shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                className="w-full bg-[#0C7D41] hover:bg-[#166534] text-white py-3.5 text-xs font-black uppercase tracking-wider rounded-lg shadow-xs transition flex items-center justify-center gap-2 cursor-pointer active:scale-95"
               >
                 <span>Tạo Vận Đơn Ngay Với Báo Giá Này</span>
                 <ArrowRight className="h-4 w-4" />
@@ -1599,9 +1598,9 @@ function TrackingPage() {
                     } catch {}
                     navigate('/login?tab=register&redirect=/create');
                   }}
-                  className="w-full bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 py-2.5 text-xs font-bold rounded-lg transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
+                  className="w-full bg-white hover:bg-[#ECFDF3] text-[#166534] border border-[#BBF7D0] py-2.5 text-xs font-bold rounded-lg transition flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer"
                 >
-                  <UserPlus className="h-4 w-4 text-blue-600" />
+                  <UserPlus className="h-4 w-4 text-[#0C7D41]" />
                   <span>Lưu Báo Giá & Đăng Ký Tài Khoản Shop</span>
                 </button>
               )}
@@ -1610,7 +1609,7 @@ function TrackingPage() {
         ) : (
           <div className="lg:col-span-6 bg-slate-50/80 border border-slate-200/90 p-6 sm:p-7 rounded-2xl flex flex-col justify-between space-y-4">
             <div>
-              <div className="flex items-center gap-2 text-blue-600 font-black text-xs uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-[#0C7D41] font-black text-xs uppercase tracking-wider">
                 <ShieldCheck className="h-4 w-4" />
                 Cam Kết Biểu Phí Minh Bạch Chuẩn Bưu Chính
               </div>
@@ -1620,7 +1619,7 @@ function TrackingPage() {
               <p className="text-xs text-slate-500 mt-1 leading-relaxed font-medium">
                 Áp dụng công thức tính trọng lượng tính cước tiêu chuẩn quốc tế giúp tối ưu chi phí cho shop:
               </p>
-              <div className="mt-3 p-3.5 bg-white border border-blue-200 rounded-xl font-mono text-xs font-extrabold text-blue-800 text-center shadow-2xs">
+              <div className="mt-3 p-3.5 bg-white border border-[#BBF7D0] rounded-xl font-mono text-xs font-extrabold text-[#15241C] text-center shadow-2xs">
                 Khối lượng quy đổi (kg) = (Dài × Rộng × Cao cm) / 6000
               </div>
             </div>
@@ -1646,7 +1645,7 @@ function TrackingPage() {
               </div>
             </div>
 
-            <div className="p-3.5 bg-blue-50 border border-blue-200 rounded-xl text-center text-xs font-bold text-blue-800 shadow-2xs">
+            <div className="p-3.5 bg-[#ECFDF3] border border-[#BBF7D0] rounded-xl text-center text-xs font-bold text-[#15241C] shadow-2xs">
               👈 Nhập địa chỉ & thông số bưu kiện bên trái để nhận báo giá chi tiết tức thì!
             </div>
           </div>
@@ -1697,12 +1696,12 @@ function TrackingPage() {
           <div className="relative max-w-2xl w-full bg-white p-4 md:p-6 shadow-2xl border-2 border-slate-900 rounded-xl space-y-3">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 gap-2">
               <div className="flex items-center gap-2">
-                <Camera className="h-5 w-5 text-blue-600 shrink-0" />
+                <Camera className="h-5 w-5 text-[#0C7D41] shrink-0" />
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="text-sm font-black text-slate-900">{selectedProofModal.title}</h3>
                     {selectedProofModal.tag && (
-                      <span className="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">
+                      <span className="text-[10px] font-bold text-[#166534] bg-[#ECFDF3] px-2 py-0.5 rounded-full border border-[#BBF7D0]">
                         {selectedProofModal.tag}
                       </span>
                     )}
@@ -1751,7 +1750,7 @@ function TrackingPage() {
                   href={selectedProofModal.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-md transition flex items-center gap-1"
+                  className="px-2.5 py-1 bg-[#0C7D41] hover:bg-[#166534] text-white font-bold text-xs rounded-md transition flex items-center gap-1"
                 >
                   <span>Mở link xem hình trực tiếp</span>
                   <ExternalLink className="h-3.5 w-3.5" />
@@ -1837,13 +1836,13 @@ function NetworkDirectoryPage() {
             value={filterQuery}
             onChange={(e) => setFilterQuery(e.target.value)}
             placeholder="Tìm theo tên bưu cục, mã kho, địa chỉ..."
-            className="w-full border border-slate-300 bg-white pl-10 pr-4 py-2.5 text-xs font-bold text-slate-900 rounded-lg outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+            className="w-full border border-slate-300 bg-white pl-10 pr-4 py-2.5 text-xs font-bold text-slate-900 rounded-lg outline-none focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
           />
         </div>
         <select
           value={selectedZone}
           onChange={(e) => setSelectedZone(e.target.value)}
-          className="border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-bold text-slate-900 rounded-lg outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+          className="border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-bold text-slate-900 rounded-lg outline-none focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
         >
           <option value="ALL">Tất cả khu vực</option>
           <option value="NORTH">Miền Bắc (Hà Nội, Hải Phòng...)</option>
@@ -1854,9 +1853,9 @@ function NetworkDirectoryPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredHubs.map((hub) => (
-          <div key={hub.id || hub.code} className="bg-white p-4 border border-slate-200 rounded-xl shadow-sm space-y-2.5 hover:border-blue-500 hover:shadow-md transition">
+          <div key={hub.id || hub.code} className="bg-white p-4 border border-slate-200 rounded-xl shadow-sm space-y-2.5 hover:border-[#00923F] hover:shadow-md transition">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
+              <span className="font-mono text-xs font-bold text-[#166534] bg-[#ECFDF3] px-2 py-0.5 rounded-md border border-[#BBF7D0]">
                 {hub.code}
               </span>
               <span className="text-[10px] font-extrabold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-200">
@@ -1872,7 +1871,7 @@ function NetworkDirectoryPage() {
             </div>
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
               <span className="text-slate-500 font-medium">Giờ mở cửa: 07:00 - 21:00</span>
-              <a href="tel:19000000" className="text-blue-600 font-bold hover:underline flex items-center gap-1">
+              <a href="tel:19000000" className="text-[#0C7D41] font-bold hover:underline flex items-center gap-1">
                 <Phone className="h-3 w-3" /> Gọi bưu cục
               </a>
             </div>
@@ -2511,10 +2510,10 @@ function CreateOrderPage() {
             </div>
           </div>
         ) : (
-          <div className="border border-blue-300 bg-blue-50/70 px-3.5 py-2 flex items-center gap-2.5 rounded-full shadow-xs">
-            <User className="w-4 h-4 text-blue-600" />
+          <div className="border border-[#86EFAC] bg-[#ECFDF3]/70 px-3.5 py-2 flex items-center gap-2.5 rounded-full shadow-xs">
+            <User className="w-4 h-4 text-[#0C7D41]" />
             <div className="text-left">
-              <span className="block text-[10px] uppercase font-bold text-blue-800">Chế độ Khách Vãng Lai</span>
+              <span className="block text-[10px] uppercase font-bold text-[#15241C]">Chế độ Khách Vãng Lai</span>
               <span className="text-[11px] font-medium text-slate-600">Điền đơn và xác thực nhanh khi tạo</span>
             </div>
           </div>
@@ -2522,9 +2521,9 @@ function CreateOrderPage() {
       </div>
 
       {prefill && (
-        <div className="p-3.5 bg-blue-50 border border-blue-200 text-blue-900 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl shadow-sm">
+        <div className="p-3.5 bg-[#ECFDF3] border border-[#BBF7D0] text-[#15241C] text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl shadow-sm">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#0C7D41] shrink-0" />
             <span>
               Đã tự động khôi phục thông tin từ <b>Báo giá ước tính</b> (
               {(prefill.originProvince || prefill.senderProvince)} → {(prefill.destProvince || prefill.receiverProvince)}, {prefill.weightKg || prefill.cargoWeight}kg
@@ -2532,7 +2531,7 @@ function CreateOrderPage() {
             </span>
           </div>
           <div className="flex items-center gap-3 shrink-0 self-end sm:self-auto">
-            <span className="font-mono font-extrabold text-blue-700">{formatVnd(prefill.estimatedFee || liveFee)}</span>
+            <span className="font-mono font-extrabold text-[#166534]">{formatVnd(prefill.estimatedFee || liveFee)}</span>
             <button
               type="button"
               onClick={handleClearDraft}
@@ -2562,10 +2561,10 @@ function CreateOrderPage() {
       <div className="bg-white p-5 border border-slate-200 rounded-xl shadow-sm space-y-3">
         <div className="flex items-center justify-between">
           <div className="text-xs font-extrabold uppercase text-slate-800 flex items-center gap-2">
-            <Truck className="h-4 w-4 text-blue-600" />
+            <Truck className="h-4 w-4 text-[#0C7D41]" />
             Hình Thức Gửi Hàng
           </div>
-          <span className="text-[11px] font-semibold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
+          <span className="text-[11px] font-semibold text-[#0C7D41] bg-[#ECFDF3] px-2.5 py-0.5 rounded-full border border-[#BBF7D0]">
             {pickupMethod === 'PICKUP' ? 'Điều phối Shipper đến lấy' : 'Gửi tại quầy bưu cục'}
           </span>
         </div>
@@ -2576,13 +2575,13 @@ function CreateOrderPage() {
             onClick={() => setPickupMethod('PICKUP')}
             className={`flex items-start gap-3.5 p-4 border rounded-xl text-left transition-all ${
               pickupMethod === 'PICKUP'
-                ? 'border-blue-600 bg-blue-50/70 shadow-sm'
+                ? 'border-[#0C7D41] bg-[#ECFDF3]/70 shadow-sm'
                 : 'border-slate-200 bg-slate-50/50 hover:bg-slate-50'
             }`}
           >
             <div
               className={`p-2.5 rounded-lg shrink-0 ${
-                pickupMethod === 'PICKUP' ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-600'
+                pickupMethod === 'PICKUP' ? 'bg-[#0C7D41] text-white' : 'bg-slate-200 text-slate-600'
               }`}
             >
               <Truck className="h-5 w-5" />
@@ -2591,7 +2590,7 @@ function CreateOrderPage() {
               <div className="font-bold text-xs text-slate-900 flex items-center gap-1.5">
                 Lấy hàng tại địa chỉ gửi (Pickup)
                 {pickupMethod === 'PICKUP' && (
-                  <span className="inline-block w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+                  <span className="inline-block w-2 h-2 rounded-full bg-[#0C7D41] animate-pulse" />
                 )}
               </div>
               <p className="text-[11px] text-slate-500 font-medium leading-relaxed">
@@ -2605,13 +2604,13 @@ function CreateOrderPage() {
             onClick={() => setPickupMethod('DROP_OFF')}
             className={`flex items-start gap-3.5 p-4 border rounded-xl text-left transition-all ${
               pickupMethod === 'DROP_OFF'
-                ? 'border-blue-600 bg-blue-50/70 shadow-sm'
+                ? 'border-[#0C7D41] bg-[#ECFDF3]/70 shadow-sm'
                 : 'border-slate-200 bg-slate-50/50 hover:bg-slate-50'
             }`}
           >
             <div
               className={`p-2.5 rounded-lg shrink-0 ${
-                pickupMethod === 'DROP_OFF' ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-600'
+                pickupMethod === 'DROP_OFF' ? 'bg-[#0C7D41] text-white' : 'bg-slate-200 text-slate-600'
               }`}
             >
               <Building2 className="h-5 w-5" />
@@ -2620,7 +2619,7 @@ function CreateOrderPage() {
               <div className="font-bold text-xs text-slate-900 flex items-center gap-1.5">
                 Gửi hàng tại bưu cục (Drop-off)
                 {pickupMethod === 'DROP_OFF' && (
-                  <span className="inline-block w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+                  <span className="inline-block w-2 h-2 rounded-full bg-[#0C7D41] animate-pulse" />
                 )}
               </div>
               <p className="text-[11px] text-slate-500 font-medium leading-relaxed">
@@ -2637,7 +2636,7 @@ function CreateOrderPage() {
           <div className="bg-white p-5 border border-slate-200 rounded-xl space-y-3.5 shadow-sm">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
               <div className="flex items-center gap-2 text-xs font-extrabold uppercase text-slate-700">
-                <MapPin className="h-4 w-4 text-blue-600" />
+                <MapPin className="h-4 w-4 text-[#0C7D41]" />
                 Thông Tin Người Gửi
               </div>
               <div className="flex items-center gap-2">
@@ -2645,7 +2644,7 @@ function CreateOrderPage() {
                   <button
                     type="button"
                     onClick={() => setShowAddressPicker((prev) => !prev)}
-                    className="text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1"
+                    className="text-[11px] font-bold text-[#166534] bg-[#ECFDF3] hover:bg-[#D1FAE5] border border-[#BBF7D0] px-2.5 py-1 rounded-lg transition cursor-pointer flex items-center gap-1"
                   >
                     <span>Sổ địa chỉ ({userSavedAddresses.length})</span>
                   </button>
@@ -2660,8 +2659,8 @@ function CreateOrderPage() {
 
             {/* Quick Address Picker Dropdown */}
             {showAddressPicker && userSavedAddresses.length > 0 && (
-              <div className="p-3 bg-blue-50/60 rounded-xl border border-blue-200 space-y-2 animate-in fade-in">
-                <div className="flex items-center justify-between text-xs font-bold text-blue-900 border-b border-blue-200/60 pb-1.5">
+              <div className="p-3 bg-[#ECFDF3]/60 rounded-xl border border-[#BBF7D0] space-y-2 animate-in fade-in">
+                <div className="flex items-center justify-between text-xs font-bold text-[#15241C] border-b border-[#BBF7D0]/60 pb-1.5">
                   <span>Chọn địa chỉ gửi đã lưu:</span>
                   <button
                     type="button"
@@ -2684,21 +2683,21 @@ function CreateOrderPage() {
                         if (addr.district) setSenderDistrict(addr.district);
                         setShowAddressPicker(false);
                       }}
-                      className="p-2.5 bg-white rounded-lg border border-slate-200 hover:border-blue-500 hover:bg-blue-50/30 cursor-pointer transition text-xs flex items-center justify-between"
+                      className="p-2.5 bg-white rounded-lg border border-slate-200 hover:border-[#00923F] hover:bg-[#ECFDF3]/30 cursor-pointer transition text-xs flex items-center justify-between"
                     >
                       <div>
                         <div className="flex items-center gap-1.5">
                           <strong className="text-slate-800">{addr.name}</strong>
                           <span className="text-slate-400 font-mono">({addr.phone})</span>
                           {addr.isDefault && (
-                            <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-blue-100 text-blue-700 font-extrabold">
+                            <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-[#D1FAE5] text-[#166534] font-extrabold">
                               Mặc định
                             </span>
                           )}
                         </div>
                         <p className="text-slate-500 text-[11px] truncate max-w-sm mt-0.5">{addr.composedAddress}</p>
                       </div>
-                      <span className="text-blue-600 text-[11px] font-bold shrink-0">Chọn</span>
+                      <span className="text-[#0C7D41] text-[11px] font-bold shrink-0">Chọn</span>
                     </div>
                   ))}
                 </div>
@@ -2711,7 +2710,7 @@ function CreateOrderPage() {
                 <input
                   type="text"
                   required
-                  className="mt-1 w-full border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                  className="mt-1 w-full border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                 />
@@ -2724,7 +2723,7 @@ function CreateOrderPage() {
                       Đã xác thực
                     </span>
                   ) : (
-                    <span className="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">
+                    <span className="text-[10px] font-bold text-[#0C7D41] bg-[#ECFDF3] px-2 py-0.5 rounded-full border border-[#BBF7D0]">
                       Liên hệ bưu tá
                     </span>
                   )}
@@ -2740,7 +2739,7 @@ function CreateOrderPage() {
                   <input
                     type="tel"
                     required
-                    className="mt-1 w-full border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                    className="mt-1 w-full border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                     placeholder="09xx xxx xxx"
                     value={senderPhoneInput}
                     onChange={(e) => setSenderPhoneInput(e.target.value)}
@@ -2752,7 +2751,7 @@ function CreateOrderPage() {
               <div>
                 <label className="block text-[11px] font-bold text-slate-600 uppercase">Tỉnh / Thành gửi *</label>
                 <select
-                  className="mt-1 w-full border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                  className="mt-1 w-full border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                   value={senderProvince}
                   onChange={(e) => setSenderProvince(e.target.value)}
                 >
@@ -2770,7 +2769,7 @@ function CreateOrderPage() {
                   Phường / Xã gửi (Tuyến bưu tá) *
                 </label>
                 <select
-                  className="mt-1 w-full border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                  className="mt-1 w-full border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                   value={selectedSenderWardObj ? getWardOptionValue(selectedSenderWardObj, senderWards) : senderWard}
                   onChange={(e) => {
                     const found =
@@ -2794,11 +2793,11 @@ function CreateOrderPage() {
               {/* ĐIỀU KIỆN THEO HÌNH THỨC GỬI */}
               {pickupMethod === 'DROP_OFF' ? (
                 <div className="md:col-span-2">
-                  <label className="block text-[11px] font-bold text-blue-700 uppercase">
+                  <label className="block text-[11px] font-bold text-[#166534] uppercase">
                     Chọn bưu cục Nexus tiếp nhận gửi hàng *
                   </label>
                   <select
-                    className="mt-1 w-full border border-blue-200 bg-blue-50/50 px-3 py-2 text-xs font-bold text-blue-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                    className="mt-1 w-full border border-[#BBF7D0] bg-[#ECFDF3]/50 px-3 py-2 text-xs font-bold text-[#15241C] rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                     value={senderHubCode}
                     onChange={(e) => setSenderHubCode(e.target.value)}
                   >
@@ -2828,12 +2827,12 @@ function CreateOrderPage() {
                   <input
                     type="text"
                     required
-                    className="mt-1 w-full border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                    className="mt-1 w-full border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                     placeholder="Ví dụ: 123 Nguyễn Văn Cừ, Tòa nhà Bitexco..."
                     value={senderAddress}
                     onChange={(e) => setSenderAddress(e.target.value)}
                   />
-                  <div className="mt-1.5 flex items-center gap-2 text-[11px] text-blue-700 bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-200">
+                  <div className="mt-1.5 flex items-center gap-2 text-[11px] text-[#166534] bg-[#ECFDF3] px-2.5 py-1.5 rounded-lg border border-[#BBF7D0]">
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                     <span>
                       Tự động gán bưu tá lấy hàng phụ trách khu vực <b>{senderWard}</b> thuộc bưu cục{' '}
@@ -2849,7 +2848,7 @@ function CreateOrderPage() {
           <div className="bg-white p-5 border border-slate-200 rounded-xl space-y-3.5 shadow-sm">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
               <div className="flex items-center gap-2 text-xs font-extrabold uppercase text-slate-700">
-                <User className="h-4 w-4 text-blue-600" />
+                <User className="h-4 w-4 text-[#0C7D41]" />
                 Thông Tin Người Nhận
               </div>
               {currentReceiverHub && (
@@ -2865,7 +2864,7 @@ function CreateOrderPage() {
                 <input
                   type="text"
                   required
-                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                   placeholder="Nhập họ tên người nhận..."
                   value={receiverName}
                   onChange={(e) => setReceiverName(e.target.value)}
@@ -2876,7 +2875,7 @@ function CreateOrderPage() {
                 <input
                   type="tel"
                   required
-                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                   placeholder="09xx xxx xxx"
                   value={receiverPhone}
                   onChange={(e) => setReceiverPhone(e.target.value)}
@@ -2887,7 +2886,7 @@ function CreateOrderPage() {
               <div>
                 <label className="block text-[11px] font-bold text-slate-600 uppercase">Tỉnh / Thành nhận *</label>
                 <select
-                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                   value={receiverProvince}
                   onChange={(e) => setReceiverProvince(e.target.value)}
                 >
@@ -2905,7 +2904,7 @@ function CreateOrderPage() {
                   Phường / Xã nhận (Tuyến bưu tá) *
                 </label>
                 <select
-                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                   value={selectedReceiverWardObj ? getWardOptionValue(selectedReceiverWardObj, receiverWards) : receiverWard}
                   onChange={(e) => {
                     const found =
@@ -2933,7 +2932,7 @@ function CreateOrderPage() {
                 <input
                   type="text"
                   required
-                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                   placeholder="Ví dụ: Số 45 Tràng Tiền, Phường Tràng Tiền, Quận Hoàn Kiếm..."
                   value={receiverAddress}
                   onChange={(e) => setReceiverAddress(e.target.value)}
@@ -2947,7 +2946,7 @@ function CreateOrderPage() {
         <div className="md:col-span-5 space-y-5">
           <div className="bg-white p-5 border border-slate-200 rounded-xl space-y-3.5 shadow-sm">
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase text-slate-700 border-b border-slate-100 pb-2.5">
-              <Package className="h-4 w-4 text-blue-600" />
+              <Package className="h-4 w-4 text-[#0C7D41]" />
               Thông Tin Kiện Hàng & Dịch Vụ
             </div>
 
@@ -2957,7 +2956,7 @@ function CreateOrderPage() {
                 <input
                   type="text"
                   required
-                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                   value={cargoName}
                   onChange={(e) => setCargoName(e.target.value)}
                 />
@@ -2971,7 +2970,7 @@ function CreateOrderPage() {
                     step="0.1"
                     min="0.1"
                     required
-                    className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                    className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                     value={cargoWeight}
                     onChange={(e) => setCargoWeight(parseFloat(e.target.value) || 0.1)}
                   />
@@ -2979,7 +2978,7 @@ function CreateOrderPage() {
                 <div>
                   <label className="block text-[11px] font-bold text-slate-600 uppercase">Gói dịch vụ</label>
                   <select
-                    className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                    className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                     value={serviceType}
                     onChange={(e) => setServiceType(e.target.value as any)}
                   >
@@ -3000,7 +2999,7 @@ function CreateOrderPage() {
                       type="number"
                       min="1"
                       placeholder="Dài"
-                      className="w-full border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 text-center"
+                      className="w-full border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] text-center"
                       value={cargoLength || ''}
                       onChange={(e) => setCargoLength(Math.max(0, parseFloat(e.target.value) || 0))}
                     />
@@ -3011,7 +3010,7 @@ function CreateOrderPage() {
                       type="number"
                       min="1"
                       placeholder="Rộng"
-                      className="w-full border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 text-center"
+                      className="w-full border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] text-center"
                       value={cargoWidth || ''}
                       onChange={(e) => setCargoWidth(Math.max(0, parseFloat(e.target.value) || 0))}
                     />
@@ -3022,7 +3021,7 @@ function CreateOrderPage() {
                       type="number"
                       min="1"
                       placeholder="Cao"
-                      className="w-full border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 text-center"
+                      className="w-full border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] text-center"
                       value={cargoHeight || ''}
                       onChange={(e) => setCargoHeight(Math.max(0, parseFloat(e.target.value) || 0))}
                     />
@@ -3038,7 +3037,7 @@ function CreateOrderPage() {
                   </div>
                   <div className="flex justify-between items-center text-slate-700 font-bold">
                     <span>Trọng lượng tính cước (Chargeable):</span>
-                    <span className="font-mono text-blue-700">{cargoChargeableWeight} kg</span>
+                    <span className="font-mono text-[#166534]">{cargoChargeableWeight} kg</span>
                   </div>
                   {cargoVolumetricWeight > cargoWeight ? (
                     <p className="text-[10px] text-amber-700 font-medium">
@@ -3058,7 +3057,7 @@ function CreateOrderPage() {
                   type="number"
                   min="0"
                   step="10000"
-                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-blue-700 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-[#166534] rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                   value={codAmount}
                   onChange={(e) => setCodAmount(parseFloat(e.target.value) || 0)}
                 />
@@ -3078,15 +3077,15 @@ function CreateOrderPage() {
                     onClick={() => setPayerType('SENDER')}
                     className={`p-2.5 rounded-xl border text-left transition ${
                       payerType === 'SENDER'
-                        ? 'bg-blue-50 border-blue-600 ring-2 ring-blue-600/15'
+                        ? 'bg-[#ECFDF3] border-[#0C7D41] ring-2 ring-[#0C7D41]/15'
                         : 'bg-slate-50 border-slate-200 hover:bg-white'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className={`text-xs font-extrabold ${payerType === 'SENDER' ? 'text-blue-800' : 'text-slate-700'}`}>
+                      <span className={`text-xs font-extrabold ${payerType === 'SENDER' ? 'text-[#15241C]' : 'text-slate-700'}`}>
                         Người gửi trả
                       </span>
-                      <span className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center ${payerType === 'SENDER' ? 'border-blue-600 bg-blue-600' : 'border-slate-300'}`}>
+                      <span className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center ${payerType === 'SENDER' ? 'border-[#0C7D41] bg-[#0C7D41]' : 'border-slate-300'}`}>
                         {payerType === 'SENDER' && <Check className="w-2.5 h-2.5 text-white" />}
                       </span>
                     </div>
@@ -3100,15 +3099,15 @@ function CreateOrderPage() {
                     onClick={() => setPayerType('RECEIVER')}
                     className={`p-2.5 rounded-xl border text-left transition ${
                       payerType === 'RECEIVER'
-                        ? 'bg-blue-50 border-blue-600 ring-2 ring-blue-600/15'
+                        ? 'bg-[#ECFDF3] border-[#0C7D41] ring-2 ring-[#0C7D41]/15'
                         : 'bg-slate-50 border-slate-200 hover:bg-white'
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className={`text-xs font-extrabold ${payerType === 'RECEIVER' ? 'text-blue-800' : 'text-slate-700'}`}>
+                      <span className={`text-xs font-extrabold ${payerType === 'RECEIVER' ? 'text-[#15241C]' : 'text-slate-700'}`}>
                         Người nhận trả
                       </span>
-                      <span className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center ${payerType === 'RECEIVER' ? 'border-blue-600 bg-blue-600' : 'border-slate-300'}`}>
+                      <span className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center ${payerType === 'RECEIVER' ? 'border-[#0C7D41] bg-[#0C7D41]' : 'border-slate-300'}`}>
                         {payerType === 'RECEIVER' && <Check className="w-2.5 h-2.5 text-white" />}
                       </span>
                     </div>
@@ -3119,8 +3118,8 @@ function CreateOrderPage() {
                 </div>
 
                 {payerType === 'SENDER' ? (
-                  <div className="p-3 bg-blue-50/60 border border-blue-200 rounded-xl space-y-2">
-                    <span className="text-[10px] font-extrabold uppercase text-blue-800 block">
+                  <div className="p-3 bg-[#ECFDF3]/60 border border-[#BBF7D0] rounded-xl space-y-2">
+                    <span className="text-[10px] font-extrabold uppercase text-[#15241C] block">
                       Hình thức người gửi thanh toán cước
                     </span>
                     <div className="grid grid-cols-2 gap-2">
@@ -3129,7 +3128,7 @@ function CreateOrderPage() {
                         onClick={() => setShippingPaymentMethod('VIETQR')}
                         className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg border text-[11px] font-bold transition ${
                           shippingPaymentMethod === 'VIETQR'
-                            ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                            ? 'bg-[#0C7D41] text-white border-[#0C7D41] shadow-xs'
                             : 'bg-white text-slate-700 border-slate-200 hover:border-blue-400'
                         }`}
                       >
@@ -3141,7 +3140,7 @@ function CreateOrderPage() {
                         onClick={() => setShippingPaymentMethod('CASH')}
                         className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg border text-[11px] font-bold transition ${
                           shippingPaymentMethod === 'CASH'
-                            ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                            ? 'bg-[#0C7D41] text-white border-[#0C7D41] shadow-xs'
                             : 'bg-white text-slate-700 border-slate-200 hover:border-blue-400'
                         }`}
                       >
@@ -3149,7 +3148,7 @@ function CreateOrderPage() {
                         <span>Tiền mặt khi gửi</span>
                       </button>
                     </div>
-                    <p className="text-[10px] text-blue-800/80 leading-relaxed">
+                    <p className="text-[10px] text-[#15241C]/80 leading-relaxed">
                       {shippingPaymentMethod === 'VIETQR'
                         ? 'Chỉ cần quét mã VietQR để chuyển khoản tự động. Nếu thoát trước khi thanh toán, đơn sẽ lưu ở trạng thái Chờ thanh toán (chưa tạo vận hành).'
                         : 'Bạn thanh toán tiền mặt trực tiếp cho bưu tá lúc đến lấy hàng hoặc tại bưu cục.'}
@@ -3167,7 +3166,7 @@ function CreateOrderPage() {
                 <label className="block text-[11px] font-bold text-slate-600 uppercase">Ghi chú giao hàng</label>
                 <input
                   type="text"
-                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                   placeholder="Cho xem hàng, giao giờ hành chính..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
@@ -3197,11 +3196,11 @@ function CreateOrderPage() {
                       : '0 đ (Không thu tiền)'}
                 </span>
               </div>
-              <div className="flex items-center justify-between pt-2 border-t border-dashed border-slate-200 text-xs font-extrabold text-blue-800">
+              <div className="flex items-center justify-between pt-2 border-t border-dashed border-slate-200 text-xs font-extrabold text-[#15241C]">
                 <span>
                   {payerType === 'SENDER' ? 'NGƯỜI GỬI THANH TOÁN:' : 'NGƯỜI GỬI CẦN TRẢ:'}
                 </span>
-                <span className="text-base font-black font-mono text-blue-700">
+                <span className="text-base font-black font-mono text-[#166534]">
                   {isCalculatingFee ? 'Đang tính...' : payerType === 'SENDER' ? formatVnd(liveFee) : '0 đ'}
                 </span>
               </div>
@@ -3211,7 +3210,7 @@ function CreateOrderPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 font-bold text-xs uppercase tracking-wider rounded-lg shadow-md shadow-blue-600/25 transition disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full bg-[#0C7D41] hover:bg-[#166534] text-white py-3.5 font-bold text-xs uppercase tracking-wider rounded-lg shadow-md shadow-blue-600/25 transition disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {isSubmitting ? (
               <>
@@ -3263,7 +3262,7 @@ function CreateOrderPage() {
           <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-5 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 bg-blue-50 border border-blue-100 rounded-xl flex items-center justify-center text-blue-600">
+                <div className="h-10 w-10 bg-[#ECFDF3] border border-[#DEE5E0] rounded-xl flex items-center justify-center text-[#0C7D41]">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <div>
@@ -3280,7 +3279,7 @@ function CreateOrderPage() {
               </button>
             </div>
 
-            <div className="bg-blue-50/70 p-3.5 border border-blue-100 rounded-xl text-[11px] text-blue-900 leading-relaxed">
+            <div className="bg-[#ECFDF3]/70 p-3.5 border border-[#DEE5E0] rounded-xl text-[11px] text-[#15241C] leading-relaxed">
               Theo <b>Luật Bưu chính</b> và bảo đảm tài chính thu hộ COD, mọi đơn hàng phải gắn với số điện thoại xác thực của người gửi để shipper hẹn giờ lấy hàng và tra soát hành trình.
             </div>
 
@@ -3293,7 +3292,7 @@ function CreateOrderPage() {
                   setAuthError(null);
                 }}
                 className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition ${
-                  authTab === 'login' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  authTab === 'login' ? 'bg-white text-[#0C7D41] shadow-sm' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 Đăng Nhập Nhanh
@@ -3305,7 +3304,7 @@ function CreateOrderPage() {
                   setAuthError(null);
                 }}
                 className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition ${
-                  authTab === 'register' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'
+                  authTab === 'register' ? 'bg-white text-[#0C7D41] shadow-sm' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 Tạo Tài Khoản Mới
@@ -3328,7 +3327,7 @@ function CreateOrderPage() {
                   value={authPhone}
                   onChange={(e) => setAuthPhone(e.target.value)}
                   placeholder="09xx xxx xxx"
-                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                 />
               </div>
 
@@ -3341,7 +3340,7 @@ function CreateOrderPage() {
                     value={authFullName}
                     onChange={(e) => setAuthFullName(e.target.value)}
                     placeholder="Nguyễn Văn A"
-                    className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                    className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                   />
                 </div>
               )}
@@ -3356,7 +3355,7 @@ function CreateOrderPage() {
                   value={authPassword}
                   onChange={(e) => setAuthPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+                  className="mt-1 w-full border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-900 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
                 />
               </div>
 
@@ -3371,7 +3370,7 @@ function CreateOrderPage() {
                 <button
                   type="submit"
                   disabled={authLoading}
-                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg shadow-md transition disabled:opacity-50 flex items-center justify-center gap-1.5"
+                  className="flex-1 bg-[#0C7D41] hover:bg-[#166534] text-white py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg shadow-md transition disabled:opacity-50 flex items-center justify-center gap-1.5"
                 >
                   {authLoading ? (
                     <>
@@ -3457,7 +3456,7 @@ function HistoryPage() {
     return (
       <div className="mx-auto flex min-h-[75vh] max-w-lg items-center justify-center px-4 py-8">
         <div className="w-full bg-white p-8 text-center border border-slate-200 rounded-2xl shadow-xl space-y-6">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center bg-blue-50 text-blue-600 border border-blue-100 rounded-2xl shadow-inner">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center bg-[#ECFDF3] text-[#0C7D41] border border-[#DEE5E0] rounded-2xl shadow-inner">
             <Lock className="h-8 w-8" strokeWidth={1.8} />
           </div>
           <div className="space-y-2">
@@ -3467,25 +3466,25 @@ function HistoryPage() {
             </p>
           </div>
 
-          <div className="p-4 bg-gradient-to-br from-blue-50/80 to-indigo-50/60 border border-blue-100 rounded-xl text-left text-xs space-y-2 text-blue-900 font-medium">
-            <div className="flex items-center gap-2 font-bold text-blue-800">
-              <ShieldCheck className="h-4 w-4 text-blue-600 shrink-0" />
+          <div className="p-4 bg-gradient-to-br from-blue-50/80 to-indigo-50/60 border border-[#DEE5E0] rounded-xl text-left text-xs space-y-2 text-[#15241C] font-medium">
+            <div className="flex items-center gap-2 font-bold text-[#15241C]">
+              <ShieldCheck className="h-4 w-4 text-[#0C7D41] shrink-0" />
               <span>Đặc quyền tài khoản Nexus:</span>
             </div>
-            <p className="pl-6 text-[11px] text-blue-700 leading-relaxed">
+            <p className="pl-6 text-[11px] text-[#166534] leading-relaxed">
               • Quản lý 2 chiều: <strong className="font-bold">Đơn gửi</strong> (do bạn tạo) và <strong className="font-bold">Đơn nhận</strong> (gửi tới SĐT của bạn).
             </p>
-            <p className="pl-6 text-[11px] text-blue-700 leading-relaxed">
+            <p className="pl-6 text-[11px] text-[#166534] leading-relaxed">
               • Bộ lọc trực quan theo trạng thái (Chờ lấy, Đang giao, Thành công, Hoàn).
             </p>
-            <p className="pl-6 text-[11px] text-blue-700 leading-relaxed">
+            <p className="pl-6 text-[11px] text-[#166534] leading-relaxed">
               • Xem ảnh chữ ký / ảnh chụp POD bưu tá giao hàng từ MinIO và tra cứu tọa độ GPS.
             </p>
           </div>
 
           <button
             onClick={() => navigate('/login')}
-            className="w-full inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white rounded-lg shadow-md shadow-blue-600/25 transition"
+            className="w-full inline-flex items-center justify-center gap-2 bg-[#0C7D41] hover:bg-[#166534] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white rounded-lg shadow-md shadow-blue-600/25 transition"
           >
             Đăng Nhập / Đăng Ký Ngay
             <ChevronRight className="h-4 w-4" strokeWidth={2} />
@@ -3622,7 +3621,7 @@ function HistoryPage() {
             <h1 className="text-2xl font-black text-slate-900 tracking-tight">
               Lịch Sử & Quản Lý Đơn Hàng
             </h1>
-            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 bg-blue-50 text-blue-700 text-xs font-bold rounded-full border border-blue-100">
+            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 bg-[#ECFDF3] text-[#166534] text-xs font-bold rounded-full border border-[#DEE5E0]">
               <User className="h-3 w-3" />
               {phone}
             </span>
@@ -3639,13 +3638,13 @@ function HistoryPage() {
             disabled={isRefreshing || isLoading}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold rounded-lg transition shadow-sm disabled:opacity-50"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin text-blue-600' : ''}`} />
+            <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin text-[#0C7D41]' : ''}`} />
             <span>Làm Mới</span>
           </button>
           <button
             type="button"
             onClick={() => navigate('/create')}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-md shadow-blue-600/20"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0C7D41] hover:bg-[#166534] text-white text-xs font-bold uppercase tracking-wider rounded-lg transition shadow-md shadow-blue-600/20"
           >
             <PlusCircle className="h-3.5 w-3.5" />
             <span>Tạo Vận Đơn</span>
@@ -3658,18 +3657,18 @@ function HistoryPage() {
         <div className="bg-white p-3.5 border border-slate-200 rounded-xl shadow-sm space-y-1">
           <div className="flex items-center justify-between text-xs text-slate-500 font-bold">
             <span>Tổng Đơn {activeTab === 'SENT' ? 'Gửi' : 'Nhận'}</span>
-            <Package className="h-4 w-4 text-blue-600" />
+            <Package className="h-4 w-4 text-[#0C7D41]" />
           </div>
           <p className="text-2xl font-black text-slate-900 font-mono">{stats.total}</p>
           <p className="text-[10px] text-slate-400 font-medium">Tất cả thời gian</p>
         </div>
 
         <div className="bg-white p-3.5 border border-slate-200 rounded-xl shadow-sm space-y-1">
-          <div className="flex items-center justify-between text-xs text-indigo-600 font-bold">
+          <div className="flex items-center justify-between text-xs text-[#0C7D41] font-bold">
             <span>Đang Giao / Vận Chuyển</span>
-            <Truck className="h-4 w-4 text-indigo-600" />
+            <Truck className="h-4 w-4 text-[#0C7D41]" />
           </div>
-          <p className="text-2xl font-black text-indigo-700 font-mono">{stats.inTransit}</p>
+          <p className="text-2xl font-black text-[#166534] font-mono">{stats.inTransit}</p>
           <p className="text-[10px] text-indigo-500 font-medium">Bưu tá & Trung chuyển</p>
         </div>
 
@@ -3699,7 +3698,7 @@ function HistoryPage() {
           onClick={() => setActiveTab('SENT')}
           className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-4 text-xs font-extrabold rounded-lg transition-all duration-200 ${
             activeTab === 'SENT'
-              ? 'bg-white text-blue-700 shadow-sm'
+              ? 'bg-white text-[#166534] shadow-sm'
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
@@ -3708,7 +3707,7 @@ function HistoryPage() {
           <span
             className={`px-2 py-0.5 text-[11px] font-mono font-bold rounded-full ${
               activeTab === 'SENT'
-                ? 'bg-blue-100 text-blue-800'
+                ? 'bg-[#D1FAE5] text-[#15241C]'
                 : 'bg-slate-200 text-slate-700'
             }`}
           >
@@ -3748,7 +3747,7 @@ function HistoryPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Tìm theo mã vận đơn, tên người nhận, SĐT, địa chỉ..."
-            className="w-full border border-slate-200 bg-slate-50 pl-10 pr-10 py-2 text-xs font-semibold text-slate-900 placeholder-slate-400 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+            className="w-full border border-slate-200 bg-slate-50 pl-10 pr-10 py-2 text-xs font-semibold text-slate-900 placeholder-slate-400 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
           />
           {searchQuery && (
             <button
@@ -3767,7 +3766,7 @@ function HistoryPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+              className="w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
             >
               <option value="ALL">Tất cả trạng thái</option>
               <option value="CREATED">Chờ lấy hàng (CREATED)</option>
@@ -3785,7 +3784,7 @@ function HistoryPage() {
             <select
               value={timeFilter}
               onChange={(e) => setTimeFilter(e.target.value)}
-              className="w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 rounded-lg outline-none focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/10 transition"
+              className="w-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 rounded-lg outline-none focus:bg-white focus:border-[#0C7D41] focus:ring-2 focus:ring-[#0C7D41]/10 transition"
             >
               <option value="ALL">Tất cả thời gian</option>
               <option value="TODAY">Hôm nay</option>
@@ -3800,7 +3799,7 @@ function HistoryPage() {
       {/* 5. ORDERS LIST / GRID */}
       {isLoading ? (
         <div className="p-16 bg-white border border-slate-200 rounded-xl text-center space-y-3">
-          <RefreshCw className="h-7 w-7 text-blue-600 animate-spin mx-auto" />
+          <RefreshCw className="h-7 w-7 text-[#0C7D41] animate-spin mx-auto" />
           <p className="text-xs font-bold text-slate-600">Đang đồng bộ danh sách vận đơn từ máy chủ Nexus...</p>
         </div>
       ) : filteredShipments.length === 0 ? (
@@ -3823,7 +3822,7 @@ function HistoryPage() {
           {activeTab === 'SENT' && (
             <button
               onClick={() => navigate('/create')}
-              className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-md shadow-blue-600/20 transition inline-flex items-center gap-1.5"
+              className="px-5 py-2.5 bg-[#0C7D41] hover:bg-[#166534] text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-md shadow-blue-600/20 transition inline-flex items-center gap-1.5"
             >
               <PlusCircle className="h-4 w-4" />
               Tạo Vận Đơn Ngay
@@ -3849,19 +3848,19 @@ function HistoryPage() {
             return (
               <div
                 key={s.id || s.code}
-                className="bg-white p-4 border border-slate-200 rounded-xl shadow-sm space-y-3.5 hover:border-blue-300 hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+                className="bg-white p-4 border border-slate-200 rounded-xl shadow-sm space-y-3.5 hover:border-[#86EFAC] hover:shadow-md transition-all duration-200 flex flex-col justify-between"
               >
                 {/* Top Row: Code, Category badge, Status badge */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-xs font-black text-blue-900 bg-blue-50 px-2 py-1 rounded-md border border-blue-100">
+                      <span className="font-mono text-xs font-black text-[#15241C] bg-[#ECFDF3] px-2 py-1 rounded-md border border-[#DEE5E0]">
                         #{s.code}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleCopy(s.code)}
-                        className="p-1 rounded-md text-slate-400 hover:text-blue-600 hover:bg-slate-100 transition"
+                        className="p-1 rounded-md text-slate-400 hover:text-[#0C7D41] hover:bg-slate-100 transition"
                         title="Sao chép mã"
                       >
                         {copiedCode === s.code ? (
@@ -3873,7 +3872,7 @@ function HistoryPage() {
                       <span
                         className={`text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full ${
                           activeTab === 'SENT'
-                            ? 'bg-blue-100 text-blue-800'
+                            ? 'bg-[#D1FAE5] text-[#15241C]'
                             : 'bg-purple-100 text-purple-800'
                         }`}
                       >
@@ -3892,7 +3891,7 @@ function HistoryPage() {
                   {/* Route: Sender -> Receiver */}
                   <div className="bg-slate-50/80 p-2.5 border border-slate-100 rounded-lg text-xs space-y-1.5">
                     <div className="flex items-center gap-2">
-                      <div className="h-2 w-2 rounded-full bg-blue-500 shrink-0" />
+                      <div className="h-2 w-2 rounded-full bg-[#00923F] shrink-0" />
                       <div className="truncate">
                         <span className="text-[10px] text-slate-400 uppercase font-bold mr-1">Từ:</span>
                         <span className="font-bold text-slate-800">{sender.name || 'Người gửi'}</span>
@@ -3918,7 +3917,7 @@ function HistoryPage() {
                     </div>
                     <div className="p-2 bg-slate-50 border border-slate-100 rounded-lg">
                       <span className="text-[9px] font-bold text-slate-400 uppercase block">Tiền Thu Hộ</span>
-                      <span className="font-bold text-blue-700 font-mono text-[11px]">{formatVnd(cod)}</span>
+                      <span className="font-bold text-[#166534] font-mono text-[11px]">{formatVnd(cod)}</span>
                     </div>
                     <div className="p-2 bg-slate-50 border border-slate-100 rounded-lg">
                       <span className="text-[9px] font-bold text-slate-400 uppercase block">Cước Phí</span>
@@ -3949,7 +3948,7 @@ function HistoryPage() {
                     </button>
                     <RouterLink
                       to={`/?track=${encodeURIComponent(s.code)}`}
-                      className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg flex items-center gap-1 shadow-sm transition"
+                      className="px-3 py-1.5 bg-[#0C7D41] hover:bg-[#166534] text-white font-bold text-xs rounded-lg flex items-center gap-1 shadow-sm transition"
                     >
                       Hành trình <ChevronRight className="h-3 w-3" />
                     </RouterLink>
@@ -4031,7 +4030,7 @@ function OrderDetailModal({
               <button
                 type="button"
                 onClick={handleCopyCode}
-                className="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-slate-100 rounded-lg transition"
+                className="p-1.5 text-slate-400 hover:text-[#0C7D41] hover:bg-slate-100 rounded-lg transition"
                 title="Sao chép mã đơn"
               >
                 {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
@@ -4050,8 +4049,8 @@ function OrderDetailModal({
 
         {/* Sender & Receiver Info */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div className="p-3.5 bg-blue-50/50 border border-blue-100 rounded-xl space-y-1">
-            <div className="flex items-center gap-1.5 text-blue-800 font-extrabold uppercase text-[10px]">
+          <div className="p-3.5 bg-[#ECFDF3]/50 border border-[#DEE5E0] rounded-xl space-y-1">
+            <div className="flex items-center gap-1.5 text-[#15241C] font-extrabold uppercase text-[10px]">
               <Send className="h-3 w-3" />
               <span>Người Gửi</span>
             </div>
@@ -4078,7 +4077,7 @@ function OrderDetailModal({
         {/* Package Specs & Financials */}
         <div className="p-4 border border-slate-200 bg-slate-50/50 rounded-xl space-y-2.5 text-xs">
           <div className="flex items-center gap-1.5 font-extrabold uppercase text-slate-700 text-[11px]">
-            <Package className="h-3.5 w-3.5 text-blue-600" />
+            <Package className="h-3.5 w-3.5 text-[#0C7D41]" />
             <span>Quy Cách Kiện Hàng & Cước Phí</span>
           </div>
 
@@ -4093,11 +4092,11 @@ function OrderDetailModal({
             </div>
             <div className="p-2.5 bg-white border border-slate-200 rounded-lg">
               <span className="text-[10px] font-bold text-slate-400 uppercase block">Dịch vụ</span>
-              <span className="font-extrabold text-blue-700 text-xs">{meta.service?.type || 'TIÊU CHUẨN'}</span>
+              <span className="font-extrabold text-[#166534] text-xs">{meta.service?.type || 'TIÊU CHUẨN'}</span>
             </div>
             <div className="p-2.5 bg-white border border-slate-200 rounded-lg">
               <span className="text-[10px] font-bold text-slate-400 uppercase block">Tiền Thu Hộ (COD)</span>
-              <span className="font-extrabold text-blue-700 font-mono text-xs">
+              <span className="font-extrabold text-[#166534] font-mono text-xs">
                 {formatVnd(meta.codAmount || pkg.codAmount || 0)}
               </span>
             </div>
@@ -4148,7 +4147,7 @@ function OrderDetailModal({
           <button
             type="button"
             onClick={() => onTrack(shipment.code)}
-            className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-md shadow-blue-600/25 transition flex items-center gap-1.5"
+            className="px-5 py-2.5 bg-[#0C7D41] hover:bg-[#166534] text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-md shadow-blue-600/25 transition flex items-center gap-1.5"
           >
             Theo Dõi Hành Trình <ArrowRight className="h-3.5 w-3.5" />
           </button>

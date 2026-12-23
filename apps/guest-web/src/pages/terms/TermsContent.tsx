@@ -20,7 +20,7 @@ export function TermsContent({
       {/* Header Banner */}
       <div className="bg-slate-900 text-white p-6 lg:p-10 relative overflow-hidden border border-slate-800 rounded-2xl shadow-sm">
         <div className="relative z-10 max-w-2xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold rounded-full">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#00923F]/20 border border-blue-400/30 text-emerald-200 text-xs font-semibold rounded-full">
             <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
             <span>Chính sách chính thức của Nexus Express</span>
           </div>
@@ -38,9 +38,9 @@ export function TermsContent({
 
       {/* Search Filter Status indicator */}
       {searchTerm && (
-        <div className="flex items-center justify-between bg-blue-50 border border-blue-200 px-4 py-3 text-xs text-blue-900 rounded-xl shadow-xs">
+        <div className="flex items-center justify-between bg-[#ECFDF3] border border-[#BBF7D0] px-4 py-3 text-xs text-[#15241C] rounded-xl shadow-xs">
           <div className="flex items-center gap-2">
-            <Search className="w-4 h-4 text-blue-600" />
+            <Search className="w-4 h-4 text-[#0C7D41]" />
             <span>
               Kết quả tìm kiếm cho: <strong>"{searchTerm}"</strong> ({policies.length} điều khoản)
             </span>
@@ -48,7 +48,7 @@ export function TermsContent({
           <button
             type="button"
             onClick={onClearSearch}
-            className="text-xs font-bold text-blue-700 hover:text-blue-900 underline"
+            className="text-xs font-bold text-[#166534] hover:text-[#15241C] underline"
           >
             Xóa tìm kiếm
           </button>
@@ -76,7 +76,7 @@ export function TermsContent({
           <button
             type="button"
             onClick={onClearSearch}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 rounded-lg transition"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#0C7D41] text-white text-xs font-semibold hover:bg-[#166534] rounded-lg transition"
           >
             Xem tất cả điều khoản
           </button>
@@ -86,7 +86,7 @@ export function TermsContent({
       {/* Bottom Help / Support Banner */}
       <div className="bg-white border border-slate-200 rounded-xl p-6 lg:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
         <div className="space-y-1 text-center md:text-left">
-          <div className="flex items-center justify-center md:justify-start gap-2 text-blue-600 font-bold text-xs uppercase tracking-wider">
+          <div className="flex items-center justify-center md:justify-start gap-2 text-[#0C7D41] font-bold text-xs uppercase tracking-wider">
             <HelpCircle className="w-4 h-4" />
             <span>Cần giải đáp về quy định?</span>
           </div>
@@ -108,7 +108,7 @@ export function TermsContent({
           </a>
           <a
             href="mailto:support@nexusexpress.vn"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-lg transition border border-blue-200"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#ECFDF3] hover:bg-[#D1FAE5] text-[#166534] text-xs font-bold rounded-lg transition border border-[#BBF7D0]"
           >
             <Mail className="w-3.5 h-3.5" />
             <span>Gửi khiếu nại</span>

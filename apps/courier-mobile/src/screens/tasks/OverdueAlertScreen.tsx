@@ -320,8 +320,8 @@ function SlaTaskCard({
           </Pressable>
 
           <Pressable onPress={onNavigate} style={[styles.actionButton, styles.actionButtonNav]}>
-            <Ionicons name="navigate" size={16} color="#1D4ED8" />
-            <Text style={[styles.actionButtonText, { color: '#1D4ED8' }]}>Dẫn đường</Text>
+            <Ionicons name="navigate" size={16} color="#0C7D41" />
+            <Text style={[styles.actionButtonText, { color: '#0C7D41' }]}>Dẫn đường</Text>
           </Pressable>
 
           <Pressable onPress={onPickupScan} style={[styles.actionButton, styles.actionButtonScan]}>
@@ -593,7 +593,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#DCFCE7',
   },
   actionButtonNav: {
-    backgroundColor: '#DBEAFE',
+    backgroundColor: '#D1FAE5',
   },
   actionButtonScan: {
     backgroundColor: theme.colors.primary,

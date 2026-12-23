@@ -726,7 +726,7 @@ export function CreateShipmentView({
               type="button"
               className="btn btn-primary btn-primary-action"
               style={{
-                background: 'linear-gradient(135deg, #0052cc 0%, #0c56d0 100%)',
+                background: 'linear-gradient(135deg, #0C7D41 0%, #0C7D41 100%)',
                 boxShadow: '0 4px 14px rgba(0, 82, 204, 0.3)',
               }}
               disabled={

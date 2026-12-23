@@ -288,7 +288,7 @@ const styles = StyleSheet.create({
   headerSub: {
     fontSize: 9,
     fontWeight: '800',
-    color: '#DBEAFE',
+    color: '#D1FAE5',
     letterSpacing: 0.5,
   },
   headerTitle: {
@@ -311,9 +311,9 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   amountCard: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
     borderRadius: 14,
     padding: 14,
     flexDirection: 'row',
@@ -400,7 +400,7 @@ const styles = StyleSheet.create({
   memoBox: {
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
     borderRadius: 10,
     padding: 10,
     marginTop: 4,
@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 8,

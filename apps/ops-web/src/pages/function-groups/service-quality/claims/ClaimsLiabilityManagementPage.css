@@ -81,7 +81,7 @@
   height: 36px;
   border-radius: 8px;
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #166534;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -125,7 +125,7 @@
 }
 
 .claims-btn-primary {
-  background: #1d4ed8;
+  background: #166534;
   color: #ffffff;
 }
 
@@ -217,7 +217,7 @@
 
 .claims-guide-toggle-btn {
   font-size: 11.5px;
-  color: #2563eb;
+  color: #0C7D41;
   background: none;
   border: none;
   cursor: pointer;
@@ -259,7 +259,7 @@
 .claims-guide-step-num {
   font-size: 10.5px;
   font-weight: 700;
-  color: #2563eb;
+  color: #0C7D41;
   text-transform: uppercase;
 }
 
@@ -330,9 +330,9 @@
 }
 
 .claims-kpi-item--active {
-  border-color: #1d4ed8;
+  border-color: #166534;
   background: #f8faff;
-  box-shadow: 0 0 0 1px #1d4ed8;
+  box-shadow: 0 0 0 1px #166534;
 }
 
 .claims-kpi-meta {
@@ -355,7 +355,7 @@
 
 .claims-kpi-icon--slate { color: #64748b; }
 .claims-kpi-icon--amber { color: #d97706; }
-.claims-kpi-icon--blue { color: #2563eb; }
+.claims-kpi-icon--blue { color: #0C7D41; }
 .claims-kpi-icon--emerald { color: #059669; }
 
 .claims-kpi-number {
@@ -368,7 +368,7 @@
 }
 
 .claims-text-amber { color: #b45309; }
-.claims-text-blue { color: #1d4ed8; }
+.claims-text-blue { color: #166534; }
 .claims-text-emerald { color: #047857; }
 .claims-text-danger { color: #b91c1c; }
 .claims-text-success { color: #047857; }
@@ -424,9 +424,9 @@
 }
 
 .claims-tab-btn.is-active {
-  color: #1d4ed8;
+  color: #166534;
   font-weight: 700;
-  border-bottom-color: #1d4ed8;
+  border-bottom-color: #166534;
   background: #ffffff;
 }
 
@@ -449,7 +449,7 @@
 
 .claims-tab-count.is-blue {
   background: #dbeafe;
-  color: #1d4ed8;
+  color: #166534;
 }
 
 .claims-tab-count.is-emerald {
@@ -498,7 +498,7 @@
 }
 
 .claims-search-input:focus {
-  border-color: #2563eb;
+  border-color: #0C7D41;
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
 }
 
@@ -549,7 +549,7 @@
 }
 
 .claims-select:focus {
-  border-color: #2563eb;
+  border-color: #0C7D41;
 }
 
 /* ========================================================= */
@@ -636,7 +636,7 @@
 .claims-btn-col-picker.active {
   background: #eff6ff;
   border-color: #93c5fd;
-  color: #1d4ed8;
+  color: #166534;
 }
 
 /* Column Visibility Dropdown */
@@ -671,7 +671,7 @@
 
 .claims-picker-link {
   font-size: 11px;
-  color: #2563eb;
+  color: #0C7D41;
   background: none;
   border: none;
   cursor: pointer;
@@ -704,7 +704,7 @@
 }
 
 .claims-col-picker-item input[type="checkbox"] {
-  accent-color: #2563eb;
+  accent-color: #0C7D41;
   cursor: pointer;
 }
 
@@ -736,7 +736,7 @@
 
 .claims-link-underline {
   font-size: 12px;
-  color: #2563eb;
+  color: #0C7D41;
   background: none;
   border: none;
   cursor: pointer;
@@ -873,7 +873,7 @@
 .claims-th-select input,
 .claims-td-select input {
   cursor: pointer;
-  accent-color: #1d4ed8;
+  accent-color: #166534;
   width: 15px;
   height: 15px;
 }
@@ -892,7 +892,7 @@
 
 .table-col-resizer:hover,
 .table-col-resizer:active {
-  background-color: #2563eb;
+  background-color: #0C7D41;
 }
 
 /* Rows & Hover */
@@ -928,7 +928,7 @@
 .claims-code-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-weight: 700;
-  color: #1d4ed8;
+  color: #166534;
   font-size: 12px;
   user-select: text !important;
   -webkit-user-select: text !important;
@@ -936,7 +936,7 @@
 }
 
 .claims-code-mono::selection {
-  background-color: #2563eb !important;
+  background-color: #0C7D41 !important;
   color: #ffffff !important;
 }
 
@@ -1033,7 +1033,7 @@
 }
 
 .btn-primary {
-  background: #1d4ed8;
+  background: #166534;
   color: #ffffff;
 }
 
@@ -1146,7 +1146,7 @@
 .claims-nav-btn:hover:not(:disabled) {
   background: #eff6ff;
   border-color: #93c5fd;
-  color: #1d4ed8;
+  color: #166534;
 }
 
 .claims-nav-btn:disabled {
@@ -1163,7 +1163,7 @@
   width: 22px;
   height: 22px;
   border: 3px solid #e2e8f0;
-  border-top-color: #1d4ed8;
+  border-top-color: #166534;
   border-radius: 50%;
   animation: claimsSpin 0.7s linear infinite;
 }
@@ -1685,7 +1685,7 @@
 .claims-form-input:focus,
 .claims-form-select:focus,
 .claims-form-textarea:focus {
-  border-color: #2563eb;
+  border-color: #0C7D41;
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
 }
 

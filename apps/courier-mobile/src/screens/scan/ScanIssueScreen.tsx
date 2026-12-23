@@ -429,7 +429,7 @@ const styles = StyleSheet.create({
   },
   optionItemSelected: {
     borderColor: '#93C5FD',
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
   },
   optionTitleRow: {
     flexDirection: 'row',
@@ -442,7 +442,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   optionTitleSelected: {
-    color: '#1D4ED8',
+    color: '#0C7D41',
   },
   optionDescription: {
     ...theme.typography.caption.md,
@@ -472,8 +472,8 @@ const styles = StyleSheet.create({
     minHeight: 38,
     borderRadius: theme.radius.md,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
-    backgroundColor: '#EFF6FF',
+    borderColor: '#A7F3D0',
+    backgroundColor: '#ECFDF3',
     paddingHorizontal: theme.spacing.sm,
     flexDirection: 'row',
     alignItems: 'center',
@@ -518,8 +518,8 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(15, 23, 42, 0.78)',
   },
   messageCard: {
-    borderColor: '#BFDBFE',
-    backgroundColor: '#EFF6FF',
+    borderColor: '#A7F3D0',
+    backgroundColor: '#ECFDF3',
   },
   messageText: {
     ...theme.typography.body.sm,

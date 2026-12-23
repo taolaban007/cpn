@@ -424,7 +424,7 @@ export const VIETNAM_PROVINCE_BOUNDARIES: BoundaryItem[] = [
   // prov-048: Thành phố Đà Nẵng
   {
     id: 'prov-048',
-    colorHex: '#2563eb',
+    colorHex: '#0C7D41',
     code: '002048B001',
     name: 'Thành phố Đà Nẵng',
     level: 2,
@@ -1300,7 +1300,7 @@ export const EXPANDED_WARD_HUBS: LocalWardHubItem[] = [
     latitude: 10.9032,
     longitude: 106.7725,
     isActive: true,
-    colorHex: '#0052cc', // Nexus Royal Blue
+    colorHex: '#0C7D41', // Nexus Royal Blue
     boundaryPolygon: [
       // Giáp Tân Đông Hiệp (Phía Bắc - Chung cạnh với Phường Tân Đông Hiệp)
       [10.9250, 106.7620],
@@ -1452,7 +1452,7 @@ export const EXPANDED_WARD_HUBS: LocalWardHubItem[] = [
     latitude: 10.7715,
     longitude: 106.6932,
     isActive: true,
-    colorHex: '#0052cc', // Primary Royal Blue
+    colorHex: '#0C7D41', // Primary Royal Blue
     boundaryPolygon: [
       [10.7645, 106.6865], // Ngã 6 Phù Đổng
       [10.7680, 106.6840], // Nguyễn Thị Minh Khai
@@ -1769,7 +1769,7 @@ export const EXPANDED_WARD_HUBS: LocalWardHubItem[] = [
     latitude: 10.8030,
     longitude: 106.6660,
     isActive: true,
-    colorHex: '#2563eb',
+    colorHex: '#0C7D41',
     boundaryPolygon: [
       [10.8060, 106.6640],
       [10.8090, 106.6710],
@@ -2119,7 +2119,7 @@ export const EXPANDED_WARD_HUBS: LocalWardHubItem[] = [
     latitude: 10.8035,
     longitude: 106.6436,
     isActive: true,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     boundaryPolygon: [
       [10.7930, 106.6320],
       [10.8020, 106.6340],
@@ -2214,7 +2214,7 @@ export const EXPANDED_WARD_HUBS: LocalWardHubItem[] = [
     latitude: 21.0185,
     longitude: 105.8524,
     isActive: true,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     boundaryPolygon: [
       [21.0110, 105.8460], // Trần Nhân Tông
       [21.0180, 105.8475], // Bà Triệu
@@ -2313,7 +2313,7 @@ export const EXPANDED_WARD_HUBS: LocalWardHubItem[] = [
     latitude: 16.0742,
     longitude: 108.2239,
     isActive: true,
-    colorHex: '#0052cc',
+    colorHex: '#0C7D41',
     boundaryPolygon: [
       [16.0680, 108.2180], // Quang Trung
       [16.0780, 108.2190], // Đống Đa

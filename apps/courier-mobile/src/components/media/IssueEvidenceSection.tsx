@@ -329,13 +329,13 @@ export function IssueEvidenceSection({
             <Text style={styles.sectionTitle}>Minh chứng hiện trường</Text>
             <View style={styles.counterBadgesRow}>
               <View style={[styles.counterBadge, photoCount >= MAX_ISSUE_PHOTOS && styles.counterBadgeFull]}>
-                <Ionicons name="image-outline" size={12} color={photoCount >= MAX_ISSUE_PHOTOS ? '#B45309' : '#1D4ED8'} />
+                <Ionicons name="image-outline" size={12} color={photoCount >= MAX_ISSUE_PHOTOS ? '#B45309' : '#0C7D41'} />
                 <Text style={[styles.counterBadgeText, photoCount >= MAX_ISSUE_PHOTOS && styles.counterBadgeTextFull]}>
                   Ảnh {photoCount}/{MAX_ISSUE_PHOTOS}
                 </Text>
               </View>
               <View style={[styles.counterBadge, videoCount >= MAX_ISSUE_VIDEOS && styles.counterBadgeFull]}>
-                <Ionicons name="videocam-outline" size={12} color={videoCount >= MAX_ISSUE_VIDEOS ? '#B45309' : '#1D4ED8'} />
+                <Ionicons name="videocam-outline" size={12} color={videoCount >= MAX_ISSUE_VIDEOS ? '#B45309' : '#0C7D41'} />
                 <Text style={[styles.counterBadgeText, videoCount >= MAX_ISSUE_VIDEOS && styles.counterBadgeTextFull]}>
                   Video {videoCount}/{MAX_ISSUE_VIDEOS}
                 </Text>
@@ -613,9 +613,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 999,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
   },
   counterBadgeFull: {
     backgroundColor: '#FEF3C7',
@@ -624,7 +624,7 @@ const styles = StyleSheet.create({
   counterBadgeText: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#1D4ED8',
+    color: '#0C7D41',
   },
   counterBadgeTextFull: {
     color: '#B45309',
@@ -639,8 +639,8 @@ const styles = StyleSheet.create({
     minHeight: 40,
     borderRadius: theme.radius.md,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
-    backgroundColor: '#EFF6FF',
+    borderColor: '#A7F3D0',
+    backgroundColor: '#ECFDF3',
     paddingHorizontal: theme.spacing.sm,
     flexDirection: 'row',
     alignItems: 'center',

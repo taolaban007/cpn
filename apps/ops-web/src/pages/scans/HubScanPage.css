@@ -71,7 +71,7 @@
 }
 
 .hub-scan-toast--info .hub-scan-toast__icon {
-  color: #2563eb;
+  color: #0C7D41;
 }
 
 .hub-scan-toast__text {
@@ -111,7 +111,7 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 2rem;
-  background: #102548;
+  background: #15241C;
   border-radius: 14px;
   padding: 1.5rem 2rem;
   color: #fff;
@@ -596,7 +596,7 @@
 .hub-scan-location-locked__code {
   font-family: 'Roboto Mono', monospace;
   font-weight: 700;
-  color: var(--ops-primary, #0052cc);
+  color: var(--ops-primary, #0C7D41);
 }
 
 .hub-scan-location-locked__name {

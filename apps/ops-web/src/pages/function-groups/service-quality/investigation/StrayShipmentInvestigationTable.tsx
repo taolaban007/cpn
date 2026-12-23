@@ -537,7 +537,7 @@ export const StrayShipmentInvestigationTable: React.FC<StrayShipmentInvestigatio
                             fontFamily:
                               'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
                             fontWeight: 700,
-                            color: 'var(--ops-primary, #0052cc)',
+                            color: 'var(--ops-primary, #0C7D41)',
                             userSelect: 'text',
                             WebkitUserSelect: 'text',
                             cursor: 'text',

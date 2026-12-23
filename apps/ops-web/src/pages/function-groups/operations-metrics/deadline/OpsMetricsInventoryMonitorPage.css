@@ -405,7 +405,7 @@
 }
 
 .ops-metrics-inventory__code::selection {
-  background-color: #2563eb !important;
+  background-color: #0C7D41 !important;
   color: #ffffff !important;
 }
 
@@ -456,7 +456,7 @@
 .ops-metrics-inventory__aging-badge--24to48 {
   background: #eff6ff;
   border: 1px solid #bfdbfe;
-  color: #1d4ed8;
+  color: #166534;
 }
 
 .ops-metrics-inventory__aging-badge--48to72 {

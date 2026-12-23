@@ -49,7 +49,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: var(--ops-primary, #0052cc);
+  background-color: var(--ops-primary, #0C7D41);
   color: #ffffff;
   padding: 8px 16px;
   border-radius: 6px;
@@ -123,7 +123,7 @@
 
 .inv-kpi-icon.blue {
   background: #eff6ff;
-  color: #2563eb;
+  color: #0C7D41;
 }
 
 .inv-kpi-icon.amber {
@@ -196,7 +196,7 @@
 }
 
 .stray-search-input:focus {
-  border-color: var(--ops-primary, #0052cc);
+  border-color: var(--ops-primary, #0C7D41);
   box-shadow: 0 0 0 2px rgba(0, 82, 204, 0.15);
 }
 
@@ -221,7 +221,7 @@
 }
 
 .stray-select-input:focus {
-  border-color: var(--ops-primary, #0052cc);
+  border-color: var(--ops-primary, #0C7D41);
 }
 
 .stray-btn-reset-filters {
@@ -272,7 +272,7 @@
 }
 
 .stray-table-count strong {
-  color: var(--ops-primary, #0052cc);
+  color: var(--ops-primary, #0C7D41);
 }
 
 .stray-table-toolbar-right {
@@ -373,7 +373,7 @@
 .stray-tracking-code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
   font-weight: 700;
-  color: var(--ops-primary, #0052cc);
+  color: var(--ops-primary, #0C7D41);
   user-select: text !important;
   -webkit-user-select: text !important;
   cursor: text;
@@ -502,7 +502,7 @@
 
 .stray-action-btn--view:hover {
   background: #eff6ff;
-  color: #2563eb;
+  color: #0C7D41;
   border-color: #93c5fd;
 }
 
@@ -971,7 +971,7 @@
   gap: 5px;
   background: #eff6ff;
   border: 1px solid #bfdbfe;
-  color: #1d4ed8;
+  color: #166534;
   padding: 4px 10px;
   border-radius: 5px;
   font-size: 12px;
@@ -1107,7 +1107,7 @@
 
 .inv-form-input:focus,
 .inv-form-textarea:focus {
-  border-color: var(--ops-primary, #0052cc);
+  border-color: var(--ops-primary, #0C7D41);
 }
 
 .inv-modal-footer {

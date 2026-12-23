@@ -233,7 +233,7 @@
 }
 
 .cskh-search-input:focus {
-  border-color: #2563eb;
+  border-color: #0C7D41;
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
 }
 
@@ -277,7 +277,7 @@
 }
 
 .cskh-select:focus {
-  border-color: #2563eb;
+  border-color: #0C7D41;
 }
 
 /* ==========================================================================
@@ -372,7 +372,7 @@
 .cskh-btn-col-picker.active {
   background: #eff6ff;
   border-color: #93c5fd;
-  color: #1d4ed8;
+  color: #166534;
 }
 
 /* Column Visibility Picker Dropdown */
@@ -407,7 +407,7 @@
 
 .cskh-text-link {
   font-size: 11px;
-  color: #2563eb;
+  color: #0C7D41;
   background: none;
   border: none;
   cursor: pointer;
@@ -417,7 +417,7 @@
 
 .cskh-text-link-bold {
   font-size: 12px;
-  color: #2563eb;
+  color: #0C7D41;
   background: none;
   border: none;
   cursor: pointer;
@@ -451,7 +451,7 @@
 }
 
 .cskh-col-picker-item input[type="checkbox"] {
-  accent-color: #2563eb;
+  accent-color: #0C7D41;
   cursor: pointer;
 }
 
@@ -494,7 +494,7 @@
   height: 28px;
   padding: 0 10px;
   border-radius: 6px;
-  background: #2563eb;
+  background: #0C7D41;
   border: none;
   color: #ffffff;
   font-size: 11.5px;
@@ -504,7 +504,7 @@
 }
 
 .cskh-btn-batch-action:hover {
-  background: #1d4ed8;
+  background: #166534;
 }
 
 .cskh-batch-status-menu {
@@ -635,7 +635,7 @@
 .cskh-th-select input,
 .cskh-td-select input {
   cursor: pointer;
-  accent-color: #2563eb;
+  accent-color: #0C7D41;
   width: 15px;
   height: 15px;
 }
@@ -690,7 +690,7 @@
 .cskh-cell-ticket-code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-weight: 800;
-  color: #1d4ed8;
+  color: #166534;
   font-size: 12.5px;
   letter-spacing: 0.3px;
   user-select: text !important;
@@ -699,7 +699,7 @@
 }
 
 .cskh-cell-ticket-code::selection {
-  background-color: #2563eb !important;
+  background-color: #0C7D41 !important;
   color: #ffffff !important;
 }
 
@@ -722,7 +722,7 @@
 
 .source-hotline_1900 {
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #166534;
   border: 1px solid #bfdbfe;
 }
 
@@ -743,7 +743,7 @@
   align-items: center;
   gap: 3px;
   font-size: 11.5px;
-  color: #2563eb;
+  color: #0C7D41;
   text-decoration: none;
   font-weight: 500;
 }
@@ -765,7 +765,7 @@
 
 .cat-blue {
   background: #eff6ff;
-  color: #1d4ed8;
+  color: #166534;
   border: 1px solid #bfdbfe;
 }
 
@@ -916,7 +916,7 @@
   border-radius: 5px;
   background: #eff6ff;
   border: 1px solid #bfdbfe;
-  color: #1d4ed8;
+  color: #166534;
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
@@ -924,9 +924,9 @@
 }
 
 .cskh-btn-table-action:hover {
-  background: #2563eb;
+  background: #0C7D41;
   color: #ffffff;
-  border-color: #2563eb;
+  border-color: #0C7D41;
 }
 
 .cskh-btn-icon-action {
@@ -1008,7 +1008,7 @@
 .cskh-pagination-btn:hover:not(:disabled) {
   background: #eff6ff;
   border-color: #93c5fd;
-  color: #1d4ed8;
+  color: #166534;
 }
 
 .cskh-pagination-btn:disabled {
@@ -1026,7 +1026,7 @@
   width: 24px;
   height: 24px;
   border: 3px solid #e2e8f0;
-  border-top-color: #2563eb;
+  border-top-color: #0C7D41;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
@@ -1042,7 +1042,7 @@
    ========================================================================== */
 
 .cskh-btn-primary {
-  background: #2563eb;
+  background: #0C7D41;
   color: #ffffff;
   border: none;
   padding: 6px 12px;
@@ -1057,7 +1057,7 @@
 }
 
 .cskh-btn-primary:hover {
-  background: #1d4ed8;
+  background: #166534;
 }
 
 .cskh-btn-secondary {
@@ -1151,7 +1151,7 @@
   gap: 7px;
   background: #eff6ff;
   border: 1px solid #bfdbfe;
-  color: #1d4ed8;
+  color: #166534;
   padding: 5px 11px;
   border-radius: 20px;
   font-size: 11.5px;
@@ -1163,7 +1163,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #2563eb;
+  background: #0C7D41;
   box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
   animation: pulseLive 2s infinite ease-in-out;
 }
@@ -1204,7 +1204,7 @@
 .cskh-quick-chip:hover {
   background: #eff6ff;
   border-color: #93c5fd;
-  color: #1d4ed8;
+  color: #166534;
 }
 
 /* Streamlined Resolution Buttons */

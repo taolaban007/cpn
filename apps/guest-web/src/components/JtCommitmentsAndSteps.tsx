@@ -20,8 +20,8 @@ export const JtCommitmentsAndSteps: React.FC = () => {
       {/* 1. WHY CHOOSE US (4 Commitments Pillars matching J&T Express) */}
       <section className="space-y-8" aria-label="Cam kết chất lượng bưu chính">
         <div className="text-center max-w-3xl mx-auto space-y-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 rounded-full">
-            <Award className="h-3.5 w-3.5 text-blue-600" />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-black uppercase tracking-wider bg-[#ECFDF3] text-[#166534] border border-[#BBF7D0] rounded-full">
+            <Award className="h-3.5 w-3.5 text-[#0C7D41]" />
             Năng Lực Bưu Chính & Cam Kết Dịch Vụ
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -34,7 +34,7 @@ export const JtCommitmentsAndSteps: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div className="bg-white p-6 border border-slate-200 rounded-xl shadow-xs hover:shadow-lg hover:border-blue-400 transition-all space-y-3">
-            <div className="h-12 w-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center shadow-xs">
+            <div className="h-12 w-12 bg-[#ECFDF3] text-[#0C7D41] rounded-xl flex items-center justify-center shadow-xs">
               <Building2 className="h-6 w-6" />
             </div>
             <h3 className="font-black text-base text-slate-900 tracking-tight">
@@ -84,9 +84,9 @@ export const JtCommitmentsAndSteps: React.FC = () => {
       </section>
 
       {/* 2. 4 STEPS HOW IT WORKS (Quy trình gửi hàng chuẩn bưu chính) */}
-      <section className="bg-gradient-to-b from-blue-50/70 via-white to-slate-50/80 p-8 sm:p-10 border border-blue-100 rounded-2xl shadow-xs space-y-8" aria-label="Quy trình gửi hàng">
+      <section className="bg-gradient-to-b from-blue-50/70 via-white to-slate-50/80 p-8 sm:p-10 border border-[#DEE5E0] rounded-2xl shadow-xs space-y-8" aria-label="Quy trình gửi hàng">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-black uppercase tracking-wider bg-white text-blue-700 border border-blue-200 rounded-full shadow-2xs">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-black uppercase tracking-wider bg-white text-[#166534] border border-[#BBF7D0] rounded-full shadow-2xs">
             Quy Trình Chuẩn Bưu Chính
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -131,10 +131,10 @@ export const JtCommitmentsAndSteps: React.FC = () => {
                 className="bg-white p-5 border border-slate-200 rounded-xl shadow-xs flex flex-col justify-between space-y-3 relative group hover:border-blue-400 transition"
               >
                 <div className="flex items-center justify-between">
-                  <div className="h-10 w-10 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center font-black">
+                  <div className="h-10 w-10 bg-[#ECFDF3] text-[#0C7D41] rounded-lg flex items-center justify-center font-black">
                     <StepIcon className="h-5 w-5" />
                   </div>
-                  <span className="font-mono text-2xl font-black text-slate-200 group-hover:text-blue-200 transition-colors">
+                  <span className="font-mono text-2xl font-black text-slate-200 group-hover:text-emerald-200 transition-colors">
                     {item.step}
                   </span>
                 </div>
@@ -152,7 +152,7 @@ export const JtCommitmentsAndSteps: React.FC = () => {
         </div>
 
         {/* Bottom CTA Banner inside Steps */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-blue-100">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#DEE5E0]">
           <div>
             <h4 className="font-black text-sm text-slate-900">
               Bạn Đã Sẵn Sàng Trải Nghiệm Dịch Vụ Cùng Nexus?
@@ -165,7 +165,7 @@ export const JtCommitmentsAndSteps: React.FC = () => {
           <div className="flex items-center gap-3">
             <RouterLink
               to="/create"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs uppercase tracking-wider rounded-lg shadow-xs transition active:scale-95"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0C7D41] hover:bg-[#166534] text-white font-extrabold text-xs uppercase tracking-wider rounded-lg shadow-xs transition active:scale-95"
             >
               <span>Tạo Vận Đơn Ngay</span>
               <ArrowRight className="h-4 w-4" />
@@ -177,7 +177,7 @@ export const JtCommitmentsAndSteps: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs border border-slate-200 rounded-lg transition"
             >
-              <PhoneCall className="h-3.5 w-3.5 text-blue-600" />
+              <PhoneCall className="h-3.5 w-3.5 text-[#0C7D41]" />
               <span>Tư Vấn Zalo</span>
             </a>
           </div>

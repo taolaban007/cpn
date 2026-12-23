@@ -450,7 +450,7 @@ export function ServiceQualityIntegratedLookupPage(): React.JSX.Element {
           <section className="ops-integrated-lookup__panel ops-integrated-lookup__panel--wide">
             <header>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Camera size={16} aria-hidden="true" style={{ color: 'var(--ops-primary, #0052cc)' }} />
+                <Camera size={16} aria-hidden="true" style={{ color: 'var(--ops-primary, #0C7D41)' }} />
                 <h3>Hình ảnh khi nhận hàng & Minh chứng giao nhận (POD)</h3>
               </div>
               <span>{mediaList.length} ảnh / tài liệu</span>

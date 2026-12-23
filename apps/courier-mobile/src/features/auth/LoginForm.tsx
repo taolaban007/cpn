@@ -177,7 +177,7 @@ export function LoginForm({
         style={styles.primaryButton}
       >
         {loading ? (
-          <ActivityIndicator color="#FFFFFF" />
+          <ActivityIndicator color="#15241C" />
         ) : (
           <Text style={styles.primaryButtonText}>Đăng nhập</Text>
         )}
@@ -197,12 +197,12 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#D4E0F2',
+    borderColor: '#DEE5E0',
     borderRadius: theme.radius.md,
-    backgroundColor: '#F8FBFF',
+    backgroundColor: '#F6F8F7',
     color: theme.colors.textPrimary,
-    paddingHorizontal: 12,
-    paddingVertical: 12,
+    paddingHorizontal: 14,
+    height: 52,
   },
   passwordContainer: {
     position: 'relative',
@@ -212,13 +212,13 @@ const styles = StyleSheet.create({
   passwordInput: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#D4E0F2',
+    borderColor: '#DEE5E0',
     borderRadius: theme.radius.md,
-    backgroundColor: '#F8FBFF',
+    backgroundColor: '#F6F8F7',
     color: theme.colors.textPrimary,
-    paddingLeft: 12,
+    paddingLeft: 14,
     paddingRight: 44,
-    paddingVertical: 12,
+    height: 52,
   },
   eyeButton: {
     position: 'absolute',
@@ -247,14 +247,17 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     marginTop: theme.spacing.xs,
-    backgroundColor: theme.colors.primary,
-    borderRadius: theme.radius.md,
-    paddingVertical: 14,
+    backgroundColor: '#FEE800',
+    borderWidth: 1.5,
+    borderColor: '#166534',
+    borderRadius: theme.radius.pill,
+    height: 50,
+    justifyContent: 'center',
     alignItems: 'center',
   },
   primaryButtonText: {
-    color: '#FFFFFF',
-    fontWeight: '700',
+    color: '#15241C',
+    fontWeight: '800',
     fontSize: 15,
   },
   errorText: {

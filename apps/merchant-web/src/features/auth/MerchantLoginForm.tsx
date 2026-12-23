@@ -38,8 +38,8 @@ export function MerchantLoginForm({
         <section className="login-hero">
           <img
             className="login-hero-img"
-            src="/images/nexus-login-hero.jpg"
-            alt="Express Logistics Hub"
+            src="/images/vanminh/vm-banner-1.webp"
+            alt="Bưu Chính Văn Minh Hub"
           />
           <div className="login-hero-overlay" />
           <div className="login-hero-content">

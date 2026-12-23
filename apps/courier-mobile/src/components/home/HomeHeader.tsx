@@ -1,9 +1,8 @@
 import React from 'react';
-import { ImageBackground, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { theme } from '../../theme';
-import { ADMIN_LOGIN_HERO_IMAGE_URI } from '../../utils/branding';
 
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
@@ -53,43 +52,35 @@ export function HomeHeader({
 }: HomeHeaderProps): React.JSX.Element {
   return (
     <View style={styles.container}>
-      <ImageBackground
-        source={{ uri: ADMIN_LOGIN_HERO_IMAGE_URI }}
-        resizeMode="cover"
-        style={styles.backgroundImage}
-        imageStyle={styles.backgroundImageInner}
-      >
-        <View style={styles.imageOverlay} />
-        <View style={styles.content}>
-          <View style={styles.topRow}>
-            <View style={styles.welcomeBlock}>
-              <Text style={styles.greeting}>{greeting}</Text>
-              <Text numberOfLines={1} style={styles.userName}>
-                {userName}
-              </Text>
-              <Text numberOfLines={1} style={styles.hubName}>
-                {hubName}
-              </Text>
-            </View>
-
-            <View style={styles.actionsRow}>
-              <HeaderIconButton icon="qr-code-outline" onPress={onPressQr} />
-              <HeaderIconButton
-                icon="notifications-outline"
-                onPress={onPressNotification}
-                badgeCount={notificationCount}
-              />
-            </View>
+      <View style={styles.content}>
+        <View style={styles.topRow}>
+          <View style={styles.welcomeBlock}>
+            <Text style={styles.greeting}>{greeting}</Text>
+            <Text numberOfLines={1} style={styles.userName}>
+              {userName}
+            </Text>
+            <Text numberOfLines={1} style={styles.hubName}>
+              {hubName}
+            </Text>
           </View>
 
-          <View style={styles.metaRow}>
-            <View style={styles.statusPill}>
-              <Ionicons name="navigate-outline" size={14} color="#B3D7FF" />
-              <Text style={styles.statusText}>Sẵn sàng giao nhận</Text>
-            </View>
+          <View style={styles.actionsRow}>
+            <HeaderIconButton icon="qr-code-outline" onPress={onPressQr} />
+            <HeaderIconButton
+              icon="notifications-outline"
+              onPress={onPressNotification}
+              badgeCount={notificationCount}
+            />
           </View>
         </View>
-      </ImageBackground>
+
+        <View style={styles.metaRow}>
+          <View style={styles.statusPill}>
+            <Ionicons name="navigate-outline" size={14} color="#FEE800" />
+            <Text style={styles.statusText}>Sẵn sàng giao nhận</Text>
+          </View>
+        </View>
+      </View>
     </View>
   );
 }
@@ -98,27 +89,17 @@ const styles = StyleSheet.create({
   container: {
     borderBottomLeftRadius: 28,
     borderBottomRightRadius: 28,
-    backgroundColor: theme.colors.primary,
+    backgroundColor: '#0C7D41',
     overflow: 'hidden',
-    minHeight: 180,
+    minHeight: 168,
     ...theme.shadow.md,
-  },
-  backgroundImage: {
-    minHeight: 180,
-  },
-  backgroundImageInner: {
-    opacity: 0.72,
-  },
-  imageOverlay: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(18, 38, 86, 0.74)',
   },
   content: {
     paddingHorizontal: theme.spacing.lg,
     paddingTop: theme.spacing.lg,
     paddingBottom: theme.spacing.xl,
     justifyContent: 'space-between',
-    minHeight: 180,
+    minHeight: 168,
   },
   topRow: {
     flexDirection: 'row',
@@ -132,7 +113,7 @@ const styles = StyleSheet.create({
   },
   greeting: {
     ...theme.typography.body.md,
-    color: '#DBEAFE',
+    color: '#D1FAE5',
   },
   userName: {
     ...theme.typography.title.sm,
@@ -141,7 +122,7 @@ const styles = StyleSheet.create({
   },
   hubName: {
     ...theme.typography.caption.md,
-    color: '#BFDBFE',
+    color: '#A7F3D0',
     marginTop: theme.spacing.xs,
   },
   actionsRow: {
@@ -190,14 +171,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     borderRadius: theme.radius.pill,
-    backgroundColor: 'rgba(12, 34, 64, 0.36)',
+    backgroundColor: 'rgba(21, 36, 28, 0.28)',
     borderWidth: 1,
-    borderColor: 'rgba(191, 219, 254, 0.45)',
+    borderColor: 'rgba(254, 232, 0, 0.45)',
     paddingHorizontal: theme.spacing.sm,
     paddingVertical: 6,
   },
   statusText: {
     ...theme.typography.caption.md,
-    color: '#DBEAFE',
+    color: '#FFFDE7',
+    fontWeight: '600',
   },
 });

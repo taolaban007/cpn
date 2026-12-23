@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Image,
   ImageBackground,
   KeyboardAvoidingView,
   Platform,
@@ -15,7 +16,7 @@ import { useAuthStore } from '../../features/auth/auth.store';
 import type { LoginFormValues } from '../../features/auth/auth.types';
 import { Card } from '../../components/ui/Card';
 import { theme } from '../../theme';
-import { ADMIN_LOGIN_HERO_IMAGE_URI } from '../../utils/branding';
+import { VAN_MINH_HERO_BANNER, VAN_MINH_LOGO } from '../../utils/branding';
 
 export function LoginScreen(): React.JSX.Element {
   const login = useAuthStore((state) => state.login);
@@ -37,7 +38,7 @@ export function LoginScreen(): React.JSX.Element {
       style={styles.container}
     >
       <ImageBackground
-        source={{ uri: ADMIN_LOGIN_HERO_IMAGE_URI }}
+        source={VAN_MINH_HERO_BANNER}
         resizeMode="cover"
         style={styles.backgroundImage}
         imageStyle={styles.backgroundImageInner}
@@ -52,10 +53,10 @@ export function LoginScreen(): React.JSX.Element {
           <View style={styles.hero}>
             <View style={styles.brandRow}>
               <View style={styles.heroIconWrap}>
-                <Ionicons name="cube-outline" size={24} color="#FFFFFF" />
+                <Image source={VAN_MINH_LOGO} style={{ width: 38, height: 34 }} resizeMode="contain" />
               </View>
               <View>
-                <Text style={styles.brandKicker}>NEXUS Logistics</Text>
+                <Text style={styles.brandKicker}>BƯU CHÍNH VĂN MINH</Text>
                 <Text style={styles.brandName}>Courier Mobile</Text>
               </View>
             </View>
@@ -67,11 +68,11 @@ export function LoginScreen(): React.JSX.Element {
 
             <View style={styles.heroMetaRow}>
               <View style={styles.heroPill}>
-                <Ionicons name="shield-checkmark-outline" size={14} color="#DBEAFE" />
+                <Ionicons name="shield-checkmark-outline" size={14} color="#FEE800" />
                 <Text style={styles.heroPillText}>Phiên an toàn</Text>
               </View>
               <View style={styles.heroPill}>
-                <Ionicons name="scan-outline" size={14} color="#DBEAFE" />
+                <Ionicons name="scan-outline" size={14} color="#FEE800" />
                 <Text style={styles.heroPillText}>Quét nhanh</Text>
               </View>
             </View>
@@ -97,17 +98,17 @@ export function LoginScreen(): React.JSX.Element {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#061A3D',
+    backgroundColor: '#15241C',
   },
   backgroundImage: {
     flex: 1,
   },
   backgroundImageInner: {
-    opacity: 0.82,
+    opacity: 0.85,
   },
   scrim: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(8, 23, 52, 0.58)',
+    backgroundColor: 'rgba(12, 90, 48, 0.72)',
   },
   scrollContent: {
     flexGrow: 1,
@@ -127,19 +128,20 @@ const styles = StyleSheet.create({
     gap: theme.spacing.sm,
   },
   heroIconWrap: {
-    width: 48,
+    width: 52,
     height: 48,
-    borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.18)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.28)',
+    borderRadius: 14,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1.5,
+    borderColor: '#FEE800',
     alignItems: 'center',
     justifyContent: 'center',
   },
   brandKicker: {
     ...theme.typography.caption.md,
-    color: '#BFDBFE',
-    fontWeight: '700',
+    color: '#FEE800',
+    fontWeight: '800',
+    letterSpacing: 0.6,
   },
   brandName: {
     ...theme.typography.subtitle.lg,
@@ -154,7 +156,7 @@ const styles = StyleSheet.create({
   },
   heroSubtitle: {
     ...theme.typography.body.md,
-    color: '#DDE8FF',
+    color: '#ECFDF3',
     lineHeight: 21,
     maxWidth: 320,
   },
@@ -168,20 +170,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     borderRadius: theme.radius.pill,
-    backgroundColor: 'rgba(15, 23, 42, 0.36)',
+    backgroundColor: 'rgba(21, 36, 28, 0.45)',
     borderWidth: 1,
-    borderColor: 'rgba(191, 219, 254, 0.38)',
+    borderColor: 'rgba(254, 232, 0, 0.45)',
     paddingHorizontal: theme.spacing.sm,
     paddingVertical: 7,
   },
   heroPillText: {
     ...theme.typography.caption.md,
-    color: '#DBEAFE',
+    color: '#FFFDE7',
   },
   formCard: {
-    borderRadius: 24,
-    backgroundColor: 'rgba(255,255,255,0.96)',
-    borderColor: 'rgba(255,255,255,0.72)',
+    borderRadius: 20,
+    backgroundColor: 'rgba(255,255,255,0.98)',
+    borderColor: '#DEE5E0',
     marginBottom: theme.spacing.lg,
   },
   formTitle: {

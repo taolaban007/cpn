@@ -1032,7 +1032,7 @@ const styles = StyleSheet.create({
   },
   listItemSelected: {
     borderColor: '#93C5FD',
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
   },
   checkbox: {
     width: 22,
@@ -1109,17 +1109,17 @@ const styles = StyleSheet.create({
     marginTop: 6,
     paddingHorizontal: 10,
     paddingVertical: 5,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#ECFDF3',
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#A7F3D0',
   },
   routeBadgeText: {
     fontSize: 12,
-    color: '#1E40AF',
+    color: '#166534',
   },
   routeBadgeBold: {
     fontWeight: '800',
-    color: '#1D4ED8',
+    color: '#0C7D41',
   },
 });

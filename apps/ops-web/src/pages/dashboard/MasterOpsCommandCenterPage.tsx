@@ -641,7 +641,7 @@ export function MasterOpsCommandCenterPage(): React.JSX.Element {
                     contentStyle={{ borderRadius: '8px', border: '1px solid #cbd5e1', fontSize: '12px' }}
                   />
                   <Legend wrapperStyle={{ fontSize: '12px' }} />
-                  <Line yAxisId="left" type="monotone" dataKey="flowNationwide" name="Sản lượng toàn quốc" stroke="#2563eb" strokeWidth={2.5} dot={{ r: 3.5 }} />
+                  <Line yAxisId="left" type="monotone" dataKey="flowNationwide" name="Sản lượng toàn quốc" stroke="#0C7D41" strokeWidth={2.5} dot={{ r: 3.5 }} />
                   <Line yAxisId="right" type="monotone" dataKey="slaRate" name="Tỷ lệ đạt SLA (%)" stroke="#10b981" strokeWidth={2} strokeDasharray="4 4" />
                 </LineChart>
               </ResponsiveContainer>
@@ -695,7 +695,7 @@ export function MasterOpsCommandCenterPage(): React.JSX.Element {
               <tbody>
                 {linehaulTrips.map((trip) => (
                   <tr key={trip.tripCode}>
-                    <td style={{ fontWeight: 700, color: '#2563eb' }}>{trip.tripCode}</td>
+                    <td style={{ fontWeight: 700, color: '#0C7D41' }}>{trip.tripCode}</td>
                     <td style={{ fontWeight: 600 }}>{trip.route}</td>
                     <td>{trip.driverName} ({trip.vehiclePlate})</td>
                     <td style={{ color: '#64748b' }}>{trip.departureTime} ➔ {trip.estimatedArrival}</td>
@@ -728,7 +728,7 @@ export function MasterOpsCommandCenterPage(): React.JSX.Element {
         {activeTab === 'BOTTLENECK' && (
           <div className="ops-hq-notice-list">
             <div className="ops-hq-notice-card ops-hq-notice-card--primary">
-              <Zap size={18} className="ops-hq-notice-card__icon" style={{ color: '#2563eb' }} aria-hidden="true" />
+              <Zap size={18} className="ops-hq-notice-card__icon" style={{ color: '#0C7D41' }} aria-hidden="true" />
               <div className="ops-hq-notice-card__content">
                 <strong>
                   Kiểm soát tồn kho mùa Sale — {ndrCases.length > 0 ? ndrCases.length : 0} đơn đang trong chu kỳ xử lý chuyển hoàn

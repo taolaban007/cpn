@@ -41,17 +41,18 @@ export function PrimaryButton({
     if (isOutline) return 'transparent';
     if (isSecondary) return colors.primaryLight;
     if (isDanger) return colors.danger;
-    return colors.primary;
+    return '#FEE800';
   };
 
   const getTextColor = () => {
     if (disabled) return colors.textMuted;
     if (isOutline) return colors.primary;
     if (isSecondary) return colors.primary;
-    return colors.surface;
+    if (isDanger) return colors.surface;
+    return '#15241C';
   };
 
-  const height = size === 'sm' ? 38 : size === 'lg' ? 52 : 44;
+  const height = size === 'sm' ? 38 : size === 'lg' ? 50 : 46;
 
   return (
     <TouchableOpacity
@@ -63,8 +64,8 @@ export function PrimaryButton({
         {
           backgroundColor: getBackgroundColor(),
           height,
-          borderColor: isOutline ? colors.primary : 'transparent',
-          borderWidth: isOutline ? 1.5 : 0,
+          borderColor: isOutline ? colors.primary : (!disabled && !isSecondary && !isDanger ? '#166534' : 'transparent'),
+          borderWidth: isOutline || (!disabled && !isSecondary && !isDanger) ? 1.5 : 0,
         },
         style,
       ]}

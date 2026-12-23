@@ -64,10 +64,10 @@ export function useInventoryMonitorData({ session }: UseInventoryMonitorDataProp
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
 
-  const shipmentsQuery = useShipmentsQuery(accessToken, {}, { refetchInterval: 15000 });
+  const shipmentsQuery = useShipmentsQuery(accessToken, {}, { refetchInterval: 60000 });
   const hubsQuery = useHubsQuery(accessToken, {});
-  const deliveryTasksQuery = useTasksQuery(accessToken, { taskType: 'DELIVERY' }, { refetchInterval: 15000 });
-  const ndrQuery = useNdrCasesQuery(accessToken, { refetchInterval: 15000 });
+  const deliveryTasksQuery = useTasksQuery(accessToken, { taskType: 'DELIVERY' }, { refetchInterval: 60000 });
+  const ndrQuery = useNdrCasesQuery(accessToken, { refetchInterval: 60000 });
 
   const allOpenShipments = useMemo(
     () => (shipmentsQuery.data ?? []).filter(isInventoryShipment),

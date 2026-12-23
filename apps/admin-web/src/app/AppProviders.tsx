@@ -1,5 +1,6 @@
 import React from 'react';
 import { QueryClientProvider } from '@tanstack/react-query';
+import { VanMinhThemeProvider } from '@vm/ui';
 
 import { queryClient } from '../store/queryClient';
 
@@ -8,6 +9,10 @@ interface AppProvidersProps {
 }
 
 export function AppProviders({ children }: AppProvidersProps): React.JSX.Element {
-  return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
+  return (
+    <VanMinhThemeProvider>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    </VanMinhThemeProvider>
+  );
 }
 

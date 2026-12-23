@@ -1,8 +1,7 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   BrowserRouter,
   MemoryRouter,
-  NavLink,
   Navigate,
   Outlet,
   Route,
@@ -10,6 +9,29 @@ import {
   useLocation,
   useNavigate,
 } from 'react-router-dom';
+import { Avatar, Button, Layout, Menu, Space, Tag, Typography } from 'antd';
+import type { MenuProps } from 'antd';
+import {
+  ApartmentOutlined,
+  AppstoreOutlined,
+  AuditOutlined,
+  CarOutlined,
+  ControlOutlined,
+  DashboardOutlined,
+  EnvironmentOutlined,
+  FileProtectOutlined,
+  GlobalOutlined,
+  LogoutOutlined,
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
+  RobotOutlined,
+  SafetyCertificateOutlined,
+  ShopOutlined,
+  TeamOutlined,
+  UserOutlined,
+  WarningOutlined,
+} from '@ant-design/icons';
+import { VANMINH_COLORS, VmCommandPalette, type VmCommandItem } from '@vm/ui';
 
 import { useLogoutMutation } from '../features/auth/auth.api';
 import { hasAdminRole } from '../features/auth/auth.roles';
@@ -108,37 +130,49 @@ function AdminGuard(): React.JSX.Element {
   return <Outlet />;
 }
 
+const { Header, Sider, Content } = Layout;
+const { Text } = Typography;
+
 function AdminLayout(): React.JSX.Element {
   const navigate = useNavigate();
+  const location = useLocation();
+  const [collapsed, setCollapsed] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
   const session = useAuthStore((state) => state.session);
   const accessToken = session?.tokens.accessToken ?? null;
   const logoutMutation = useLogoutMutation(accessToken);
 
-  const accountNavItems = useMemo(
+  const menuItems: MenuProps['items'] = useMemo(
     () => [
-      { label: 'Tài khoản Ops', to: routePaths.opsUsers, testId: 'nav-users-ops', icon: 'badge' },
-      { label: 'Tài khoản Shipper', to: routePaths.shipperUsers, testId: 'nav-users-shippers', icon: 'two_wheeler' },
-      { label: 'Tài khoản Merchant', to: routePaths.merchantUsers, testId: 'nav-users-merchants', icon: 'storefront' },
-      { label: 'Tài khoản Khách hàng (Mobile)', to: routePaths.customerUsers, testId: 'nav-users-customers', icon: 'person' },
-      { label: 'Phân quyền Mobile', to: routePaths.courierPermissions, testId: 'nav-permissions', icon: 'admin_panel_settings' },
-      { label: 'Phân quyền Điều hành (OPS)', to: routePaths.opsPermissions, testId: 'nav-ops-permissions', icon: 'manage_accounts' },
-      { label: 'Nhật ký Audit Log', to: routePaths.auditLogs, testId: 'nav-audit', icon: 'receipt_long' },
+      {
+        type: 'group',
+        label: collapsed ? '' : 'Tổng quan & Danh mục',
+        children: [
+          { key: routePaths.dashboard, icon: <DashboardOutlined />, label: 'Tổng quan hệ thống' },
+          { key: routePaths.masterdataHubNetworkMap, icon: <GlobalOutlined />, label: 'Bản đồ Mạng lưới & Hub' },
+          { key: routePaths.masterdataHubs, icon: <ApartmentOutlined />, label: 'Quản lý Bưu cục & 3 Miền' },
+          { key: routePaths.masterdataZones, icon: <EnvironmentOutlined />, label: 'Quản lý Zone Vùng' },
+          { key: routePaths.masterdataNdrReasons, icon: <WarningOutlined />, label: 'Lý do lỗi NDR' },
+          { key: routePaths.masterdataConfigs, icon: <ControlOutlined />, label: 'Cấu hình tham số' },
+          { key: routePaths.policies, icon: <FileProtectOutlined />, label: 'Điều khoản & Chính sách' },
+          { key: routePaths.aiModels, icon: <RobotOutlined />, label: 'Giám sát Model AI' },
+        ],
+      },
+      {
+        type: 'group',
+        label: collapsed ? '' : 'Tài khoản & Phân quyền',
+        children: [
+          { key: routePaths.opsUsers, icon: <TeamOutlined />, label: 'Tài khoản Vận hành (Ops)' },
+          { key: routePaths.shipperUsers, icon: <CarOutlined />, label: 'Tài khoản Bưu tá (Shipper)' },
+          { key: routePaths.merchantUsers, icon: <ShopOutlined />, label: 'Tài khoản Đối tác (Merchant)' },
+          { key: routePaths.customerUsers, icon: <UserOutlined />, label: 'Tài khoản Khách hàng' },
+          { key: routePaths.courierPermissions, icon: <SafetyCertificateOutlined />, label: 'Phân quyền Mobile' },
+          { key: routePaths.opsPermissions, icon: <AppstoreOutlined />, label: 'Phân quyền Điều hành' },
+          { key: routePaths.auditLogs, icon: <AuditOutlined />, label: 'Nhật ký Audit Log' },
+        ],
+      },
     ],
-    [],
-  );
-
-  const masterdataNavItems = useMemo(
-    () => [
-      { label: 'Tổng quan hệ thống', to: routePaths.dashboard, testId: 'nav-dashboard', icon: 'dashboard' },
-      { label: 'Bản đồ Mạng lưới & Geofence', to: routePaths.masterdataHubNetworkMap, testId: 'nav-network-map', icon: 'travel_explore' },
-      { label: 'Quản lý Hub & 3 Miền', to: routePaths.masterdataHubs, testId: 'nav-hubs', icon: 'hub' },
-      { label: 'Quản lý Zone Vùng', to: routePaths.masterdataZones, testId: 'nav-zones', icon: 'map' },
-      { label: 'Lý do lỗi NDR', to: routePaths.masterdataNdrReasons, testId: 'nav-ndr-reasons', icon: 'report_problem' },
-      { label: 'Cấu hình tham số', to: routePaths.masterdataConfigs, testId: 'nav-configs', icon: 'tune' },
-      { label: 'Điều khoản & Chính sách', to: routePaths.policies, testId: 'nav-policies', icon: 'gavel' },
-      { label: 'Giám sát Model AI', to: routePaths.aiModels, testId: 'nav-ai-models', icon: 'smart_toy' },
-    ],
-    [],
+    [collapsed],
   );
 
   const onLogout = async () => {
@@ -150,84 +184,133 @@ function AdminLayout(): React.JSX.Element {
   };
 
   return (
-    <div className="admin-layout">
-      <aside className="admin-sidebar">
-        <div className="admin-brand-header" style={{ padding: '8px 0 16px' }}>
-          <NexusBrandLogo size={36} portal="admin" showLabel={true} />
+    <Layout style={{ minHeight: '100vh', background: VANMINH_COLORS.bgLayout }}>
+      <Sider
+        width={256}
+        collapsedWidth={72}
+        collapsible
+        trigger={null}
+        collapsed={collapsed}
+        style={{
+          background: VANMINH_COLORS.bgContainer,
+          borderRight: `1px solid ${VANMINH_COLORS.border}`,
+          position: 'sticky',
+          top: 0,
+          height: '100vh',
+          overflowY: 'auto',
+        }}
+      >
+        <div
+          style={{
+            height: 60,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: collapsed ? 'center' : 'space-between',
+            padding: collapsed ? '0 12px' : '0 16px',
+            borderBottom: `1px solid ${VANMINH_COLORS.borderSubtle}`,
+          }}
+        >
+          <NexusBrandLogo size={32} portal="admin" showLabel={!collapsed} />
         </div>
 
-        <div className="admin-user-card">
-          <div className="admin-user-avatar">
-            {(session?.user.username ?? 'A')[0].toUpperCase()}
-          </div>
-          <div className="admin-user-info">
-            <strong>{session?.user.username ?? 'admin'}</strong>
-            <small>{(session?.user.roles ?? ['SYSTEM_ADMIN']).join(', ')}</small>
-          </div>
-          <button type="button" data-testid="admin-logout" className="admin-logout-btn" onClick={() => void onLogout()}>
-            Đăng xuất
-          </button>
-        </div>
+        <Menu
+          mode="inline"
+          selectedKeys={[location.pathname]}
+          items={menuItems}
+          onClick={({ key }) => navigate(key)}
+          style={{ borderRight: 0, padding: '8px 6px' }}
+        />
+      </Sider>
 
-        <nav className="admin-nav-group">
-          <h2>Tổng quan & Danh mục Vận hành</h2>
-          {masterdataNavItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              data-testid={item.testId}
-              className={({ isActive }) =>
-                isActive ? 'admin-nav-link admin-nav-link-active' : 'admin-nav-link'
-              }
-            >
-              <span>{item.label}</span>
-            </NavLink>
-          ))}
-        </nav>
-
-        <nav className="admin-nav-group" style={{ marginTop: 12 }}>
-          <h2>Quản trị Dân cư & Phân quyền</h2>
-          {accountNavItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              data-testid={item.testId}
-              className={({ isActive }) =>
-                isActive ? 'admin-nav-link admin-nav-link-active' : 'admin-nav-link'
-              }
-            >
-              <span>{item.label}</span>
-            </NavLink>
-          ))}
-        </nav>
-      </aside>
-
-      <div className="admin-workspace">
-        <header className="admin-topbar">
-          <div className="admin-topbar-copy">
-            <h2>Quản trị hệ thống NEXUS</h2>
-            <p>Quản lý danh mục vận hành, tài khoản, phân quyền và cấu hình dịch vụ.</p>
-          </div>
-          <div className="admin-topbar-identity">
-            <div className="admin-identity-card" title={`Quản trị viên: ${session?.user.username} · Role: SYSTEM_ADMIN`}>
-              <span className="admin-identity-avatar">
-                {(session?.user.username ?? 'A')[0].toUpperCase()}
+      <Layout style={{ background: VANMINH_COLORS.bgLayout }}>
+        <Header
+          style={{
+            background: VANMINH_COLORS.bgContainer,
+            borderBottom: `1px solid ${VANMINH_COLORS.border}`,
+            padding: '0 24px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            position: 'sticky',
+            top: 0,
+            zIndex: 20,
+          }}
+        >
+          <Space size={12}>
+            <Button
+              type="text"
+              icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+              onClick={() => setCollapsed((c) => !c)}
+            />
+            <div>
+              <span style={{ fontWeight: 700, fontSize: 15, color: VANMINH_COLORS.textPrimary }}>
+                Quản trị Hệ thống Bưu Chính Văn Minh
               </span>
-              <div className="admin-identity-meta">
-                <div className="admin-identity-user-line">
-                  <strong>{session?.user.username ?? 'admin'}</strong>
+              <Tag color="green" style={{ marginLeft: 10, fontWeight: 600 }}>
+                ADMIN CONSOLE
+              </Tag>
+            </div>
+          </Space>
+
+          <Space size={12}>
+            <Button
+              size="middle"
+              onClick={() => setCmdOpen(true)}
+              style={{ color: VANMINH_COLORS.textMuted, width: 230, textAlign: 'left', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+            >
+              <span>Tìm nhanh chức năng...</span>
+              <Tag style={{ margin: 0, fontSize: 11 }}>Ctrl K</Tag>
+            </Button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <Avatar style={{ backgroundColor: VANMINH_COLORS.primary, fontWeight: 700 }}>
+                {(session?.user.username ?? 'A')[0].toUpperCase()}
+              </Avatar>
+              <div style={{ lineHeight: 1.25 }}>
+                <div style={{ fontWeight: 600, fontSize: 13.5, color: VANMINH_COLORS.textPrimary }}>
+                  {session?.user.username ?? 'admin'}
                 </div>
-                <span className="admin-identity-role-label">SYSTEM_ADMIN · Toàn quốc</span>
+                <Text type="secondary" style={{ fontSize: 11.5 }}>
+                  {(session?.user.roles ?? ['SYSTEM_ADMIN']).join(', ')}
+                </Text>
               </div>
             </div>
-          </div>
-        </header>
+            <Button
+              data-testid="admin-logout"
+              icon={<LogoutOutlined />}
+              onClick={() => void onLogout()}
+            >
+              Đăng xuất
+            </Button>
+          </Space>
+        </Header>
 
-        <main className="admin-main-panel" data-testid="admin-main">
+        <Content
+          data-testid="admin-main"
+          style={{
+            padding: '20px 24px 36px',
+            minHeight: 'calc(100vh - 60px)',
+          }}
+        >
           <Outlet />
-        </main>
-      </div>
-    </div>
+        </Content>
+      </Layout>
+      <VmCommandPalette
+        open={cmdOpen}
+        onOpenChange={setCmdOpen}
+        placeholder="Tìm nhanh trang quản trị, bưu cục, phân quyền... (Ctrl + K)"
+        items={[
+          { id: 'dash', label: 'Tổng quan hệ thống', group: 'Tổng quan', icon: <DashboardOutlined />, onSelect: () => navigate(routePaths.dashboard) },
+          { id: 'hubs', label: 'Quản lý Bưu cục & 3 Miền', group: 'Danh mục', icon: <ApartmentOutlined />, onSelect: () => navigate(routePaths.masterdataHubs) },
+          { id: 'map', label: 'Bản đồ Mạng lưới & Geofence', group: 'Danh mục', icon: <GlobalOutlined />, onSelect: () => navigate(routePaths.masterdataHubNetworkMap) },
+          { id: 'zones', label: 'Quản lý Zone Vùng', group: 'Danh mục', icon: <EnvironmentOutlined />, onSelect: () => navigate(routePaths.masterdataZones) },
+          { id: 'ndr', label: 'Lý do lỗi NDR', group: 'Danh mục', icon: <WarningOutlined />, onSelect: () => navigate(routePaths.masterdataNdrReasons) },
+          { id: 'cfg', label: 'Cấu hình tham số', group: 'Danh mục', icon: <ControlOutlined />, onSelect: () => navigate(routePaths.masterdataConfigs) },
+          { id: 'ops', label: 'Tài khoản Vận hành (Ops)', group: 'Tài khoản & Phân quyền', icon: <TeamOutlined />, onSelect: () => navigate(routePaths.opsUsers) },
+          { id: 'shipper', label: 'Tài khoản Bưu tá (Shipper)', group: 'Tài khoản & Phân quyền', icon: <CarOutlined />, onSelect: () => navigate(routePaths.shipperUsers) },
+          { id: 'audit', label: 'Nhật ký Audit Log', group: 'Tài khoản & Phân quyền', icon: <AuditOutlined />, onSelect: () => navigate(routePaths.auditLogs) },
+        ] satisfies VmCommandItem[]}
+      />
+    </Layout>
   );
 }
 

@@ -11,13 +11,18 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@ant-design/icons": "^6.3.4",
     "@hookform/resolvers": "^3.9.0",
     "@tanstack/react-query": "^5.62.8",
+    "antd": "^6.7.4",
+    "cmdk": "^1.1.1",
+    "dayjs": "^1.11.23",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-hook-form": "^7.53.1",
     "react-router-dom": "^6.28.0",
     "recharts": "^2.15.4",
+    "sonner": "^2.0.8",
     "zod": "^3.23.8",
     "zustand": "^4.5.5"
   },

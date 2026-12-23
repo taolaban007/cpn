@@ -76,6 +76,7 @@ import { formatHubFullAddress } from '../utils/locationScope';
 import { formatRoleLabel } from '../utils/logisticsLabels';
 import { OpsUserAccountMenu } from '../features/auth/components/OpsUserAccountMenu';
 import { OpsNotificationsModal, useOpsTodayNotifications } from '../features/notifications/OpsNotificationsModal';
+import { VmCommandPalette } from '@vm/ui';
 import { NexusBrandLogo } from './NexusBrandLogo';
 import {
   Globe2,
@@ -610,9 +611,8 @@ function DashboardLayout(): React.JSX.Element {
   const currentOperatorHubAddress = useMemo(() => {
     return formatHubFullAddress(currentOperatorHub);
   }, [currentOperatorHub]);
-  const isDashboardRoute = pathMatches(location.pathname, routePaths.dashboard)
-    || pathMatches(location.pathname, routePaths.analyticsDashboard)
-    || location.pathname.startsWith('/app/coming-soon');
+  // Always show persistent AntD-style Left Sidebar across all ops-web routes including Dashboard
+  const isDashboardRoute = false;
 
   const hubScope = useHubScope();
   const todayNotifs = useOpsTodayNotifications({
@@ -1654,6 +1654,17 @@ function DashboardLayout(): React.JSX.Element {
           setIsNotificationsOpen(false);
           if (item.targetPath) navigate(item.targetPath);
         }}
+      />
+      <VmCommandPalette
+        items={menuClusters.flatMap((cluster) =>
+          cluster.items.map((item) => ({
+            id: `${cluster.id}_${item.to}`,
+            label: item.label,
+            group: cluster.label,
+            keywords: item.keywords,
+            onSelect: () => navigate(item.to),
+          })),
+        )}
       />
     </>
   );

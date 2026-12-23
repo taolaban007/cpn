@@ -1,8 +1,20 @@
+import path from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      '@vm/ui': path.resolve(__dirname, '../../packages/ui/src'),
+      antd: path.resolve(__dirname, 'node_modules/antd'),
+      '@ant-design/icons': path.resolve(__dirname, 'node_modules/@ant-design/icons'),
+      sonner: path.resolve(__dirname, 'node_modules/sonner'),
+      cmdk: path.resolve(__dirname, 'node_modules/cmdk'),
+      react: path.resolve(__dirname, 'node_modules/react'),
+      'react-dom': path.resolve(__dirname, 'node_modules/react-dom'),
+    },
+  },
   server: {
     host: '127.0.0.1',
     port: 5175,

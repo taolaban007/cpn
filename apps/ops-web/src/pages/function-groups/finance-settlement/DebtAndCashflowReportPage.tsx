@@ -1,14 +1,26 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Building2, Download, Search, ShieldAlert, UserCheck, Users, Wallet } from 'lucide-react';
+import { Button, Card, Col, Input, Row, Space, Switch, Tabs, Tag, Typography } from 'antd';
+import {
+  AlertOutlined,
+  ArrowLeftOutlined,
+  BankOutlined,
+  DownloadOutlined,
+  SearchOutlined,
+  ShopOutlined,
+  TeamOutlined,
+  UserOutlined,
+  WalletOutlined,
+} from '@ant-design/icons';
+import { VANMINH_COLORS, VmDataTable, VmPageHeader, VmStatCard } from '@vm/ui';
 
 import { useHubsQuery } from '../../../features/masterdata/masterdata.api';
 import { useShipmentsQuery } from '../../../features/shipments/shipments.api';
 import type { ShipmentListItemDto } from '../../../features/shipments/shipments.types';
 import { routePaths } from '../../../navigation/routes';
 import { useAuthStore } from '../../../store/authStore';
-import '../../dashboard/analytics/AnalyticsDashboard.css';
 
+const { Text } = Typography;
 type SettlementLevel = 'agency' | 'staff' | 'customer';
 
 const SHIPPER_DEBT_LIMIT = 15000000;
@@ -45,7 +57,9 @@ export function DebtAndCashflowReportPage() {
 
   const hubNameMap = useMemo(() => {
     const map = new Map<string, string>();
-    const rawHubs = Array.isArray(hubsQuery.data) ? hubsQuery.data : ((hubsQuery.data as { items?: typeof hubsQuery.data } | undefined)?.items || []);
+    const rawHubs = Array.isArray(hubsQuery.data)
+      ? hubsQuery.data
+      : ((hubsQuery.data as { items?: typeof hubsQuery.data } | undefined)?.items || []);
     for (const h of rawHubs) {
       map.set(h.code.toUpperCase(), h.name);
     }
@@ -56,10 +70,11 @@ export function DebtAndCashflowReportPage() {
     const items = Array.isArray(shipmentsQuery.data)
       ? shipmentsQuery.data
       : ((shipmentsQuery.data as { items?: ShipmentListItemDto[] } | undefined)?.items || []);
+
     const map = new Map<
       string,
       {
-        code: string;
+        key: string;
         name: string;
         sub: string;
         totalOrders: number;
@@ -100,7 +115,7 @@ export function DebtAndCashflowReportPage() {
       }
 
       const row = map.get(key) || {
-        code: key,
+        key,
         name,
         sub,
         totalOrders: 0,
@@ -154,7 +169,7 @@ export function DebtAndCashflowReportPage() {
   }, [rows]);
 
   const handleExport = () => {
-    const headers = ['Đối tượng', 'Mã / Tham chiếu', 'Tổng đơn', 'Đã giao', 'COD đã thu chờ nộp', 'COD đang luân chuyển', 'Cước tiền mặt', 'Cước công nợ'];
+    const headers = ['Đối tượng', 'Tham chiếu', 'Tổng đơn', 'Đã giao', 'COD chờ nộp', 'COD đang đi giao', 'Cước tiền mặt', 'Cước công nợ'];
     const escape = (v: string | number) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const csvRows = rows.map((r) => [r.name, r.sub, r.totalOrders, r.deliveredOrders, r.codCollected, r.codPending, r.feeCash, r.feeDebt]);
     const csv = '\uFEFF' + [headers.map(escape).join(','), ...csvRows.map((r) => r.map(escape).join(','))].join('\n');
@@ -168,142 +183,133 @@ export function DebtAndCashflowReportPage() {
   };
 
   return (
-    <div className="analytics-dash vm-exec-report">
-      <header className="analytics-dash__header">
-        <div>
-          <div className="vm-exec-breadcrumb">Tài chính &amp; Đối soát • Chuẩn CPN Văn Minh</div>
-          <h1 className="analytics-dash__title">
-            <span className="analytics-dash__title-icon">
-              <Wallet size={20} />
-            </span>
-            Báo cáo Công nợ &amp; Nộp tiền COD 6 cấp
-          </h1>
-          <p className="vm-exec-subtitle">
-            Đối soát dòng tiền COD đã thu chờ nộp, hạn mức công nợ bưu tá/bưu cục và công nợ cước khách hàng hợp đồng.
-          </p>
-        </div>
-        <div className="vm-exec-actions">
-          <Link to={routePaths.analyticsDashboard} className="vm-btn vm-btn--ghost" style={{ textDecoration: 'none' }}>
-            <ArrowLeft size={15} />
-            Về Báo cáo Tổng hợp
-          </Link>
-          <button type="button" className="vm-btn vm-btn--primary" onClick={handleExport}>
-            <Download size={15} />
-            Xuất Excel Công nợ
-          </button>
-        </div>
-      </header>
+    <div style={{ padding: '24px 24px 36px', background: VANMINH_COLORS.bgLayout, minHeight: '100%' }}>
+      <Space orientation="vertical" size={24} style={{ width: '100%' }}>
+        <VmPageHeader
+          breadcrumb="Tài chính & Đối soát • Bưu Chính Văn Minh"
+          title="Báo cáo Công nợ & Nộp tiền COD 6 cấp"
+          subtitle="Đối soát dòng tiền COD đã thu chờ nộp, hạn mức công nợ bưu tá/bưu cục và công nợ cước khách hàng hợp đồng."
+          extra={
+            <>
+              <Link to={routePaths.analyticsDashboard}>
+                <Button icon={<ArrowLeftOutlined />}>Về Báo cáo Tổng hợp</Button>
+              </Link>
+              <Button type="primary" icon={<DownloadOutlined />} onClick={handleExport}>
+                Xuất Excel Công nợ
+              </Button>
+            </>
+          }
+        />
 
-      <section className="vm-exec-kpi-grid" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
-        <article className="vm-kpi-card">
-          <div className="vm-kpi-card__top">
-            <span>COD đã thu chờ nộp</span>
-            <Wallet size={18} className="vm-kpi-icon vm-kpi-icon--green" />
-          </div>
-          <strong className="vm-kpi-value">{formatCurrency(totals.codCollected)}</strong>
-          <div className="vm-kpi-sub">Từ các đơn đã giao thành công</div>
-        </article>
-        <article className="vm-kpi-card">
-          <div className="vm-kpi-card__top">
-            <span>COD đang luân chuyển</span>
-            <Building2 size={18} className="vm-kpi-icon vm-kpi-icon--blue" />
-          </div>
-          <strong className="vm-kpi-value">{formatCurrency(totals.codPending)}</strong>
-          <div className="vm-kpi-sub">Đơn đang giao / trung chuyển</div>
-        </article>
-        <article className="vm-kpi-card">
-          <div className="vm-kpi-card__top">
-            <span>Cước công nợ tháng</span>
-            <Users size={18} className="vm-kpi-icon vm-kpi-icon--amber" />
-          </div>
-          <strong className="vm-kpi-value">{formatCurrency(totals.feeDebt)}</strong>
-          <div className="vm-kpi-sub">Tiền mặt tại quầy: {formatCurrency(totals.feeCash)}</div>
-        </article>
-        <article className="vm-kpi-card">
-          <div className="vm-kpi-card__top">
-            <span>Cảnh báo vượt hạn mức</span>
-            <ShieldAlert size={18} className="vm-kpi-icon vm-kpi-icon--red" />
-          </div>
-          <strong className="vm-kpi-value">{totals.overLimitCount}</strong>
-          <div className="vm-kpi-sub vm-kpi-sub--danger">Cần thu nộp tiền mặt ngay</div>
-        </article>
-      </section>
+        <Row gutter={[16, 16]}>
+          <Col xs={24} sm={12} lg={6}>
+            <VmStatCard
+              label="COD đã thu chờ nộp"
+              value={formatCurrency(totals.codCollected)}
+              subtitle="Từ các vận đơn đã giao thành công"
+              icon={<WalletOutlined />}
+              tone="green"
+            />
+          </Col>
+          <Col xs={24} sm={12} lg={6}>
+            <VmStatCard
+              label="COD đang luân chuyển"
+              value={formatCurrency(totals.codPending)}
+              subtitle="Đơn đang giao / trung chuyển"
+              icon={<BankOutlined />}
+              tone="blue"
+            />
+          </Col>
+          <Col xs={24} sm={12} lg={6}>
+            <VmStatCard
+              label="Cước công nợ tháng"
+              value={formatCurrency(totals.feeDebt)}
+              subtitle={`Tiền mặt tại quầy: ${formatCurrency(totals.feeCash)}`}
+              icon={<TeamOutlined />}
+              tone="amber"
+            />
+          </Col>
+          <Col xs={24} sm={12} lg={6}>
+            <VmStatCard
+              label="Cảnh báo vượt hạn mức"
+              value={totals.overLimitCount}
+              subtitle="Cần đối soát & thu nộp ngay"
+              icon={<AlertOutlined />}
+              tone="red"
+            />
+          </Col>
+        </Row>
 
-      <nav className="vm-exec-tabs">
-        <button type="button" className={`vm-exec-tab ${level === 'agency' ? 'is-active' : ''}`} onClick={() => setLevel('agency')}>
-          <Building2 size={16} />
-          Theo Bưu cục (Nộp tiền Bưu cục)
-        </button>
-        <button type="button" className={`vm-exec-tab ${level === 'staff' ? 'is-active' : ''}`} onClick={() => setLevel('staff')}>
-          <UserCheck size={16} />
-          Theo Nhân viên / Bưu tá (Hạn mức Shipper)
-        </button>
-        <button type="button" className={`vm-exec-tab ${level === 'customer' ? 'is-active' : ''}`} onClick={() => setLevel('customer')}>
-          <Users size={16} />
-          Theo Khách hàng / Đối soát công nợ
-        </button>
-      </nav>
-
-      <section className="vm-exec-filters">
-        <div className="vm-exec-filter-field vm-exec-filter-field--search">
-          <Search size={15} />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Tìm tên bưu cục, nhân viên, khách hàng..."
+        <Card size="small" style={{ borderRadius: 10, borderColor: VANMINH_COLORS.border }}>
+          <Tabs
+            activeKey={level}
+            onChange={(k) => setLevel(k as SettlementLevel)}
+            style={{ marginBottom: 12 }}
+            items={[
+              { key: 'agency', label: <span><ShopOutlined /> Theo Bưu cục (Nộp tiền Bưu cục)</span> },
+              { key: 'staff', label: <span><UserOutlined /> Theo Nhân viên / Bưu tá (Hạn mức Shipper)</span> },
+              { key: 'customer', label: <span><TeamOutlined /> Theo Khách hàng / Đối soát công nợ</span> },
+            ]}
           />
-        </div>
-        <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13.5, fontWeight: 500, cursor: 'pointer' }}>
-          <input type="checkbox" checked={onlyOverLimit} onChange={(e) => setOnlyOverLimit(e.target.checked)} />
-          Chỉ hiện đối tượng vượt hạn mức
-        </label>
-      </section>
+          <Row gutter={[12, 12]} align="middle">
+            <Col xs={24} md={14}>
+              <Input
+                allowClear
+                prefix={<SearchOutlined style={{ color: VANMINH_COLORS.textMuted }} />}
+                placeholder="Tìm tên bưu cục, nhân viên, khách hàng..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </Col>
+            <Col xs={24} md={10}>
+              <Space>
+                <Switch checked={onlyOverLimit} onChange={setOnlyOverLimit} />
+                <Text>Chỉ hiển thị đối tượng vượt hạn mức nộp tiền</Text>
+              </Space>
+            </Col>
+          </Row>
+        </Card>
 
-      <div className="vm-panel">
-        <div className="vm-table-wrap">
-          <table className="vm-table">
-            <thead>
-              <tr>
-                <th>Đối tượng đối soát</th>
-                <th className="num">Tổng đơn</th>
-                <th className="num">Đã giao</th>
-                <th className="num">COD đã thu chờ nộp</th>
-                <th className="num">COD đang đi giao</th>
-                <th className="num">Cước tiền mặt</th>
-                <th className="num">Cước công nợ</th>
-                <th>Kiểm soát hạn mức</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => {
-                const over = r.codCollected > r.limit;
-                return (
-                  <tr key={r.code}>
-                    <td>
-                      <div className="vm-cell-strong">{r.name}</div>
-                      <div className="vm-cell-muted">{r.sub}</div>
-                    </td>
-                    <td className="num">{r.totalOrders}</td>
-                    <td className="num">{r.deliveredOrders}</td>
-                    <td className="num"><b>{formatCurrency(r.codCollected)}</b></td>
-                    <td className="num">{formatCurrency(r.codPending)}</td>
-                    <td className="num">{formatCurrency(r.feeCash)}</td>
-                    <td className="num">{formatCurrency(r.feeDebt)}</td>
-                    <td>
-                      {over ? (
-                        <span className="vm-badge vm-badge--red">Vượt hạn mức ({formatCurrency(r.limit)})</span>
-                      ) : (
-                        <span className="vm-badge vm-badge--green">An toàn</span>
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </div>
+        <VmDataTable
+          title="Bảng Đối soát Công nợ & Nộp tiền COD"
+          totalBadge={rows.length}
+          dataSource={rows}
+          onExportCsv={handleExport}
+          columns={[
+            {
+              title: 'Đối tượng đối soát',
+              dataIndex: 'name',
+              render: (_, r) => (
+                <div>
+                  <strong>{r.name}</strong>
+                  <div><Text type="secondary" style={{ fontSize: 12 }}>{r.sub}</Text></div>
+                </div>
+              ),
+            },
+            { title: 'Tổng đơn', dataIndex: 'totalOrders', align: 'right', sorter: (a, b) => a.totalOrders - b.totalOrders },
+            { title: 'Đã giao', dataIndex: 'deliveredOrders', align: 'right', sorter: (a, b) => a.deliveredOrders - b.deliveredOrders },
+            {
+              title: 'COD đã thu chờ nộp',
+              dataIndex: 'codCollected',
+              align: 'right',
+              sorter: (a, b) => a.codCollected - b.codCollected,
+              render: (v: number) => <strong>{formatCurrency(v)}</strong>,
+            },
+            { title: 'COD đang đi giao', dataIndex: 'codPending', align: 'right', render: (v: number) => formatCurrency(v) },
+            { title: 'Cước tiền mặt', dataIndex: 'feeCash', align: 'right', render: (v: number) => formatCurrency(v) },
+            { title: 'Cước công nợ', dataIndex: 'feeDebt', align: 'right', render: (v: number) => formatCurrency(v) },
+            {
+              title: 'Kiểm soát hạn mức',
+              render: (_, r) =>
+                r.codCollected > r.limit ? (
+                  <Tag color="red">Vượt hạn mức ({formatCurrency(r.limit)})</Tag>
+                ) : (
+                  <Tag color="green">An toàn</Tag>
+                ),
+            },
+          ]}
+        />
+      </Space>
     </div>
   );
 }

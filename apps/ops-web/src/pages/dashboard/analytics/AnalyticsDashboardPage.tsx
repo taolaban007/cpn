@@ -1,28 +1,35 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  AlertOctagon,
-  AlertTriangle,
-  ArrowUpRight,
-  BarChart3,
-  Building2,
-  CheckCircle2,
-  Clock,
-  CreditCard,
-  Download,
-  FileWarning,
-  Filter,
-  Layers,
-  Package,
-  RefreshCw,
-  Search,
-  ShieldAlert,
-  TrendingUp,
-  Truck,
-  Wallet,
-  Warehouse,
-  X,
-} from 'lucide-react';
+  Alert,
+  Button,
+  Card,
+  Col,
+  Descriptions,
+  Drawer,
+  Input,
+  Row,
+  Select,
+  Space,
+  Tabs,
+  Tag,
+  Typography,
+} from 'antd';
+import type { ColumnsType } from 'antd/es/table';
+import {
+  AlertOutlined,
+  ArrowRightOutlined,
+  BankOutlined,
+  ClockCircleOutlined,
+  DollarOutlined,
+  DownloadOutlined,
+  InboxOutlined,
+  ReloadOutlined,
+  RiseOutlined,
+  SearchOutlined,
+  ShopOutlined,
+  WalletOutlined,
+} from '@ant-design/icons';
 import {
   Bar,
   BarChart,
@@ -36,6 +43,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { VANMINH_COLORS, VmDataTable, VmPageHeader, VmStatCard, vmToast } from '@vm/ui';
 
 import { useHubsQuery } from '../../../features/masterdata/masterdata.api';
 import { useNdrCasesQuery } from '../../../features/ndr/ndr.api';
@@ -46,9 +54,9 @@ import { routePaths } from '../../../navigation/routes';
 import { useAuthStore } from '../../../store/authStore';
 import { formatShipmentStatusLabel } from '../../../utils/logisticsLabels';
 import { CopyableShipmentCode } from '../../shared/CopyableShipmentCode';
-import './AnalyticsDashboard.css';
 
-type ExecutiveTab = 'overview' | 'finance' | 'incidents' | 'inventory';
+const { Text } = Typography;
+
 type DateRangeKey = '7d' | '14d' | '30d' | 'all';
 
 const SERVICE_LABELS: Record<string, string> = {
@@ -57,6 +65,7 @@ const SERVICE_LABELS: Record<string, string> = {
   SAVING: 'Chuyển phát tiết kiệm',
   BULK: 'Hàng lô / Tải nhanh',
   COD_PRIORITY: 'Thu hộ COD ưu tiên',
+  FAST: 'Chuyển phát nhanh',
 };
 
 const PAYMENT_LABELS: Record<string, string> = {
@@ -66,11 +75,29 @@ const PAYMENT_LABELS: Record<string, string> = {
   MONTHLY_DEBT: 'Công nợ tháng',
 };
 
-const CHART_COLORS = ['#0C7D41', '#16A34A', '#0284C7', '#D97706', '#7C3AED', '#DC2626'];
+const CHART_COLORS = ['#0C7D41', '#16A34A', '#0284C7', '#D97706', '#6D28D9', '#DC2626'];
 const DELIVERED_STATUSES = new Set(['DELIVERED']);
 const INCIDENT_STATUSES = new Set(['NDR_CREATED', 'DELIVERY_FAILED', 'EXCEPTION', 'RETURN_STARTED']);
 const INVENTORY_STATUSES = new Set(['CREATED', 'PICKUP_COMPLETED', 'SCAN_INBOUND', 'IN_TRANSIT', 'TASK_ASSIGNED']);
 const SHIPPER_DEBT_LIMIT = 15000000;
+
+interface HubMatrixRow {
+  key: string;
+  hubCode: string;
+  hubName: string;
+  district: string;
+  total: number;
+  delivered: number;
+  inProgress: number;
+  inventory: number;
+  overdue48: number;
+  incidents: number;
+  zeroFee: number;
+  revenue: number;
+  codTotal: number;
+  codCollected: number;
+  deliveryRate: number;
+}
 
 function formatCurrency(value: number): string {
   return `${new Intl.NumberFormat('vi-VN').format(Math.round(value || 0))} ₫`;
@@ -115,13 +142,17 @@ function resolveHoldingHubCode(shipment: ShipmentListItemDto): string {
 
 function resolveFee(shipment: ShipmentListItemDto): number {
   const meta = getMeta(shipment);
-  const fee = shipment.shippingFee ?? (typeof meta.shippingFee === 'number' ? meta.shippingFee : Number(meta.shippingFee || 0));
+  const fee =
+    shipment.shippingFee ??
+    (typeof meta.shippingFee === 'number' ? meta.shippingFee : Number(meta.shippingFee || 0));
   return Number.isFinite(fee) ? fee : 0;
 }
 
 function resolveCod(shipment: ShipmentListItemDto): number {
   const meta = getMeta(shipment);
-  const cod = shipment.codAmount ?? (typeof meta.codAmount === 'number' ? meta.codAmount : Number(meta.codAmount || 0));
+  const cod =
+    shipment.codAmount ??
+    (typeof meta.codAmount === 'number' ? meta.codAmount : Number(meta.codAmount || 0));
   return Number.isFinite(cod) ? cod : 0;
 }
 
@@ -143,7 +174,9 @@ function resolveAgeHours(iso: string): number {
 
 function exportCsv(filename: string, headers: string[], rows: (string | number)[][]) {
   const escape = (cell: string | number) => `"${String(cell ?? '').replace(/"/g, '""')}"`;
-  const csv = '\uFEFF' + [headers.map(escape).join(','), ...rows.map((r) => r.map(escape).join(','))].join('\n');
+  const csv =
+    '\uFEFF' +
+    [headers.map(escape).join(','), ...rows.map((r) => r.map(escape).join(','))].join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -155,7 +188,7 @@ function exportCsv(filename: string, headers: string[], rows: (string | number)[
 
 export function AnalyticsDashboardPage() {
   const accessToken = useAuthStore((s) => s.session?.tokens.accessToken ?? null);
-  const [activeTab, setActiveTab] = useState<ExecutiveTab>('overview');
+  const [activeTab, setActiveTab] = useState<string>('overview');
   const [dateRange, setDateRange] = useState<DateRangeKey>('30d');
   const [selectedHub, setSelectedHub] = useState<string>('ALL');
   const [selectedService, setSelectedService] = useState<string>('ALL');
@@ -167,9 +200,13 @@ export function AnalyticsDashboardPage() {
   const ndrQuery = useNdrCasesQuery(accessToken, {});
   const tasksQuery = useTasksQuery(accessToken, {});
 
+  const rawHubs = useMemo(() => {
+    const d = hubsQuery.data;
+    return Array.isArray(d) ? d : ((d as { items?: typeof d } | undefined)?.items || []);
+  }, [hubsQuery.data]);
+
   const hubNameMap = useMemo(() => {
     const map = new Map<string, { name: string; district: string; phone: string; addressLine: string }>();
-    const rawHubs = Array.isArray(hubsQuery.data) ? hubsQuery.data : ((hubsQuery.data as { items?: typeof hubsQuery.data } | undefined)?.items || []);
     for (const h of rawHubs) {
       let parsed: Record<string, string> = {};
       try {
@@ -185,19 +222,15 @@ export function AnalyticsDashboardPage() {
       });
     }
     return map;
-  }, [hubsQuery.data]);
+  }, [rawHubs]);
 
   const vmHubOptions = useMemo(() => {
-    const rawHubs = Array.isArray(hubsQuery.data) ? hubsQuery.data : ((hubsQuery.data as { items?: typeof hubsQuery.data } | undefined)?.items || []);
-    return rawHubs
-      .filter((h) => h.level === 3)
-      .sort((a, b) => a.code.localeCompare(b.code));
-  }, [hubsQuery.data]);
+    return rawHubs.filter((h) => h.level === 3).sort((a, b) => a.code.localeCompare(b.code));
+  }, [rawHubs]);
 
   const filteredShipments = useMemo(() => {
-    const all = Array.isArray(shipmentsQuery.data)
-      ? shipmentsQuery.data
-      : ((shipmentsQuery.data as { items?: ShipmentListItemDto[] } | undefined)?.items || []);
+    const d = shipmentsQuery.data;
+    const all = Array.isArray(d) ? d : ((d as { items?: ShipmentListItemDto[] } | undefined)?.items || []);
     const cutoffMs =
       dateRange === '7d'
         ? Date.now() - 7 * 86400000
@@ -283,16 +316,15 @@ export function AnalyticsDashboardPage() {
   }, [filteredShipments]);
 
   const dailySeries = useMemo(() => {
-    const map = new Map<string, { date: string; orders: number; delivered: number; revenue: number; cod: number }>();
+    const map = new Map<string, { date: string; orders: number; delivered: number; revenue: number }>();
     for (const s of filteredShipments) {
       const d = new Date(s.createdAt);
       if (Number.isNaN(d.getTime())) continue;
       const key = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
-      const row = map.get(key) || { date: key, orders: 0, delivered: 0, revenue: 0, cod: 0 };
+      const row = map.get(key) || { date: key, orders: 0, delivered: 0, revenue: 0 };
       row.orders += 1;
       if (DELIVERED_STATUSES.has(s.currentStatus)) row.delivered += 1;
       row.revenue += resolveFee(s);
-      row.cod += resolveCod(s);
       map.set(key, row);
     }
     return Array.from(map.values()).slice(-12);
@@ -310,30 +342,13 @@ export function AnalyticsDashboardPage() {
     return Array.from(map.values()).sort((a, b) => b.count - a.count);
   }, [filteredShipments]);
 
-  const hubMatrix = useMemo(() => {
-    const map = new Map<
-      string,
-      {
-        hubCode: string;
-        hubName: string;
-        district: string;
-        total: number;
-        delivered: number;
-        inProgress: number;
-        inventory: number;
-        overdue48: number;
-        incidents: number;
-        zeroFee: number;
-        revenue: number;
-        codTotal: number;
-        codCollected: number;
-      }
-    >();
-
+  const hubMatrix: HubMatrixRow[] = useMemo(() => {
+    const map = new Map<string, Omit<HubMatrixRow, 'deliveryRate'>>();
     for (const s of filteredShipments) {
       const hubCode = resolveHubCode(s);
       const info = hubNameMap.get(hubCode);
       const row = map.get(hubCode) || {
+        key: hubCode,
         hubCode,
         hubName: info?.name || hubCode,
         district: info?.district || 'Hệ thống Văn Minh',
@@ -369,14 +384,16 @@ export function AnalyticsDashboardPage() {
       map.set(hubCode, row);
     }
 
-    return Array.from(map.values()).sort((a, b) => b.total - a.total);
+    return Array.from(map.values())
+      .map((r) => ({ ...r, deliveryRate: r.total > 0 ? Math.round((r.delivered / r.total) * 100) : 0 }))
+      .sort((a, b) => b.total - a.total);
   }, [filteredShipments, hubNameMap]);
 
   const paymentMethodRows = useMemo(() => {
-    const map = new Map<string, { method: string; label: string; count: number; fee: number; cod: number }>();
+    const map = new Map<string, { key: string; label: string; count: number; fee: number; cod: number }>();
     for (const s of filteredShipments) {
       const method = resolvePaymentMethod(s);
-      const row = map.get(method) || { method, label: PAYMENT_LABELS[method] || method, count: 0, fee: 0, cod: 0 };
+      const row = map.get(method) || { key: method, label: PAYMENT_LABELS[method] || method, count: 0, fee: 0, cod: 0 };
       row.count += 1;
       row.fee += resolveFee(s);
       row.cod += resolveCod(s);
@@ -386,7 +403,7 @@ export function AnalyticsDashboardPage() {
   }, [filteredShipments]);
 
   const courierCodRows = useMemo(() => {
-    const map = new Map<string, { courierName: string; hubName: string; deliveredCount: number; codHolding: number; feeHolding: number }>();
+    const map = new Map<string, { key: string; courierName: string; hubName: string; deliveredCount: number; codHolding: number }>();
     for (const s of filteredShipments) {
       if (!DELIVERED_STATUSES.has(s.currentStatus)) continue;
       const meta = getMeta(s);
@@ -394,10 +411,9 @@ export function AnalyticsDashboardPage() {
       const hubCode = resolveHoldingHubCode(s);
       const hubName = hubNameMap.get(hubCode)?.name || hubCode;
       const key = `${courierName}__${hubCode}`;
-      const row = map.get(key) || { courierName, hubName, deliveredCount: 0, codHolding: 0, feeHolding: 0 };
+      const row = map.get(key) || { key, courierName, hubName, deliveredCount: 0, codHolding: 0 };
       row.deliveredCount += 1;
       row.codHolding += resolveCod(s);
-      if (resolvePaymentMethod(s) === 'CASH') row.feeHolding += resolveFee(s);
       map.set(key, row);
     }
     return Array.from(map.values()).sort((a, b) => b.codHolding - a.codHolding);
@@ -409,45 +425,17 @@ export function AnalyticsDashboardPage() {
       .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
   }, [filteredShipments]);
 
-  const ndrReasonBreakdown = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const s of filteredShipments) {
-      if (!INCIDENT_STATUSES.has(s.currentStatus)) continue;
-      const meta = getMeta(s);
-      const reason = String(meta.ndrReason || 'Chưa cập nhật lý do sự cố');
-      map.set(reason, (map.get(reason) || 0) + 1);
-    }
-    return Array.from(map.entries())
-      .map(([name, value]) => ({ name, value }))
-      .sort((a, b) => b.value - a.value);
-  }, [filteredShipments]);
-
   const inventoryItems = useMemo(() => {
     return filteredShipments
       .filter((s) => INVENTORY_STATUSES.has(s.currentStatus))
       .map((s) => ({
+        key: s.id,
         shipment: s,
         ageHours: resolveAgeHours(s.createdAt),
         holdingHub: resolveHoldingHubCode(s),
       }))
       .sort((a, b) => b.ageHours - a.ageHours);
   }, [filteredShipments]);
-
-  const inventoryBuckets = useMemo(() => {
-    const buckets = [
-      { label: 'Bình thường (<24h)', count: 0, tone: 'success' },
-      { label: 'Theo dõi (24–48h)', count: 0, tone: 'info' },
-      { label: 'Cảnh báo (48–72h)', count: 0, tone: 'warning' },
-      { label: 'Quá hạn (>72h)', count: 0, tone: 'danger' },
-    ];
-    for (const item of inventoryItems) {
-      if (item.ageHours < 24) buckets[0].count += 1;
-      else if (item.ageHours < 48) buckets[1].count += 1;
-      else if (item.ageHours <= 72) buckets[2].count += 1;
-      else buckets[3].count += 1;
-    }
-    return buckets;
-  }, [inventoryItems]);
 
   const drawerData = useMemo(() => {
     if (!drawerHubCode) return null;
@@ -470,585 +458,504 @@ export function AnalyticsDashboardPage() {
   const handleExportHubReport = () => {
     exportCsv(
       `bao-cao-tong-quan-buu-cuc-${new Date().toISOString().slice(0, 10)}.csv`,
-      ['Mã Bưu Cục', 'Tên Bưu Cục', 'Tỉnh/Khu vực', 'Tổng đơn', 'Giao thành công', 'Đang xử lý', 'Tồn kho', 'Quá hạn >48h', 'Sự cố/NDR', 'Đơn 0đ', 'Tổng cước', 'Tổng COD'],
+      ['Mã Bưu Cục', 'Tên Bưu Cục', 'Tỉnh/Khu vực', 'Tổng đơn', 'Thành công', 'Tồn kho', 'Quá hạn >48h', 'Sự cố NDR', 'Tổng cước', 'Tổng COD', 'Tỷ lệ đạt %'],
       hubMatrix.map((h) => [
         h.hubCode,
         h.hubName,
         h.district,
         h.total,
         h.delivered,
-        h.inProgress,
         h.inventory,
         h.overdue48,
         h.incidents,
-        h.zeroFee,
         h.revenue,
         h.codTotal,
+        h.deliveryRate,
       ]),
     );
+    vmToast.success(`Đã xuất báo cáo Excel cho ${hubMatrix.length} bưu cục Văn Minh.`);
   };
 
-  return (
-    <div className="analytics-dash vm-exec-report">
-      {/* Header */}
-      <header className="analytics-dash__header">
+  const hubColumns: ColumnsType<HubMatrixRow> = [
+    {
+      title: 'Bưu cục Văn Minh',
+      dataIndex: 'hubName',
+      fixed: 'left',
+      width: 230,
+      render: (_, r) => (
         <div>
-          <div className="vm-exec-breadcrumb">Báo cáo điều hành • Bưu Chính Văn Minh</div>
-          <h1 className="analytics-dash__title">
-            <span className="analytics-dash__title-icon">
-              <BarChart3 size={20} />
-            </span>
-            Trung tâm Báo cáo Tổng hợp Ban Giám đốc
-          </h1>
-          <p className="vm-exec-subtitle">
-            Theo dõi toàn cảnh sản lượng sinh ra tại các bưu cục, cơ cấu dịch vụ, dòng tiền COD 6 cấp, tồn kho SLA và cảnh báo sự cố thất thoát.
-          </p>
+          <div style={{ fontWeight: 600, color: VANMINH_COLORS.textPrimary }}>{r.hubName}</div>
+          <Text type="secondary" style={{ fontSize: 12 }}>{r.hubCode}</Text>
         </div>
-        <div className="vm-exec-actions">
-          <button
-            type="button"
-            className="vm-btn vm-btn--ghost"
-            onClick={() => {
-              shipmentsQuery.refetch();
-              ndrQuery.refetch();
-              tasksQuery.refetch();
-            }}
-          >
-            <RefreshCw size={15} />
-            Làm mới
-          </button>
-          <button type="button" className="vm-btn vm-btn--primary" onClick={handleExportHubReport}>
-            <Download size={15} />
-            Xuất Excel Báo cáo
-          </button>
-        </div>
-      </header>
+      ),
+    },
+    { title: 'Khu vực / Tỉnh', dataIndex: 'district', width: 150 },
+    {
+      title: 'Tổng đơn',
+      dataIndex: 'total',
+      align: 'right',
+      sorter: (a, b) => a.total - b.total,
+      render: (v: number) => <strong>{v}</strong>,
+    },
+    {
+      title: 'Thành công',
+      dataIndex: 'delivered',
+      align: 'right',
+      sorter: (a, b) => a.delivered - b.delivered,
+      render: (v: number) => <Tag color="green">{v}</Tag>,
+    },
+    { title: 'Tồn kho', dataIndex: 'inventory', align: 'right', sorter: (a, b) => a.inventory - b.inventory },
+    {
+      title: 'Quá hạn >48h',
+      dataIndex: 'overdue48',
+      align: 'right',
+      sorter: (a, b) => a.overdue48 - b.overdue48,
+      render: (v: number) => (v > 0 ? <Tag color="red">{v}</Tag> : <span>0</span>),
+    },
+    {
+      title: 'Sự cố NDR',
+      dataIndex: 'incidents',
+      align: 'right',
+      sorter: (a, b) => a.incidents - b.incidents,
+      render: (v: number) => (v > 0 ? <Tag color="orange">{v}</Tag> : <span>0</span>),
+    },
+    {
+      title: 'Doanh thu cước',
+      dataIndex: 'revenue',
+      align: 'right',
+      sorter: (a, b) => a.revenue - b.revenue,
+      render: (v: number) => formatCurrency(v),
+    },
+    {
+      title: 'Thu hộ COD',
+      dataIndex: 'codTotal',
+      align: 'right',
+      sorter: (a, b) => a.codTotal - b.codTotal,
+      render: (v: number) => formatCurrency(v),
+    },
+    {
+      title: 'Tỷ lệ đạt',
+      dataIndex: 'deliveryRate',
+      align: 'right',
+      sorter: (a, b) => a.deliveryRate - b.deliveryRate,
+      render: (v: number) => <strong>{v}%</strong>,
+    },
+  ];
 
-      {/* Filter Bar */}
-      <section className="vm-exec-filters">
-        <div className="vm-exec-filter-field vm-exec-filter-field--search">
-          <Search size={15} />
-          <input
-            type="text"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Tìm mã vận đơn, tên bưu cục, khách hàng..."
-          />
-        </div>
-        <div className="vm-exec-filter-field">
-          <Filter size={14} />
-          <select value={dateRange} onChange={(e) => setDateRange(e.target.value as DateRangeKey)}>
-            <option value="7d">7 ngày gần nhất</option>
-            <option value="14d">14 ngày gần nhất</option>
-            <option value="30d">30 ngày gần nhất</option>
-            <option value="all">Toàn bộ dữ liệu</option>
-          </select>
-        </div>
-        <div className="vm-exec-filter-field">
-          <Building2 size={14} />
-          <select value={selectedHub} onChange={(e) => setSelectedHub(e.target.value)}>
-            <option value="ALL">Tất cả bưu cục ({vmHubOptions.length})</option>
-            {vmHubOptions.map((h) => (
-              <option key={h.code} value={h.code}>
-                {h.code} — {h.name}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="vm-exec-filter-field">
-          <Layers size={14} />
-          <select value={selectedService} onChange={(e) => setSelectedService(e.target.value)}>
-            <option value="ALL">Tất cả dạng đơn / dịch vụ</option>
-            {Object.entries(SERVICE_LABELS).map(([k, label]) => (
-              <option key={k} value={k}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </div>
-      </section>
+  return (
+    <div style={{ padding: '24px 24px 36px', background: VANMINH_COLORS.bgLayout, minHeight: '100%' }}>
+      <Space orientation="vertical" size={24} style={{ width: '100%' }}>
+        <VmPageHeader
+          breadcrumb="Báo cáo điều hành • Bưu Chính Văn Minh"
+          title="Trung tâm Báo cáo Tổng hợp Ban Giám đốc"
+          subtitle="Theo dõi toàn cảnh sản lượng từng bưu cục, cơ cấu dịch vụ, dòng tiền COD 6 cấp, tồn kho SLA và cảnh báo thất thoát."
+          extra={
+            <>
+              <Button
+                icon={<ReloadOutlined />}
+                onClick={() => {
+                  shipmentsQuery.refetch();
+                  ndrQuery.refetch();
+                  tasksQuery.refetch();
+                }}
+              >
+                Làm mới
+              </Button>
+              <Button type="primary" icon={<DownloadOutlined />} onClick={handleExportHubReport}>
+                Xuất Excel Báo cáo
+              </Button>
+            </>
+          }
+        />
 
-      {/* 5 Executive KPI Cards */}
-      <section className="vm-exec-kpi-grid">
-        <article className="vm-kpi-card">
-          <div className="vm-kpi-card__top">
-            <span>Tổng sản lượng đơn</span>
-            <Package size={18} className="vm-kpi-icon vm-kpi-icon--green" />
-          </div>
-          <strong className="vm-kpi-value">{summary.total.toLocaleString('vi-VN')}</strong>
-          <div className="vm-kpi-sub">
-            Giao thành công: <b>{summary.deliveredCount}</b> ({summary.deliveryRate}%)
-          </div>
-        </article>
+        {/* Filter Bar */}
+        <Card size="small" style={{ borderRadius: 10, borderColor: VANMINH_COLORS.border }}>
+          <Row gutter={[12, 12]} align="middle">
+            <Col xs={24} md={9}>
+              <Input
+                allowClear
+                prefix={<SearchOutlined style={{ color: VANMINH_COLORS.textMuted }} />}
+                placeholder="Tìm mã vận đơn, tên bưu cục, khách hàng..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+              />
+            </Col>
+            <Col xs={12} md={4}>
+              <Select
+                style={{ width: '100%' }}
+                value={dateRange}
+                onChange={(v) => setDateRange(v as DateRangeKey)}
+                options={[
+                  { label: '7 ngày gần nhất', value: '7d' },
+                  { label: '14 ngày gần nhất', value: '14d' },
+                  { label: '30 ngày gần nhất', value: '30d' },
+                  { label: 'Toàn bộ dữ liệu', value: 'all' },
+                ]}
+              />
+            </Col>
+            <Col xs={12} md={6}>
+              <Select
+                showSearch
+                optionFilterProp="label"
+                style={{ width: '100%' }}
+                value={selectedHub}
+                onChange={setSelectedHub}
+                options={[
+                  { label: `Tất cả bưu cục (${vmHubOptions.length})`, value: 'ALL' },
+                  ...vmHubOptions.map((h) => ({ label: `${h.code} — ${h.name}`, value: h.code })),
+                ]}
+              />
+            </Col>
+            <Col xs={24} md={5}>
+              <Select
+                style={{ width: '100%' }}
+                value={selectedService}
+                onChange={setSelectedService}
+                options={[
+                  { label: 'Tất cả dạng đơn / dịch vụ', value: 'ALL' },
+                  ...Object.entries(SERVICE_LABELS).map(([k, label]) => ({ label, value: k })),
+                ]}
+              />
+            </Col>
+          </Row>
+        </Card>
 
-        <article className="vm-kpi-card">
-          <div className="vm-kpi-card__top">
-            <span>Tổng doanh thu cước</span>
-            <TrendingUp size={18} className="vm-kpi-icon vm-kpi-icon--green" />
-          </div>
-          <strong className="vm-kpi-value">{formatCurrency(summary.totalRevenue)}</strong>
-          <div className="vm-kpi-sub">
-            Tiền mặt: {formatShortNumber(summary.cashRevenue)} • QR/CK: {formatShortNumber(summary.digitalRevenue)}
-          </div>
-        </article>
+        {/* 5 Executive KPI Cards */}
+        <Row gutter={[16, 16]}>
+          <Col xs={24} sm={12} xl={4} style={{ flex: '1 1 200px' }}>
+            <VmStatCard
+              label="Tổng sản lượng đơn"
+              value={summary.total.toLocaleString('vi-VN')}
+              subtitle={`Giao thành công: ${summary.deliveredCount} (${summary.deliveryRate}%)`}
+              icon={<InboxOutlined />}
+              tone="green"
+            />
+          </Col>
+          <Col xs={24} sm={12} xl={5} style={{ flex: '1 1 200px' }}>
+            <VmStatCard
+              label="Tổng doanh thu cước"
+              value={formatCurrency(summary.totalRevenue)}
+              subtitle={`Tiền mặt: ${formatShortNumber(summary.cashRevenue)} • QR/CK: ${formatShortNumber(summary.digitalRevenue)}`}
+              icon={<RiseOutlined />}
+              tone="green"
+            />
+          </Col>
+          <Col xs={24} sm={12} xl={5} style={{ flex: '1 1 200px' }}>
+            <VmStatCard
+              label="Dòng tiền Thu hộ COD"
+              value={formatCurrency(summary.totalCod)}
+              subtitle={`Đã thu: ${formatShortNumber(summary.collectedCod)} • Chờ thu: ${formatShortNumber(summary.pendingCod)}`}
+              icon={<WalletOutlined />}
+              tone="blue"
+            />
+          </Col>
+          <Col xs={24} sm={12} xl={5} style={{ flex: '1 1 200px' }}>
+            <VmStatCard
+              label="Tồn kho tại Bưu cục"
+              value={summary.inventoryCount}
+              subtitle={<span style={{ color: '#DC2626', fontWeight: 600 }}>Quá hạn SLA &gt;48h: {summary.overdueInventoryCount} kiện</span>}
+              icon={<ClockCircleOutlined />}
+              tone="amber"
+            />
+          </Col>
+          <Col xs={24} sm={12} xl={5} style={{ flex: '1 1 200px' }}>
+            <VmStatCard
+              label="Sự cố & Cảnh báo thất thoát"
+              value={summary.incidentCount + summary.zeroFeeCount}
+              subtitle={<span style={{ color: '#DC2626', fontWeight: 600 }}>NDR: {summary.incidentCount} • Đơn 0đ: {summary.zeroFeeCount}</span>}
+              icon={<AlertOutlined />}
+              tone="red"
+            />
+          </Col>
+        </Row>
 
-        <article className="vm-kpi-card">
-          <div className="vm-kpi-card__top">
-            <span>Dòng tiền Thu hộ COD</span>
-            <Wallet size={18} className="vm-kpi-icon vm-kpi-icon--blue" />
-          </div>
-          <strong className="vm-kpi-value">{formatCurrency(summary.totalCod)}</strong>
-          <div className="vm-kpi-sub">
-            Đã thu: <b>{formatShortNumber(summary.collectedCod)}</b> • Chờ thu: {formatShortNumber(summary.pendingCod)}
-          </div>
-        </article>
+        {/* Tabs */}
+        <Tabs
+          activeKey={activeTab}
+          onChange={setActiveTab}
+          items={[
+            {
+              key: 'overview',
+              label: (
+                <span>
+                  <ShopOutlined /> Tổng quan Bưu cục &amp; Dạng đơn ({hubMatrix.length})
+                </span>
+              ),
+              children: (
+                <Space orientation="vertical" size={16} style={{ width: '100%' }}>
+                  <Row gutter={[16, 16]}>
+                    <Col xs={24} lg={13}>
+                      <Card
+                        title="Sản lượng đơn phát sinh & Giao thành công theo ngày"
+                        extra={<Tag color="green">Thời gian thực</Tag>}
+                        style={{ borderRadius: 10, borderColor: VANMINH_COLORS.border }}
+                      >
+                        <div style={{ width: '100%', height: 270 }}>
+                          <ResponsiveContainer>
+                            <BarChart data={dailySeries}>
+                              <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+                              <XAxis dataKey="date" tick={{ fontSize: 12, fill: '#64748B' }} />
+                              <YAxis tick={{ fontSize: 12, fill: '#64748B' }} />
+                              <Tooltip />
+                              <Legend />
+                              <Bar dataKey="orders" name="Đơn phát sinh" fill="#0C7D41" radius={[4, 4, 0, 0]} />
+                              <Bar dataKey="delivered" name="Giao thành công" fill="#86EFAC" radius={[4, 4, 0, 0]} />
+                            </BarChart>
+                          </ResponsiveContainer>
+                        </div>
+                      </Card>
+                    </Col>
+                    <Col xs={24} lg={11}>
+                      <Card
+                        title="Cơ cấu Các dạng đơn hàng & Dịch vụ"
+                        extra={<Tag>{serviceBreakdown.length} dịch vụ</Tag>}
+                        style={{ borderRadius: 10, borderColor: VANMINH_COLORS.border }}
+                      >
+                        <div style={{ width: '100%', height: 270 }}>
+                          <ResponsiveContainer>
+                            <PieChart>
+                              <Pie
+                                data={serviceBreakdown}
+                                dataKey="count"
+                                nameKey="name"
+                                cx="50%"
+                                cy="50%"
+                                innerRadius={56}
+                                outerRadius={92}
+                                paddingAngle={3}
+                              >
+                                {serviceBreakdown.map((entry, idx) => (
+                                  <Cell key={entry.code} fill={CHART_COLORS[idx % CHART_COLORS.length]} />
+                                ))}
+                              </Pie>
+                              <Tooltip formatter={(val) => [`${val} đơn`, 'Sản lượng']} />
+                              <Legend />
+                            </PieChart>
+                          </ResponsiveContainer>
+                        </div>
+                      </Card>
+                    </Col>
+                  </Row>
 
-        <article className="vm-kpi-card">
-          <div className="vm-kpi-card__top">
-            <span>Tồn kho tại Bưu cục</span>
-            <Warehouse size={18} className="vm-kpi-icon vm-kpi-icon--amber" />
-          </div>
-          <strong className="vm-kpi-value">{summary.inventoryCount}</strong>
-          <div className="vm-kpi-sub vm-kpi-sub--danger">
-            Quá hạn SLA &gt;48h: <b>{summary.overdueInventoryCount} kiện</b>
-          </div>
-        </article>
-
-        <article className="vm-kpi-card">
-          <div className="vm-kpi-card__top">
-            <span>Sự cố & Cảnh báo thất thoát</span>
-            <ShieldAlert size={18} className="vm-kpi-icon vm-kpi-icon--red" />
-          </div>
-          <strong className="vm-kpi-value">{summary.incidentCount + summary.zeroFeeCount}</strong>
-          <div className="vm-kpi-sub vm-kpi-sub--danger">
-            NDR/Sự cố: <b>{summary.incidentCount}</b> • Đơn 0đ: <b>{summary.zeroFeeCount}</b>
-          </div>
-        </article>
-      </section>
-
-      {/* Navigation Tabs */}
-      <nav className="vm-exec-tabs">
-        <button
-          type="button"
-          className={`vm-exec-tab ${activeTab === 'overview' ? 'is-active' : ''}`}
-          onClick={() => setActiveTab('overview')}
-        >
-          <Building2 size={16} />
-          Tổng quan Bưu cục & Dạng đơn ({hubMatrix.length})
-        </button>
-        <button
-          type="button"
-          className={`vm-exec-tab ${activeTab === 'finance' ? 'is-active' : ''}`}
-          onClick={() => setActiveTab('finance')}
-        >
-          <CreditCard size={16} />
-          Doanh thu, Thanh toán & Nộp tiền COD
-        </button>
-        <button
-          type="button"
-          className={`vm-exec-tab ${activeTab === 'incidents' ? 'is-active' : ''}`}
-          onClick={() => setActiveTab('incidents')}
-        >
-          <AlertTriangle size={16} />
-          Sự cố NDR & Cảnh báo Thất thoát ({incidentShipments.length})
-        </button>
-        <button
-          type="button"
-          className={`vm-exec-tab ${activeTab === 'inventory' ? 'is-active' : ''}`}
-          onClick={() => setActiveTab('inventory')}
-        >
-          <Clock size={16} />
-          Tồn kho & Tuổi tồn SLA ({inventoryItems.length})
-        </button>
-      </nav>
-
-      {/* TAB 1: OVERVIEW */}
-      {activeTab === 'overview' && (
-        <div className="vm-exec-tab-body">
-          <div className="vm-charts-grid">
-            <div className="vm-panel">
-              <div className="vm-panel__head">
-                <h3>Sản lượng đơn phát sinh & Giao thành công theo ngày</h3>
-                <span className="vm-badge vm-badge--green">Theo thời gian thực</span>
-              </div>
-              <div style={{ width: '100%', height: 270 }}>
-                <ResponsiveContainer>
-                  <BarChart data={dailySeries}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-                    <XAxis dataKey="date" tick={{ fontSize: 12, fill: '#64748B' }} />
-                    <YAxis tick={{ fontSize: 12, fill: '#64748B' }} />
-                    <Tooltip />
-                    <Legend />
-                    <Bar dataKey="orders" name="Đơn phát sinh" fill="#0C7D41" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="delivered" name="Giao thành công" fill="#86EFAC" radius={[4, 4, 0, 0]} />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-
-            <div className="vm-panel">
-              <div className="vm-panel__head">
-                <h3>Cơ cấu Các dạng đơn hàng & Dịch vụ</h3>
-                <span className="vm-badge vm-badge--neutral">{serviceBreakdown.length} loại dịch vụ</span>
-              </div>
-              <div style={{ width: '100%', height: 270 }}>
-                <ResponsiveContainer>
-                  <PieChart>
-                    <Pie
-                      data={serviceBreakdown}
-                      dataKey="count"
-                      nameKey="name"
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={55}
-                      outerRadius={92}
-                      paddingAngle={3}
-                    >
-                      {serviceBreakdown.map((entry, idx) => (
-                        <Cell key={entry.code} fill={CHART_COLORS[idx % CHART_COLORS.length]} />
-                      ))}
-                    </Pie>
-                    <Tooltip formatter={(val) => [`${val} đơn`, 'Sản lượng']} />
-                    <Legend />
-                  </PieChart>
-                </ResponsiveContainer>
-              </div>
-            </div>
-          </div>
-
-          {/* Hub Matrix Table */}
-          <div className="vm-panel">
-            <div className="vm-panel__head">
-              <div>
-                <h3>Ma trận Hiệu suất Toàn bộ Bưu cục Văn Minh</h3>
-                <p>Click vào một bưu cục để xem chi tiết đơn sinh ra, tồn kho và sự cố của bưu cục đó.</p>
-              </div>
-              <Link to={routePaths.opsMetricsReport} className="vm-link-pill">
-                Xem Báo cáo vận hành chi tiết <ArrowUpRight size={14} />
-              </Link>
-            </div>
-            <div className="vm-table-wrap">
-              <table className="vm-table">
-                <thead>
-                  <tr>
-                    <th>Bưu cục</th>
-                    <th>Khu vực / Tỉnh</th>
-                    <th className="num">Tổng đơn</th>
-                    <th className="num">Thành công</th>
-                    <th className="num">Tồn kho</th>
-                    <th className="num">Quá hạn &gt;48h</th>
-                    <th className="num">Sự cố NDR</th>
-                    <th className="num">Doanh thu cước</th>
-                    <th className="num">Thu hộ COD</th>
-                    <th className="num">Tỷ lệ đạt</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {hubMatrix.map((h) => {
-                    const rate = h.total > 0 ? Math.round((h.delivered / h.total) * 100) : 0;
-                    return (
-                      <tr key={h.hubCode} className="vm-table-row-clickable" onClick={() => setDrawerHubCode(h.hubCode)}>
-                        <td>
-                          <div className="vm-cell-strong">{h.hubName}</div>
-                          <div className="vm-cell-muted">{h.hubCode}</div>
-                        </td>
-                        <td>{h.district}</td>
-                        <td className="num"><b>{h.total}</b></td>
-                        <td className="num"><span className="vm-badge vm-badge--green">{h.delivered}</span></td>
-                        <td className="num">{h.inventory}</td>
-                        <td className="num">
-                          {h.overdue48 > 0 ? <span className="vm-badge vm-badge--red">{h.overdue48}</span> : '0'}
-                        </td>
-                        <td className="num">
-                          {h.incidents > 0 ? <span className="vm-badge vm-badge--amber">{h.incidents}</span> : '0'}
-                        </td>
-                        <td className="num">{formatCurrency(h.revenue)}</td>
-                        <td className="num">{formatCurrency(h.codTotal)}</td>
-                        <td className="num"><b>{rate}%</b></td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 2: FINANCE & COD */}
-      {activeTab === 'finance' && (
-        <div className="vm-exec-tab-body">
-          <div className="vm-charts-grid">
-            <div className="vm-panel">
-              <div className="vm-panel__head">
-                <h3>Doanh thu theo Phương thức Thanh toán</h3>
-                <Link to={routePaths.comingSoonDebtReport} className="vm-link-pill">
-                  Mở Báo cáo Công nợ &amp; Nộp tiền 6 cấp <ArrowUpRight size={14} />
-                </Link>
-              </div>
-              <div className="vm-table-wrap">
-                <table className="vm-table">
-                  <thead>
-                    <tr>
-                      <th>Phương thức</th>
-                      <th className="num">Số vận đơn</th>
-                      <th className="num">Tổng cước vận chuyển</th>
-                      <th className="num">Tổng tiền thu hộ COD</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {paymentMethodRows.map((row) => (
-                      <tr key={row.method}>
-                        <td><b>{row.label}</b></td>
-                        <td className="num">{row.count}</td>
-                        <td className="num">{formatCurrency(row.fee)}</td>
-                        <td className="num">{formatCurrency(row.cod)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div className="vm-panel">
-              <div className="vm-panel__head">
-                <h3>Kiểm soát Hạn mức Nộp tiền COD của Bưu tá</h3>
-                <span className="vm-badge vm-badge--amber">Ngưỡng cảnh báo: {formatCurrency(SHIPPER_DEBT_LIMIT)}</span>
-              </div>
-              <div className="vm-table-wrap">
-                <table className="vm-table">
-                  <thead>
-                    <tr>
-                      <th>Nhân viên giao</th>
-                      <th>Bưu cục</th>
-                      <th className="num">Đơn đã giao</th>
-                      <th className="num">COD đang giữ</th>
-                      <th>Trạng thái hạn mức</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {courierCodRows.slice(0, 12).map((c) => {
-                      const overLimit = c.codHolding > SHIPPER_DEBT_LIMIT;
-                      return (
-                        <tr key={`${c.courierName}-${c.hubName}`}>
-                          <td><b>{c.courierName}</b></td>
-                          <td>{c.hubName}</td>
-                          <td className="num">{c.deliveredCount}</td>
-                          <td className="num"><b>{formatCurrency(c.codHolding)}</b></td>
-                          <td>
-                            {overLimit ? (
-                              <span className="vm-badge vm-badge--red">Vượt hạn mức nộp tiền</span>
-                            ) : (
-                              <span className="vm-badge vm-badge--green">Trong hạn mức</span>
-                            )}
-                          </td>
-                        </tr>
-                      );
+                  <VmDataTable<HubMatrixRow>
+                    title="Ma trận Hiệu suất Toàn bộ Bưu cục Văn Minh"
+                    subtitle="Click vào một dòng bưu cục để mở Drawer xem chi tiết đơn phát sinh, tồn kho và sự cố."
+                    totalBadge={hubMatrix.length}
+                    columns={hubColumns}
+                    dataSource={hubMatrix}
+                    onExportCsv={handleExportHubReport}
+                    toolbarExtra={
+                      <Link to={routePaths.opsMetricsReport}>
+                        <Button type="link" icon={<ArrowRightOutlined />} iconPlacement="end">
+                          Báo cáo vận hành chi tiết
+                        </Button>
+                      </Link>
+                    }
+                    onRow={(record) => ({
+                      onClick: () => setDrawerHubCode(record.hubCode),
+                      style: { cursor: 'pointer' },
                     })}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 3: INCIDENTS & LOSS ALERTS */}
-      {activeTab === 'incidents' && (
-        <div className="vm-exec-tab-body">
-          <div className="vm-charts-grid">
-            <div className="vm-panel">
-              <div className="vm-panel__head">
-                <h3>Phân tích Nguyên nhân Sự cố / Giao thất bại (NDR)</h3>
-                <Link to={routePaths.serviceQualityAbnormalManagement} className="vm-link-pill">
-                  Quản lý hàng bất thường <ArrowUpRight size={14} />
-                </Link>
-              </div>
-              <div className="vm-reason-list">
-                {ndrReasonBreakdown.length === 0 ? (
-                  <p className="vm-empty">Không có sự cố NDR trong bộ lọc hiện tại.</p>
-                ) : (
-                  ndrReasonBreakdown.map((item) => (
-                    <div key={item.name} className="vm-reason-row">
-                      <span>{item.name}</span>
-                      <span className="vm-badge vm-badge--red">{item.value} đơn</span>
-                    </div>
-                  ))
-                )}
-              </div>
-            </div>
-
-            <div className="vm-panel">
-              <div className="vm-panel__head">
-                <h3>Cảnh báo Thất thoát &amp; Đơn bất thường</h3>
-                <span className="vm-badge vm-badge--red">{summary.zeroFeeCount} đơn 0đ</span>
-              </div>
-              <div className="vm-alert-summary">
-                <div className="vm-alert-box vm-alert-box--danger">
-                  <FileWarning size={18} />
-                  <div>
-                    <b>Đơn chưa có cước phí (0 ₫): {summary.zeroFeeCount} đơn</b>
-                    <p>Cần kiểm tra đối chiếu lại bảng giá trước khi chốt ca và đối soát công nợ.</p>
-                  </div>
-                </div>
-                <div className="vm-alert-box vm-alert-box--warning">
-                  <AlertOctagon size={18} />
-                  <div>
-                    <b>Hồ sơ tra soát &amp; khiếu nại: {ndrQuery.data?.items?.length || summary.incidentCount} vụ việc</b>
-                    <p>Bao gồm các kiện chậm phát, từ chối nhận và nghi hư hỏng bao bì cần xử lý.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="vm-panel">
-            <div className="vm-panel__head">
-              <h3>Danh sách Chi tiết Đơn Sự cố &amp; Cảnh báo Cước 0đ</h3>
-            </div>
-            <div className="vm-table-wrap">
-              <table className="vm-table">
-                <thead>
-                  <tr>
-                    <th>Mã vận đơn</th>
-                    <th>Trạng thái / Cảnh báo</th>
-                    <th>Bưu cục phát sinh</th>
-                    <th>Bưu cục giữ hàng</th>
-                    <th>Nguyên nhân / Ghi chú</th>
-                    <th className="num">Cước phí</th>
-                    <th className="num">Thu hộ COD</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {incidentShipments.slice(0, 30).map((s) => {
-                    const fee = resolveFee(s);
-                    const meta = getMeta(s);
-                    const originCode = resolveHubCode(s);
-                    const holdCode = resolveHoldingHubCode(s);
-                    return (
-                      <tr key={s.id}>
-                        <td>
-                          <CopyableShipmentCode code={s.shipmentCode} />
-                        </td>
-                        <td>
-                          {fee === 0 ? (
-                            <span className="vm-badge vm-badge--red">Cảnh báo cước 0đ</span>
+                  />
+                </Space>
+              ),
+            },
+            {
+              key: 'finance',
+              label: (
+                <span>
+                  <DollarOutlined /> Doanh thu, Thanh toán &amp; Nộp tiền COD
+                </span>
+              ),
+              children: (
+                <Row gutter={[16, 16]}>
+                  <Col xs={24} lg={11}>
+                    <VmDataTable
+                      title="Doanh thu theo Phương thức Thanh toán"
+                      pagination={false}
+                      dataSource={paymentMethodRows}
+                      toolbarExtra={
+                        <Link to={routePaths.comingSoonDebtReport}>
+                          <Button type="primary" size="small" icon={<BankOutlined />}>
+                            Mở Công nợ &amp; COD 6 cấp
+                          </Button>
+                        </Link>
+                      }
+                      columns={[
+                        { title: 'Phương thức', dataIndex: 'label', render: (v: string) => <strong>{v}</strong> },
+                        { title: 'Số đơn', dataIndex: 'count', align: 'right' },
+                        { title: 'Tổng cước', dataIndex: 'fee', align: 'right', render: (v: number) => formatCurrency(v) },
+                        { title: 'Tổng COD', dataIndex: 'cod', align: 'right', render: (v: number) => formatCurrency(v) },
+                      ]}
+                    />
+                  </Col>
+                  <Col xs={24} lg={13}>
+                    <VmDataTable
+                      title="Kiểm soát Hạn mức Nộp tiền COD của Bưu tá"
+                      subtitle={`Ngưỡng cảnh báo công nợ Shipper: ${formatCurrency(SHIPPER_DEBT_LIMIT)}`}
+                      dataSource={courierCodRows}
+                      columns={[
+                        { title: 'Nhân viên giao', dataIndex: 'courierName', render: (v: string) => <strong>{v}</strong> },
+                        { title: 'Bưu cục', dataIndex: 'hubName' },
+                        { title: 'Đơn đã giao', dataIndex: 'deliveredCount', align: 'right' },
+                        { title: 'COD đang giữ', dataIndex: 'codHolding', align: 'right', render: (v: number) => <strong>{formatCurrency(v)}</strong> },
+                        {
+                          title: 'Hạn mức',
+                          dataIndex: 'codHolding',
+                          render: (v: number) =>
+                            v > SHIPPER_DEBT_LIMIT ? (
+                              <Tag color="red">Vượt hạn mức</Tag>
+                            ) : (
+                              <Tag color="green">Trong hạn mức</Tag>
+                            ),
+                        },
+                      ]}
+                    />
+                  </Col>
+                </Row>
+              ),
+            },
+            {
+              key: 'incidents',
+              label: (
+                <span>
+                  <AlertOutlined /> Sự cố NDR &amp; Cảnh báo Thất thoát ({incidentShipments.length})
+                </span>
+              ),
+              children: (
+                <Space orientation="vertical" size={14} style={{ width: '100%' }}>
+                  <Row gutter={[14, 14]}>
+                    <Col xs={24} md={12}>
+                      <Alert
+                        type="error"
+                        showIcon
+                        message={`Đơn chưa có cước phí (0 ₫): ${summary.zeroFeeCount} đơn`}
+                        description="Kiểm tra đối chiếu bảng giá cước trước khi chốt ca và đối soát công nợ."
+                      />
+                    </Col>
+                    <Col xs={24} md={12}>
+                      <Alert
+                        type="warning"
+                        showIcon
+                        message={`Đơn sự cố / giao thất bại (NDR): ${summary.incidentCount} đơn`}
+                        description="Ưu tiên điều phối giao lại hoặc xử lý hoàn hàng theo SLA bưu cục."
+                      />
+                    </Col>
+                  </Row>
+                  <VmDataTable
+                    title="Danh sách Chi tiết Đơn Sự cố & Cảnh báo Cước 0đ"
+                    totalBadge={incidentShipments.length}
+                    rowKey="id"
+                    dataSource={incidentShipments}
+                    columns={[
+                      { title: 'Mã vận đơn', dataIndex: 'shipmentCode', render: (code: string) => <CopyableShipmentCode code={code} /> },
+                      {
+                        title: 'Cảnh báo / Trạng thái',
+                        render: (_, s) =>
+                          resolveFee(s) === 0 ? (
+                            <Tag color="red">Cảnh báo cước 0đ</Tag>
                           ) : (
-                            <span className="vm-badge vm-badge--amber">{formatShipmentStatusLabel(s.currentStatus)}</span>
-                          )}
-                        </td>
-                        <td>{hubNameMap.get(originCode)?.name || originCode}</td>
-                        <td>{hubNameMap.get(holdCode)?.name || holdCode}</td>
-                        <td>{String(meta.ndrReason || (fee === 0 ? 'Thiếu cấu hình cước phí' : 'Cần điều phối giao lại'))}</td>
-                        <td className="num">{formatCurrency(fee)}</td>
-                        <td className="num">{formatCurrency(resolveCod(s))}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 4: INVENTORY & SLA */}
-      {activeTab === 'inventory' && (
-        <div className="vm-exec-tab-body">
-          <div className="vm-bucket-grid">
-            {inventoryBuckets.map((b) => (
-              <div key={b.label} className={`vm-bucket-card vm-bucket-card--${b.tone}`}>
-                <span>{b.label}</span>
-                <strong>{b.count} kiện</strong>
-              </div>
-            ))}
-          </div>
-
-          <div className="vm-panel">
-            <div className="vm-panel__head">
-              <div>
-                <h3>Danh sách Hàng tồn kho lâu nhất tại các Bưu cục</h3>
-                <p>Ưu tiên xử lý các kiện tồn kho vượt SLA 48 giờ và 72 giờ.</p>
-              </div>
-              <Link to={routePaths.opsMetricsDeadlineInventory} className="vm-link-pill">
-                Mở Module Kiểm kê kho chuyên sâu <ArrowUpRight size={14} />
-              </Link>
-            </div>
-            <div className="vm-table-wrap">
-              <table className="vm-table">
-                <thead>
-                  <tr>
-                    <th>Mã vận đơn</th>
-                    <th>Trạng thái</th>
-                    <th>Bưu cục đang giữ</th>
-                    <th>Dịch vụ</th>
-                    <th className="num">Tuổi tồn (giờ)</th>
-                    <th className="num">COD</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {inventoryItems.slice(0, 35).map(({ shipment: s, ageHours, holdingHub }) => (
-                    <tr key={s.id}>
-                      <td><CopyableShipmentCode code={s.shipmentCode} /></td>
-                      <td>{formatShipmentStatusLabel(s.currentStatus)}</td>
-                      <td>
-                        <b>{hubNameMap.get(holdingHub)?.name || holdingHub}</b>
-                        <div className="vm-cell-muted">{holdingHub}</div>
-                      </td>
-                      <td>{SERVICE_LABELS[resolveService(s)] || resolveService(s)}</td>
-                      <td className="num">
-                        <span className={`vm-badge ${ageHours > 72 ? 'vm-badge--red' : ageHours >= 48 ? 'vm-badge--amber' : 'vm-badge--green'}`}>
-                          {ageHours}h
-                        </span>
-                      </td>
-                      <td className="num">{formatCurrency(resolveCod(s))}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      )}
+                            <Tag color="orange">{formatShipmentStatusLabel(s.currentStatus)}</Tag>
+                          ),
+                      },
+                      { title: 'Bưu cục phát sinh', render: (_, s) => hubNameMap.get(resolveHubCode(s))?.name || resolveHubCode(s) },
+                      { title: 'Bưu cục giữ hàng', render: (_, s) => hubNameMap.get(resolveHoldingHubCode(s))?.name || resolveHoldingHubCode(s) },
+                      {
+                        title: 'Nguyên nhân / Ghi chú',
+                        render: (_, s) => String(getMeta(s).ndrReason || (resolveFee(s) === 0 ? 'Thiếu cấu hình cước phí' : 'Cần điều phối giao lại')),
+                      },
+                      { title: 'Cước phí', align: 'right', render: (_, s) => formatCurrency(resolveFee(s)) },
+                      { title: 'COD', align: 'right', render: (_, s) => formatCurrency(resolveCod(s)) },
+                    ]}
+                  />
+                </Space>
+              ),
+            },
+            {
+              key: 'inventory',
+              label: (
+                <span>
+                  <ClockCircleOutlined /> Tồn kho &amp; Tuổi tồn SLA ({inventoryItems.length})
+                </span>
+              ),
+              children: (
+                <VmDataTable
+                  title="Danh sách Hàng tồn kho lâu nhất tại các Bưu cục"
+                  subtitle="Sắp xếp giảm dần theo tuổi tồn (giờ) để ưu tiên giải phóng hàng vượt SLA."
+                  totalBadge={inventoryItems.length}
+                  dataSource={inventoryItems}
+                  toolbarExtra={
+                    <Link to={routePaths.opsMetricsDeadlineInventory}>
+                      <Button type="primary" size="small">
+                        Mở Kiểm kê kho chuyên sâu
+                      </Button>
+                    </Link>
+                  }
+                  columns={[
+                    { title: 'Mã vận đơn', render: (_, r) => <CopyableShipmentCode code={r.shipment.shipmentCode} /> },
+                    { title: 'Trạng thái', render: (_, r) => <Tag>{formatShipmentStatusLabel(r.shipment.currentStatus)}</Tag> },
+                    {
+                      title: 'Bưu cục đang giữ',
+                      render: (_, r) => (
+                        <div>
+                          <strong>{hubNameMap.get(r.holdingHub)?.name || r.holdingHub}</strong>
+                          <div><Text type="secondary" style={{ fontSize: 12 }}>{r.holdingHub}</Text></div>
+                        </div>
+                      ),
+                    },
+                    { title: 'Dịch vụ', render: (_, r) => SERVICE_LABELS[resolveService(r.shipment)] || resolveService(r.shipment) },
+                    {
+                      title: 'Tuổi tồn',
+                      dataIndex: 'ageHours',
+                      align: 'right',
+                      sorter: (a, b) => a.ageHours - b.ageHours,
+                      render: (h: number) => (
+                        <Tag color={h > 72 ? 'red' : h >= 48 ? 'orange' : 'green'}>{h} giờ</Tag>
+                      ),
+                    },
+                    { title: 'COD', align: 'right', render: (_, r) => formatCurrency(resolveCod(r.shipment)) },
+                  ]}
+                />
+              ),
+            },
+          ]}
+        />
+      </Space>
 
       {/* Hub Detail Drawer */}
-      {drawerData && (
-        <div className="vm-drawer-backdrop" onClick={() => setDrawerHubCode(null)}>
-          <aside className="vm-drawer" onClick={(e) => e.stopPropagation()}>
-            <div className="vm-drawer__head">
-              <div>
-                <span className="vm-badge vm-badge--green">{drawerData.hubCode}</span>
-                <h2>{drawerData.hubName}</h2>
-                <p>{drawerData.addressLine || drawerData.district}</p>
-                <p>Hotline bưu cục: <b>{drawerData.phone}</b></p>
-              </div>
-              <button type="button" className="vm-drawer__close" onClick={() => setDrawerHubCode(null)}>
-                <X size={18} />
-              </button>
-            </div>
-            <div className="vm-drawer__stats">
-              <div><span>Tổng đơn liên quan</span><b>{drawerData.items.length}</b></div>
-              <div><span>Đang tồn kho</span><b>{drawerData.inventory.length}</b></div>
-              <div><span>Sự cố / NDR</span><b>{drawerData.incidents.length}</b></div>
-            </div>
-            <div className="vm-drawer__list">
-              <h4>Đơn hàng gần nhất tại bưu cục</h4>
-              {drawerData.items.slice(0, 15).map((s) => (
-                <div key={s.id} className="vm-drawer__item">
-                  <div>
-                    <CopyableShipmentCode code={s.shipmentCode} />
-                    <div className="vm-cell-muted">{SERVICE_LABELS[resolveService(s)]}</div>
-                  </div>
-                  <div style={{ textAlign: 'right' }}>
-                    <span className="vm-badge vm-badge--neutral">{formatShipmentStatusLabel(s.currentStatus)}</span>
-                    <div className="vm-cell-muted">{formatCurrency(resolveFee(s))}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </aside>
-        </div>
-      )}
+      <Drawer
+        title={drawerData ? `${drawerData.hubName} (${drawerData.hubCode})` : ''}
+        placement="right"
+        size="default"
+        open={Boolean(drawerData)}
+        onClose={() => setDrawerHubCode(null)}
+      >
+        {drawerData && (
+          <Space orientation="vertical" size={16} style={{ width: '100%' }}>
+            <Descriptions bordered size="small" column={1}>
+              <Descriptions.Item label="Địa chỉ">{drawerData.addressLine || drawerData.district}</Descriptions.Item>
+              <Descriptions.Item label="Hotline bưu cục"><strong>{drawerData.phone}</strong></Descriptions.Item>
+              <Descriptions.Item label="Tổng đơn liên quan"><strong>{drawerData.items.length}</strong></Descriptions.Item>
+              <Descriptions.Item label="Đang tồn kho">{drawerData.inventory.length} kiện</Descriptions.Item>
+              <Descriptions.Item label="Sự cố / NDR">
+                <Tag color={drawerData.incidents.length > 0 ? 'red' : 'green'}>{drawerData.incidents.length} đơn</Tag>
+              </Descriptions.Item>
+            </Descriptions>
+
+            <VmDataTable
+              title="Đơn hàng gần nhất tại bưu cục"
+              defaultDensity="small"
+              rowKey="id"
+              pagination={{ pageSize: 8 }}
+              dataSource={drawerData.items}
+              columns={[
+                { title: 'Mã đơn', dataIndex: 'shipmentCode', render: (c: string) => <CopyableShipmentCode code={c} /> },
+                { title: 'Trạng thái', dataIndex: 'currentStatus', render: (st: string) => <Tag>{formatShipmentStatusLabel(st)}</Tag> },
+                { title: 'Cước', align: 'right', render: (_, s) => formatCurrency(resolveFee(s)) },
+              ]}
+            />
+          </Space>
+        )}
+      </Drawer>
     </div>
   );
 }

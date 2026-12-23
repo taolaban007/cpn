@@ -1,20 +1,42 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AlertTriangle,
-  ArrowDownUp,
-  Barcode,
-  CheckCircle2,
-  Columns3,
-  Download,
-  Eye,
-  HelpCircle,
-  Package,
-  RefreshCw,
-  RotateCcw,
-  Search,
-  SlidersHorizontal,
-  X,
-} from 'lucide-react';
+  Alert,
+  Button,
+  Card,
+  Checkbox,
+  Col,
+  Drawer,
+  Input,
+  Modal,
+  Popover,
+  Progress,
+  Row,
+  Select,
+  Space,
+  Tabs,
+  Tag,
+  Typography,
+} from 'antd';
+import type { ColumnsType } from 'antd/es/table';
+import {
+  AlertOutlined,
+  AuditOutlined,
+  BarcodeOutlined,
+  CheckCircleOutlined,
+  ClockCircleOutlined,
+  DownloadOutlined,
+  EyeOutlined,
+  FilterOutlined,
+  HistoryOutlined,
+  InboxOutlined,
+  QuestionCircleOutlined,
+  ReloadOutlined,
+  RollbackOutlined,
+  SearchOutlined,
+  SettingOutlined,
+  WarningOutlined,
+} from '@ant-design/icons';
+import { VANMINH_COLORS, VmDataTable, VmPageHeader, VmStatCard, vmToast } from '@vm/ui';
 
 import { useInboundScanMutation } from '../../../../features/scans/scans.api';
 import { getErrorMessage } from '../../../../services/api/errors';
@@ -37,11 +59,12 @@ import {
 import { useInventoryMonitorData } from './useInventoryMonitorData';
 import './OpsMetricsInventoryMonitorPage.css';
 
+const { Text } = Typography;
+
 type InventoryTab = 'inventory' | 'physical_audit' | 'movements' | 'anomalies' | 'audit_logs';
-type TableDensity = 'comfortable' | 'compact';
-type SortField = 'age_desc' | 'age_asc' | 'code_asc' | 'updated_desc';
 
 interface ScannedAuditEntry {
+  key: string;
   code: string;
   scannedAt: string;
   result: 'MATCHED' | 'SURPLUS' | 'DUPLICATE' | 'WRONG_HUB';
@@ -55,7 +78,7 @@ const DEFAULT_COLUMNS = {
   location: true,
   currentAge: true,
   accumulatedAge: true,
-  ioCount: true,
+  status: true,
   reason: true,
   responsible: true,
   auditStatus: true,
@@ -72,7 +95,7 @@ const COLUMN_LABELS: Record<ColumnKey, string> = {
   location: 'Vị trí hiện tại',
   currentAge: 'Tồn hiện tại',
   accumulatedAge: 'Tồn lũy kế',
-  ioCount: 'Xuất / Nhập',
+  status: 'Trạng thái',
   reason: 'Lý do nhập gần nhất',
   responsible: 'Người phụ trách',
   auditStatus: 'Kiểm kê',
@@ -99,13 +122,10 @@ export function OpsMetricsInventoryMonitorPage(): React.JSX.Element {
     setActorFilter,
     keyword,
     setKeyword,
-    pageSize,
-    setPageSize,
     responsibleRows,
     courierHubGroups,
     hubOptions,
     distinctActors,
-    problemByShipment,
     isLoading,
     loadError,
     refetchAll,
@@ -115,12 +135,9 @@ export function OpsMetricsInventoryMonitorPage(): React.JSX.Element {
   const inboundMutation = useInboundScanMutation(accessToken);
 
   const [activeTab, setActiveTab] = useState<InventoryTab>('inventory');
-  const [density, setDensity] = useState<TableDensity>('comfortable');
-  const [sortBy, setSortBy] = useState<SortField>('age_desc');
-  const [selectedCodes, setSelectedCodes] = useState<string[]>([]);
+  const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
   const [inspectedRow, setInspectedRow] = useState<InventoryAuditRow | null>(null);
   const [isAdvancedFilterOpen, setIsAdvancedFilterOpen] = useState(false);
-  const [isColumnPickerOpen, setIsColumnPickerOpen] = useState(false);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [lastUpdatedAt, setLastUpdatedAt] = useState<Date>(() => new Date());
 
@@ -128,7 +145,6 @@ export function OpsMetricsInventoryMonitorPage(): React.JSX.Element {
   const [codFilter, setCodFilter] = useState<'ALL' | 'COD' | 'NO_COD'>('ALL');
   const [reentryOnly, setReentryOnly] = useState(false);
   const [multiCodesRaw, setMultiCodesRaw] = useState('');
-  const [currentPage, setCurrentPage] = useState(1);
 
   // Column visibility persisted per user
   const colStorageKey = `vm_inv_cols_${session?.user.username || 'ops'}`;
@@ -153,1237 +169,776 @@ export function OpsMetricsInventoryMonitorPage(): React.JSX.Element {
   // Physical audit session state
   const [sessionStatus, setSessionStatus] = useState<'NOT_STARTED' | 'IN_PROGRESS' | 'CLOSED'>('NOT_STARTED');
   const [barcodeInput, setBarcodeInput] = useState('');
-  const [batchPasteInput, setBatchPasteInput] = useState('');
-  const [scanEntries, setScanEntries] = useState<ScannedAuditEntry[]>([]);
-  const [scanFeedback, setScanFeedback] = useState<{ type: 'ok' | 'warn'; text: string } | null>(null);
-  const barcodeRef = useRef<HTMLInputElement>(null);
+  const [scannedEntries, setScannedEntries] = useState<ScannedAuditEntry[]>([]);
+  const [scanFeedback, setScanFeedback] = useState<{ type: 'success' | 'warning' | 'error'; text: string } | null>(null);
+  const scanInputRef = useRef<any>(null);
 
-  const reentryRows = useMemo(
-    () =>
-      responsibleRows.filter((row) => {
-        const problem = problemByShipment.get(normalizeCode(row.shipment.shipmentCode));
-        return Boolean(problem) || row.status === 'DELIVERY_FAILED' || row.status.startsWith('RETURN');
-      }),
-    [problemByShipment, responsibleRows],
+  const multiCodesSet = useMemo(() => {
+    const parsed = parseMultipleShipmentCodes(multiCodesRaw);
+    return parsed.length > 0 ? new Set(parsed) : null;
+  }, [multiCodesRaw]);
+
+  const displayedRows = useMemo(() => {
+    return responsibleRows
+      .filter((row) => {
+        if (codFilter === 'COD' && !(row.shipment.codAmount && row.shipment.codAmount > 0)) return false;
+        if (codFilter === 'NO_COD' && row.shipment.codAmount && row.shipment.codAmount > 0) return false;
+        if (reentryOnly && !row.hasNdr && row.shipment.currentStatus !== 'DELIVERY_FAILED') return false;
+        if (multiCodesSet && !multiCodesSet.has(normalizeCode(row.shipment.shipmentCode))) return false;
+        return true;
+      })
+      .sort((a, b) => b.ageHours - a.ageHours);
+  }, [responsibleRows, codFilter, reentryOnly, multiCodesSet]);
+
+  const reentryCount = useMemo(
+    () => responsibleRows.filter((r) => r.hasNdr || r.shipment.currentStatus === 'DELIVERY_FAILED').length,
+    [responsibleRows],
   );
 
   const totalWeightKg = useMemo(
     () =>
-      Number(
-        responsibleRows.reduce((sum, r) => sum + Number(r.shipment.weightKg ?? 0.5), 0).toFixed(1),
+      responsibleRows.reduce((sum, r) => {
+        const meta = (r.shipment.metadata as Record<string, unknown> | null) || {};
+        const w = Number(meta.weightKg ?? meta.weight ?? 0.5);
+        return sum + (Number.isFinite(w) ? w : 0.5);
+      }, 0),
+    [responsibleRows],
+  );
+
+  const longestAgeHours = useMemo(
+    () => responsibleRows.reduce((max, r) => Math.max(max, r.ageHours), 0),
+    [responsibleRows],
+  );
+
+  const anomalyRows = useMemo(
+    () =>
+      responsibleRows.filter(
+        (r) => r.agingTier === 'OVER_72H' || r.hasNdr || r.shipment.currentStatus === 'DELIVERY_FAILED',
       ),
     [responsibleRows],
   );
 
-  const maxAgeHours = useMemo(() => {
-    let max = 0;
-    for (const r of responsibleRows) {
-      if ((r.cumulativeAgeHours ?? 0) > max) max = r.cumulativeAgeHours ?? 0;
-    }
-    return max;
-  }, [responsibleRows]);
-
-  const parsedMultiCodes = useMemo(() => parseMultipleShipmentCodes(multiCodesRaw), [multiCodesRaw]);
-
-  const filteredRows = useMemo(() => {
-    const kw = keyword.trim().toLowerCase();
-    const list = responsibleRows.filter((row) => {
-      const codeUpper = normalizeCode(row.shipment.shipmentCode);
-      const problem = problemByShipment.get(codeUpper) ?? null;
-
-      if (parsedMultiCodes.length > 0 && !parsedMultiCodes.includes(codeUpper)) {
-        return false;
-      }
-
-      if (kw) {
-        const hay = [
-          row.shipment.shipmentCode,
-          row.hubCode,
-          row.customerName,
-          row.shipment.senderName,
-          row.shipment.senderPhone,
-          row.shipment.receiverName,
-          row.shipment.receiverPhone,
-          row.lastActor.actorName,
-          row.lastActor.actorId,
-        ]
-          .filter(Boolean)
-          .join(' ')
-          .toLowerCase();
-        if (!hay.includes(kw)) return false;
-      }
-
-      if (auditStatusFilter === 'MISSING_SCAN' && row.auditStatus !== 'MISSING_SCAN') return false;
-      if (auditStatusFilter === 'SCANNED_TODAY' && row.auditStatus !== 'SCANNED_TODAY') return false;
-      if (auditStatusFilter === 'COURIER_PROBLEM' && !problem) return false;
-      if (agingTierFilter !== 'ALL' && row.agingTier !== agingTierFilter) return false;
-      if (courierFilter !== 'ALL' && row.lastActor.actorId !== courierFilter && problem?.courierId !== courierFilter) {
-        return false;
-      }
-      if (actorFilter !== 'ALL' && row.lastActor.actorId !== actorFilter) return false;
-      if (codFilter === 'COD' && !(Number(row.shipment.codAmount ?? 0) > 0)) return false;
-      if (codFilter === 'NO_COD' && Number(row.shipment.codAmount ?? 0) > 0) return false;
-      if (reentryOnly && !problem && row.status !== 'DELIVERY_FAILED' && !row.status.startsWith('RETURN')) {
-        return false;
-      }
-      return true;
-    });
-
-    return [...list].sort((a, b) => {
-      if (sortBy === 'age_asc') return (a.cumulativeAgeHours ?? 0) - (b.cumulativeAgeHours ?? 0);
-      if (sortBy === 'code_asc') return a.shipment.shipmentCode.localeCompare(b.shipment.shipmentCode);
-      if (sortBy === 'updated_desc') {
-        return new Date(b.shipment.updatedAt || 0).getTime() - new Date(a.shipment.updatedAt || 0).getTime();
-      }
-      return (b.cumulativeAgeHours ?? 0) - (a.cumulativeAgeHours ?? 0);
-    });
-  }, [
-    actorFilter,
-    agingTierFilter,
-    auditStatusFilter,
-    codFilter,
-    courierFilter,
-    keyword,
-    parsedMultiCodes,
-    problemByShipment,
-    reentryOnly,
-    responsibleRows,
-    sortBy,
-  ]);
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [filteredRows.length, pageSize]);
-
-  const totalPages = Math.max(1, Math.ceil(filteredRows.length / pageSize));
-  const safePage = Math.min(currentPage, totalPages);
-  const paginatedList = useMemo(
-    () => filteredRows.slice((safePage - 1) * pageSize, safePage * pageSize),
-    [filteredRows, pageSize, safePage],
-  );
-
-  const handleRefresh = async () => {
-    await refetchAll();
+  const handleRefresh = () => {
+    void refetchAll();
     setLastUpdatedAt(new Date());
+    vmToast.success('Đã làm mới dữ liệu kiểm kê kho bưu cục.');
   };
 
   const handleResetFilters = () => {
-    setKeyword('');
     setHubFilter('ALL');
     setAuditStatusFilter('ALL');
     setAgingTierFilter('ALL');
     setCourierFilter('ALL');
     setActorFilter('ALL');
+    setKeyword('');
     setCodFilter('ALL');
     setReentryOnly(false);
     setMultiCodesRaw('');
   };
 
-  const handleStartInventorySession = () => {
-    setActiveTab('physical_audit');
-    setSessionStatus('IN_PROGRESS');
-    setTimeout(() => barcodeRef.current?.focus(), 100);
-  };
-
-  const processBarcodeScan = async (rawCode: string, syncToServer = false) => {
-    const code = normalizeCode(rawCode);
+  const handleScanBarcode = async () => {
+    const code = normalizeCode(barcodeInput);
     if (!code) return;
-    if (sessionStatus === 'NOT_STARTED') setSessionStatus('IN_PROGRESS');
+    setBarcodeInput('');
+    if (sessionStatus !== 'IN_PROGRESS') setSessionStatus('IN_PROGRESS');
 
-    const already = scanEntries.some((s) => s.code === code);
-    if (already) {
-      setScanEntries((prev) => [
-        { code, scannedAt: new Date().toISOString(), result: 'DUPLICATE', note: 'Quét trùng trong phiên', syncedToServer: false },
-        ...prev,
-      ]);
-      setScanFeedback({ type: 'warn', text: `Mã ${code} đã được quét trước đó trong phiên.` });
-      return;
-    }
-
+    const already = scannedEntries.some((e) => e.code === code);
     const matched = responsibleRows.find((r) => normalizeCode(r.shipment.shipmentCode) === code);
-    let result: ScannedAuditEntry['result'] = 'SURPLUS';
-    let note = 'Kiểm thừa (không nằm trong danh sách tồn kho tại bưu cục)';
-    if (matched) {
-      if (hubFilter !== 'ALL' && matched.hubCode !== hubFilter) {
-        result = 'WRONG_HUB';
-        note = `Sai bưu cục (đơn thuộc ${matched.hubCode})`;
-      } else {
-        result = 'MATCHED';
-        note = `Đúng tồn kho tại ${matched.hubCode}`;
-      }
-    }
 
-    let synced = false;
-    if (syncToServer && matched) {
+    let result: ScannedAuditEntry['result'] = 'MATCHED';
+    let note = 'Khớp tồn kho hệ thống';
+    let syncedToServer = false;
+
+    if (already) {
+      result = 'DUPLICATE';
+      note = 'Mã vận đơn đã được quét trong phiên này';
+      setScanFeedback({ type: 'warning', text: `Mã ${code} bị quét trùng trong phiên.` });
+    } else if (!matched) {
+      result = 'SURPLUS';
+      note = 'Không nằm trong danh sách tồn kho hiện tại (hàng thừa / sai trạng thái)';
+      setScanFeedback({ type: 'warning', text: `Mã ${code} không khớp danh sách tồn kho (ghi nhận thừa).` });
+    } else if (hubFilter !== 'ALL' && matched.hubCode !== hubFilter) {
+      result = 'WRONG_HUB';
+      note = `Đơn thuộc bưu cục ${matched.hubCode}, khác bưu cục đang kiểm ${hubFilter}`;
+      setScanFeedback({ type: 'error', text: `Mã ${code} lệch bưu cục (${matched.hubCode}).` });
+    } else {
       try {
         await inboundMutation.mutateAsync({
           shipmentCode: code,
-          locationCode: hubFilter !== 'ALL' ? hubFilter : matched.hubCode,
-          note: `Kiểm kê thực tế ngày ${inventoryDate}`,
-          idempotencyKey: createIdempotencyKey('inv_scan'),
+          locationCode: matched.hubCode,
+          note: `Kiểm kê kho ngày ${inventoryDate}`,
+          idempotencyKey: createIdempotencyKey('inv-audit'),
         });
-        synced = true;
-      } catch {
-        synced = false;
+        syncedToServer = true;
+        note = 'Khớp hệ thống & đã đồng bộ quét kiểm kê lên server';
+      } catch (err) {
+        note = `Khớp hệ thống (ghi nhận cục bộ: ${getErrorMessage(err)})`;
       }
+      setScanFeedback({ type: 'success', text: `Đã quét khớp đơn ${code} tại ${matched.hubCode}.` });
     }
 
-    setScanEntries((prev) => [
-      { code, scannedAt: new Date().toISOString(), result, note, syncedToServer: synced },
+    setScannedEntries((prev) => [
+      { key: `${code}_${Date.now()}`, code, scannedAt: new Date().toISOString(), result, note, syncedToServer },
       ...prev,
     ]);
-    setScanFeedback({
-      type: result === 'MATCHED' ? 'ok' : 'warn',
-      text: `${code}: ${note}`,
-    });
+    scanInputRef.current?.focus?.();
   };
 
-  const matchedScannedCount = useMemo(
-    () => new Set(scanEntries.filter((e) => e.result === 'MATCHED').map((e) => e.code)).size,
-    [scanEntries],
-  );
-  const surplusScannedCount = useMemo(
-    () => scanEntries.filter((e) => e.result === 'SURPLUS' || e.result === 'WRONG_HUB').length,
-    [scanEntries],
-  );
+  const activeFilterChips: { key: string; label: string; onClear: () => void }[] = [];
+  if (hubFilter !== 'ALL') activeFilterChips.push({ key: 'hub', label: `Bưu cục: ${hubFilter}`, onClear: () => setHubFilter('ALL') });
+  if (agingTierFilter !== 'ALL') activeFilterChips.push({ key: 'age', label: `Tuổi tồn: ${formatAgingTierLabel(agingTierFilter)}`, onClear: () => setAgingTierFilter('ALL') });
+  if (auditStatusFilter !== 'ALL') activeFilterChips.push({ key: 'audit', label: `Kiểm kê: ${auditStatusFilter === 'SCANNED' ? 'Đã kiểm' : 'Chưa kiểm'}`, onClear: () => setAuditStatusFilter('ALL') });
+  if (codFilter !== 'ALL') activeFilterChips.push({ key: 'cod', label: codFilter === 'COD' ? 'Có COD' : 'Không COD', onClear: () => setCodFilter('ALL') });
+  if (reentryOnly) activeFilterChips.push({ key: 'reentry', label: 'Chỉ đơn quay kho / NDR', onClear: () => setReentryOnly(false) });
+  if (multiCodesSet) activeFilterChips.push({ key: 'multi', label: `${multiCodesSet.size} mã dán hàng loạt`, onClear: () => setMultiCodesRaw('') });
 
-  const hasActiveFilters =
-    Boolean(keyword.trim()) ||
-    hubFilter !== 'ALL' ||
-    auditStatusFilter !== 'ALL' ||
-    agingTierFilter !== 'ALL' ||
-    courierFilter !== 'ALL' ||
-    actorFilter !== 'ALL' ||
-    codFilter !== 'ALL' ||
-    reentryOnly ||
-    parsedMultiCodes.length > 0;
+  const inventoryColumns: ColumnsType<InventoryAuditRow> = useMemo(() => {
+    const cols: ColumnsType<InventoryAuditRow> = [];
+    if (visibleCols.code) {
+      cols.push({
+        title: 'Mã vận đơn',
+        key: 'code',
+        fixed: 'left',
+        width: 175,
+        render: (_, r) => <CopyableShipmentCode code={r.shipment.shipmentCode} />,
+      });
+    }
+    if (visibleCols.parcelInfo) {
+      cols.push({
+        title: 'Thông tin hàng',
+        key: 'parcelInfo',
+        width: 140,
+        render: (_, r) => {
+          const meta = (r.shipment.metadata as Record<string, unknown> | null) || {};
+          const weight = Number(meta.weightKg ?? meta.weight ?? 0.5);
+          return (
+            <div>
+              <Tag style={{ marginBottom: 2 }}>{r.shipment.serviceType || 'STANDARD'}</Tag>
+              <div><Text type="secondary" style={{ fontSize: 12 }}>{weight} kg</Text></div>
+            </div>
+          );
+        },
+      });
+    }
+    if (visibleCols.location) {
+      cols.push({
+        title: 'Vị trí hiện tại',
+        key: 'location',
+        width: 130,
+        render: (_, r) => (
+          <div>
+            <strong>{r.hubCode}</strong>
+            <div><Text type="secondary" style={{ fontSize: 12 }}>{r.shipment.currentLocation || r.hubCode}</Text></div>
+          </div>
+        ),
+      });
+    }
+    if (visibleCols.currentAge) {
+      cols.push({
+        title: 'Tồn hiện tại',
+        key: 'currentAge',
+        width: 155,
+        sorter: (a, b) => a.ageHours - b.ageHours,
+        render: (_, r) => (
+          <Tag color={r.agingTier === 'OVER_72H' ? 'red' : r.agingTier === '48H_TO_72H' ? 'orange' : 'green'}>
+            {formatDurationDetailedVi(Math.max(0, r.ageHours - 24))}
+          </Tag>
+        ),
+      });
+    }
+    if (visibleCols.accumulatedAge) {
+      cols.push({
+        title: 'Tồn lũy kế',
+        key: 'accumulatedAge',
+        width: 155,
+        sorter: (a, b) => a.ageHours - b.ageHours,
+        render: (_, r) => <strong>{formatDurationDetailedVi(r.ageHours)}</strong>,
+      });
+    }
+    if (visibleCols.status) {
+      cols.push({
+        title: 'Trạng thái',
+        key: 'status',
+        width: 150,
+        render: (_, r) => <Tag color={r.hasNdr ? 'red' : 'blue'}>{r.statusLabel}</Tag>,
+      });
+    }
+    if (visibleCols.reason) {
+      cols.push({
+        title: 'Lý do nhập gần nhất',
+        key: 'reason',
+        width: 210,
+        render: (_, r) => (
+          <span>{r.hasNdr ? 'Nhập kho lại do giao thất bại (NDR)' : 'Tiếp nhận hàng trạm (Inbound)'}</span>
+        ),
+      });
+    }
+    if (visibleCols.responsible) {
+      cols.push({
+        title: 'Người phụ trách',
+        key: 'responsible',
+        width: 200,
+        render: (_, r) => (
+          <div>
+            <div style={{ fontWeight: 500 }}>{r.lastActor.actorName}</div>
+            <Text type="secondary" style={{ fontSize: 12 }}>{r.lastActor.roleLabel}</Text>
+          </div>
+        ),
+      });
+    }
+    if (visibleCols.auditStatus) {
+      cols.push({
+        title: 'Kiểm kê',
+        key: 'auditStatus',
+        width: 115,
+        render: (_, r) =>
+          r.auditStatus === 'SCANNED' ? (
+            <Tag color="green">Đã kiểm</Tag>
+          ) : (
+            <Tag color="default">Chưa kiểm</Tag>
+          ),
+      });
+    }
+    if (visibleCols.cod) {
+      cols.push({
+        title: 'Thu hộ COD',
+        key: 'cod',
+        align: 'right',
+        width: 130,
+        render: (_, r) => formatVnd(r.shipment.codAmount || 0),
+      });
+    }
+    if (visibleCols.createdAt) {
+      cols.push({
+        title: 'Ngày tạo đơn',
+        key: 'createdAt',
+        width: 150,
+        render: (_, r) => formatDateTime(r.shipment.createdAt),
+      });
+    }
+    if (visibleCols.receiver) {
+      cols.push({
+        title: 'Người nhận',
+        key: 'receiver',
+        width: 160,
+        render: (_, r) => r.shipment.receiverName || '—',
+      });
+    }
+    cols.push({
+      title: 'Thao tác',
+      key: 'action',
+      fixed: 'right',
+      width: 105,
+      render: (_, r) => (
+        <Button size="small" icon={<EyeOutlined />} onClick={() => setInspectedRow(r)}>
+          Chi tiết
+        </Button>
+      ),
+    });
+    return cols;
+  }, [visibleCols]);
+
+  const columnPickerContent = (
+    <div style={{ display: 'grid', gap: 6, minWidth: 180 }}>
+      {(Object.keys(COLUMN_LABELS) as ColumnKey[]).map((key) => (
+        <Checkbox
+          key={key}
+          checked={visibleCols[key]}
+          disabled={key === 'code'}
+          onChange={(e) => setVisibleCols((prev) => ({ ...prev, [key]: e.target.checked }))}
+        >
+          {COLUMN_LABELS[key]}
+        </Checkbox>
+      ))}
+    </div>
+  );
 
   return (
-    <section className="inv-page">
-      {/* 1. PAGE HEADER */}
-      <header className="inv-header">
-        <div>
-          <h1 className="inv-title">Kiểm kê kho</h1>
-          <p className="inv-subtitle">
-            Cập nhật lúc {formatDateTime(lastUpdatedAt.toISOString())} • Phạm vi:{' '}
-            <strong>{hubFilter === 'ALL' ? 'Toàn hệ thống được cấp quyền' : hubFilter}</strong>
-          </p>
-        </div>
-
-        <div className="inv-header__actions">
-          <select
-            className="inv-select"
-            value={hubFilter}
-            onChange={(e) => setHubFilter(e.target.value)}
-            aria-label="Chọn bưu cục"
-          >
-            <option value="ALL">Tất cả bưu cục</option>
-            {hubOptions.map((hub) => (
-              <option key={hub} value={hub}>
-                {hub}
-              </option>
-            ))}
-          </select>
-
-          <input
-            type="date"
-            className="inv-input"
-            value={inventoryDate}
-            onChange={(e) => setInventoryDate(e.target.value)}
-            aria-label="Ngày kiểm kê"
-          />
-
-          <button type="button" className="inv-btn-secondary" onClick={() => void handleRefresh()}>
-            <RefreshCw size={15} />
-            <span>Làm mới</span>
-          </button>
-
-          <button
-            type="button"
-            className="inv-btn-secondary"
-            onClick={() =>
-              exportInventoryRowsExcelCsv(
-                filteredRows,
-                hubFilter === 'ALL' ? 'TAT_CA_HUB' : hubFilter,
-                inventoryDate,
-              )
-            }
-          >
-            <Download size={15} />
-            <span>Xuất Excel</span>
-          </button>
-
-          <button
-            type="button"
-            className="inv-btn-ghost"
-            onClick={() => setIsGuideOpen(true)}
-            title="Hướng dẫn nghiệp vụ kiểm kê"
-          >
-            <HelpCircle size={17} />
-          </button>
-
-          <button type="button" className="inv-btn-primary" onClick={handleStartInventorySession}>
-            <Barcode size={16} />
-            <span>Bắt đầu kiểm kê</span>
-          </button>
-        </div>
-      </header>
-
-      {loadError ? (
-        <div className="inv-alert inv-alert--error">
-          Không tải được dữ liệu kiểm kê: {getErrorMessage(loadError)}
-        </div>
-      ) : null}
-
-      {/* 2. 4 KPI CARDS */}
-      <div className="inv-kpi-grid">
-        <button
-          type="button"
-          className={`inv-kpi-card ${auditStatusFilter === 'ALL' && agingTierFilter === 'ALL' && !reentryOnly ? 'inv-kpi-card--active' : ''}`}
-          onClick={() => {
-            handleResetFilters();
-            setActiveTab('inventory');
-          }}
-        >
-          <span className="inv-kpi-card__label">Tổng hàng tồn</span>
-          <strong className="inv-kpi-card__value">{totalInventoryCount}</strong>
-          <span className="inv-kpi-card__meta">Tổng trọng lượng: {totalWeightKg} kg</span>
-        </button>
-
-        <button
-          type="button"
-          className={`inv-kpi-card ${agingTierFilter === 'OVER_72H' ? 'inv-kpi-card--active' : ''}`}
-          onClick={() => {
-            setAgingTierFilter((prev) => (prev === 'OVER_72H' ? 'ALL' : 'OVER_72H'));
-            setActiveTab('inventory');
-          }}
-        >
-          <span className="inv-kpi-card__label">Tồn quá hạn (&gt;72h)</span>
-          <strong className="inv-kpi-card__value inv-kpi-card__value--error">{over72hCount}</strong>
-          <span className="inv-kpi-card__meta">
-            {totalInventoryCount > 0 ? Math.round((over72hCount / totalInventoryCount) * 100) : 0}% tổng tồn • Lâu nhất:{' '}
-            {formatDurationDetailedVi(maxAgeHours)}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          className={`inv-kpi-card ${reentryOnly ? 'inv-kpi-card--active' : ''}`}
-          onClick={() => {
-            setReentryOnly((prev) => !prev);
-            setActiveTab('inventory');
-          }}
-        >
-          <span className="inv-kpi-card__label">Nhập kho lại / Quay kho</span>
-          <strong className="inv-kpi-card__value inv-kpi-card__value--warning">{reentryRows.length}</strong>
-          <span className="inv-kpi-card__meta">Đơn giao thất bại / nhập lại cần xử lý</span>
-        </button>
-
-        <button
-          type="button"
-          className={`inv-kpi-card ${auditStatusFilter === 'MISSING_SCAN' ? 'inv-kpi-card--active' : ''}`}
-          onClick={() => {
-            setAuditStatusFilter((prev) => (prev === 'MISSING_SCAN' ? 'ALL' : 'MISSING_SCAN'));
-            setActiveTab('inventory');
-          }}
-        >
-          <span className="inv-kpi-card__label">Chưa kiểm kê</span>
-          <strong className="inv-kpi-card__value">{missingScanCount}</strong>
-          <div className="inv-kpi-progress">
-            <div className="inv-kpi-progress__bar" style={{ width: `${auditCompliancePercent}%` }} />
-          </div>
-          <span className="inv-kpi-card__meta">
-            Đã kiểm: {scannedTodayCount}/{totalInventoryCount} ({auditCompliancePercent}%)
-          </span>
-        </button>
-      </div>
-
-      {/* 3. 5 BUSINESS TABS */}
-      <nav className="inv-tabs" aria-label="Phân hệ kiểm kê">
-        {[
-          { id: 'inventory', label: `Hàng tồn kho (${filteredRows.length})` },
-          { id: 'physical_audit', label: 'Kiểm kê thực tế' },
-          { id: 'movements', label: 'Lịch sử xuất nhập' },
-          { id: 'anomalies', label: `Bất thường & Chênh lệch (${reentryRows.length})` },
-          { id: 'audit_logs', label: 'Nhật ký thao tác' },
-        ].map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            className={`inv-tab ${activeTab === tab.id ? 'inv-tab--active' : ''}`}
-            onClick={() => setActiveTab(tab.id as InventoryTab)}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </nav>
-
-      {/* TAB 1: HÀNG TỒN KHO */}
-      {activeTab === 'inventory' && (
-        <div className="inv-tab-content">
-          {/* 1-ROW QUICK FILTER BAR */}
-          <div className="inv-filter-bar">
-            <div className="inv-filter-bar__row">
-              <div className="inv-search-wrap">
-                <Search size={15} className="inv-search-icon" />
-                <input
-                  type="text"
-                  className="inv-search-input"
-                  placeholder="Tìm mã vận đơn, SĐT, người gửi/nhận, nhân viên..."
-                  value={keyword}
-                  onChange={(e) => setKeyword(e.target.value)}
-                />
-              </div>
-
-              <select
-                className="inv-select"
-                value={agingTierFilter}
-                onChange={(e) => setAgingTierFilter(e.target.value as AgingTier)}
+    <div style={{ padding: '24px 24px 36px', background: VANMINH_COLORS.bgLayout, minHeight: '100%' }}>
+      <Space orientation="vertical" size={24} style={{ width: '100%' }}>
+        <VmPageHeader
+          breadcrumb="Bưu cục • Kiểm kê kho"
+          title="Kiểm kê kho bưu cục"
+          subtitle={`Cập nhật lúc ${lastUpdatedAt.toLocaleTimeString('vi-VN')} ${lastUpdatedAt.toLocaleDateString('vi-VN')} • Phạm vi: ${hubFilter === 'ALL' ? 'Toàn hệ thống được cấp quyền' : hubFilter}`}
+          extra={
+            <>
+              <Select
+                showSearch
+                style={{ width: 200 }}
+                value={hubFilter}
+                onChange={setHubFilter}
+                options={[
+                  { label: 'Tất cả bưu cục', value: 'ALL' },
+                  ...(Array.isArray(hubOptions)
+                    ? hubOptions.map((h: any) =>
+                        typeof h === 'string'
+                          ? { label: h, value: h }
+                          : { label: h.label || h.name || h.code || String(h), value: h.value || h.code || String(h) },
+                      )
+                    : []),
+                ]}
+              />
+              <Input
+                type="date"
+                style={{ width: 155 }}
+                value={inventoryDate}
+                onChange={(e) => setInventoryDate(e.target.value)}
+              />
+              <Button icon={<ReloadOutlined />} onClick={handleRefresh}>
+                Làm mới
+              </Button>
+              <Button
+                icon={<DownloadOutlined />}
+                onClick={() => exportInventoryRowsExcelCsv(displayedRows, inventoryDate)}
               >
-                <option value="ALL">Mọi thời gian tồn</option>
-                <option value="UNDER_24H">Dưới 24 giờ (Bình thường)</option>
-                <option value="24H_TO_48H">24 – 48 giờ (Theo dõi)</option>
-                <option value="48H_TO_72H">48 – 72 giờ (Cảnh báo)</option>
-                <option value="OVER_72H">Trên 72 giờ (Quá hạn)</option>
-              </select>
-
-              <select
-                className="inv-select"
-                value={auditStatusFilter}
-                onChange={(e) => setAuditStatusFilter(e.target.value as InventoryFilter)}
-              >
-                <option value="ALL">Tất cả kiểm kê</option>
-                <option value="MISSING_SCAN">Chưa quét kiểm kê</option>
-                <option value="SCANNED_TODAY">Đã kiểm kê hôm nay</option>
-                <option value="COURIER_PROBLEM">Cần bưu tá hoàn kho</option>
-              </select>
-
-              <button
-                type="button"
-                className="inv-btn-secondary"
-                onClick={() => setIsAdvancedFilterOpen(true)}
-              >
-                <SlidersHorizontal size={15} />
-                <span>Bộ lọc nâng cao</span>
-              </button>
-
-              {hasActiveFilters ? (
-                <button type="button" className="inv-btn-ghost" onClick={handleResetFilters}>
-                  <RotateCcw size={14} />
-                  <span>Đặt lại</span>
-                </button>
-              ) : null}
-            </div>
-
-            {hasActiveFilters ? (
-              <div className="inv-filter-chips">
-                {agingTierFilter !== 'ALL' ? (
-                  <span className="inv-chip">
-                    {formatAgingTierLabel(agingTierFilter)}
-                    <button type="button" onClick={() => setAgingTierFilter('ALL')}>
-                      <X size={12} />
-                    </button>
-                  </span>
-                ) : null}
-                {auditStatusFilter !== 'ALL' ? (
-                  <span className="inv-chip">
-                    {auditStatusFilter === 'MISSING_SCAN'
-                      ? 'Chưa kiểm kê'
-                      : auditStatusFilter === 'SCANNED_TODAY'
-                      ? 'Đã kiểm kê'
-                      : 'Cần hoàn kho'}
-                    <button type="button" onClick={() => setAuditStatusFilter('ALL')}>
-                      <X size={12} />
-                    </button>
-                  </span>
-                ) : null}
-                {reentryOnly ? (
-                  <span className="inv-chip">
-                    Nhập kho lại
-                    <button type="button" onClick={() => setReentryOnly(false)}>
-                      <X size={12} />
-                    </button>
-                  </span>
-                ) : null}
-                {parsedMultiCodes.length > 0 ? (
-                  <span className="inv-chip">
-                    {parsedMultiCodes.length} mã vận đơn
-                    <button type="button" onClick={() => setMultiCodesRaw('')}>
-                      <X size={12} />
-                    </button>
-                  </span>
-                ) : null}
-              </div>
-            ) : null}
-          </div>
-
-          {/* TABLE TOOLBAR */}
-          <div className="inv-table-toolbar">
-            <div className="inv-table-toolbar__left">
-              {selectedCodes.length > 0 ? (
-                <span className="inv-selection-pill">
-                  Đã chọn {selectedCodes.length} vận đơn •{' '}
-                  <button type="button" onClick={() => setSelectedCodes([])}>
-                    Bỏ chọn
-                  </button>
-                </span>
-              ) : (
-                <span className="inv-muted-text">
-                  {isLoading ? 'Đang tải dữ liệu...' : `Tổng ${filteredRows.length} vận đơn tồn`}
-                </span>
-              )}
-            </div>
-
-            <div className="inv-table-toolbar__right">
-              <button
-                type="button"
-                className="inv-btn-secondary inv-btn-sm"
-                onClick={() =>
-                  setSortBy((prev) => (prev === 'age_desc' ? 'age_asc' : 'age_desc'))
-                }
-              >
-                <ArrowDownUp size={14} />
-                <span>{sortBy === 'age_desc' ? 'Tồn lâu nhất' : 'Mới nhập nhất'}</span>
-              </button>
-
-              <div className="inv-density-group" role="group" aria-label="Mật độ bảng">
-                <button
-                  type="button"
-                  className={density === 'comfortable' ? 'is-active' : ''}
-                  onClick={() => setDensity('comfortable')}
-                >
-                  Thoáng
-                </button>
-                <button
-                  type="button"
-                  className={density === 'compact' ? 'is-active' : ''}
-                  onClick={() => setDensity('compact')}
-                >
-                  Gọn
-                </button>
-              </div>
-
-              <div className="inv-col-picker-wrap">
-                <button
-                  type="button"
-                  className="inv-btn-secondary inv-btn-sm"
-                  onClick={() => setIsColumnPickerOpen((prev) => !prev)}
-                >
-                  <Columns3 size={14} />
-                  <span>Cột</span>
-                </button>
-
-                {isColumnPickerOpen ? (
-                  <div className="inv-col-picker-menu">
-                    <div className="inv-col-picker-menu__head">
-                      <strong>Tùy chỉnh cột</strong>
-                      <button
-                        type="button"
-                        onClick={() => setVisibleCols(DEFAULT_COLUMNS)}
-                      >
-                        Mặc định
-                      </button>
-                    </div>
-                    {(Object.keys(COLUMN_LABELS) as ColumnKey[]).map((key) => (
-                      <label key={key} className="inv-col-picker-item">
-                        <input
-                          type="checkbox"
-                          checked={visibleCols[key]}
-                          disabled={key === 'code'}
-                          onChange={(e) =>
-                            setVisibleCols((prev) => ({ ...prev, [key]: e.target.checked }))
-                          }
-                        />
-                        <span>{COLUMN_LABELS[key]}</span>
-                      </label>
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-            </div>
-          </div>
-
-          {/* DATA TABLE */}
-          <div className="inv-table-shell">
-            <table className={`inv-table ${density === 'compact' ? 'inv-table--compact' : ''}`}>
-              <thead>
-                <tr>
-                  <th className="inv-col-check">
-                    <input
-                      type="checkbox"
-                      checked={
-                        paginatedList.length > 0 &&
-                        paginatedList.every((r) => selectedCodes.includes(r.shipment.shipmentCode))
-                      }
-                      onChange={(e) => {
-                        if (e.target.checked) {
-                          setSelectedCodes(paginatedList.map((r) => r.shipment.shipmentCode));
-                        } else {
-                          setSelectedCodes([]);
-                        }
-                      }}
-                    />
-                  </th>
-                  {visibleCols.code && <th className="inv-sticky-col">Mã vận đơn</th>}
-                  {visibleCols.parcelInfo && <th>Thông tin hàng</th>}
-                  {visibleCols.location && <th>Vị trí hiện tại</th>}
-                  {visibleCols.currentAge && <th>Tồn hiện tại</th>}
-                  {visibleCols.accumulatedAge && <th>Tồn lũy kế</th>}
-                  {visibleCols.ioCount && <th>Trạng thái</th>}
-                  {visibleCols.reason && <th>Lý do nhập gần nhất</th>}
-                  {visibleCols.responsible && <th>Người phụ trách</th>}
-                  {visibleCols.auditStatus && <th>Kiểm kê</th>}
-                  {visibleCols.cod && <th>Thu hộ COD</th>}
-                  {visibleCols.createdAt && <th>Ngày tạo</th>}
-                  {visibleCols.receiver && <th>Người nhận</th>}
-                  <th className="inv-col-actions">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody>
-                {paginatedList.length === 0 ? (
-                  <tr>
-                    <td colSpan={12} className="inv-table-empty">
-                      Không có vận đơn tồn kho phù hợp bộ lọc hiện tại.
-                    </td>
-                  </tr>
-                ) : (
-                  paginatedList.map((row) => {
-                    const code = row.shipment.shipmentCode;
-                    const isSelected = selectedCodes.includes(code);
-                    const problem = problemByShipment.get(normalizeCode(code)) ?? null;
-                    return (
-                      <tr
-                        key={code}
-                        className={`inv-table-row ${isSelected ? 'inv-table-row--selected' : ''}`}
-                        onClick={() => setInspectedRow(row)}
-                      >
-                        <td
-                          className="inv-col-check"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={isSelected}
-                            onChange={(e) => {
-                              setSelectedCodes((prev) =>
-                                e.target.checked ? [...prev, code] : prev.filter((c) => c !== code),
-                              );
-                            }}
-                          />
-                        </td>
-
-                        {visibleCols.code && (
-                          <td className="inv-sticky-col" onClick={() => setInspectedRow(row)}>
-                            <div className="inv-code-cell" onClick={(e) => e.stopPropagation()}>
-                              <button
-                                type="button"
-                                className="inv-code-link"
-                                onClick={() => setInspectedRow(row)}
-                              >
-                                {code}
-                              </button>
-                            </div>
-                          </td>
-                        )}
-
-                        {visibleCols.parcelInfo && (
-                          <td>
-                            <div className="inv-cell-main">{row.shipment.serviceType || 'Tiêu chuẩn'}</div>
-                            <div className="inv-cell-sub">{row.shipment.weightKg ?? 0.5} kg</div>
-                          </td>
-                        )}
-
-                        {visibleCols.location && (
-                          <td>
-                            <div className="inv-cell-main">{row.hubCode}</div>
-                            <div className="inv-cell-sub">{row.shipment.currentLocation || 'Kho lưu trữ'}</div>
-                          </td>
-                        )}
-
-                        {visibleCols.currentAge && (
-                          <td>
-                            <span
-                              className={`inv-age-text ${
-                                (row.lastUpdateAgeHours ?? 0) >= 72
-                                  ? 'is-error'
-                                  : (row.lastUpdateAgeHours ?? 0) >= 48
-                                  ? 'is-warn'
-                                  : ''
-                              }`}
-                            >
-                              {formatDurationDetailedVi(row.lastUpdateAgeHours)}
-                            </span>
-                          </td>
-                        )}
-
-                        {visibleCols.accumulatedAge && (
-                          <td>
-                            <span
-                              className={`inv-age-text ${
-                                row.agingTier === 'OVER_72H'
-                                  ? 'is-error'
-                                  : row.agingTier === '48H_TO_72H'
-                                  ? 'is-warn'
-                                  : ''
-                              }`}
-                            >
-                              {formatDurationDetailedVi(row.cumulativeAgeHours)}
-                            </span>
-                          </td>
-                        )}
-
-                        {visibleCols.ioCount && (
-                          <td>
-                            <span className="inv-badge inv-badge--neutral">{row.statusLabel}</span>
-                          </td>
-                        )}
-
-                        {visibleCols.reason && (
-                          <td>
-                            <div className="inv-cell-main inv-truncate" title={problem?.issueLabel || row.lastActor.lastActionTitle}>
-                              {problem?.issueLabel || row.lastActor.lastActionTitle}
-                            </div>
-                          </td>
-                        )}
-
-                        {visibleCols.responsible && (
-                          <td>
-                            <div className="inv-cell-main">{row.lastActor.actorName}</div>
-                            <div className="inv-cell-sub">{row.lastActor.partyTypeLabel}</div>
-                          </td>
-                        )}
-
-                        {visibleCols.auditStatus && (
-                          <td>
-                            {row.auditStatus === 'SCANNED_TODAY' ? (
-                              <span className="inv-badge inv-badge--success">Đã kiểm</span>
-                            ) : (
-                              <span className="inv-badge inv-badge--warning">Chưa kiểm</span>
-                            )}
-                          </td>
-                        )}
-
-                        {visibleCols.cod && <td>{formatVnd(row.shipment.codAmount ?? 0)}</td>}
-                        {visibleCols.createdAt && (
-                          <td>{row.shipment.createdAt ? formatDateTime(row.shipment.createdAt) : '---'}</td>
-                        )}
-                        {visibleCols.receiver && (
-                          <td>
-                            <div className="inv-cell-main">{row.customerName}</div>
-                            <div className="inv-cell-sub">{row.receiverPhone || '---'}</div>
-                          </td>
-                        )}
-
-                        <td className="inv-col-actions" onClick={(e) => e.stopPropagation()}>
-                          <button
-                            type="button"
-                            className="inv-btn-secondary inv-btn-sm"
-                            onClick={() => setInspectedRow(row)}
-                          >
-                            <Eye size={14} />
-                            <span>Chi tiết</span>
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })
-                )}
-              </tbody>
-            </table>
-          </div>
-
-          {/* BOTTOM PAGINATION */}
-          <div className="inv-pagination">
-            <span>
-              Hiển thị{' '}
-              <strong>
-                {filteredRows.length > 0 ? (safePage - 1) * pageSize + 1 : 0}–
-                {Math.min(safePage * pageSize, filteredRows.length)}
-              </strong>{' '}
-              trong <strong>{filteredRows.length}</strong> vận đơn
-            </span>
-
-            <div className="inv-pagination__controls">
-              <select
-                className="inv-select inv-select--sm"
-                value={pageSize}
-                onChange={(e) => setPageSize(Number(e.target.value))}
-              >
-                {[10, 20, 50, 100].map((size) => (
-                  <option key={size} value={size}>
-                    {size} dòng/trang
-                  </option>
-                ))}
-              </select>
-
-              <button
-                type="button"
-                className="inv-btn-secondary inv-btn-sm"
-                disabled={safePage <= 1}
-                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              >
-                Trước
-              </button>
-              <span className="inv-pagination__page">
-                Trang {safePage} / {totalPages}
-              </span>
-              <button
-                type="button"
-                className="inv-btn-secondary inv-btn-sm"
-                disabled={safePage >= totalPages}
-                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-              >
-                Sau
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 2: KIỂM KÊ THỰC TẾ */}
-      {activeTab === 'physical_audit' && (
-        <div className="inv-tab-content">
-          {/* Compact Session Status Bar */}
-          <div className="inv-session-bar">
-            <div className="inv-session-bar__stats">
-              <span>
-                Trạng thái:{' '}
-                <strong>
-                  {sessionStatus === 'CLOSED'
-                    ? 'Đã chốt ca'
-                    : sessionStatus === 'IN_PROGRESS'
-                    ? 'Đang kiểm kê'
-                    : 'Chưa bắt đầu'}
-                </strong>
-              </span>
-              <span>Tổng tồn cần kiểm: <strong>{totalInventoryCount}</strong></span>
-              <span>Đã quét phiên này: <strong>{matchedScannedCount}</strong></span>
-              <span>Chưa quét: <strong>{Math.max(0, totalInventoryCount - matchedScannedCount)}</strong></span>
-              <span>Thừa / Sai hub: <strong>{surplusScannedCount}</strong></span>
-            </div>
-            <div className="inv-session-bar__actions">
-              {sessionStatus === 'CLOSED' ? (
-                <button
-                  type="button"
-                  className="inv-btn-secondary inv-btn-sm"
-                  onClick={() => setSessionStatus('IN_PROGRESS')}
-                >
-                  Mở lại phiên
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="inv-btn-primary inv-btn-sm"
-                  onClick={() => setSessionStatus('CLOSED')}
-                >
-                  Chốt ca kiểm kê
-                </button>
-              )}
-            </div>
-          </div>
-
-          <div className="inv-scan-workspace">
-            <div className="inv-card">
-              <h3>Quét mã vạch kiểm kê (PDA / Máy quét)</h3>
-              <form
-                className="inv-scan-form"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void processBarcodeScan(barcodeInput, true);
-                  setBarcodeInput('');
-                  barcodeRef.current?.focus();
-                }}
-              >
-                <input
-                  ref={barcodeRef}
-                  type="text"
-                  className="inv-scan-input"
-                  placeholder="Quét hoặc nhập mã vận đơn rồi nhấn Enter..."
-                  value={barcodeInput}
-                  onChange={(e) => setBarcodeInput(e.target.value)}
-                  disabled={sessionStatus === 'CLOSED'}
-                />
-                <button
-                  type="submit"
-                  className="inv-btn-primary"
-                  disabled={sessionStatus === 'CLOSED' || !barcodeInput.trim()}
-                >
-                  Xác nhận quét
-                </button>
-              </form>
-
-              {scanFeedback ? (
-                <div className={`inv-alert ${scanFeedback.type === 'ok' ? 'inv-alert--ok' : 'inv-alert--warn'}`}>
-                  {scanFeedback.text}
-                </div>
-              ) : null}
-
-              <div className="inv-batch-scan">
-                <label>Hoặc dán nhiều mã vận đơn để đối chiếu hàng loạt:</label>
-                <div className="inv-batch-scan__row">
-                  <textarea
-                    rows={3}
-                    placeholder="Mỗi mã một dòng hoặc cách nhau bởi dấu phẩy..."
-                    value={batchPasteInput}
-                    onChange={(e) => setBatchPasteInput(e.target.value)}
-                    disabled={sessionStatus === 'CLOSED'}
-                  />
-                  <button
-                    type="button"
-                    className="inv-btn-secondary"
-                    disabled={sessionStatus === 'CLOSED' || !batchPasteInput.trim()}
-                    onClick={() => {
-                      const codes = parseMultipleShipmentCodes(batchPasteInput);
-                      for (const c of codes) {
-                        void processBarcodeScan(c, false);
-                      }
-                      setBatchPasteInput('');
-                    }}
-                  >
-                    Đối chiếu ({parseMultipleShipmentCodes(batchPasteInput).length} mã)
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div className="inv-card">
-              <h3>Kết quả quét trong phiên ({scanEntries.length})</h3>
-              {scanEntries.length === 0 ? (
-                <div className="inv-empty-state">Chưa có lượt quét nào trong phiên kiểm kê này.</div>
-              ) : (
-                <table className="inv-subtable">
-                  <thead>
-                    <tr>
-                      <th>Mã vận đơn</th>
-                      <th>Thời gian quét</th>
-                      <th>Kết quả đối chiếu</th>
-                      <th>Ghi chú</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {scanEntries.map((entry, i) => (
-                      <tr key={`${entry.code}-${i}`}>
-                        <td><strong>{entry.code}</strong></td>
-                        <td>{formatDateTime(entry.scannedAt)}</td>
-                        <td>
-                          <span
-                            className={`inv-badge ${
-                              entry.result === 'MATCHED'
-                                ? 'inv-badge--success'
-                                : entry.result === 'DUPLICATE'
-                                ? 'inv-badge--warning'
-                                : 'inv-badge--error'
-                            }`}
-                          >
-                            {entry.result === 'MATCHED'
-                              ? 'Đúng tồn'
-                              : entry.result === 'DUPLICATE'
-                              ? 'Quét trùng'
-                              : entry.result === 'WRONG_HUB'
-                              ? 'Sai bưu cục'
-                              : 'Kiểm thừa'}
-                          </span>
-                        </td>
-                        <td>{entry.note}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 3: LỊCH SỬ XUẤT NHẬP */}
-      {activeTab === 'movements' && (
-        <div className="inv-tab-content">
-          <div className="inv-card">
-            <h3>Tổng hợp trạng thái xuất nhập kho gần nhất ({responsibleRows.length})</h3>
-            <div className="inv-table-shell">
-              <table className="inv-table inv-table--compact">
-                <thead>
-                  <tr>
-                    <th>Mã vận đơn</th>
-                    <th>Bưu cục</th>
-                    <th>Nghiệp vụ gần nhất</th>
-                    <th>Người thực hiện</th>
-                    <th>Thời gian</th>
-                    <th>Thao tác</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {responsibleRows.slice(0, 50).map((row) => (
-                    <tr key={row.shipment.shipmentCode} onClick={() => setInspectedRow(row)} className="inv-table-row">
-                      <td><strong>{row.shipment.shipmentCode}</strong></td>
-                      <td>{row.hubCode}</td>
-                      <td>{row.lastActor.lastActionTitle}</td>
-                      <td>{row.lastActor.actorName} ({row.lastActor.actorId})</td>
-                      <td>{row.lastActor.lastActionAt ? formatDateTime(row.lastActor.lastActionAt) : '---'}</td>
-                      <td>
-                        <button
-                          type="button"
-                          className="inv-btn-secondary inv-btn-sm"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setInspectedRow(row);
-                          }}
-                        >
-                          Xem hành trình
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 4: BẤT THƯỜNG & CHÊNH LỆCH */}
-      {activeTab === 'anomalies' && (
-        <div className="inv-tab-content">
-          <div className="inv-card">
-            <h3>Cảnh báo tồn quá hạn &amp; Bưu tá chưa hoàn kho ({reentryRows.length})</h3>
-            <p className="inv-muted-text">
-              Danh sách các vận đơn cần ưu tiên kiểm tra: tồn quá 72 giờ, giao thất bại chưa hoàn kho hoặc có chênh lệch.
-            </p>
-            <div className="inv-table-shell">
-              <table className="inv-table inv-table--compact">
-                <thead>
-                  <tr>
-                    <th>Mã vận đơn</th>
-                    <th>Bưu cục</th>
-                    <th>Vấn đề ghi nhận</th>
-                    <th>Tuổi tồn lũy kế</th>
-                    <th>Người giữ / Phụ trách</th>
-                    <th>Thao tác</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {reentryRows.map((row) => {
-                    const problem = problemByShipment.get(normalizeCode(row.shipment.shipmentCode));
-                    return (
-                      <tr key={row.shipment.shipmentCode} className="inv-table-row" onClick={() => setInspectedRow(row)}>
-                        <td><strong>{row.shipment.shipmentCode}</strong></td>
-                        <td>{row.hubCode}</td>
-                        <td>
-                          <span className="inv-badge inv-badge--warning">
-                            {problem?.issueLabel || row.statusLabel}
-                          </span>
-                        </td>
-                        <td>{formatDurationDetailedVi(row.cumulativeAgeHours)}</td>
-                        <td>{row.lastActor.actorName} ({row.lastActor.actorId})</td>
-                        <td>
-                          <button
-                            type="button"
-                            className="inv-btn-secondary inv-btn-sm"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setInspectedRow(row);
-                            }}
-                          >
-                            Kiểm tra
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div className="inv-card">
-            <h3>Theo dõi trách nhiệm theo nhân viên ({courierHubGroups.length})</h3>
-            <div className="inv-table-shell">
-              <table className="inv-table inv-table--compact">
-                <thead>
-                  <tr>
-                    <th>Nhân viên</th>
-                    <th>SĐT</th>
-                    <th>Đơn thiếu kiểm kê</th>
-                    <th>Lượt phát</th>
-                    <th>Thành công</th>
-                    <th>Thất bại</th>
-                    <th>Đã kiểm lại</th>
-                    <th>Tồn lâu nhất</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {courierHubGroups.map((g) => (
-                    <tr key={g.courierId}>
-                      <td><strong>{g.courierName}</strong> ({g.courierId})</td>
-                      <td>{g.phone || '---'}</td>
-                      <td>{g.missingAuditCount}</td>
-                      <td>{g.deliveryToday}</td>
-                      <td>{g.deliverySuccessToday}</td>
-                      <td>{g.deliveryFailedToday}</td>
-                      <td>{g.checkedAfterReturn}</td>
-                      <td>{g.oldestAgeHours ? formatDurationDetailedVi(g.oldestAgeHours) : '---'}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* TAB 5: NHẬT KÝ THAO TÁC */}
-      {activeTab === 'audit_logs' && (
-        <div className="inv-tab-content">
-          <div className="inv-card">
-            <h3>Nhật ký thao tác kho gần nhất</h3>
-            <p className="inv-muted-text">
-              Chọn từng vận đơn ở tab Hàng tồn kho hoặc bấm xem chi tiết để xem chuỗi sự kiện đầy đủ từ lúc khởi tạo.
-            </p>
-            <div className="inv-table-shell">
-              <table className="inv-table inv-table--compact">
-                <thead>
-                  <tr>
-                    <th>Thời gian</th>
-                    <th>Mã vận đơn</th>
-                    <th>Bưu cục</th>
-                    <th>Thao tác</th>
-                    <th>Người thực hiện</th>
-                    <th>Trạng thái</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {responsibleRows.slice(0, 40).map((row) => (
-                    <tr key={row.shipment.shipmentCode} className="inv-table-row" onClick={() => setInspectedRow(row)}>
-                      <td>{row.shipment.updatedAt ? formatDateTime(row.shipment.updatedAt) : '---'}</td>
-                      <td><strong>{row.shipment.shipmentCode}</strong></td>
-                      <td>{row.hubCode}</td>
-                      <td>{row.lastActor.lastActionTitle}</td>
-                      <td>{row.lastActor.actorName}</td>
-                      <td><span className="inv-badge inv-badge--neutral">{row.statusLabel}</span></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ADVANCED FILTER DRAWER */}
-      {isAdvancedFilterOpen ? (
-        <div className="inv-drawer-overlay" onClick={() => setIsAdvancedFilterOpen(false)}>
-          <div className="inv-adv-drawer" onClick={(e) => e.stopPropagation()}>
-            <header className="inv-drawer__header">
-              <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600 }}>Bộ lọc nâng cao</h2>
-              <button type="button" className="inv-icon-btn" onClick={() => setIsAdvancedFilterOpen(false)}>
-                <X size={18} />
-              </button>
-            </header>
-            <div className="inv-adv-drawer__body">
-              <label className="inv-field">
-                <span>Nhập nhiều mã vận đơn</span>
-                <textarea
-                  rows={4}
-                  placeholder="Dán danh sách mã vận đơn (mỗi mã một dòng)..."
-                  value={multiCodesRaw}
-                  onChange={(e) => setMultiCodesRaw(e.target.value)}
-                />
-              </label>
-
-              <label className="inv-field">
-                <span>Nhân viên / Bưu tá phụ trách</span>
-                <select value={courierFilter} onChange={(e) => setCourierFilter(e.target.value)}>
-                  <option value="ALL">Tất cả bưu tá</option>
-                  {distinctActors.couriers.map((c) => (
-                    <option key={c.id} value={c.id}>
-                      {c.name} ({c.id})
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label className="inv-field">
-                <span>Nhân viên kho thao tác cuối</span>
-                <select value={actorFilter} onChange={(e) => setActorFilter(e.target.value)}>
-                  <option value="ALL">Tất cả nhân viên</option>
-                  {distinctActors.opsStaff.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.name} ({s.id})
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label className="inv-field">
-                <span>Loại đơn COD</span>
-                <select value={codFilter} onChange={(e) => setCodFilter(e.target.value as 'ALL' | 'COD' | 'NO_COD')}>
-                  <option value="ALL">Tất cả</option>
-                  <option value="COD">Đơn có thu hộ COD</option>
-                  <option value="NO_COD">Đơn không COD</option>
-                </select>
-              </label>
-
-              <label className="inv-checkbox-field">
-                <input
-                  type="checkbox"
-                  checked={reentryOnly}
-                  onChange={(e) => setReentryOnly(e.target.checked)}
-                />
-                <span>Chỉ hiển thị đơn nhập kho lại / giao thất bại</span>
-              </label>
-            </div>
-            <footer className="inv-adv-drawer__footer">
-              <button
-                type="button"
-                className="inv-btn-secondary"
+                Xuất Excel
+              </Button>
+              <Button icon={<QuestionCircleOutlined />} onClick={() => setIsGuideOpen(true)} />
+              <Button
+                type="primary"
+                icon={<BarcodeOutlined />}
                 onClick={() => {
-                  handleResetFilters();
-                  setIsAdvancedFilterOpen(false);
+                  setActiveTab('physical_audit');
+                  setSessionStatus('IN_PROGRESS');
                 }}
               >
-                Đặt lại
-              </button>
-              <button
-                type="button"
-                className="inv-btn-primary"
-                onClick={() => setIsAdvancedFilterOpen(false)}
-              >
-                Áp dụng
-              </button>
-            </footer>
-          </div>
-        </div>
-      ) : null}
+                Bắt đầu kiểm kê
+              </Button>
+            </>
+          }
+        />
 
-      {/* GUIDE MODAL */}
-      {isGuideOpen ? (
-        <div className="inv-drawer-overlay" onClick={() => setIsGuideOpen(false)}>
-          <div className="inv-modal" onClick={(e) => e.stopPropagation()}>
-            <header className="inv-drawer__header">
-              <h3 style={{ margin: 0, fontSize: 18, fontWeight: 600 }}>Hướng dẫn nghiệp vụ kiểm kê kho</h3>
-              <button type="button" className="inv-icon-btn" onClick={() => setIsGuideOpen(false)}>
-                <X size={18} />
-              </button>
-            </header>
-            <div className="inv-modal__body">
-              <p><strong>1. Tồn hiện tại:</strong> Thời gian tính từ lần nhập kho gần nhất đến hiện tại.</p>
-              <p><strong>2. Tồn lũy kế:</strong> Tổng thời gian thực tế kiện hàng nằm trong kho qua tất cả các đợt nhập – xuất (không tính thời gian bưu tá đang đi giao).</p>
-              <p><strong>3. Phân loại tuổi tồn:</strong> Dưới 24h (Bình thường), 24–48h (Theo dõi), 48–72h (Cảnh báo), trên 72h (Quá hạn).</p>
-              <p><strong>4. Đối soát chốt ca:</strong> Chỉ kết luận kiểm thiếu hoặc chênh lệch sau khi phiên kiểm kê đã chốt.</p>
-            </div>
-          </div>
-        </div>
-      ) : null}
+        {loadError && <Alert type="error" showIcon message={loadError} />}
 
-      {/* SHIPMENT DETAIL DRAWER */}
-      {inspectedRow ? (
+        {/* 4 Core KPI Cards */}
+        <Row gutter={[16, 16]}>
+          <Col xs={24} sm={12} lg={6}>
+            <VmStatCard
+              label="Tổng hàng tồn"
+              value={totalInventoryCount}
+              subtitle={`Tổng trọng lượng: ${totalWeightKg.toFixed(1)} kg`}
+              icon={<InboxOutlined />}
+              tone="green"
+              onClick={() => {
+                setAgingTierFilter('ALL');
+                setReentryOnly(false);
+                setAuditStatusFilter('ALL');
+              }}
+            />
+          </Col>
+          <Col xs={24} sm={12} lg={6}>
+            <VmStatCard
+              label="Tồn quá hạn (>72h)"
+              value={over72hCount}
+              subtitle={
+                <span style={{ color: '#DC2626', fontWeight: 600 }}>
+                  {totalInventoryCount > 0 ? Math.round((over72hCount / totalInventoryCount) * 100) : 0}% tổng tồn • Lâu nhất: {formatDurationDetailedVi(longestAgeHours)}
+                </span>
+              }
+              icon={<WarningOutlined />}
+              tone="red"
+              active={agingTierFilter === 'OVER_72H'}
+              onClick={() => setAgingTierFilter(agingTierFilter === 'OVER_72H' ? 'ALL' : 'OVER_72H')}
+            />
+          </Col>
+          <Col xs={24} sm={12} lg={6}>
+            <VmStatCard
+              label="Nhập kho lại / Quay kho"
+              value={reentryCount}
+              subtitle="Đơn giao thất bại / nhập lại cần xử lý"
+              icon={<RollbackOutlined />}
+              tone="amber"
+              active={reentryOnly}
+              onClick={() => setReentryOnly((prev) => !prev)}
+            />
+          </Col>
+          <Col xs={24} sm={12} lg={6}>
+            <VmStatCard
+              label="Chưa kiểm kê"
+              value={missingScanCount}
+              subtitle={
+                <div>
+                  <div>Đã kiểm: {scannedTodayCount}/{totalInventoryCount} ({auditCompliancePercent}%)</div>
+                  <Progress percent={auditCompliancePercent} showInfo={false} size="small" strokeColor={VANMINH_COLORS.primary} />
+                </div>
+              }
+              icon={<CheckCircleOutlined />}
+              tone="blue"
+              active={auditStatusFilter === 'MISSING'}
+              onClick={() => setAuditStatusFilter(auditStatusFilter === 'MISSING' ? 'ALL' : 'MISSING')}
+            />
+          </Col>
+        </Row>
+
+        {/* 5 Tabs */}
+        <Tabs
+          activeKey={activeTab}
+          onChange={(k) => setActiveTab(k as InventoryTab)}
+          items={[
+            {
+              key: 'inventory',
+              label: (
+                <span>
+                  <InboxOutlined /> Hàng tồn kho ({displayedRows.length})
+                </span>
+              ),
+              children: (
+                <Space orientation="vertical" size={12} style={{ width: '100%' }}>
+                  <Card size="small" style={{ borderRadius: 10, borderColor: VANMINH_COLORS.border }}>
+                    <Row gutter={[10, 10]} align="middle">
+                      <Col xs={24} md={9}>
+                        <Input
+                          allowClear
+                          prefix={<SearchOutlined style={{ color: VANMINH_COLORS.textMuted }} />}
+                          placeholder="Tìm mã vận đơn, SĐT, người gửi/nhận, nhân viên..."
+                          value={keyword}
+                          onChange={(e) => setKeyword(e.target.value)}
+                        />
+                      </Col>
+                      <Col xs={12} md={5}>
+                        <Select
+                          style={{ width: '100%' }}
+                          value={agingTierFilter}
+                          onChange={(v) => setAgingTierFilter(v as AgingTier)}
+                          options={[
+                            { label: 'Mọi thời gian tồn', value: 'ALL' },
+                            { label: 'Bình thường (<24h)', value: 'UNDER_24H' },
+                            { label: 'Theo dõi (24–48h)', value: '24H_TO_48H' },
+                            { label: 'Cảnh báo (48–72h)', value: '48H_TO_72H' },
+                            { label: 'Quá hạn (>72h)', value: 'OVER_72H' },
+                          ]}
+                        />
+                      </Col>
+                      <Col xs={12} md={4}>
+                        <Select
+                          style={{ width: '100%' }}
+                          value={auditStatusFilter}
+                          onChange={(v) => setAuditStatusFilter(v as InventoryFilter)}
+                          options={[
+                            { label: 'Tất cả kiểm kê', value: 'ALL' },
+                            { label: 'Đã kiểm kê', value: 'SCANNED' },
+                            { label: 'Chưa kiểm kê', value: 'MISSING' },
+                          ]}
+                        />
+                      </Col>
+                      <Col xs={24} md={6}>
+                        <Space wrap>
+                          <Button icon={<FilterOutlined />} onClick={() => setIsAdvancedFilterOpen(true)}>
+                            Bộ lọc nâng cao
+                          </Button>
+                          {activeFilterChips.length > 0 && (
+                            <Button type="link" onClick={handleResetFilters}>
+                              Đặt lại
+                            </Button>
+                          )}
+                        </Space>
+                      </Col>
+                    </Row>
+                    {activeFilterChips.length > 0 && (
+                      <div style={{ marginTop: 10, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                        {activeFilterChips.map((chip) => (
+                          <Tag key={chip.key} closable color="green" onClose={chip.onClear}>
+                            {chip.label}
+                          </Tag>
+                        ))}
+                      </div>
+                    )}
+                  </Card>
+
+                  <VmDataTable<InventoryAuditRow>
+                    title="Danh sách Hàng tồn kho bưu cục"
+                    totalBadge={displayedRows.length}
+                    loading={isLoading}
+                    rowKey={(r) => r.shipment.shipmentCode}
+                    dataSource={displayedRows}
+                    columns={inventoryColumns}
+                    rowSelection={{
+                      selectedRowKeys,
+                      onChange: setSelectedRowKeys,
+                    }}
+                    onExportCsv={() => exportInventoryRowsExcelCsv(displayedRows, inventoryDate)}
+                    toolbarExtra={
+                      <Popover content={columnPickerContent} title="Tùy chỉnh cột hiển thị" trigger="click">
+                        <Button icon={<SettingOutlined />}>Cột</Button>
+                      </Popover>
+                    }
+                  />
+                </Space>
+              ),
+            },
+            {
+              key: 'physical_audit',
+              label: (
+                <span>
+                  <BarcodeOutlined /> Kiểm kê thực tế ({scannedEntries.length})
+                </span>
+              ),
+              children: (
+                <Space orientation="vertical" size={14} style={{ width: '100%' }}>
+                  <Card style={{ borderRadius: 10, borderColor: VANMINH_COLORS.border }}>
+                    <Row gutter={[16, 16]} align="middle">
+                      <Col xs={24} md={14}>
+                        <Space.Compact style={{ width: '100%' }}>
+                          <Input
+                            ref={scanInputRef}
+                            size="large"
+                            prefix={<BarcodeOutlined />}
+                            placeholder="Quét hoặc nhập mã vận đơn tại kho rồi bấm Enter..."
+                            value={barcodeInput}
+                            onChange={(e) => setBarcodeInput(e.target.value)}
+                            onPressEnter={() => void handleScanBarcode()}
+                          />
+                          <Button type="primary" size="large" onClick={() => void handleScanBarcode()}>
+                            Quét mã
+                          </Button>
+                        </Space.Compact>
+                      </Col>
+                      <Col xs={24} md={10}>
+                        <Space wrap>
+                          <Tag color={sessionStatus === 'IN_PROGRESS' ? 'green' : 'default'}>
+                            {sessionStatus === 'IN_PROGRESS' ? 'Đang kiểm kê' : sessionStatus === 'CLOSED' ? 'Đã chốt phiên' : 'Chưa bắt đầu'}
+                          </Tag>
+                          <Button
+                            onClick={() => setSessionStatus(sessionStatus === 'IN_PROGRESS' ? 'CLOSED' : 'IN_PROGRESS')}
+                          >
+                            {sessionStatus === 'IN_PROGRESS' ? 'Chốt phiên kiểm kê' : 'Mở phiên mới'}
+                          </Button>
+                        </Space>
+                      </Col>
+                    </Row>
+                    {scanFeedback && (
+                      <Alert style={{ marginTop: 12 }} type={scanFeedback.type} showIcon message={scanFeedback.text} />
+                    )}
+                  </Card>
+
+                  <VmDataTable<ScannedAuditEntry>
+                    title="Kết quả đối chiếu quét thực tế trong phiên"
+                    totalBadge={scannedEntries.length}
+                    dataSource={scannedEntries}
+                    columns={[
+                      { title: 'Mã vận đơn', dataIndex: 'code', render: (c: string) => <CopyableShipmentCode code={c} /> },
+                      { title: 'Thời điểm quét', dataIndex: 'scannedAt', render: (v: string) => formatDateTime(v) },
+                      {
+                        title: 'Kết quả đối chiếu',
+                        dataIndex: 'result',
+                        render: (res: ScannedAuditEntry['result']) =>
+                          res === 'MATCHED' ? (
+                            <Tag color="green">Khớp tồn kho</Tag>
+                          ) : res === 'DUPLICATE' ? (
+                            <Tag color="orange">Quét trùng</Tag>
+                          ) : res === 'WRONG_HUB' ? (
+                            <Tag color="red">Sai bưu cục</Tag>
+                          ) : (
+                            <Tag color="purple">Hàng thừa</Tag>
+                          ),
+                      },
+                      { title: 'Ghi chú xử lý', dataIndex: 'note' },
+                    ]}
+                  />
+                </Space>
+              ),
+            },
+            {
+              key: 'movements',
+              label: (
+                <span>
+                  <HistoryOutlined /> Lịch sử xuất nhập
+                </span>
+              ),
+              children: (
+                <VmDataTable<InventoryAuditRow>
+                  title="Lịch sử Xuất / Nhập kho gần nhất"
+                  totalBadge={displayedRows.length}
+                  rowKey={(r) => r.shipment.shipmentCode}
+                  dataSource={displayedRows}
+                  columns={[
+                    { title: 'Mã vận đơn', render: (_, r) => <CopyableShipmentCode code={r.shipment.shipmentCode} /> },
+                    { title: 'Bưu cục', dataIndex: 'hubCode' },
+                    { title: 'Cập nhật gần nhất', render: (_, r) => formatDateTime(r.shipment.updatedAt) },
+                    { title: 'Trạng thái', render: (_, r) => <Tag color="blue">{r.statusLabel}</Tag> },
+                    { title: 'Người thao tác cuối', render: (_, r) => r.lastActor.actorName },
+                    {
+                      title: 'Hành trình',
+                      render: (_, r) => (
+                        <Button size="small" icon={<EyeOutlined />} onClick={() => setInspectedRow(r)}>
+                          Xem chi tiết
+                        </Button>
+                      ),
+                    },
+                  ]}
+                />
+              ),
+            },
+            {
+              key: 'anomalies',
+              label: (
+                <span>
+                  <AlertOutlined /> Bất thường &amp; Chênh lệch ({anomalyRows.length})
+                </span>
+              ),
+              children: (
+                <Space orientation="vertical" size={14} style={{ width: '100%' }}>
+                  <VmDataTable
+                    title="Trách nhiệm giữ hàng theo Bưu tá / Nhóm Hub"
+                    totalBadge={courierHubGroups.length}
+                    rowKey={(g) => `${g.hubCode}_${g.courierId}`}
+                    dataSource={courierHubGroups}
+                    columns={[
+                      { title: 'Bưu cục', dataIndex: 'hubCode' },
+                      { title: 'Nhân viên / Bưu tá', dataIndex: 'courierName', render: (v: string) => <strong>{v}</strong> },
+                      { title: 'Tổng kiện giữ', dataIndex: 'totalCount', align: 'right' },
+                      {
+                        title: 'Quá hạn >72h',
+                        dataIndex: 'over72hCount',
+                        align: 'right',
+                        render: (v: number) => (v > 0 ? <Tag color="red">{v}</Tag> : 0),
+                      },
+                      {
+                        title: 'Chưa kiểm kê',
+                        dataIndex: 'missingScanCount',
+                        align: 'right',
+                        render: (v: number) => (v > 0 ? <Tag color="orange">{v}</Tag> : 0),
+                      },
+                    ]}
+                  />
+
+                  <VmDataTable<InventoryAuditRow>
+                    title="Danh sách Kiện bất thường / Quá hạn SLA / Quay kho"
+                    totalBadge={anomalyRows.length}
+                    rowKey={(r) => r.shipment.shipmentCode}
+                    dataSource={anomalyRows}
+                    columns={[
+                      { title: 'Mã vận đơn', render: (_, r) => <CopyableShipmentCode code={r.shipment.shipmentCode} /> },
+                      { title: 'Bưu cục', dataIndex: 'hubCode' },
+                      { title: 'Tuổi tồn', render: (_, r) => <Tag color="red">{formatDurationDetailedVi(r.ageHours)}</Tag> },
+                      { title: 'Trạng thái', render: (_, r) => <Tag color="orange">{r.statusLabel}</Tag> },
+                      { title: 'Phụ trách', render: (_, r) => r.lastActor.actorName },
+                      {
+                        title: 'Thao tác',
+                        render: (_, r) => (
+                          <Button size="small" icon={<EyeOutlined />} onClick={() => setInspectedRow(r)}>
+                            Chi tiết
+                          </Button>
+                        ),
+                      },
+                    ]}
+                  />
+                </Space>
+              ),
+            },
+            {
+              key: 'audit_logs',
+              label: (
+                <span>
+                  <AuditOutlined /> Nhật ký thao tác
+                </span>
+              ),
+              children: (
+                <VmDataTable<ScannedAuditEntry>
+                  title="Nhật ký thao tác phiên kiểm kê"
+                  totalBadge={scannedEntries.length}
+                  dataSource={scannedEntries}
+                  columns={[
+                    { title: 'Thời gian', dataIndex: 'scannedAt', render: (v: string) => formatDateTime(v) },
+                    { title: 'Người thực hiện', render: () => session?.user.username || 'ops' },
+                    { title: 'Mã vận đơn', dataIndex: 'code' },
+                    { title: 'Kết quả', dataIndex: 'result', render: (v: string) => <Tag>{v}</Tag> },
+                    { title: 'Chi tiết', dataIndex: 'note' },
+                  ]}
+                />
+              ),
+            },
+          ]}
+        />
+      </Space>
+
+      {/* Advanced Filter Drawer */}
+      <Drawer
+        title="Bộ lọc nâng cao Kiểm kê kho"
+        placement="right"
+        size="default"
+        open={isAdvancedFilterOpen}
+        onClose={() => setIsAdvancedFilterOpen(false)}
+        footer={
+          <Space style={{ width: '100%', justifyContent: 'space-between' }}>
+            <Button onClick={handleResetFilters}>Đặt lại tất cả</Button>
+            <Button type="primary" onClick={() => setIsAdvancedFilterOpen(false)}>
+              Áp dụng bộ lọc
+            </Button>
+          </Space>
+        }
+      >
+        <Space orientation="vertical" size={14} style={{ width: '100%' }}>
+          <div>
+            <Text strong>Dán nhiều mã vận đơn (mỗi dòng 1 mã hoặc cách nhau dấu phẩy)</Text>
+            <Input.TextArea
+              rows={4}
+              style={{ marginTop: 6 }}
+              placeholder="VMCPN2026120001&#10;VMCPN2026120002"
+              value={multiCodesRaw}
+              onChange={(e) => setMultiCodesRaw(e.target.value)}
+            />
+          </div>
+          <div>
+            <Text strong>Lọc theo COD</Text>
+            <Select
+              style={{ width: '100%', marginTop: 6 }}
+              value={codFilter}
+              onChange={(v) => setCodFilter(v as 'ALL' | 'COD' | 'NO_COD')}
+              options={[
+                { label: 'Tất cả đơn', value: 'ALL' },
+                { label: 'Chỉ đơn có thu hộ COD', value: 'COD' },
+                { label: 'Chỉ đơn không COD', value: 'NO_COD' },
+              ]}
+            />
+          </div>
+          <div>
+            <Text strong>Nhân viên thao tác cuối</Text>
+            <Select
+              showSearch
+              style={{ width: '100%', marginTop: 6 }}
+              value={actorFilter}
+              onChange={setActorFilter}
+              options={[
+                { label: 'Tất cả nhân viên', value: 'ALL' },
+                ...(Array.isArray(distinctActors)
+                  ? distinctActors.map((a: any) =>
+                      typeof a === 'string'
+                        ? { label: a, value: a }
+                        : { label: a.actorName || a.name || a.label || String(a), value: a.actorId || a.id || a.value || String(a) },
+                    )
+                  : []),
+              ]}
+            />
+          </div>
+          <Checkbox checked={reentryOnly} onChange={(e) => setReentryOnly(e.target.checked)}>
+            Chỉ hiển thị đơn nhập kho lại / giao thất bại (NDR)
+          </Checkbox>
+        </Space>
+      </Drawer>
+
+      {/* SOP Guide Modal */}
+      <Modal
+        title="Quy chuẩn tính thời gian tồn kho & kiểm kê Bưu Chính Văn Minh"
+        open={isGuideOpen}
+        onCancel={() => setIsGuideOpen(false)}
+        footer={<Button type="primary" onClick={() => setIsGuideOpen(false)}>Đã hiểu</Button>}
+      >
+        <Space orientation="vertical" size={8}>
+          <Text><strong>• Tồn hiện tại:</strong> Tính từ lần nhập kho hợp lệ gần nhất đến hiện tại.</Text>
+          <Text><strong>• Tồn lũy kế:</strong> Tổng thời gian kiện nằm trong kho qua tất cả các đợt nhập/xuất.</Text>
+          <Text><strong>• Ngưỡng SLA:</strong> &lt;24h Bình thường • 24–48h Theo dõi • 48–72h Cảnh báo • &gt;72h Quá hạn.</Text>
+        </Space>
+      </Modal>
+
+      {/* Detail Drawer */}
+      {inspectedRow && (
         <InventoryDetailDrawer
           row={inspectedRow}
           accessToken={accessToken}
           onClose={() => setInspectedRow(null)}
         />
-      ) : null}
-    </section>
+      )}
+    </div>
   );
 }
-export default OpsMetricsInventoryMonitorPage;

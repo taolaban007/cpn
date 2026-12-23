@@ -1,0 +1,133 @@
+/* ============================================================================
+ * Bưu Chính Văn Minh — Unified Ant Design v5 Enterprise Harmonization Layer
+ * Applied globally across ops-web (5173) and admin-web (5175) so every screen
+ * (including legacy tables/forms) matches AntD v5 corporate SaaS aesthetics.
+ * ============================================================================ */
+
+:root {
+  --vm-primary: #0C7D41;
+  --vm-primary-hover: #096635;
+  --vm-primary-soft: #EAF7EF;
+  --vm-yellow: #FFF300;
+  --vm-bg: #F6F8FA;
+  --vm-surface: #FFFFFF;
+  --vm-surface-muted: #F8FAFC;
+  --vm-border: #E5E7EB;
+  --vm-border-subtle: #F1F5F9;
+  --vm-text: #172B24;
+  --vm-text-secondary: #475569;
+  --vm-text-muted: #64748B;
+}
+
+body {
+  background-color: var(--vm-bg) !important;
+  color: var(--vm-text);
+  font-family: 'Inter', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Harmonize AntD Table & Card aesthetics */
+.ant-card {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+.ant-table-wrapper .ant-table-thead > tr > th {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--vm-text-secondary) !important;
+  background: var(--vm-surface-muted) !important;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr > td {
+  font-size: 13.5px;
+  color: var(--vm-text);
+}
+
+/* Harmonize legacy pages across ops-web & admin-web to flat enterprise look */
+.ops-page-card,
+.admin-panel,
+.admin-card,
+.ops-card,
+.ops-panel,
+.ops-monitor-card {
+  background: var(--vm-surface) !important;
+  border: 1px solid var(--vm-border) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Clean uniform inputs & selects on legacy screens */
+.admin-main-panel input:not([type='checkbox']):not([type='radio']):not(.ant-input):not(.ant-select-selection-search-input),
+.admin-main-panel select:not(.ant-select-selector) {
+  height: 38px;
+  border: 1px solid var(--vm-border);
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 13.5px;
+  background: var(--vm-surface);
+  color: var(--vm-text);
+}
+
+.admin-main-panel input:focus,
+.admin-main-panel select:focus {
+  border-color: var(--vm-primary);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(12, 125, 65, 0.12);
+}
+
+/* Crisp enterprise tables on legacy admin/ops pages */
+.admin-table,
+.ops-data-table {
+  border-collapse: collapse;
+  background: var(--vm-surface);
+}
+
+.admin-table th,
+.ops-data-table th {
+  background: var(--vm-surface-muted) !important;
+  color: var(--vm-text-secondary) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  border-bottom: 1px solid var(--vm-border) !important;
+}
+
+.admin-table td,
+.ops-data-table td {
+  border-bottom: 1px solid var(--vm-border-subtle) !important;
+  font-size: 13.5px;
+}
+
+.admin-table tbody tr:hover td,
+.ops-data-table tbody tr:hover td {
+  background: #F4FBF7 !important;
+}
+
+
+/* CMDK Command Palette items */
+[cmdk-group-heading] {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--vm-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 10px 4px;
+}
+
+.vm-cmdk-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--vm-text);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.vm-cmdk-item[data-selected='true'],
+.vm-cmdk-item:hover {
+  background: var(--vm-primary-soft);
+  color: var(--vm-primary);
+}

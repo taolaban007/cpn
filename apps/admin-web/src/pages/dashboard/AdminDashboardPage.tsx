@@ -1,5 +1,16 @@
 import React, { Suspense, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { Button, Card, Col, Row, Space, Tag, Typography } from 'antd';
+import {
+  ApartmentOutlined,
+  ControlOutlined,
+  EnvironmentOutlined,
+  GlobalOutlined,
+  ReloadOutlined,
+  TeamOutlined,
+  WarningOutlined,
+} from '@ant-design/icons';
+import { VANMINH_COLORS, VmDataTable, VmPageHeader, VmStatCard } from '@vm/ui';
 
 import { useAdminUsersQuery } from '../../features/auth/auth.api';
 import type { AdminUserDto } from '../../features/auth/auth.types';
@@ -7,22 +18,12 @@ import {
   useConfigsQuery,
   useHubsQuery,
   useNdrReasonsQuery,
-  useRegionalHierarchyQuery,
   useZonesQuery,
 } from '../../features/masterdata/masterdata.api';
 import { routePaths } from '../../navigation/routes';
-import { getErrorMessage } from '../../services/api/errors';
 import { useAuthStore } from '../../store/authStore';
-import { BusinessOperationsSection } from './components/BusinessOperationsSection';
 
-interface DashboardStat {
-  label: string;
-  value: string;
-  description: string;
-  icon: string;
-  badge: string;
-  color: string;
-}
+const { Text } = Typography;
 
 export interface RoleMixChartPoint {
   name: string;
@@ -46,394 +47,226 @@ const AdminDashboardCharts = React.lazy(() =>
   })),
 );
 
-interface DashboardChartsErrorBoundaryProps {
-  children: React.ReactNode;
-}
-
-interface DashboardChartsErrorBoundaryState {
-  hasError: boolean;
-}
-
-class DashboardChartsErrorBoundary extends React.Component<
-  DashboardChartsErrorBoundaryProps,
-  DashboardChartsErrorBoundaryState
-> {
-  state: DashboardChartsErrorBoundaryState = {
-    hasError: false,
-  };
-
-  static getDerivedStateFromError(): DashboardChartsErrorBoundaryState {
-    return {
-      hasError: true,
-    };
-  }
-
-  render(): React.ReactNode {
-    if (this.state.hasError) {
-      return (
-        <section className="admin-dashboard-status admin-dashboard-status-warning">
-          Biểu đồ phân tích đang gặp lỗi tải thư viện, các số liệu KPI vẫn hiển thị bình thường.
-        </section>
-      );
-    }
-
-    return this.props.children;
-  }
-}
-
 function uniqueUsersById(users: AdminUserDto[]): AdminUserDto[] {
   return Array.from(new Map(users.map((user) => [user.id, user])).values());
 }
 
-function formatCount(value: number): string {
-  return new Intl.NumberFormat('vi-VN').format(value);
-}
-
 export function AdminDashboardPage(): React.JSX.Element {
-  const session = useAuthStore((state) => state.session);
-  const accessToken = session?.tokens.accessToken ?? null;
+  const accessToken = useAuthStore((state) => state.session?.tokens.accessToken ?? null);
 
   const opsUsersQuery = useAdminUsersQuery(accessToken, { roleGroup: 'OPS' });
-  const shipperUsersQuery = useAdminUsersQuery(accessToken, { roleGroup: 'SHIPPER' });
+  const courierUsersQuery = useAdminUsersQuery(accessToken, { roleGroup: 'SHIPPER' });
   const merchantUsersQuery = useAdminUsersQuery(accessToken, { roleGroup: 'MERCHANT' });
   const customerUsersQuery = useAdminUsersQuery(accessToken, { roleGroup: 'CUSTOMER' });
   const hubsQuery = useHubsQuery(accessToken, {});
   const zonesQuery = useZonesQuery(accessToken, {});
   const ndrReasonsQuery = useNdrReasonsQuery(accessToken, {});
   const configsQuery = useConfigsQuery(accessToken, {});
-  const regionalHierarchyQuery = useRegionalHierarchyQuery(accessToken);
 
-  const queryStates = [
-    opsUsersQuery,
-    shipperUsersQuery,
-    merchantUsersQuery,
-    customerUsersQuery,
-    hubsQuery,
-    zonesQuery,
-    ndrReasonsQuery,
-    configsQuery,
-    regionalHierarchyQuery,
-  ];
-
-  const isLoading = queryStates.some((query) => query.isLoading);
-  const isFetching = queryStates.some((query) => query.isFetching);
-  const errors = queryStates
-    .filter((query) => query.isError)
-    .map((query) => getErrorMessage(query.error));
-
-  const stats = useMemo<DashboardStat[]>(() => {
-    const opsUsers = opsUsersQuery.data ?? [];
-    const shipperUsers = shipperUsersQuery.data ?? [];
-    const merchantUsers = merchantUsersQuery.data ?? [];
-    const customerUsers = customerUsersQuery.data ?? [];
-    const allUsers = uniqueUsersById([
-      ...opsUsers,
-      ...shipperUsers,
-      ...merchantUsers,
-      ...customerUsers,
-    ]);
-    const activeUsers = allUsers.filter((user) => user.status === 'ACTIVE').length;
-    const disabledUsers = allUsers.filter((user) => user.status === 'DISABLED').length;
-
-    const hubs = hubsQuery.data ?? [];
-    const activeHubs = hubs.filter((hub) => hub.isActive).length;
-    const inactiveHubs = hubs.length - activeHubs;
-
-    const zones = zonesQuery.data ?? [];
-    const activeZones = zones.filter((zone) => zone.isActive).length;
-
-    const ndrReasons = ndrReasonsQuery.data ?? [];
-    const activeNdrReasons = ndrReasons.filter((reason) => reason.isActive).length;
-
-    const configs = configsQuery.data ?? [];
-
-    return [
-      {
-        label: 'Tổng người dùng',
-        value: formatCount(allUsers.length),
-        description: `${formatCount(activeUsers)} Hoạt động / ${formatCount(disabledUsers)} Vô hiệu`,
-        icon: 'group',
-        badge: 'Hệ thống RBAC',
-        color: '#4f46e5',
-      },
-      {
-        label: 'Tài khoản Ops',
-        value: formatCount(opsUsers.length),
-        description: 'Nhóm vận hành nội bộ',
-        icon: 'admin_panel_settings',
-        badge: 'Vận hành',
-        color: '#0284c7',
-      },
-      {
-        label: 'Tài khoản Shipper',
-        value: formatCount(shipperUsers.length),
-        description: 'Nhân sự giao nhận / Courier',
-        icon: 'local_shipping',
-        badge: 'Giao nhận',
-        color: '#059669',
-      },
-      {
-        label: 'Tài khoản Merchant',
-        value: formatCount(merchantUsers.length),
-        description: 'Khách hàng / Đối tác gửi đơn',
-        icon: 'storefront',
-        badge: 'Shop kinh doanh',
-        color: '#d97706',
-      },
-      {
-        label: 'Tài khoản Khách lẻ Mobile',
-        value: formatCount(customerUsers.length),
-        description: 'Người dùng Customer Mobile App',
-        icon: 'person',
-        badge: 'Mobile App',
-        color: '#0284c7',
-      },
-      {
-        label: 'Hub',
-        value: formatCount(hubs.length),
-        description: `${formatCount(activeHubs)} Hoạt động / ${formatCount(inactiveHubs)} Tắt`,
-        icon: 'hub',
-        badge: 'Bưu cục',
-        color: '#7c3aed',
-      },
-      {
-        label: 'Zone Hoạt động',
-        value: formatCount(activeZones),
-        description: `${formatCount(zones.length)} Zone phân vùng toàn quốc`,
-        icon: 'map',
-        badge: 'Khu vực',
-        color: '#0d9488',
-      },
-      {
-        label: 'Lý do NDR Active',
-        value: formatCount(activeNdrReasons),
-        description: `${formatCount(ndrReasons.length)} lý do không giao được`,
-        icon: 'report_problem',
-        badge: 'Sự cố đơn',
-        color: '#ea580c',
-      },
-      {
-        label: 'Cấu hình Masterdata',
-        value: formatCount(configs.length),
-        description: 'Tham số hệ thống dùng chung',
-        icon: 'settings_suggest',
-        badge: 'Cấu hình',
-        color: '#475569',
-      },
-    ];
-  }, [
-    configsQuery.data,
-    hubsQuery.data,
-    merchantUsersQuery.data,
-    ndrReasonsQuery.data,
-    opsUsersQuery.data,
-    shipperUsersQuery.data,
-    zonesQuery.data,
-  ]);
-  const charts = useMemo(() => {
-    const opsUsers = opsUsersQuery.data ?? [];
-    const shipperUsers = shipperUsersQuery.data ?? [];
-    const merchantUsers = merchantUsersQuery.data ?? [];
-    const allUsers = uniqueUsersById([
-      ...opsUsers,
-      ...shipperUsers,
-      ...merchantUsers,
-    ]);
-
-    const hubs = hubsQuery.data ?? [];
-    const zones = zonesQuery.data ?? [];
-    const ndrReasons = ndrReasonsQuery.data ?? [];
-    const configs = configsQuery.data ?? [];
-
-    const activeUsers = allUsers.filter((user) => user.status === 'ACTIVE').length;
-    const disabledUsers = allUsers.filter((user) => user.status === 'DISABLED').length;
-
-    const roleMix = [
-      { name: 'Ops', value: opsUsers.length },
-      { name: 'Shipper', value: shipperUsers.length },
-      { name: 'Merchant', value: merchantUsers.length },
-    ];
-
-    const userStatus = [
-      { name: 'ACTIVE', value: activeUsers },
-      { name: 'DISABLED', value: disabledUsers },
-    ];
-
-    const masterdataHealth = [
-      {
-        name: 'Hub',
-        active: hubs.filter((hub) => hub.isActive).length,
-        inactive: hubs.filter((hub) => !hub.isActive).length,
-      },
-      {
-        name: 'Zone',
-        active: zones.filter((zone) => zone.isActive).length,
-        inactive: zones.filter((zone) => !zone.isActive).length,
-      },
-      {
-        name: 'NDR',
-        active: ndrReasons.filter((reason) => reason.isActive).length,
-        inactive: ndrReasons.filter((reason) => !reason.isActive).length,
-      },
-      {
-        name: 'Config',
-        active: configs.length,
-        inactive: 0,
-      },
-    ];
-
-    return {
-      roleMix,
-      userStatus,
-      masterdataHealth,
-    };
-  }, [
-    configsQuery.data,
-    hubsQuery.data,
-    merchantUsersQuery.data,
-    ndrReasonsQuery.data,
-    opsUsersQuery.data,
-    shipperUsersQuery.data,
-    zonesQuery.data,
-  ]);
-  const hasAnyMetricData = stats.some((item) => item.value !== '0');
-  const hasUserData = charts.roleMix.some((item) => item.value > 0);
-  const hasStatusData = charts.userStatus.some((item) => item.value > 0);
-  const hasMasterdataData = charts.masterdataHealth.some(
-    (item) => item.active > 0 || item.inactive > 0,
+  const allUsers = useMemo(
+    () =>
+      uniqueUsersById([
+        ...(opsUsersQuery.data ?? []),
+        ...(courierUsersQuery.data ?? []),
+        ...(merchantUsersQuery.data ?? []),
+        ...(customerUsersQuery.data ?? []),
+      ]),
+    [opsUsersQuery.data, courierUsersQuery.data, merchantUsersQuery.data, customerUsersQuery.data],
   );
-  const statusMessage = (() => {
-    if (isLoading) {
-      return 'Đang tải số liệu dashboard...';
-    }
 
-    if (errors.length > 0) {
-      return `Không tải được một phần số liệu: ${Array.from(new Set(errors)).join('; ')}`;
-    }
+  const hubs = hubsQuery.data ?? [];
+  const vmHubs = useMemo(() => hubs.filter((h) => h.code.startsWith('VM')), [hubs]);
+  const zones = zonesQuery.data ?? [];
+  const ndrReasons = ndrReasonsQuery.data ?? [];
+  const configs = configsQuery.data ?? [];
 
-    if (!hasAnyMetricData) {
-      return 'Chưa có dữ liệu người dùng hoặc masterdata để thống kê.';
-    }
+  const roleMixData: RoleMixChartPoint[] = useMemo(
+    () => [
+      { name: 'Vận hành (Ops)', value: (opsUsersQuery.data ?? []).length },
+      { name: 'Bưu tá (Shipper)', value: (courierUsersQuery.data ?? []).length },
+      { name: 'Đối tác (Merchant)', value: (merchantUsersQuery.data ?? []).length },
+      { name: 'Khách hàng', value: (customerUsersQuery.data ?? []).length },
+    ],
+    [opsUsersQuery.data, courierUsersQuery.data, merchantUsersQuery.data, customerUsersQuery.data],
+  );
 
-    if (isFetching) {
-      return 'Đang đồng bộ số liệu mới...';
-    }
+  const userStatusData: UserStatusChartPoint[] = useMemo(() => {
+    const active = allUsers.filter((u) => u.status === 'ACTIVE').length;
+    const inactive = allUsers.length - active;
+    return [
+      { name: 'Đang hoạt động', value: active },
+      { name: 'Tạm khóa', value: inactive },
+    ];
+  }, [allUsers]);
 
-    return 'Số liệu được lấy từ API người dùng và masterdata hiện có.';
-  })();
+  const masterdataHealthData: MasterdataHealthChartPoint[] = useMemo(
+    () => [
+      {
+        name: 'Bưu cục / Hub',
+        active: hubs.filter((h) => h.isActive).length,
+        inactive: hubs.filter((h) => !h.isActive).length,
+      },
+      {
+        name: 'Zone Vùng',
+        active: zones.filter((z) => z.isActive).length,
+        inactive: zones.filter((z) => !z.isActive).length,
+      },
+      {
+        name: 'Lý do NDR',
+        active: ndrReasons.filter((n) => n.isActive).length,
+        inactive: ndrReasons.filter((n) => !n.isActive).length,
+      },
+    ],
+    [hubs, zones, ndrReasons],
+  );
 
   return (
-    <div className="admin-dashboard">
-      <section className="admin-dashboard-hero" style={{ padding: '12px 16px' }}>
-        <div>
-          <h2 style={{ margin: 0, fontSize: '18px' }}>Tổng quan admin</h2>
-          <p style={{ margin: '4px 0 0', fontSize: '12.5px', color: '#64748b' }} aria-live="polite">
-            {statusMessage}
-          </p>
-        </div>
-        <div className="admin-user-summary" style={{ padding: '6px 12px', fontSize: '12px' }}>
-          <strong>{session?.user.username ?? 'Không có'}</strong>
-          <small>{(session?.user.roles ?? []).join(', ') || 'Không có'}</small>
-        </div>
-      </section>
-
-      <section
-        className="admin-stats-grid"
-        style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: '10px' }}
-      >
-        {stats.map((item) => (
-          <article
-            key={item.label}
-            className="admin-stat-card"
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'space-between',
-              padding: '10px 12px',
-              border: '1px solid #e2e8f0',
-              borderRadius: '8px',
-              backgroundColor: '#ffffff',
-            }}
-          >
-            <small style={{ fontWeight: 600, color: '#64748b', fontSize: '12px' }}>{item.label}</small>
-            <strong style={{ fontSize: '20px', fontWeight: 700, color: '#0f172a', margin: '3px 0' }}>
-              {isLoading ? '...' : item.value}
-            </strong>
-            <span style={{ fontSize: '11.5px', color: '#64748b' }}>
-              {isLoading ? 'Đang tải...' : item.description}
-            </span>
-          </article>
-        ))}
-      </section>
-
-      {/* Báo cáo Mạng lưới Hub 3 Miền Toàn quốc */}
-      <section style={{ backgroundColor: '#ffffff', borderRadius: '8px', border: '1px solid #e2e8f0', padding: '14px 16px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
-          <h3 style={{ fontSize: '14.5px', fontWeight: 700, color: '#0f172a', margin: 0 }}>
-            Mạng lưới Hub 3 Miền (Bắc · Trung · Nam)
-          </h3>
-          <Link
-            to={routePaths.masterdataHubs}
-            style={{ fontSize: '12px', fontWeight: 600, color: '#334155', textDecoration: 'none', padding: '4px 10px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
-          >
-            Quản lý Bưu cục
-          </Link>
-        </div>
-
-        {regionalHierarchyQuery.isLoading ? <p style={{ margin: 0, fontSize: '12.5px' }}>Đang tải báo cáo 3 miền...</p> : null}
-        {regionalHierarchyQuery.isSuccess && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '10px' }}>
-            {(regionalHierarchyQuery.data ?? []).map((region) => (
-              <div
-                key={region.regionKey}
-                style={{
-                  border: '1px solid #e2e8f0',
-                  borderRadius: '6px',
-                  padding: '10px 12px',
-                  backgroundColor: '#f8fafc',
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                  <strong style={{ fontSize: '13.5px', color: '#0f172a' }}>{region.regionName}</strong>
-                  <span style={{ fontSize: '11px', color: '#475569' }}>{region.zoneCode}</span>
-                </div>
-                <div style={{ fontSize: '12px', color: '#475569' }}>
-                  {region.regionalHub?.name ?? 'Hub Khu vực'} ({region.regionalHub?.code ?? 'N/A'})
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginTop: '6px', paddingTop: '6px', borderTop: '1px solid #e2e8f0', color: '#334155' }}>
-                  <span>{region.provincesCount} Tỉnh/Thành</span>
-                  <span>{region.branchHubsCount} Hub</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
-
-      <DashboardChartsErrorBoundary>
-        <Suspense
-          fallback={
-            <section className="admin-dashboard-status">
-              Đang tải biểu đồ phân tích...
-            </section>
-          }
-        >
-          <AdminDashboardCharts
-            roleMix={charts.roleMix}
-            userStatus={charts.userStatus}
-            masterdataHealth={charts.masterdataHealth}
-            hasUserData={hasUserData}
-            hasStatusData={hasStatusData}
-            hasMasterdataData={hasMasterdataData}
-            formatCount={formatCount}
-          />
-        </Suspense>
-      </DashboardChartsErrorBoundary>
-
-      <BusinessOperationsSection
-        hubs={hubsQuery.data ?? []}
-        ndrReasons={ndrReasonsQuery.data ?? []}
+    <Space orientation="vertical" size={24} style={{ width: '100%' }}>
+      <VmPageHeader
+        breadcrumb="Quản trị hệ thống • Bưu Chính Văn Minh"
+        title="Tổng quan Quản trị & Danh mục Toàn quốc"
+        subtitle="Kiểm soát tập trung mạng lưới 134 bưu cục/hub, tài khoản nhân sự, phân quyền và cấu hình tham số nghiệp vụ."
+        extra={
+          <>
+            <Button
+              icon={<ReloadOutlined />}
+              onClick={() => {
+                hubsQuery.refetch();
+                zonesQuery.refetch();
+                ndrReasonsQuery.refetch();
+                configsQuery.refetch();
+              }}
+            >
+              Làm mới
+            </Button>
+            <Link to={routePaths.masterdataHubs}>
+              <Button type="primary" icon={<ApartmentOutlined />}>
+                Quản lý Bưu cục
+              </Button>
+            </Link>
+          </>
+        }
       />
-    </div>
+
+      <Row gutter={[16, 16]}>
+        <Col xs={24} sm={12} lg={6}>
+          <VmStatCard
+            label="Tổng mạng lưới Bưu cục"
+            value={hubs.length}
+            subtitle={`${vmHubs.length} bưu cục chính thức Văn Minh (VM*)`}
+            icon={<ApartmentOutlined />}
+            tone="green"
+          />
+        </Col>
+        <Col xs={24} sm={12} lg={6}>
+          <VmStatCard
+            label="Tổng tài khoản hệ thống"
+            value={allUsers.length}
+            subtitle={`Ops: ${(opsUsersQuery.data ?? []).length} • Shipper: ${(courierUsersQuery.data ?? []).length}`}
+            icon={<TeamOutlined />}
+            tone="blue"
+          />
+        </Col>
+        <Col xs={24} sm={12} lg={6}>
+          <VmStatCard
+            label="Zone Vùng & Lý do NDR"
+            value={`${zones.length} / ${ndrReasons.length}`}
+            subtitle="Danh mục phân vùng & mã lý do sự cố"
+            icon={<EnvironmentOutlined />}
+            tone="amber"
+          />
+        </Col>
+        <Col xs={24} sm={12} lg={6}>
+          <VmStatCard
+            label="Tham số cấu hình dịch vụ"
+            value={configs.length}
+            subtitle="Cước phí, SLA, chính sách vận hành"
+            icon={<ControlOutlined />}
+            tone="neutral"
+          />
+        </Col>
+      </Row>
+
+      <Suspense
+        fallback={
+          <Card style={{ borderRadius: 10 }}>
+            <Text type="secondary">Đang tải biểu đồ phân tích hệ thống...</Text>
+          </Card>
+        }
+      >
+        <AdminDashboardCharts
+          roleMixData={roleMixData}
+          userStatusData={userStatusData}
+          masterdataHealthData={masterdataHealthData}
+        />
+      </Suspense>
+
+      <VmDataTable
+        title="Danh sách Bưu cục Chính thức Bưu Chính Văn Minh"
+        subtitle="Đồng bộ trực tiếp từ dữ liệu thực tế CPN Văn Minh (địa chỉ chi tiết & số điện thoại bưu cục)."
+        totalBadge={vmHubs.length}
+        rowKey="id"
+        dataSource={vmHubs}
+        toolbarExtra={
+          <Space>
+            <Link to={routePaths.masterdataHubNetworkMap}>
+              <Button icon={<GlobalOutlined />} size="small">
+                Bản đồ Geofence
+              </Button>
+            </Link>
+            <Link to={routePaths.masterdataNdrReasons}>
+              <Button icon={<WarningOutlined />} size="small">
+                Lý do NDR
+              </Button>
+            </Link>
+          </Space>
+        }
+        columns={[
+          {
+            title: 'Mã Bưu cục',
+            dataIndex: 'code',
+            width: 120,
+            render: (code: string) => <Tag color="green" style={{ fontWeight: 600 }}>{code}</Tag>,
+          },
+          {
+            title: 'Tên Bưu cục / Điểm giao dịch',
+            dataIndex: 'name',
+            render: (name: string) => <strong>{name}</strong>,
+          },
+          {
+            title: 'Khu vực / Tỉnh',
+            dataIndex: 'district',
+            render: (v: string | null) => v || '—',
+          },
+          {
+            title: 'Địa chỉ & Hotline',
+            dataIndex: 'address',
+            render: (addr: string | null) => {
+              let parsed: Record<string, string> = {};
+              try {
+                parsed = JSON.parse(addr || '{}');
+              } catch {
+                parsed = {};
+              }
+              return (
+                <div>
+                  <div>{parsed.addressLine || addr || '—'}</div>
+                  <Text type="secondary" style={{ fontSize: 12 }}>
+                    SĐT: {parsed.phone || '1900 6762'}
+                  </Text>
+                </div>
+              );
+            },
+          },
+          {
+            title: 'Trạng thái',
+            dataIndex: 'isActive',
+            width: 130,
+            render: (active: boolean) =>
+              active ? <Tag color="green">Hoạt động</Tag> : <Tag color="default">Tạm ngưng</Tag>,
+          },
+        ]}
+      />
+    </Space>
   );
 }

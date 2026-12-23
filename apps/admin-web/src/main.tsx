@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 
 import { BootstrapApp } from './app/bootstrap';
 import './app/theme.css';
+import '@vm/ui/theme/vanMinhGlobalHarmonize.css';
 
 // Automatically handle Vite dynamic import chunk failures when a new production version is deployed
 if (typeof window !== 'undefined') {

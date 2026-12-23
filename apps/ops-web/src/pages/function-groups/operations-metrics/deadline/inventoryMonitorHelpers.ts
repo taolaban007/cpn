@@ -657,3 +657,249 @@ export const exportMissingAuditManifestCsv = (
   inventoryDate: string,
   hubScope: string,
 ): void => downloadMissingInventoryCsv(rows, hubScope, inventoryDate);
+
+export function formatVnd(amount?: number | null): string {
+  return `${new Intl.NumberFormat('vi-VN').format(Number(amount ?? 0))} ₫`;
+}
+
+export interface StorageSessionItem {
+  index: number;
+  inboundAt: string;
+  outboundAt: string | null;
+  durationHours: number;
+  reason: string;
+  warehouseCode: string;
+  isOpen: boolean;
+}
+
+export interface TimelineStorageMetrics {
+  currentStorageHours: number | null;
+  accumulatedStorageHours: number | null;
+  shipmentAgeHours: number | null;
+  inactivityHours: number | null;
+  inboundCount: number;
+  outboundCount: number;
+  reentryCount: number;
+  deliveryFailedCount: number;
+  firstInboundAt: string | null;
+  latestInboundAt: string | null;
+  latestOutboundAt: string | null;
+  latestInboundReason: string;
+  storageSessions: StorageSessionItem[];
+  hasIncompleteHistory: boolean;
+}
+
+export interface TimelineEventLike {
+  id: string;
+  eventTypeCode?: string | null;
+  eventType?: string | null;
+  eventSource?: string | null;
+  statusAfterEventCode?: string | null;
+  statusAfterEvent?: string | null;
+  locationCode?: string | null;
+  locationText?: string | null;
+  occurredAt: string;
+  note?: string | null;
+}
+
+const INBOUND_EVENT_TOKENS = ['INBOUND', 'PICKUP', 'RECEIVED', 'RETURN_TO_WAREHOUSE', 'REENTRY', 'CREATED_AT_COUNTER'];
+const OUTBOUND_EVENT_TOKENS = ['OUTBOUND', 'DISPATCH', 'DELIVERING', 'OUT_FOR_DELIVERY', 'HANDOVER', 'DELIVERED', 'RETURNED'];
+
+function isInboundEventCode(code: string): boolean {
+  const upper = code.toUpperCase();
+  if (upper.includes('INVENTORY')) return false;
+  return INBOUND_EVENT_TOKENS.some((t) => upper.includes(t));
+}
+
+function isOutboundEventCode(code: string): boolean {
+  const upper = code.toUpperCase();
+  return OUTBOUND_EVENT_TOKENS.some((t) => upper.includes(t));
+}
+
+export function formatDurationDetailedVi(hours: number | null): string {
+  if (hours === null || !Number.isFinite(hours) || hours < 0) {
+    return 'Chưa xác định';
+  }
+  const totalMinutes = Math.round(hours * 60);
+  const days = Math.floor(totalMinutes / (24 * 60));
+  const remHours = Math.floor((totalMinutes % (24 * 60)) / 60);
+  const remMinutes = totalMinutes % 60;
+  if (days > 0) {
+    return `${days} ngày ${remHours} giờ ${remMinutes} phút`;
+  }
+  if (remHours > 0) {
+    return `${remHours} giờ ${remMinutes} phút`;
+  }
+  return `${remMinutes} phút`;
+}
+
+export function computeStorageMetricsFromTimeline(
+  shipment: ShipmentListItemDto,
+  timeline: TimelineEventLike[],
+): TimelineStorageMetrics {
+  const nowMs = Date.now();
+  const sorted = [...timeline].sort(
+    (a, b) => new Date(a.occurredAt).getTime() - new Date(b.occurredAt).getTime(),
+  );
+
+  let inboundCount = 0;
+  let outboundCount = 0;
+  let deliveryFailedCount = 0;
+  let firstInboundAt: string | null = null;
+  let latestInboundAt: string | null = null;
+  let latestOutboundAt: string | null = null;
+  let latestInboundReason = 'Chờ phân công / lưu kho bưu cục';
+  let openSessionStart: { at: string; reason: string; warehouse: string } | null = null;
+  const sessions: StorageSessionItem[] = [];
+
+  for (const ev of sorted) {
+    const code = String(ev.eventTypeCode || ev.eventType || ev.statusAfterEventCode || '').toUpperCase();
+    if (code.includes('FAIL') || code.includes('NDR')) {
+      deliveryFailedCount += 1;
+    }
+
+    if (isInboundEventCode(code)) {
+      inboundCount += 1;
+      if (!firstInboundAt) firstInboundAt = ev.occurredAt;
+      latestInboundAt = ev.occurredAt;
+      latestInboundReason = ev.note?.trim() || (inboundCount > 1 ? 'Nhập kho lại sau giao thất bại / chuyển tiếp' : 'Tiếp nhận nhập kho');
+      if (!openSessionStart) {
+        openSessionStart = {
+          at: ev.occurredAt,
+          reason: latestInboundReason,
+          warehouse: ev.locationCode || ev.locationText || shipment.currentLocation || '---',
+        };
+      }
+    } else if (isOutboundEventCode(code)) {
+      outboundCount += 1;
+      latestOutboundAt = ev.occurredAt;
+      if (openSessionStart) {
+        const durH = Math.max(
+          0,
+          (new Date(ev.occurredAt).getTime() - new Date(openSessionStart.at).getTime()) / 3600000,
+        );
+        sessions.push({
+          index: sessions.length + 1,
+          inboundAt: openSessionStart.at,
+          outboundAt: ev.occurredAt,
+          durationHours: Number(durH.toFixed(2)),
+          reason: openSessionStart.reason,
+          warehouseCode: openSessionStart.warehouse,
+          isOpen: false,
+        });
+        openSessionStart = null;
+      }
+    }
+  }
+
+  let currentStorageHours: number | null = null;
+  if (openSessionStart) {
+    const durH = Math.max(0, (nowMs - new Date(openSessionStart.at).getTime()) / 3600000);
+    currentStorageHours = Number(durH.toFixed(2));
+    sessions.push({
+      index: sessions.length + 1,
+      inboundAt: openSessionStart.at,
+      outboundAt: null,
+      durationHours: currentStorageHours,
+      reason: openSessionStart.reason,
+      warehouseCode: openSessionStart.warehouse,
+      isOpen: true,
+    });
+  }
+
+  const accumulatedStorageHours =
+    sessions.length > 0
+      ? Number(sessions.reduce((acc, s) => acc + s.durationHours, 0).toFixed(2))
+      : null;
+
+  const shipmentAgeHours = shipment.createdAt
+    ? Number(Math.max(0, (nowMs - new Date(shipment.createdAt).getTime()) / 3600000).toFixed(2))
+    : null;
+
+  const lastMeaningful = sorted.filter(
+    (e) => !String(e.eventTypeCode || e.eventType || '').toUpperCase().includes('VIEW'),
+  ).pop();
+  const inactivityHours = lastMeaningful?.occurredAt
+    ? Number(Math.max(0, (nowMs - new Date(lastMeaningful.occurredAt).getTime()) / 3600000).toFixed(2))
+    : shipment.updatedAt
+    ? Number(Math.max(0, (nowMs - new Date(shipment.updatedAt).getTime()) / 3600000).toFixed(2))
+    : null;
+
+  return {
+    currentStorageHours,
+    accumulatedStorageHours,
+    shipmentAgeHours,
+    inactivityHours,
+    inboundCount,
+    outboundCount,
+    reentryCount: Math.max(0, inboundCount - 1),
+    deliveryFailedCount,
+    firstInboundAt,
+    latestInboundAt,
+    latestOutboundAt,
+    latestInboundReason,
+    storageSessions: sessions,
+    hasIncompleteHistory: sorted.length === 0,
+  };
+}
+
+export function parseMultipleShipmentCodes(raw: string): string[] {
+  return Array.from(
+    new Set(
+      raw
+        .split(/[\s,;\n\r]+/)
+        .map((c) => c.trim().toUpperCase())
+        .filter(Boolean),
+    ),
+  );
+}
+
+export function exportInventoryRowsExcelCsv(
+  rows: InventoryAuditRow[],
+  hubScope: string,
+  inventoryDate: string,
+): void {
+  const headers = [
+    'Mã vận đơn',
+    'Trạng thái',
+    'Bưu cục hiện tại',
+    'Tuổi tồn lũy kế',
+    'Không thao tác',
+    'Phân tầng SLA',
+    'Kiểm kê',
+    'Người phụ trách',
+    'Vai trò',
+    'Người nhận',
+    'SĐT nhận',
+    'Địa chỉ nhận',
+    'COD (VNĐ)',
+    'Ngày tạo',
+  ];
+
+  const csvRows = rows.map((row) => [
+    `="${row.shipment.shipmentCode}"`,
+    `"${row.statusLabel.replace(/"/g, '""')}"`,
+    `"${row.hubCode}"`,
+    `"${formatDurationDetailedVi(row.cumulativeAgeHours)}"`,
+    `"${formatDurationDetailedVi(row.lastUpdateAgeHours)}"`,
+    `"${formatAgingTierLabel(row.agingTier)}"`,
+    `"${row.auditStatus === 'SCANNED_TODAY' ? 'Đã kiểm' : 'Chưa kiểm'}"`,
+    `"${row.lastActor.actorName.replace(/"/g, '""')}"`,
+    `"${row.lastActor.partyTypeLabel}"`,
+    `"${(row.shipment.receiverName ?? row.customerName).replace(/"/g, '""')}"`,
+    `="${row.shipment.receiverPhone ?? ''}"`,
+    `"${(row.shipment.receiverAddress ?? '').replace(/"/g, '""')}"`,
+    `"${row.shipment.codAmount ?? 0}"`,
+    `"${row.shipment.createdAt ? formatDateTime(row.shipment.createdAt) : ''}"`,
+  ]);
+
+  const csvContent =
+    '\uFEFF' + [headers.join(','), ...csvRows.map((cols) => cols.join(','))].join('\r\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = `Bao_cao_ton_kho_${hubScope}_${inventoryDate}.csv`;
+  anchor.click();
+  URL.revokeObjectURL(url);
+}

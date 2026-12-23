@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { SlidersHorizontal, FileSpreadsheet, Copy, Check, Printer, Sparkles, Building2, Target, Eye, Search } from 'lucide-react';
+import { SlidersHorizontal, FileSpreadsheet, Copy, Check, Printer, Eye, Search, X, MoreHorizontal, Plus, ChevronLeft, ChevronRight } from 'lucide-react';
 
 import { useHubsQuery } from '../../features/masterdata/masterdata.api';
 import type { HubDto } from '../../features/masterdata/masterdata.types';
@@ -695,6 +695,8 @@ export function ShipmentListPage(): React.JSX.Element {
   const [selectedShipmentCodes, setSelectedShipmentCodes] = useState<string[]>([]);
   const [inspectingShipment, setInspectingShipment] = useState<ShipmentListItemDto | null>(null);
   const [isBatchSearchOpen, setIsBatchSearchOpen] = useState(false);
+  const [isAdvancedFilterOpen, setIsAdvancedFilterOpen] = useState(false);
+  const [isMoreActionsOpen, setIsMoreActionsOpen] = useState(false);
   const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
 
   const [counterShipmentCode, setCounterShipmentCode] = useState('');
@@ -1368,15 +1370,162 @@ export function ShipmentListPage(): React.JSX.Element {
   };
 
   return (
-    <div>
-      {/* 1. OPERATIONAL FLOW TABS (Hợp nhất Hàng đến / Hàng gửi / Hàng phát / Tồn kho) */}
-      <div style={{ display: 'flex', gap: '8px', marginBottom: '14px', flexWrap: 'wrap' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      {/* PAGE HEADER & ACTION TOOLBAR */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <h1 style={{ margin: 0, fontSize: '24px', fontWeight: 700, color: '#172B24', lineHeight: 1.25 }}>
+            Quản lý vận đơn
+          </h1>
+          <span
+            style={{
+              padding: '3px 10px',
+              borderRadius: '999px',
+              backgroundColor: '#EAF7EF',
+              color: '#0C7D41',
+              fontSize: '13px',
+              fontWeight: 600,
+            }}
+          >
+            {pageInfo.total ?? visibleShipments.length}
+          </span>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', position: 'relative' }}>
+          <button
+            type="button"
+            onClick={() => setIsWalkInModalOpen(true)}
+            style={{
+              height: '40px',
+              padding: '0 16px',
+              borderRadius: '8px',
+              border: 'none',
+              backgroundColor: '#0C7D41',
+              color: '#FFFFFF',
+              fontSize: '14px',
+              fontWeight: 600,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              cursor: 'pointer',
+            }}
+          >
+            <Plus size={16} />
+            <span>Tạo vận đơn</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsCounterModalOpen(true)}
+            style={{
+              height: '40px',
+              padding: '0 14px',
+              borderRadius: '8px',
+              border: '1px solid #0C7D41',
+              backgroundColor: '#FFFFFF',
+              color: '#0C7D41',
+              fontSize: '14px',
+              fontWeight: 500,
+              cursor: 'pointer',
+            }}
+          >
+            Tiếp nhận đơn
+          </button>
+
+          <button
+            type="button"
+            onClick={() => exportShipmentsToExcel(visibleShipments, 'Danh sách Vận đơn Bưu cục', 'Quản lý Vận đơn')}
+            style={{
+              height: '40px',
+              padding: '0 14px',
+              borderRadius: '8px',
+              border: '1px solid #E5E7EB',
+              backgroundColor: '#FFFFFF',
+              color: '#475569',
+              fontSize: '14px',
+              fontWeight: 500,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              cursor: 'pointer',
+            }}
+          >
+            <FileSpreadsheet size={15} />
+            <span>Xuất Excel</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsMoreActionsOpen((prev) => !prev)}
+            title="Thao tác khác"
+            style={{
+              width: '40px',
+              height: '40px',
+              borderRadius: '8px',
+              border: '1px solid #E5E7EB',
+              backgroundColor: '#FFFFFF',
+              color: '#475569',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+            }}
+          >
+            <MoreHorizontal size={17} />
+          </button>
+
+          {isMoreActionsOpen ? (
+            <div
+              style={{
+                position: 'absolute',
+                top: '46px',
+                right: 0,
+                backgroundColor: '#FFFFFF',
+                border: '1px solid #E5E7EB',
+                borderRadius: '10px',
+                boxShadow: '0 8px 24px rgba(15, 23, 42, 0.08)',
+                padding: '6px',
+                zIndex: 30,
+                minWidth: '210px',
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  void handleCopyCodesToClipboard();
+                  setIsMoreActionsOpen(false);
+                }}
+                style={{
+                  width: '100%',
+                  textAlign: 'left',
+                  padding: '8px 10px',
+                  border: 'none',
+                  background: 'transparent',
+                  borderRadius: '6px',
+                  fontSize: '13.5px',
+                  color: '#172B24',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  cursor: 'pointer',
+                }}
+              >
+                <Copy size={14} color="#64748B" />
+                <span>Sao chép {visibleShipments.length} mã trang này</span>
+              </button>
+            </div>
+          ) : null}
+        </div>
+      </div>
+
+      {/* OPERATIONAL FLOW TABS (Sạch sẽ, đồng bộ Văn Minh) */}
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
         {[
-          { id: 'all', label: 'Tất cả vận đơn' },
-          { id: 'arrival', label: 'Hàng đến (Inbound)' },
-          { id: 'outbound', label: 'Hàng gửi (Outbound)' },
-          { id: 'delivery', label: 'Đang phát (Delivery)' },
-          { id: 'inventory', label: 'Tồn kho bưu cục' },
+          { id: 'all', label: 'Tất cả' },
+          { id: 'arrival', label: 'Hàng đến' },
+          { id: 'outbound', label: 'Hàng gửi' },
+          { id: 'delivery', label: 'Đang phát' },
+          { id: 'inventory', label: 'Tồn kho' },
           { id: 'problem', label: 'Sự cố & Hoàn hàng' },
         ].map((tab) => {
           const isActive = currentFlow === tab.id;
@@ -1386,13 +1535,14 @@ export function ShipmentListPage(): React.JSX.Element {
               type="button"
               onClick={() => handleFlowTabChange(tab.id)}
               style={{
-                padding: '7px 14px',
-                borderRadius: '6px',
-                fontSize: '13px',
-                fontWeight: isActive ? 700 : 500,
-                color: isActive ? '#1e40af' : '#475569',
-                background: isActive ? '#dbeafe' : '#f8fafc',
-                border: isActive ? '1px solid #93c5fd' : '1px solid #cbd5e1',
+                height: '34px',
+                padding: '0 14px',
+                borderRadius: '8px',
+                fontSize: '13.5px',
+                fontWeight: isActive ? 600 : 500,
+                color: isActive ? '#0C7D41' : '#475569',
+                background: isActive ? '#EAF7EF' : '#FFFFFF',
+                border: isActive ? '1px solid #0C7D41' : '1px solid #E5E7EB',
                 cursor: 'pointer',
                 transition: 'all 0.15s ease',
               }}
@@ -1403,384 +1553,502 @@ export function ShipmentListPage(): React.JSX.Element {
         })}
       </div>
 
-      <form onSubmit={onFilterSubmit} style={styles.systemFilterForm}>
-        {/* Header Label */}
-        <div style={styles.systemFilterHeader}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <SlidersHorizontal size={16} color="#334155" />
-            <span style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', letterSpacing: '-0.2px' }}>
-              BỘ LỌC THÔNG TIN VẬN ĐƠN (SYSTEM ADMIN)
-            </span>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#475569', fontWeight: 600 }}>
-              <span>Hiển thị:</span>
-              <select value={pageSize} onChange={onPageSizeChange} style={styles.systemSelectSmall}>
-                {PAGE_SIZE_OPTIONS.map((option) => (
-                  <option key={option} value={option}>
-                    {option} dòng/trang
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-        </div>
-
-        {/* Row 1: Main Search & Core Attributes */}
-        <div style={styles.systemFilterRow}>
-          <div style={{ flex: '2 1 320px', minWidth: 280 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-              <label style={styles.systemLabel}>
-                Mã vận đơn {extractedInputCodes.length > 1 ? `(${extractedInputCodes.length} mã)` : ''}
-              </label>
-              <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-                {extractedInputCodes.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setQInput('');
-                      setIsBatchSearchOpen(false);
-                    }}
-                    style={styles.batchQuickLink}
-                  >
-                    Xóa
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setIsBatchSearchOpen((prev) => !prev)}
-                  style={styles.batchToggleBtn}
-                  title="Chuyển chế độ dán nhiều mã (tự xếp xuống dòng kiểu J&T)"
-                >
-                  {isBatchSearchOpen ? 'Thu gọn ô' : 'Dán nhiều mã (J&T)'}
-                </button>
-              </div>
-            </div>
-            {isBatchSearchOpen ? (
-              <textarea
-                name="q"
-                placeholder="Dán danh sách mã đơn từ Excel, J&T hoặc bảng (Mỗi mã 1 dòng)..."
-                value={qInput}
-                onChange={(event) => setQInput(event.target.value)}
-                onPaste={handlePasteCodes}
-                rows={4}
-                style={{
-                  ...styles.systemInput,
-                  height: 'auto',
-                  minHeight: 88,
-                  padding: '8px 10px',
-                  fontFamily: 'monospace',
-                  fontSize: 12,
-                  resize: 'vertical',
-                }}
-              />
-            ) : (
-              <input
-                type="text"
-                name="q"
-                placeholder="Mã VĐ (Nhập 1 hoặc dán nhiều mã để tự động xuống dòng)..."
-                value={qInput}
-                onChange={(event) => setQInput(event.target.value)}
-                onPaste={handlePasteCodes}
-                style={styles.systemInput}
-              />
-            )}
-            {extractedInputCodes.length > 1 && (
-              <div style={styles.batchHelperNotice}>
-                Đang tìm kiếm <strong>{extractedInputCodes.length}</strong> mã đơn đồng thời (Tự động tách dòng).
-              </div>
-            )}
+      {/* QUICK FILTER BAR (1 HÀNG GỌN GÀNG) */}
+      <form
+        onSubmit={onFilterSubmit}
+        style={{
+          backgroundColor: '#FFFFFF',
+          border: '1px solid #E5E7EB',
+          borderRadius: '12px',
+          padding: '14px 16px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '10px',
+          boxShadow: '0 1px 2px rgba(15, 23, 42, 0.04)',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+          <div style={{ flex: '2 1 260px', position: 'relative', display: 'flex', alignItems: 'center' }}>
+            <Search size={15} color="#64748B" style={{ position: 'absolute', left: '12px', pointerEvents: 'none' }} />
+            <input
+              type="text"
+              name="q"
+              placeholder="Tìm mã vận đơn, SĐT người gửi/nhận..."
+              value={qInput}
+              onChange={(event) => setQInput(event.target.value)}
+              onPaste={handlePasteCodes}
+              style={{
+                width: '100%',
+                height: '42px',
+                padding: '0 12px 0 36px',
+                borderRadius: '8px',
+                border: '1px solid #E5E7EB',
+                fontSize: '14px',
+                color: '#172B24',
+                backgroundColor: '#FFFFFF',
+              }}
+            />
           </div>
 
-          <div style={{ flex: '1 1 160px' }}>
-            <label style={styles.systemLabel}>Trạng thái đơn hàng</label>
-            <select
-              name="status"
-              value={statusInput}
-              onChange={(event) => setStatusInput(event.target.value)}
-              style={styles.systemSelect}
-            >
-              <option value="">Tất cả trạng thái</option>
-              {SHIPMENT_STATUS_OPTIONS.map((status) => (
-                <option key={status} value={status}>
-                  {formatShipmentStatusLabel(status)}
-                </option>
-              ))}
-            </select>
-          </div>
+          <select
+            name="status"
+            value={statusInput}
+            onChange={(event) => setStatusInput(event.target.value)}
+            style={{
+              flex: '1 1 170px',
+              height: '42px',
+              padding: '0 12px',
+              borderRadius: '8px',
+              border: '1px solid #E5E7EB',
+              fontSize: '14px',
+              color: '#172B24',
+              backgroundColor: '#FFFFFF',
+            }}
+          >
+            <option value="">Tất cả trạng thái</option>
+            {SHIPMENT_STATUS_OPTIONS.map((status) => (
+              <option key={status} value={status}>
+                {formatShipmentStatusLabel(status)}
+              </option>
+            ))}
+          </select>
 
-          <div style={{ flex: '1 1 160px' }}>
-            <label style={styles.systemLabel}>Phân loại đơn bưu cục</label>
-            <select
-              name="branchGoods"
-              value={branchGoodsInput}
-              onChange={(event) => setBranchGoodsInput(normalizeBranchGoodsFilter(event.target.value))}
-              style={styles.systemSelect}
-            >
-              <option value="all">Tất cả đơn đã thao tác</option>
-              <option value="readyForDelivery">Hàng đến hub, chưa ký nhận</option>
-              <option value="inventoryByDay">Hàng tồn kho theo ngày</option>
-              <option value="problemOrders">Đơn vấn đề</option>
-              <option value="returnNeeded">Đơn cần chuyển hoàn</option>
-            </select>
-          </div>
+          <select
+            name="time"
+            value={timeInput}
+            onChange={(event) => setTimeInput(normalizeTimeFilter(event.target.value))}
+            style={{
+              flex: '1 1 160px',
+              height: '42px',
+              padding: '0 12px',
+              borderRadius: '8px',
+              border: '1px solid #E5E7EB',
+              fontSize: '14px',
+              color: '#172B24',
+              backgroundColor: '#FFFFFF',
+            }}
+          >
+            <option value="today">Hôm nay</option>
+            <option value="last7Days">7 ngày gần nhất</option>
+            <option value="last30Days">30 ngày gần nhất</option>
+            <option value="custom">Tùy chọn ngày</option>
+            <option value="all">Tất cả thời gian</option>
+          </select>
 
-          <div style={{ flex: '1 1 160px' }}>
-            <label style={styles.systemLabel}>Thời gian tạo</label>
-            <select
-              name="time"
-              value={timeInput}
-              onChange={(event) => setTimeInput(normalizeTimeFilter(event.target.value))}
-              style={styles.systemSelect}
-            >
-              <option value="today">Hôm nay</option>
-              <option value="last7Days">7 ngày gần nhất</option>
-              <option value="last30Days">30 ngày gần nhất</option>
-              <option value="custom">Tùy chọn ngày</option>
-              <option value="all">Tất cả thời gian</option>
-            </select>
-          </div>
-
-          <div style={{ display: 'flex', gap: '6px', flex: '1 1 220px' }}>
-            <div style={{ flex: 1 }}>
-              <label style={styles.systemLabel}>Từ ngày</label>
+          {timeInput === 'custom' ? (
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
               <input
                 type="date"
                 name="dateFrom"
                 value={dateFromInput}
-                onChange={(event) => {
-                  setDateFromInput(event.target.value);
-                  if (timeInput !== 'custom') setTimeInput('custom');
-                }}
-                style={styles.systemInput}
+                onChange={(event) => setDateFromInput(event.target.value)}
+                style={{ height: '42px', padding: '0 10px', borderRadius: '8px', border: '1px solid #E5E7EB', fontSize: '13.5px' }}
               />
-            </div>
-            <div style={{ flex: 1 }}>
-              <label style={styles.systemLabel}>Đến ngày</label>
+              <span style={{ color: '#64748B' }}>→</span>
               <input
                 type="date"
                 name="dateTo"
                 value={dateToInput}
-                onChange={(event) => {
-                  setDateToInput(event.target.value);
-                  if (timeInput !== 'custom') setTimeInput('custom');
-                }}
-                style={styles.systemInput}
+                onChange={(event) => setDateToInput(event.target.value)}
+                style={{ height: '42px', padding: '0 10px', borderRadius: '8px', border: '1px solid #E5E7EB', fontSize: '13.5px' }}
               />
             </div>
-          </div>
+          ) : null}
+
+          <button
+            type="button"
+            onClick={() => setIsAdvancedFilterOpen(true)}
+            style={{
+              height: '42px',
+              padding: '0 14px',
+              borderRadius: '8px',
+              border: '1px solid #E5E7EB',
+              backgroundColor: '#FFFFFF',
+              color: '#475569',
+              fontSize: '14px',
+              fontWeight: 500,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            <SlidersHorizontal size={15} />
+            <span>Bộ lọc nâng cao</span>
+          </button>
+
+          <button
+            type="submit"
+            style={{
+              height: '42px',
+              padding: '0 18px',
+              borderRadius: '8px',
+              border: 'none',
+              backgroundColor: '#0C7D41',
+              color: '#FFFFFF',
+              fontSize: '14px',
+              fontWeight: 600,
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            Tìm kiếm
+          </button>
         </div>
 
-        {/* Row 2: Customer Info, Addresses & Courier Instant Search */}
-        <div style={{ ...styles.systemFilterRow, marginTop: '10px' }}>
-          <div style={{ flex: '1 1 140px' }}>
-            <label style={styles.systemLabel}>SĐT Người gửi</label>
-            <input
-              type="text"
-              name="senderPhone"
-              placeholder="SĐT người gửi..."
-              value={senderPhoneInput}
-              onChange={(event) => setSenderPhoneInput(event.target.value)}
-              style={styles.systemInput}
-            />
-          </div>
-
-          <div style={{ flex: '1 1 140px' }}>
-            <label style={styles.systemLabel}>SĐT Người nhận</label>
-            <input
-              type="text"
-              name="receiverPhone"
-              placeholder="SĐT người nhận..."
-              value={receiverPhoneInput}
-              onChange={(event) => setReceiverPhoneInput(event.target.value)}
-              style={styles.systemInput}
-            />
-          </div>
-
-          <div style={{ flex: '1.5 1 180px' }}>
-            <label style={styles.systemLabel}>Địa chỉ người gửi (Tỉnh/Huyện/Chi tiết)</label>
-            <input
-              type="text"
-              name="senderAddress"
-              placeholder="Lọc theo địa chỉ gửi..."
-              value={senderAddressInput}
-              onChange={(event) => setSenderAddressInput(event.target.value)}
-              style={styles.systemInput}
-            />
-          </div>
-
-          <div style={{ flex: '1.5 1 180px' }}>
-            <label style={styles.systemLabel}>Địa chỉ người nhận (Miền/Tỉnh/Chi tiết)</label>
-            <input
-              type="text"
-              name="receiverAddress"
-              placeholder="Lọc theo địa chỉ nhận..."
-              value={receiverAddressInput}
-              onChange={(event) => setReceiverAddressInput(event.target.value)}
-              style={styles.systemInput}
-            />
-          </div>
-
-          <div style={{ flex: '1.5 1 180px' }}>
-            <label style={styles.systemLabel}>Nhân viên Giao nhận (Mã / Tên Courier)</label>
-            <div style={{ position: 'relative' }}>
-              <input
-                type="text"
-                name="courierId"
-                list="courier-list-options"
-                placeholder="Gõ mã hoặc tên courier..."
-                value={courierInput}
-                onChange={(event) => setCourierInput(event.target.value)}
-                style={styles.systemInput}
-              />
-              <datalist id="courier-list-options">
-                <option value="">Tất cả courier</option>
-                {courierFilterOptions.map((cid) => (
-                  <option key={cid} value={cid} />
-                ))}
-              </datalist>
-            </div>
-          </div>
-        </div>
-
-        {/* System Action Toolbar */}
-        <div style={styles.systemActionBar}>
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <button type="submit" style={styles.btnPrimaryApply}>
-              Áp dụng lọc
-            </button>
-            <button type="button" onClick={onResetFilters} style={styles.btnGhostReset}>
-              Đặt lại
-            </button>
-          </div>
-
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+        {/* ACTIVE FILTER CHIPS */}
+        {(statusInput ||
+          timeInput !== 'all' ||
+          selectedChildHub !== 'ALL' ||
+          branchGoodsInput !== 'all' ||
+          senderPhoneInput ||
+          receiverPhoneInput ||
+          senderAddressInput ||
+          receiverAddressInput ||
+          courierInput) ? (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', paddingTop: '4px' }}>
+            {statusInput ? (
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 10px', borderRadius: '999px', background: '#EAF7EF', color: '#0C7D41', fontSize: '12.5px', fontWeight: 500 }}>
+                {formatShipmentStatusLabel(statusInput)}
+                <button type="button" onClick={() => setStatusInput('')} style={{ border: 'none', background: 'none', color: '#0C7D41', cursor: 'pointer', padding: 0, display: 'inline-flex' }}>
+                  <X size={13} />
+                </button>
+              </span>
+            ) : null}
+            {timeInput !== 'all' ? (
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 10px', borderRadius: '999px', background: '#F1F5F9', color: '#475569', fontSize: '12.5px', fontWeight: 500 }}>
+                {timeInput === 'today' ? 'Hôm nay' : timeInput === 'last7Days' ? '7 ngày gần nhất' : timeInput === 'last30Days' ? '30 ngày gần nhất' : `${dateFromInput} → ${dateToInput}`}
+                <button type="button" onClick={() => setTimeInput('all')} style={{ border: 'none', background: 'none', color: '#64748B', cursor: 'pointer', padding: 0, display: 'inline-flex' }}>
+                  <X size={13} />
+                </button>
+              </span>
+            ) : null}
+            {selectedChildHub !== 'ALL' ? (
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 10px', borderRadius: '999px', background: '#F1F5F9', color: '#475569', fontSize: '12.5px', fontWeight: 500 }}>
+                Hub: {selectedChildHub}
+                <button type="button" onClick={() => setSelectedChildHub('ALL')} style={{ border: 'none', background: 'none', color: '#64748B', cursor: 'pointer', padding: 0, display: 'inline-flex' }}>
+                  <X size={13} />
+                </button>
+              </span>
+            ) : null}
+            {courierInput ? (
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 10px', borderRadius: '999px', background: '#F1F5F9', color: '#475569', fontSize: '12.5px', fontWeight: 500 }}>
+                NV giao: {courierInput}
+                <button type="button" onClick={() => setCourierInput('')} style={{ border: 'none', background: 'none', color: '#64748B', cursor: 'pointer', padding: 0, display: 'inline-flex' }}>
+                  <X size={13} />
+                </button>
+              </span>
+            ) : null}
             <button
               type="button"
+              onClick={onResetFilters}
+              style={{ border: 'none', background: 'none', color: '#DC2626', fontSize: '12.5px', fontWeight: 500, cursor: 'pointer', padding: '2px 4px' }}
+            >
+              Xóa tất cả
+            </button>
+          </div>
+        ) : null}
+      </form>
+
+      {/* CONTEXTUAL BULK ACTION BAR (CHỈ HIỆN KHI ĐÃ CHỌN ĐƠN) */}
+      {selectedShipments.length > 0 ? (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '10px',
+            padding: '10px 16px',
+            borderRadius: '10px',
+            backgroundColor: '#EAF7EF',
+            border: '1px solid #A7F3D0',
+          }}
+        >
+          <span style={{ fontSize: '14px', fontWeight: 600, color: '#0C7D41' }}>
+            Đã chọn {selectedShipments.length} vận đơn
+          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => void printSelectedLabels()}
               style={{
-                ...styles.btnGhostReset,
+                height: '34px',
+                padding: '0 12px',
+                borderRadius: '8px',
+                border: 'none',
+                backgroundColor: '#0C7D41',
+                color: '#FFFFFF',
+                fontSize: '13px',
+                fontWeight: 600,
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 6,
-                backgroundColor: copyFeedback ? '#ecfdf5' : '#ffffff',
-                borderColor: copyFeedback ? '#10b981' : '#cbd5e1',
-                color: copyFeedback ? '#059669' : '#334155',
-                fontWeight: 600,
+                gap: '6px',
+                cursor: 'pointer',
               }}
-              title="Sao chép toàn bộ mã vận đơn (phân tách bằng dấu xuống dòng) vào Clipboard"
-              onClick={() => void handleCopyCodesToClipboard()}
             >
-              {copyFeedback ? <Check size={14} /> : <Copy size={14} />}
-              <span>
-                {copyFeedback ??
-                  (selectedShipments.length > 0
-                    ? `Sao chép ${selectedShipments.length} mã đã chọn`
-                    : `Sao chép ${visibleShipments.length} mã trang này`)}
-              </span>
+              <Printer size={14} />
+              <span>In tem ({selectedShipments.length})</span>
             </button>
             <button
               type="button"
-              style={styles.btnExportExcel}
-              onClick={() => exportShipmentsToExcel(visibleShipments, 'Danh sách Vận đơn Bưu cục', 'Quản lý Vận đơn')}
+              onClick={() => void handleCopyCodesToClipboard()}
+              style={{
+                height: '34px',
+                padding: '0 12px',
+                borderRadius: '8px',
+                border: '1px solid #0C7D41',
+                backgroundColor: '#FFFFFF',
+                color: '#0C7D41',
+                fontSize: '13px',
+                fontWeight: 500,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                cursor: 'pointer',
+              }}
             >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <FileSpreadsheet size={15} />
-                <span>Xuất Excel (Full Fields)</span>
-              </span>
+              {copyFeedback ? <Check size={14} /> : <Copy size={14} />}
+              <span>{copyFeedback ?? 'Sao chép mã'}</span>
             </button>
-            <button type="button" style={styles.btnSolidSystem} onClick={() => setIsCounterModalOpen(true)}>
-              Tiếp nhận đơn hàng
-            </button>
-            <button type="button" style={styles.btnSolidSystem} onClick={() => setIsWalkInModalOpen(true)}>
-              Tạo đơn hàng
-            </button>
-            <span style={styles.selectionSummaryText}>
-              {selectedShipments.length > 0
-                ? `${selectedShipments.length} vận đơn đã chọn`
-                : 'Chưa chọn vận đơn'}
-            </span>
-            {selectedShipments.length === 1 && (
+            {selectedShipments.length === 1 ? (
               <button
                 type="button"
+                onClick={() => setInspectingShipment(selectedShipments[0])}
                 style={{
-                  ...styles.btnSolidSystem,
-                  backgroundColor: '#eff6ff',
-                  borderColor: '#bfdbfe',
-                  color: '#166534',
+                  height: '34px',
+                  padding: '0 12px',
+                  borderRadius: '8px',
+                  border: '1px solid #E5E7EB',
+                  backgroundColor: '#FFFFFF',
+                  color: '#172B24',
+                  fontSize: '13px',
+                  fontWeight: 500,
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  fontWeight: 700,
+                  cursor: 'pointer',
                 }}
-                onClick={() => setInspectingShipment(selectedShipments[0])}
-                title="Xem chi tiết & Tra cứu tích hợp 360°"
               >
                 <Eye size={14} />
-                <span>Xem chi tiết đơn</span>
+                <span>Xem chi tiết</span>
               </button>
-            )}
+            ) : null}
             <button
               type="button"
+              onClick={() => setSelectedShipmentCodes([])}
               style={{
-                ...styles.btnSolidSystem,
-                ...(selectedShipments.length === 0 ? styles.actionButtonDisabled : null),
+                height: '34px',
+                padding: '0 10px',
+                borderRadius: '8px',
+                border: 'none',
+                backgroundColor: 'transparent',
+                color: '#475569',
+                fontSize: '13px',
+                fontWeight: 500,
+                cursor: 'pointer',
               }}
-              disabled={selectedShipments.length === 0}
-              onClick={() => void printSelectedLabels()}
             >
-              In tem đơn hàng ({selectedShipments.length})
+              Bỏ chọn
             </button>
           </div>
         </div>
-      </form>
+      ) : null}
 
-      <div style={styles.scopeNotice}>
-        <strong>Phạm vi vận hành:</strong> {hubScope.scopeLabel}
-        {hubScope.childHubs.length > 0 ? (
-          <span style={{ marginLeft: '16px' }}>
-            <label htmlFor="child-hub-select" style={{ marginRight: '6px', fontWeight: 600 }}>
-              Hub con:
-            </label>
-            <select
-              id="child-hub-select"
-              value={selectedChildHub}
-              onChange={(e) => setSelectedChildHub(e.target.value)}
-              style={{
-                padding: '3px 8px',
-                borderRadius: '6px',
-                border: '1px solid var(--ops-border, #DEE5E0)',
-                background: '#ffffff',
-                fontSize: '12px',
-                color: 'var(--ops-text, #15241C)',
-              }}
-            >
-              <option value="ALL">
-                Tất cả trực thuộc ({hubScope.childHubs.length} {hubScope.hubLevel === 1 ? 'tỉnh' : 'phường'})
-              </option>
-              {hubScope.childHubs.map((child) => (
-                <option key={child.code} value={child.code}>
-                  {child.name} ({child.code})
-                </option>
-              ))}
-            </select>
-          </span>
-        ) : null}
-      </div>
+      {/* ADVANCED FILTER DRAWER (440px) */}
+      {isAdvancedFilterOpen ? (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(15, 23, 42, 0.35)',
+            zIndex: 60,
+            display: 'flex',
+            justifyContent: 'flex-end',
+          }}
+          onClick={() => setIsAdvancedFilterOpen(false)}
+        >
+          <div
+            style={{
+              width: '440px',
+              maxWidth: '100vw',
+              height: '100%',
+              backgroundColor: '#FFFFFF',
+              boxShadow: '-8px 0 32px rgba(15, 23, 42, 0.12)',
+              display: 'flex',
+              flexDirection: 'column',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div style={{ padding: '20px 24px', borderBottom: '1px solid #E5E7EB', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 600, color: '#172B24' }}>Bộ lọc nâng cao</h2>
+              <button
+                type="button"
+                onClick={() => setIsAdvancedFilterOpen(false)}
+                style={{ border: 'none', background: 'transparent', color: '#64748B', cursor: 'pointer', padding: '4px' }}
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div style={{ flex: 1, overflowY: 'auto', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '13.5px', fontWeight: 500, color: '#172B24', marginBottom: '6px' }}>
+                  Nhập nhiều mã vận đơn (mỗi mã một dòng)
+                </label>
+                <textarea
+                  rows={4}
+                  placeholder="Dán danh sách mã đơn từ Excel..."
+                  value={qInput}
+                  onChange={(event) => setQInput(event.target.value)}
+                  onPaste={handlePasteCodes}
+                  style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', border: '1px solid #E5E7EB', fontFamily: 'monospace', fontSize: '13px', boxSizing: 'border-box' }}
+                />
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '13.5px', fontWeight: 500, color: '#172B24', marginBottom: '6px' }}>
+                  Phân loại đơn bưu cục
+                </label>
+                <select
+                  value={branchGoodsInput}
+                  onChange={(event) => setBranchGoodsInput(normalizeBranchGoodsFilter(event.target.value))}
+                  style={{ width: '100%', height: '42px', padding: '0 12px', borderRadius: '8px', border: '1px solid #E5E7EB', fontSize: '14px' }}
+                >
+                  <option value="all">Tất cả đơn đã thao tác</option>
+                  <option value="readyForDelivery">Hàng đến hub, chưa ký nhận</option>
+                  <option value="inventoryByDay">Hàng tồn kho theo ngày</option>
+                  <option value="problemOrders">Đơn vấn đề</option>
+                  <option value="returnNeeded">Đơn cần chuyển hoàn</option>
+                </select>
+              </div>
+
+              {hubScope.childHubs.length > 0 ? (
+                <div>
+                  <label style={{ display: 'block', fontSize: '13.5px', fontWeight: 500, color: '#172B24', marginBottom: '6px' }}>
+                    Bưu cục trực thuộc
+                  </label>
+                  <select
+                    value={selectedChildHub}
+                    onChange={(e) => setSelectedChildHub(e.target.value)}
+                    style={{ width: '100%', height: '42px', padding: '0 12px', borderRadius: '8px', border: '1px solid #E5E7EB', fontSize: '14px' }}
+                  >
+                    <option value="ALL">Tất cả trực thuộc ({hubScope.childHubs.length})</option>
+                    {hubScope.childHubs.map((child) => (
+                      <option key={child.code} value={child.code}>
+                        {child.name} ({child.code})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ) : null}
+
+              <div>
+                <label style={{ display: 'block', fontSize: '13.5px', fontWeight: 500, color: '#172B24', marginBottom: '6px' }}>
+                  SĐT người gửi
+                </label>
+                <input
+                  type="text"
+                  placeholder="Nhập SĐT người gửi..."
+                  value={senderPhoneInput}
+                  onChange={(event) => setSenderPhoneInput(event.target.value)}
+                  style={{ width: '100%', height: '42px', padding: '0 12px', borderRadius: '8px', border: '1px solid #E5E7EB', fontSize: '14px', boxSizing: 'border-box' }}
+                />
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '13.5px', fontWeight: 500, color: '#172B24', marginBottom: '6px' }}>
+                  SĐT người nhận
+                </label>
+                <input
+                  type="text"
+                  placeholder="Nhập SĐT người nhận..."
+                  value={receiverPhoneInput}
+                  onChange={(event) => setReceiverPhoneInput(event.target.value)}
+                  style={{ width: '100%', height: '42px', padding: '0 12px', borderRadius: '8px', border: '1px solid #E5E7EB', fontSize: '14px', boxSizing: 'border-box' }}
+                />
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '13.5px', fontWeight: 500, color: '#172B24', marginBottom: '6px' }}>
+                  Địa chỉ người gửi
+                </label>
+                <input
+                  type="text"
+                  placeholder="Tỉnh/huyện/chi tiết..."
+                  value={senderAddressInput}
+                  onChange={(event) => setSenderAddressInput(event.target.value)}
+                  style={{ width: '100%', height: '42px', padding: '0 12px', borderRadius: '8px', border: '1px solid #E5E7EB', fontSize: '14px', boxSizing: 'border-box' }}
+                />
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '13.5px', fontWeight: 500, color: '#172B24', marginBottom: '6px' }}>
+                  Địa chỉ người nhận
+                </label>
+                <input
+                  type="text"
+                  placeholder="Miền/tỉnh/chi tiết..."
+                  value={receiverAddressInput}
+                  onChange={(event) => setReceiverAddressInput(event.target.value)}
+                  style={{ width: '100%', height: '42px', padding: '0 12px', borderRadius: '8px', border: '1px solid #E5E7EB', fontSize: '14px', boxSizing: 'border-box' }}
+                />
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '13.5px', fontWeight: 500, color: '#172B24', marginBottom: '6px' }}>
+                  Nhân viên giao nhận
+                </label>
+                <input
+                  type="text"
+                  list="courier-list-options"
+                  placeholder="Gõ mã hoặc tên nhân viên..."
+                  value={courierInput}
+                  onChange={(event) => setCourierInput(event.target.value)}
+                  style={{ width: '100%', height: '42px', padding: '0 12px', borderRadius: '8px', border: '1px solid #E5E7EB', fontSize: '14px', boxSizing: 'border-box' }}
+                />
+                <datalist id="courier-list-options">
+                  <option value="">Tất cả nhân viên</option>
+                  {courierFilterOptions.map((cid) => (
+                    <option key={cid} value={cid} />
+                  ))}
+                </datalist>
+              </div>
+            </div>
+
+            <div style={{ padding: '16px 24px', borderTop: '1px solid #E5E7EB', display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
+              <button
+                type="button"
+                onClick={() => {
+                  onResetFilters();
+                  setIsAdvancedFilterOpen(false);
+                }}
+                style={{ height: '42px', padding: '0 16px', borderRadius: '8px', border: '1px solid #E5E7EB', backgroundColor: '#FFFFFF', color: '#475569', fontSize: '14px', fontWeight: 500, cursor: 'pointer' }}
+              >
+                Đặt lại
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const fakeEvent = { preventDefault: () => {} } as React.FormEvent<HTMLFormElement>;
+                  onFilterSubmit(fakeEvent);
+                  setIsAdvancedFilterOpen(false);
+                }}
+                style={{ height: '42px', padding: '0 20px', borderRadius: '8px', border: 'none', backgroundColor: '#0C7D41', color: '#FFFFFF', fontSize: '14px', fontWeight: 600, cursor: 'pointer' }}
+              >
+                Áp dụng
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {dispatchMessage ? (
         <div role="status" style={{ ...styles.notice, ...styles.successNotice }}>
           {dispatchMessage}
         </div>
       ) : null}
-      <div style={styles.branchFilterSummary}>
-        <span>Trang hiện tại: {pageShipments.length} vận đơn</span>
-        <span>Đang hiển thị: {visibleShipments.length} vận đơn</span>
-        {hasShipmentSearch ? <span>Đang tra cứu toàn bộ thời gian trong phạm vi hub</span> : null}
-        {branchGoodsFilter === 'all' && !hasShipmentSearch ? <span>Tất cả đơn đã thao tác tại bưu cục</span> : null}
-        {branchGoodsFilter === 'readyForDelivery' && !hasShipmentSearch ? <span>Hàng đã đến hub, chưa ký nhận</span> : null}
-        {branchGoodsFilter === 'inventoryByDay' ? <span>Tồn đến ngày: {inventoryDate}</span> : null}
-        {courierFilter ? <span>Courier: {courierFilter}</span> : null}
-      </div>
       {deliveryTasksQuery.isError ? (
         <div role="alert" style={{ ...styles.notice, ...styles.errorNotice }}>
           Không tải được dữ liệu courier giao hàng: {getErrorMessage(deliveryTasksQuery.error)}
@@ -2354,30 +2622,6 @@ export function ShipmentListPage(): React.JSX.Element {
       ) : null}
       {shipmentQuery.isSuccess ? (
         <>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, margin: '14px 0 8px 0', color: '#0f172a' }}>
-            Danh sách vận đơn
-          </h2>
-          <div style={styles.paginationBar}>
-            <span>
-              Trang {pageNumber} | {formatTotal(pageInfo.total)}
-            </span>
-            <div style={styles.paginationActions}>
-              <button
-                type="button"
-                onClick={goToPreviousPage}
-                disabled={!hasPreviousPage || shipmentQuery.isFetching}
-              >
-                Trang trước
-              </button>
-              <button
-                type="button"
-                onClick={goToNextPage}
-                disabled={!pageInfo.hasNextPage || shipmentQuery.isFetching}
-              >
-                Trang sau
-              </button>
-            </div>
-          </div>
           {visibleShipments.length > 0 ? (
             <ShipmentsTable
               items={visibleShipments}
@@ -2412,6 +2656,104 @@ export function ShipmentListPage(): React.JSX.Element {
               }}
             />
           ) : null}
+
+          {/* BOTTOM PAGINATION BAR */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '12px',
+              padding: '12px 16px',
+              backgroundColor: '#FFFFFF',
+              border: '1px solid #E5E7EB',
+              borderRadius: '10px',
+              fontSize: '13.5px',
+              color: '#475569',
+            }}
+          >
+            <span>
+              Hiển thị{' '}
+              <strong style={{ color: '#172B24' }}>
+                {visibleShipments.length > 0 ? (pageNumber - 1) * pageSize + 1 : 0}–
+                {(pageNumber - 1) * pageSize + visibleShipments.length}
+              </strong>{' '}
+              trong <strong style={{ color: '#172B24' }}>{pageInfo.total ?? visibleShipments.length}</strong> vận đơn
+            </span>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <select
+                value={pageSize}
+                onChange={onPageSizeChange}
+                style={{
+                  height: '34px',
+                  padding: '0 10px',
+                  borderRadius: '8px',
+                  border: '1px solid #E5E7EB',
+                  backgroundColor: '#FFFFFF',
+                  color: '#172B24',
+                  fontSize: '13px',
+                }}
+              >
+                {PAGE_SIZE_OPTIONS.map((option) => (
+                  <option key={option} value={option}>
+                    {option} dòng/trang
+                  </option>
+                ))}
+              </select>
+
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <button
+                  type="button"
+                  onClick={goToPreviousPage}
+                  disabled={!hasPreviousPage || shipmentQuery.isFetching}
+                  style={{
+                    height: '34px',
+                    padding: '0 10px',
+                    borderRadius: '8px',
+                    border: '1px solid #E5E7EB',
+                    backgroundColor: '#FFFFFF',
+                    color: !hasPreviousPage ? '#94A3B8' : '#172B24',
+                    fontSize: '13px',
+                    fontWeight: 500,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    cursor: !hasPreviousPage ? 'not-allowed' : 'pointer',
+                  }}
+                >
+                  <ChevronLeft size={15} />
+                  <span>Trước</span>
+                </button>
+                <span style={{ padding: '0 8px', fontWeight: 600, color: '#172B24' }}>
+                  Trang {pageNumber}
+                </span>
+                <button
+                  type="button"
+                  onClick={goToNextPage}
+                  disabled={!pageInfo.hasNextPage || shipmentQuery.isFetching}
+                  style={{
+                    height: '34px',
+                    padding: '0 10px',
+                    borderRadius: '8px',
+                    border: '1px solid #E5E7EB',
+                    backgroundColor: '#FFFFFF',
+                    color: !pageInfo.hasNextPage ? '#94A3B8' : '#172B24',
+                    fontSize: '13px',
+                    fontWeight: 500,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    cursor: !pageInfo.hasNextPage ? 'not-allowed' : 'pointer',
+                  }}
+                >
+                  <span>Sau</span>
+                  <ChevronRight size={15} />
+                </button>
+              </div>
+            </div>
+          </div>
         </>
       ) : null}
 

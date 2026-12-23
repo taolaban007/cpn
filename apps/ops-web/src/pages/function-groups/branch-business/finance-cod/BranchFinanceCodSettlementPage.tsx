@@ -241,13 +241,6 @@ export function BranchFinanceCodSettlementPage(): React.JSX.Element {
 
   const handleSwitchTab = (tab: string) => {
     setCurrentTab(tab);
-    try {
-      const url = new URL(window.location.href);
-      url.searchParams.set('tab', tab);
-      window.history.replaceState(null, '', url.toString());
-    } catch {
-      // ignore
-    }
   };
 
   const session = useAuthStore((state) => state.session);

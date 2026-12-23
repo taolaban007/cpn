@@ -51,8 +51,8 @@ function OpsRoutePersistenceSync(): null {
         sessionStorage.setItem(OPS_ACTIVE_ROUTE_KEY, location.pathname + location.search);
       } catch {}
     }
-    // Mask browser address bar so it never exposes /app/function-groups/ or internal routes
-    if (window.location.pathname !== '/' && window.location.pathname !== routePaths.login) {
+    // Mask browser address bar so it never exposes /app/function-groups/ or stale ?tab=... query params
+    if (window.location.pathname !== routePaths.login && (window.location.pathname !== '/' || window.location.search !== '')) {
       try {
         window.history.replaceState(null, '', '/');
       } catch {}
@@ -186,6 +186,11 @@ const CourierTaskTransferPage = lazy(() =>
 const AnalyticsDashboardPage = lazy(() =>
   safeDynamicImport(() => import('../pages/dashboard/analytics/AnalyticsDashboardPage')).then((module) => ({
     default: module.AnalyticsDashboardPage,
+  })),
+);
+const DebtAndCashflowReportPage = lazy(() =>
+  safeDynamicImport(() => import('../pages/function-groups/finance-settlement/DebtAndCashflowReportPage')).then((module) => ({
+    default: module.DebtAndCashflowReportPage,
   })),
 );
 const BranchDeliveryDispatchPage = lazyRoutePage(
@@ -669,6 +674,18 @@ function DashboardLayout(): React.JSX.Element {
                   keywords: 'ban do mang luoi hub geofence phan vung',
                 },
                 {
+                  label: 'Báo cáo Ban Giám đốc',
+                  icon: 'operation_report' as const,
+                  to: routePaths.analyticsDashboard,
+                  keywords: 'bao cao ban giam doc tong quan buu cuc doanh thu cod ton kho su co',
+                },
+                {
+                  label: 'Báo cáo Công nợ & COD 6 cấp',
+                  icon: 'finance_cod' as const,
+                  to: routePaths.comingSoonDebtReport,
+                  keywords: 'bao cao cong no nop tien cod 6 cap han muc shipper',
+                },
+                {
                   label: 'Báo cáo Vận hành & KPI',
                   icon: 'operation_report' as const,
                   to: routePaths.opsMetricsReport,
@@ -686,50 +703,50 @@ function DashboardLayout(): React.JSX.Element {
         : []),
       {
         id: 'branch_warehouse',
-        label: 'Bưu cục & Quầy',
+        label: 'Bưu cục',
         shortLabel: 'Bưu cục',
         colorTheme: 'warehouse' as const,
         icon: 'branch_order_management' as const,
         to: routePaths.groupBranchBusiness,
         items: [
           {
-            label: 'Quản lý & Giám sát Vận đơn',
+            label: 'Quản lý vận đơn',
             icon: 'branch_order_management' as const,
             to: routePaths.shipments,
             keywords: 'quan ly van don don hang danh sach tra cuu hang den hang gui hang phat',
           },
           {
-            label: 'Tạo vận đơn tại quầy',
+            label: 'Tạo vận đơn',
             icon: 'branch_order_management' as const,
             to: routePaths.branchBusinessOrderCreate,
             keywords: 'tao van don tai quay khach le gui hang',
           },
           {
-            label: 'Quét mã vạch tại Hub',
+            label: 'Quét mã vận đơn',
             icon: 'tracking_lookup' as const,
             to: routePaths.scans,
             keywords: 'quet ma vach hub inbound outbound scan lay hang nhan hang',
           },
           {
-            label: 'Kiểm kê tồn kho bưu cục',
+            label: 'Kiểm kê kho',
             icon: 'metrics_deadline' as const,
             to: routePaths.opsMetricsDeadlineInventory,
             keywords: 'kiem ke ton kho buu cuc don ton luu kho',
           },
           {
-            label: 'Chốt ca cuối ngày',
+            label: 'Chốt ca',
             icon: 'metrics_action' as const,
             to: routePaths.branchBusinessShiftClosing,
             keywords: 'chot ca cuoi ngay ban giao ca sang chieu',
           },
           {
-            label: 'Quyết toán Thu hộ COD',
+            label: 'Quyết toán COD',
             icon: 'branch_finance_settlement' as const,
             to: `${routePaths.branchBusinessFinanceCod}?tab=cod`,
             keywords: 'quyet toan thu ho cod nop quy buu ta shipper tai chinh dong tien',
           },
           {
-            label: 'Đối soát Công nợ Bưu cục',
+            label: 'Đối soát công nợ',
             icon: 'branch_finance_settlement' as const,
             to: `${routePaths.branchBusinessFinanceCod}?tab=reconcile`,
             keywords: 'doi soat cong no buu cuc khoa so cong no',
@@ -738,7 +755,7 @@ function DashboardLayout(): React.JSX.Element {
       },
       {
         id: 'branch_dispatch',
-        label: 'Điều phối Giao nhận',
+        label: 'Điều phối',
         shortLabel: 'Điều phối',
         colorTheme: 'dispatch' as const,
         icon: 'shipment_dispatch' as const,
@@ -772,8 +789,8 @@ function DashboardLayout(): React.JSX.Element {
       },
       {
         id: 'linehaul',
-        label: 'Trung chuyển & Tuyến xe',
-        shortLabel: 'Tuyến xe',
+        label: 'Trung chuyển',
+        shortLabel: 'Trung chuyển',
         colorTheme: 'linehaul' as const,
         icon: 'linehaul_transport' as const,
         to: routePaths.groupCapabilityPlatform,
@@ -806,7 +823,7 @@ function DashboardLayout(): React.JSX.Element {
       },
       {
         id: 'quality',
-        label: 'Sự cố & Khiếu nại',
+        label: 'Sự cố & khiếu nại',
         shortLabel: 'Khiếu nại',
         colorTheme: 'quality' as const,
         icon: 'service_proactive' as const,
@@ -864,12 +881,24 @@ function DashboardLayout(): React.JSX.Element {
       },
       {
         id: 'operations_metrics',
-        label: 'Báo cáo & Hiệu suất',
+        label: 'Báo cáo',
         shortLabel: 'Báo cáo',
         colorTheme: 'analytics' as const,
         icon: 'operation_report' as const,
         to: routePaths.groupOperationsMetrics,
         items: [
+          {
+            label: 'Báo cáo Ban Giám đốc',
+            icon: 'operation_report' as const,
+            to: routePaths.analyticsDashboard,
+            keywords: 'bao cao ban giam doc tong quan buu cuc doanh thu cod ton kho su co',
+          },
+          {
+            label: 'Báo cáo Công nợ & COD 6 cấp',
+            icon: 'finance_cod' as const,
+            to: routePaths.comingSoonDebtReport,
+            keywords: 'bao cao cong no nop tien cod 6 cap han muc shipper',
+          },
           {
             label: 'Báo cáo Vận hành & KPI',
             icon: 'operation_report' as const,
@@ -892,7 +921,7 @@ function DashboardLayout(): React.JSX.Element {
       },
       {
         id: 'planning_platform',
-        label: 'Quy hoạch & Dự báo',
+        label: 'Quy hoạch & dự báo',
         shortLabel: 'Quy hoạch',
         colorTheme: 'planning' as const,
         icon: 'metrics_planning' as const,
@@ -1295,43 +1324,63 @@ function DashboardLayout(): React.JSX.Element {
     <>
       <div className="ops-func-shell">
         <header className="ops-func-header">
-          <button
-            type="button"
-            className="ops-func-logo ops-func-logo--button"
-            onClick={() => navigate(routePaths.dashboard)}
-            aria-label="Go to dashboard"
-            style={{ background: 'none', border: 'none', padding: '0 8px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
-          >
-            <NexusBrandLogo size={30} portal="ops" showLabel={true} />
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', minWidth: 0 }}>
+            <button
+              type="button"
+              className="ops-func-logo ops-func-logo--button"
+              onClick={() => navigate(routePaths.dashboard)}
+              aria-label="Go to dashboard"
+              style={{ background: 'none', border: 'none', padding: '0 4px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
+            >
+              <NexusBrandLogo size={32} portal="ops" showLabel={true} />
+            </button>
+            <nav className="ops-func-breadcrumb" aria-label="Breadcrumb">
+              <span>{menuClusters.find((c) => c.id === activeClusterId)?.label || 'Vận hành'}</span>
+              <span className="ops-func-breadcrumb-sep">/</span>
+              <strong>{activeTabLabel}</strong>
+            </nav>
+          </div>
 
-        <nav className="ops-func-main-nav" aria-label="Main navigation">
-          {topNavItems.map((item) => {
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => navigate(item.to)}
-                className={item.isActive ? 'ops-func-main-link ops-func-main-link--active' : 'ops-func-main-link'}
-              >
-                {item.icon && <SidebarIcon name={item.icon} size={15} />}
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </nav>
-
-        <div className="ops-func-actions">
+        <div className="ops-func-actions" style={{ marginLeft: 'auto' }}>
           <form onSubmit={onQuickSearch} className="ops-func-search" role="search">
-            <Search size={15} strokeWidth={2} aria-hidden="true" />
+            <Search size={16} strokeWidth={2} aria-hidden="true" />
             <input
               type="text"
               value={quickSearchCode}
               onChange={(event) => setQuickSearchCode(event.target.value)}
-              placeholder="Tra cứu mã vận đơn"
+              placeholder="Tra cứu mã vận đơn..."
               aria-label="Tra cứu mã vận đơn"
             />
+            <kbd className="ops-func-search-kbd">Ctrl K</kbd>
           </form>
+
+          {currentOperatorHub && (
+            <div
+              className="ops-topbar-hub-pill"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                fontSize: '13px',
+                fontWeight: 500,
+                padding: '6px 12px',
+                borderRadius: '10px',
+                backgroundColor: '#F6F8FA',
+                color: '#172B24',
+                border: '1px solid #E5E7EB',
+                maxWidth: '300px',
+                overflow: 'hidden',
+                whiteSpace: 'nowrap',
+                textOverflow: 'ellipsis',
+              }}
+              title={`Bưu cục: ${currentOperatorHub.name} (${currentOperatorHub.code})\nĐịa chỉ: ${currentOperatorHubAddress || 'Đang cập nhật'}`}
+            >
+              <Building2 size={15} style={{ color: '#0C7D41', flexShrink: 0 }} aria-hidden="true" />
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {currentOperatorHub.name}
+              </span>
+            </div>
+          )}
 
           <button
             ref={notificationsBellRef}
@@ -1351,57 +1400,6 @@ function DashboardLayout(): React.JSX.Element {
               </span>
             )}
           </button>
-
-          <div className="ops-func-tier" style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '0 4px' }}>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                fontSize: '11px',
-                fontWeight: 700,
-                padding: '4px 10px',
-                borderRadius: '8px',
-                backgroundColor: `${opsTierMeta.badgeColor}18`,
-                color: opsTierMeta.badgeColor,
-                border: `1px solid ${opsTierMeta.badgeColor}40`,
-                letterSpacing: '0.3px',
-              }}
-              title={`${opsTierMeta.label}\n${opsTierMeta.description}\n(Quyền kế thừa tự động theo cấp bậc)`}
-            >
-              <OpsTierIcon icon={opsTierMeta.icon} size={14} />
-              <span>{opsTierMeta.badgeLabel}</span>
-            </span>
-          </div>
-
-          {currentOperatorHub && (
-            <div
-              className="ops-topbar-hub-pill"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                fontSize: '11px',
-                fontWeight: 600,
-                padding: '4px 10px',
-                borderRadius: '8px',
-                backgroundColor: '#f8fafc',
-                color: '#0f172a',
-                border: '1px solid #cbd5e1',
-                maxWidth: '360px',
-                overflow: 'hidden',
-                whiteSpace: 'nowrap',
-                textOverflow: 'ellipsis',
-              }}
-              title={`Bưu cục: ${currentOperatorHub.name} (${currentOperatorHub.code})\nĐịa chỉ: ${currentOperatorHubAddress || 'Đang cập nhật'}`}
-            >
-              <Building2 size={15} style={{ color: '#0284c7', flexShrink: 0 }} aria-hidden="true" />
-              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                <strong style={{ color: '#0284c7' }}>{currentOperatorHub.name}</strong>
-                {currentOperatorHubAddress ? ` • ${currentOperatorHubAddress}` : ''}
-              </span>
-            </div>
-          )}
 
           <OpsUserAccountMenu
             session={session}
@@ -1423,7 +1421,7 @@ function DashboardLayout(): React.JSX.Element {
 
       <div className="ops-func-body">
         <aside className={`ops-func-sidebar ${isSidebarCollapsed ? 'ops-func-sidebar--collapsed' : ''}`}>
-          {/* Top Bar with Brand / Collapse Toggle */}
+          {/* Top Bar with Collapse Toggle */}
           <div className="ops-func-sidebar-top-bar">
             {isSidebarCollapsed ? (
               <button
@@ -1438,7 +1436,7 @@ function DashboardLayout(): React.JSX.Element {
             ) : (
               <>
                 <div className="ops-func-sidebar-title-badge">
-                  <span>ĐIỀU HƯỚNG</span>
+                  <span>Phân hệ</span>
                 </div>
                 <button
                   type="button"
@@ -1453,53 +1451,6 @@ function DashboardLayout(): React.JSX.Element {
               </>
             )}
           </div>
-
-          {/* Active Hub Scope Card */}
-          {isSidebarCollapsed ? (
-            <div
-              className="ops-func-sidebar-scope-mini"
-              onClick={toggleSidebar}
-              title={`${hubScope.scopeLabel} (Cấp ${hubScope.hubLevel} - ${
-                hubScope.isAllSystem ? 'Dữ liệu toàn quốc (51 Hub)' : `${hubScope.scopedHubCodes.length || 1} Hub`
-              }) - Bấm để mở rộng`}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  toggleSidebar();
-                }
-              }}
-            >
-              <span className="ops-func-sidebar-scope-pulse" />
-              <MapPin size={16} strokeWidth={2.2} />
-            </div>
-          ) : (
-            <div className="ops-func-sidebar-scope-card">
-              <div className="ops-func-sidebar-scope-badge-row">
-                <span className="ops-func-sidebar-scope-pill">
-                  <span className="ops-func-sidebar-scope-pulse" />
-                  {hubScope.actor === 'HQ_OPS'
-                    ? 'HQ TOÀN QUỐC'
-                    : hubScope.actor === 'REGIONAL_OPS'
-                      ? 'KHU VỰC MIỀN'
-                      : hubScope.actor === 'PROVINCIAL_OPS'
-                        ? 'TỈNH / THÀNH'
-                        : 'BƯU CỤC CƠ SỞ'}
-                </span>
-                <span className="ops-func-sidebar-scope-level">Cấp {hubScope.hubLevel}</span>
-              </div>
-              <div className="ops-func-sidebar-scope-hub" title={hubScope.scopeLabel}>
-                <MapPin size={13} strokeWidth={2.2} aria-hidden="true" />
-                <span>{hubScope.scopeLabel}</span>
-              </div>
-              <div className="ops-func-sidebar-scope-hint">
-                {hubScope.isAllSystem
-                  ? 'Dữ liệu toàn quốc (51 Hub)'
-                  : `Phạm vi: ${hubScope.scopedHubCodes.length || 1} Hub (Bao & Tuyến lọc tự động)`}
-              </div>
-            </div>
-          )}
 
           {/* Search bar */}
           {isSidebarCollapsed ? (
@@ -1617,7 +1568,6 @@ function DashboardLayout(): React.JSX.Element {
                         <SidebarIcon name={cluster.icon} />
                       </span>
                       <span className="ops-func-cluster-title">{cluster.label}</span>
-                      <span className="ops-func-cluster-badge">{cluster.items.length}</span>
                       <span
                         className={`ops-func-cluster-chevron ${
                           isOpen ? 'ops-func-cluster-chevron--open' : ''
@@ -1683,12 +1633,6 @@ function DashboardLayout(): React.JSX.Element {
         </aside>
 
         <main className="ops-func-main">
-          <div className="ops-func-tabs" role="tablist" aria-label="Tabs">
-            <button type="button" className="ops-func-tab ops-func-tab--active" role="tab" aria-selected="true">
-              {activeTabLabel}
-            </button>
-          </div>
-
           <section className="ops-func-canvas">
             <Outlet />
           </section>
@@ -1790,14 +1734,8 @@ export function AppRouter(): React.JSX.Element {
             <Route
               path={routePaths.comingSoonDebtReportLeaf}
               element={
-                <OpsModuleRoute title="Báo cáo Công nợ">
-                  <ComingSoonPlaceholder
-                    title="Báo cáo Công nợ"
-                    description="Module phân tích và đối soát công nợ toàn hệ thống, hỗ trợ xuất báo cáo tự động theo chu kỳ."
-                    visionText="Tích hợp AI dự đoán dòng tiền (Cash Flow Forecasting) và phân tích rủi ro nợ xấu dựa trên lịch sử thanh toán của đối tác."
-                    phaseLabel="Phase 2 — Q3 2026"
-                    badgeLabel="Đang hoàn thiện"
-                  />
+                <OpsModuleRoute title="Báo cáo Công nợ & Nộp tiền COD">
+                  {lazyRoute(<DebtAndCashflowReportPage />)}
                 </OpsModuleRoute>
               }
             />

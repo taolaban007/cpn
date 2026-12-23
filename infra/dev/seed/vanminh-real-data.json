@@ -1,0 +1,3535 @@
+{
+  "source": "https://cpn.vanminh76.vn",
+  "account": "butnc.bxpd",
+  "agencies": [
+    {
+      "agency_id": "130",
+      "agency_code": "TĐ2",
+      "agency_name": "BP TỔNG ĐÀI",
+      "agency_company_id": "49",
+      "agency_region_id": null,
+      "id": "130",
+      "text": "BP TỔNG ĐÀI",
+      "state": "open",
+      "iconCls": "icon-blank",
+      "checked": null
+    },
+    {
+      "company_id": "56",
+      "company_code": "GWURBJ",
+      "company_name": "CÔNG TY TNHH VĂN MINH",
+      "company_abbr_name": "CÔNG TY TNHH VĂN MINH",
+      "company_parent_id": null,
+      "id": "C56",
+      "text": "CÔNG TY TNHH VĂN MINH ",
+      "state": "open",
+      "iconCls": "tree-folder",
+      "children": [
+        {
+          "company_id": "51",
+          "company_code": "HANOI",
+          "company_name": "KHU VỰC HÀ NỘI",
+          "company_abbr_name": "KHU VỰC HÀ NỘI",
+          "company_parent_id": "56",
+          "id": "C51",
+          "text": "KHU VỰC HÀ NỘI ",
+          "state": "open",
+          "iconCls": "tree-folder",
+          "children": [
+            {
+              "agency_id": "121",
+              "agency_code": "HD",
+              "agency_name": "BC HOÀI ĐỨC",
+              "agency_company_id": "129",
+              "agency_region_id": null,
+              "id": "121",
+              "text": "BC HOÀI ĐỨC",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "127",
+              "agency_code": "BC_THANH_XUAN",
+              "agency_name": "BC THANH XUÂN",
+              "agency_company_id": "135",
+              "agency_region_id": null,
+              "id": "127",
+              "text": "BC THANH XUÂN",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "12",
+              "agency_code": "NH",
+              "agency_name": "BC NGỌC HỒI",
+              "agency_company_id": "2",
+              "agency_region_id": null,
+              "id": "12",
+              "text": "BC NGỌC HỒI",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "1",
+              "agency_code": "YN",
+              "agency_name": "BC YÊN NGHĨA",
+              "agency_company_id": "4",
+              "agency_region_id": null,
+              "id": "1",
+              "text": "BC YÊN NGHĨA",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "2",
+              "agency_code": "DX",
+              "agency_name": "BC ĐỒNG XUÂN",
+              "agency_company_id": "5",
+              "agency_region_id": null,
+              "id": "2",
+              "text": "BC ĐỒNG XUÂN",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "3",
+              "agency_code": "DH",
+              "agency_name": "BC TRẦN DUY HƯNG",
+              "agency_company_id": "6",
+              "agency_region_id": null,
+              "id": "3",
+              "text": "BC TRẦN DUY HƯNG",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "4",
+              "agency_code": "XM",
+              "agency_name": "BC XUÂN MAI",
+              "agency_company_id": "7",
+              "agency_region_id": null,
+              "id": "4",
+              "text": "BC XUÂN MAI",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "5",
+              "agency_code": "GP",
+              "agency_name": "BC GIẢI PHÓNG",
+              "agency_company_id": "8",
+              "agency_region_id": null,
+              "id": "5",
+              "text": "BC GIẢI PHÓNG",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "6",
+              "agency_code": "GL",
+              "agency_name": "BC GIA LÂM",
+              "agency_company_id": "9",
+              "agency_region_id": null,
+              "id": "6",
+              "text": "BC GIA LÂM",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "8",
+              "agency_code": "XD",
+              "agency_name": "BC XÃ ĐÀN",
+              "agency_company_id": "11",
+              "agency_region_id": null,
+              "id": "8",
+              "text": "BC XÃ ĐÀN",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "9",
+              "agency_code": "MD",
+              "agency_name": "BC MỸ ĐÌNH",
+              "agency_company_id": "12",
+              "agency_region_id": null,
+              "id": "9",
+              "text": "BC MỸ ĐÌNH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "13",
+              "agency_code": "NI",
+              "agency_name": "BC NINH HIỆP",
+              "agency_company_id": "15",
+              "agency_region_id": null,
+              "id": "13",
+              "text": "BC NINH HIỆP",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "14",
+              "agency_code": "PL",
+              "agency_name": "BC PHÚ LƯƠNG",
+              "agency_company_id": "16",
+              "agency_region_id": null,
+              "id": "14",
+              "text": "BC PHÚ LƯƠNG",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "58",
+              "agency_code": "TTKT HÀ NỘI",
+              "agency_name": "TTKT HÀ NỘI",
+              "agency_company_id": "65",
+              "agency_region_id": null,
+              "id": "58",
+              "text": "TTKT HÀ NỘI",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "63",
+              "agency_code": "THO",
+              "agency_name": "BC TÂY HỒ",
+              "agency_company_id": "70",
+              "agency_region_id": null,
+              "id": "63",
+              "text": "BC TÂY HỒ",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            }
+          ],
+          "company_agency": null
+        },
+        {
+          "company_id": "52",
+          "company_code": "BACNGHEAN",
+          "company_name": "KHU VỰC BẮC NGHỆ AN",
+          "company_abbr_name": "KHU VỰC BẮC NGHỆ AN",
+          "company_parent_id": "56",
+          "id": "C52",
+          "text": "KHU VỰC BẮC NGHỆ AN ",
+          "state": "open",
+          "iconCls": "tree-folder",
+          "children": [
+            {
+              "agency_id": "71",
+              "agency_code": "DLYT",
+              "agency_name": "ĐẠI LÝ YÊN THÀNH",
+              "agency_company_id": "78",
+              "agency_region_id": null,
+              "id": "71",
+              "text": "ĐẠI LÝ YÊN THÀNH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "72",
+              "agency_code": "DLCNT",
+              "agency_name": "ĐẠI LÝ CHỢ NGHĨA THUẬN",
+              "agency_company_id": "79",
+              "agency_region_id": null,
+              "id": "72",
+              "text": "ĐẠI LÝ CHỢ NGHĨA THUẬN",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "80",
+              "agency_code": "DT",
+              "agency_name": "ĐẠI LÝ DIỄN THỌ",
+              "agency_company_id": "88",
+              "agency_region_id": null,
+              "id": "80",
+              "text": "ĐẠI LÝ DIỄN THỌ",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "88",
+              "agency_code": "ĐL NGOC BICH",
+              "agency_name": "ĐẠI LÝ NGỌC BÍCH",
+              "agency_company_id": "95",
+              "agency_region_id": null,
+              "id": "88",
+              "text": "ĐẠI LÝ NGỌC BÍCH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "100",
+              "agency_code": "BC_CHAU_KY",
+              "agency_name": "BC CHÂU KỶ",
+              "agency_company_id": "109",
+              "agency_region_id": null,
+              "id": "100",
+              "text": "BC CHÂU KỶ",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "101",
+              "agency_code": "DTG_DIEN_XUAN",
+              "agency_name": "ĐTG DIỄN XUÂN",
+              "agency_company_id": "110",
+              "agency_region_id": null,
+              "id": "101",
+              "text": "ĐTG DIỄN XUÂN",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "102",
+              "agency_code": "DTG_DIEN_THINH",
+              "agency_name": "ĐTG DIỄN THỊNH",
+              "agency_company_id": "111",
+              "agency_region_id": null,
+              "id": "102",
+              "text": "ĐTG DIỄN THỊNH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "103",
+              "agency_code": "DTG_SON_HAI",
+              "agency_name": "ĐTG SƠN HẢI",
+              "agency_company_id": "112",
+              "agency_region_id": null,
+              "id": "103",
+              "text": "ĐTG SƠN HẢI",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "24",
+              "agency_code": "YL",
+              "agency_name": "BC YÊN LÝ",
+              "agency_company_id": "26",
+              "agency_region_id": null,
+              "id": "24",
+              "text": "BC YÊN LÝ",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "25",
+              "agency_code": "CG",
+              "agency_name": "BC CẦU GIÁT",
+              "agency_company_id": "27",
+              "agency_region_id": null,
+              "id": "25",
+              "text": "BC CẦU GIÁT",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "27",
+              "agency_code": "CB",
+              "agency_name": "BC CHỢ BỘNG",
+              "agency_company_id": "29",
+              "agency_region_id": null,
+              "id": "27",
+              "text": "BC CHỢ BỘNG",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "60",
+              "agency_code": "TO",
+              "agency_name": "BC THÁI HÒA",
+              "agency_company_id": "67",
+              "agency_region_id": null,
+              "id": "60",
+              "text": "BC THÁI HÒA",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "61",
+              "agency_code": "DL",
+              "agency_name": "BC ĐÔ LƯƠNG",
+              "agency_company_id": "68",
+              "agency_region_id": null,
+              "id": "61",
+              "text": "BC ĐÔ LƯƠNG",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "65",
+              "agency_code": "HM",
+              "agency_name": "BC THỊ XÃ HOÀNG MAI",
+              "agency_company_id": "72",
+              "agency_region_id": null,
+              "id": "65",
+              "text": "BC THỊ XÃ HOÀNG MAI",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            }
+          ],
+          "company_agency": null
+        },
+        {
+          "company_id": "53",
+          "company_code": "HATINH",
+          "company_name": "KHU VỰC HÀ TĨNH",
+          "company_abbr_name": "KHU VỰC HÀ TĨNH",
+          "company_parent_id": "56",
+          "id": "C53",
+          "text": "KHU VỰC HÀ TĨNH ",
+          "state": "open",
+          "iconCls": "tree-folder",
+          "children": [
+            {
+              "agency_id": "96",
+              "agency_code": "LEDUAN",
+              "agency_name": "BC LÊ DUẨN",
+              "agency_company_id": "103",
+              "agency_region_id": null,
+              "id": "96",
+              "text": "BC LÊ DUẨN",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "97",
+              "agency_code": "DL_BAC_TRANG",
+              "agency_name": "ĐẠI LÝ BẮC TRANG",
+              "agency_company_id": "104",
+              "agency_region_id": null,
+              "id": "97",
+              "text": "ĐẠI LÝ BẮC TRANG",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "98",
+              "agency_code": "DL_BAC_HONG_LINH",
+              "agency_name": "ĐẠI LÝ BẮC HỒNG LĨNH",
+              "agency_company_id": "105",
+              "agency_region_id": null,
+              "id": "98",
+              "text": "ĐẠI LÝ BẮC HỒNG LĨNH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "107",
+              "agency_code": "DTG_HA_HUY_TAP",
+              "agency_name": "ĐTG HÀ HUY TẬP",
+              "agency_company_id": "116",
+              "agency_region_id": null,
+              "id": "107",
+              "text": "ĐTG HÀ HUY TẬP",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "108",
+              "agency_code": "DTG_THACH_HA",
+              "agency_name": "ĐTG THẠCH HẠ",
+              "agency_company_id": "117",
+              "agency_region_id": null,
+              "id": "108",
+              "text": "ĐTG THẠCH HẠ",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "128",
+              "agency_code": "DGH_VUNG_ANG",
+              "agency_name": "ĐIỂM GỬI HÀNG VŨNG ÁNG",
+              "agency_company_id": "136",
+              "agency_region_id": null,
+              "id": "128",
+              "text": "ĐIỂM GỬI HÀNG VŨNG ÁNG",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "29",
+              "agency_code": "HT",
+              "agency_name": "BC HÀ HUY TẬP",
+              "agency_company_id": "31",
+              "agency_region_id": null,
+              "id": "29",
+              "text": "BC HÀ HUY TẬP",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "30",
+              "agency_code": "TH",
+              "agency_name": "BC THẠCH HÀ",
+              "agency_company_id": "32",
+              "agency_region_id": null,
+              "id": "30",
+              "text": "BC THẠCH HÀ",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "31",
+              "agency_code": "CA",
+              "agency_name": "BC CAN LỘC",
+              "agency_company_id": "33",
+              "agency_region_id": null,
+              "id": "31",
+              "text": "BC CAN LỘC",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "32",
+              "agency_code": "HL",
+              "agency_name": "BC HỒNG LĨNH",
+              "agency_company_id": "34",
+              "agency_region_id": null,
+              "id": "32",
+              "text": "BC HỒNG LĨNH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "39",
+              "agency_code": "CI",
+              "agency_name": "BC CƯƠNG GIÁN",
+              "agency_company_id": "41",
+              "agency_region_id": null,
+              "id": "39",
+              "text": "BC CƯƠNG GIÁN",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "51",
+              "agency_code": "CX",
+              "agency_name": "BC CẨM XUYÊN",
+              "agency_company_id": "58",
+              "agency_region_id": null,
+              "id": "51",
+              "text": "BC CẨM XUYÊN",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "52",
+              "agency_code": "KA",
+              "agency_name": "BC KỲ ANH",
+              "agency_company_id": "59",
+              "agency_region_id": null,
+              "id": "52",
+              "text": "BC KỲ ANH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            }
+          ],
+          "company_agency": null
+        },
+        {
+          "company_id": "54",
+          "company_code": "VINH",
+          "company_name": "KHU VỰC VINH",
+          "company_abbr_name": "KHU VỰC VINH",
+          "company_parent_id": "56",
+          "id": "C54",
+          "text": "KHU VỰC VINH ",
+          "state": "open",
+          "iconCls": "tree-folder",
+          "children": [
+            {
+              "agency_id": "75",
+              "agency_code": "DLTC",
+              "agency_name": "ĐẠI LÝ THANH CHƯƠNG",
+              "agency_company_id": "82",
+              "agency_region_id": null,
+              "id": "75",
+              "text": "ĐẠI LÝ THANH CHƯƠNG",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "76",
+              "agency_code": "DLNG",
+              "agency_name": "ĐẠI LÝ NAM GIANG",
+              "agency_company_id": "83",
+              "agency_region_id": null,
+              "id": "76",
+              "text": "ĐẠI LÝ NAM GIANG",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "77",
+              "agency_code": "CT",
+              "agency_name": "BC TRƯỜNG CHINH",
+              "agency_company_id": "84",
+              "agency_region_id": null,
+              "id": "77",
+              "text": "BC TRƯỜNG CHINH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "91",
+              "agency_code": "CC_TRUNG_DO",
+              "agency_name": "CC TRUNG ĐÔ",
+              "agency_company_id": "98",
+              "agency_region_id": null,
+              "id": "91",
+              "text": "CC TRUNG ĐÔ",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "92",
+              "agency_code": "CC_CUA_TIEN_A",
+              "agency_name": "CC CỬA TIỀN A",
+              "agency_company_id": "99",
+              "agency_region_id": null,
+              "id": "92",
+              "text": "CC CỬA TIỀN A",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "93",
+              "agency_code": "CC_CUA_TIEN_B",
+              "agency_name": "CC CỬA TIỀN B",
+              "agency_company_id": "100",
+              "agency_region_id": null,
+              "id": "93",
+              "text": "CC CỬA TIỀN B",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "95",
+              "agency_code": "ĐL_TRUNG_DO",
+              "agency_name": "ĐẠI LÝ TRUNG ĐÔ",
+              "agency_company_id": "102",
+              "agency_region_id": null,
+              "id": "95",
+              "text": "ĐẠI LÝ TRUNG ĐÔ",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "104",
+              "agency_code": "ĐTG_CC_PHU_MY_TRUNG",
+              "agency_name": "ĐTG CC PHÚ MỸ TRUNG",
+              "agency_company_id": "113",
+              "agency_region_id": null,
+              "id": "104",
+              "text": "ĐTG CC PHÚ MỸ TRUNG",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "105",
+              "agency_code": "DTG_NGOC_HA",
+              "agency_name": "ĐTG NGỌC HÀ",
+              "agency_company_id": "114",
+              "agency_region_id": null,
+              "id": "105",
+              "text": "ĐTG NGỌC HÀ",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "106",
+              "agency_code": "DTG_XUAN_GIANG",
+              "agency_name": "ĐTG XUÂN GIANG",
+              "agency_company_id": "115",
+              "agency_region_id": null,
+              "id": "106",
+              "text": "ĐTG XUÂN GIANG",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "109",
+              "agency_code": "ĐTG_VSIP_1_HUNG_NGUYEN",
+              "agency_name": "ĐTG VSIP 1 HƯNG NGUYÊN",
+              "agency_company_id": "118",
+              "agency_region_id": null,
+              "id": "109",
+              "text": "ĐTG VSIP 1 HƯNG NGUYÊN",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "110",
+              "agency_code": "ĐTG_CC_TAN_PHAT",
+              "agency_name": "ĐTG CHUNG CƯ TÂN PHÁT",
+              "agency_company_id": "119",
+              "agency_region_id": null,
+              "id": "110",
+              "text": "ĐTG CHUNG CƯ TÂN PHÁT",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "113",
+              "agency_code": "DIEM_GUI_HANG_NGA_TU_N5",
+              "agency_name": "ĐIỂM GỬI HÀNG NGÃ TƯ N5",
+              "agency_company_id": "122",
+              "agency_region_id": null,
+              "id": "113",
+              "text": "ĐIỂM GỬI HÀNG NGÃ TƯ N5",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "114",
+              "agency_code": "DIEM_GUI_HANG_CONG_C_KCN_NAM_CAM",
+              "agency_name": "ĐIỂM GỬI HÀNG CỔNG C KCN NAM CẤM",
+              "agency_company_id": "123",
+              "agency_region_id": null,
+              "id": "114",
+              "text": "ĐIỂM GỬI HÀNG CỔNG C KCN NAM CẤM",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "115",
+              "agency_code": "DIEM_GUI_HANG_CHO_SON",
+              "agency_name": "ĐIỂM GỬI HÀNG CHỢ SƠN",
+              "agency_company_id": "124",
+              "agency_region_id": null,
+              "id": "115",
+              "text": "ĐIỂM GỬI HÀNG CHỢ SƠN",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "116",
+              "agency_code": "DAI_LY_HANH_LAM_THC_CS2",
+              "agency_name": "ĐẠI LÝ HẠNH LÂM (THANH CHƯƠNG CS2)",
+              "agency_company_id": "125",
+              "agency_region_id": null,
+              "id": "116",
+              "text": "ĐẠI LÝ HẠNH LÂM (THANH CHƯƠNG CS2)",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "118",
+              "agency_code": "DAI_LY_KIM_LIEN",
+              "agency_name": "ĐẠI LÝ KIM LIÊN",
+              "agency_company_id": "127",
+              "agency_region_id": null,
+              "id": "118",
+              "text": "ĐẠI LÝ KIM LIÊN",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "120",
+              "agency_code": "KHO_DUONG_TRUC_TRUONG_CHINH",
+              "agency_name": "KHO ĐƯỜNG TRỤC TRƯỜNG CHINH",
+              "agency_company_id": "128",
+              "agency_region_id": null,
+              "id": "120",
+              "text": "KHO ĐƯỜNG TRỤC TRƯỜNG CHINH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "122",
+              "agency_code": "DGH_LTK",
+              "agency_name": "ĐGH LÝ THƯỜNG KIỆT",
+              "agency_company_id": "130",
+              "agency_region_id": null,
+              "id": "122",
+              "text": "ĐGH LÝ THƯỜNG KIỆT",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "124",
+              "agency_code": "DGH_NGUYEN_DUY_TRINH",
+              "agency_name": "ĐIỂM GỬI HÀNG NGUYỄN DUY TRINH",
+              "agency_company_id": "132",
+              "agency_region_id": null,
+              "id": "124",
+              "text": "ĐIỂM GỬI HÀNG NGUYỄN DUY TRINH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "17",
+              "agency_code": "VI",
+              "agency_name": "BC LÝ THƯỜNG KIỆT",
+              "agency_company_id": "19",
+              "agency_region_id": null,
+              "id": "17",
+              "text": "BC LÝ THƯỜNG KIỆT",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "18",
+              "agency_code": "BV",
+              "agency_name": "BC BẾN XE PHÍA ĐÔNG",
+              "agency_company_id": "20",
+              "agency_region_id": null,
+              "id": "18",
+              "text": "BC BẾN XE PHÍA ĐÔNG",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "33",
+              "agency_code": "GA",
+              "agency_name": "BC GIA LÁCH",
+              "agency_company_id": "35",
+              "agency_region_id": null,
+              "id": "33",
+              "text": "BC GIA LÁCH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "67",
+              "agency_code": "DLHN",
+              "agency_name": "ĐẠI LÝ HƯNG NGUYÊN",
+              "agency_company_id": "74",
+              "agency_region_id": null,
+              "id": "67",
+              "text": "ĐẠI LÝ HƯNG NGUYÊN",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "69",
+              "agency_code": "DLNSS",
+              "agency_name": "ĐẠI LÝ NGUYỄN SINH SẮC",
+              "agency_company_id": "76",
+              "agency_region_id": null,
+              "id": "69",
+              "text": "ĐẠI LÝ NGUYỄN SINH SẮC",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "70",
+              "agency_code": "DLHH",
+              "agency_name": "ĐẠI LÝ HƯNG HÒA",
+              "agency_company_id": "77",
+              "agency_region_id": null,
+              "id": "70",
+              "text": "ĐẠI LÝ HƯNG HÒA",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "66",
+              "agency_code": "DLQB",
+              "agency_name": "ĐẠI LÝ QUÁN BÁNH",
+              "agency_company_id": "73",
+              "agency_region_id": null,
+              "id": "66",
+              "text": "ĐẠI LÝ QUÁN BÁNH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "68",
+              "agency_code": "DLNĐ",
+              "agency_name": "ĐẠI LÝ NAM ĐÀN",
+              "agency_company_id": "75",
+              "agency_region_id": null,
+              "id": "68",
+              "text": "ĐẠI LÝ NAM ĐÀN",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "73",
+              "agency_code": "DLNĐUC",
+              "agency_name": "ĐẠI LÝ NGHI ĐỨC",
+              "agency_company_id": "80",
+              "agency_region_id": null,
+              "id": "73",
+              "text": "ĐẠI LÝ NGHI ĐỨC",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "42",
+              "agency_code": "CV",
+              "agency_name": "BC CHỢ VINH",
+              "agency_company_id": "48",
+              "agency_region_id": null,
+              "id": "42",
+              "text": "BC CHỢ VINH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "43",
+              "agency_code": "TĐ",
+              "agency_name": "BP TỔNG ĐÀI",
+              "agency_company_id": "50",
+              "agency_region_id": null,
+              "id": "43",
+              "text": "BP TỔNG ĐÀI",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "119",
+              "agency_code": "TTKT VINH",
+              "agency_name": "TTKT VINH",
+              "agency_company_id": "62",
+              "agency_region_id": null,
+              "id": "119",
+              "text": "TTKT VINH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            }
+          ],
+          "company_agency": null
+        },
+        {
+          "company_id": "85",
+          "company_code": "DANANG",
+          "company_name": "KHU VỰC ĐÀ NẴNG",
+          "company_abbr_name": "KHU VỰC ĐÀ NẴNG",
+          "company_parent_id": "56",
+          "id": "C85",
+          "text": "KHU VỰC ĐÀ NẴNG ",
+          "state": "open",
+          "iconCls": "tree-folder",
+          "children": [
+            {
+              "agency_id": "78",
+              "agency_code": "JDZBBC",
+              "agency_name": "BC ĐÀ NẴNG",
+              "agency_company_id": "86",
+              "agency_region_id": null,
+              "id": "78",
+              "text": "BC ĐÀ NẴNG",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "123",
+              "agency_code": "ĐGH_DN_01",
+              "agency_name": "ĐGH NAM TRÂN 1",
+              "agency_company_id": "131",
+              "agency_region_id": null,
+              "id": "123",
+              "text": "ĐGH NAM TRÂN 1",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "125",
+              "agency_code": "DGH DN-02",
+              "agency_name": "ĐGH NAM TRÂN 2",
+              "agency_company_id": "133",
+              "agency_region_id": null,
+              "id": "125",
+              "text": "ĐGH NAM TRÂN 2",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "126",
+              "agency_code": "DGH DN-03",
+              "agency_name": "ĐGH NAM TRÂN 3",
+              "agency_company_id": "134",
+              "agency_region_id": null,
+              "id": "126",
+              "text": "ĐGH NAM TRÂN 3",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            }
+          ],
+          "company_agency": null
+        },
+        {
+          "company_id": "55",
+          "company_code": "CUALO",
+          "company_name": "KHU VỰC CỪA LÒ",
+          "company_abbr_name": "KHU VỰC CỪA LÒ",
+          "company_parent_id": "56",
+          "id": "C55",
+          "text": "KHU VỰC CỪA LÒ ",
+          "state": "open",
+          "iconCls": "tree-folder",
+          "children": [
+            {
+              "agency_id": "111",
+              "agency_code": "DL_XUAN_HOI",
+              "agency_name": "ĐẠI LÝ XUÂN HỘI",
+              "agency_company_id": "120",
+              "agency_region_id": null,
+              "id": "111",
+              "text": "ĐẠI LÝ XUÂN HỘI",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "21",
+              "agency_code": "QH",
+              "agency_name": "BC QUÁN HÀNH",
+              "agency_company_id": "23",
+              "agency_region_id": null,
+              "id": "21",
+              "text": "BC QUÁN HÀNH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "10",
+              "agency_code": "CL",
+              "agency_name": "BC BX CỬA LÒ",
+              "agency_company_id": "13",
+              "agency_region_id": null,
+              "id": "10",
+              "text": "BC BX CỬA LÒ",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "19",
+              "agency_code": "MT",
+              "agency_name": "BC MAI TRANG (CỬA HỘI)",
+              "agency_company_id": "21",
+              "agency_region_id": null,
+              "id": "19",
+              "text": "BC MAI TRANG (CỬA HỘI)",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "28",
+              "agency_code": "LV",
+              "agency_name": "BC CHỢ LÒ VÔI",
+              "agency_company_id": "30",
+              "agency_region_id": null,
+              "id": "28",
+              "text": "BC CHỢ LÒ VÔI",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "83",
+              "agency_code": "CH",
+              "agency_name": "ĐẠI LÝ CHỢ HÔM",
+              "agency_company_id": "90",
+              "agency_region_id": null,
+              "id": "83",
+              "text": "ĐẠI LÝ CHỢ HÔM",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            }
+          ],
+          "company_agency": null
+        },
+        {
+          "company_id": "57",
+          "company_code": "THANHHOA",
+          "company_name": "KHU VỰC THANH HÓA",
+          "company_abbr_name": "THANH HÓA",
+          "company_parent_id": "56",
+          "id": "C57",
+          "text": "KHU VỰC THANH HÓA ",
+          "state": "open",
+          "iconCls": "tree-folder",
+          "children": [
+            {
+              "agency_id": "112",
+              "agency_code": "DTG_CHO_MOI_THANH_MAI",
+              "agency_name": "ĐTG CHỢ MỚI THÀNH MAI",
+              "agency_company_id": "121",
+              "agency_region_id": null,
+              "id": "112",
+              "text": "ĐTG CHỢ MỚI THÀNH MAI",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "16",
+              "agency_code": "HO",
+              "agency_name": "BC THANH HÓA",
+              "agency_company_id": "18",
+              "agency_region_id": null,
+              "id": "16",
+              "text": "BC THANH HÓA",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            }
+          ],
+          "company_agency": null
+        },
+        {
+          "company_id": "93",
+          "company_code": "QUANGBINH",
+          "company_name": "KHU VỰC QUẢNG BÌNH",
+          "company_abbr_name": "KHU VỰC QUẢNG BÌNH",
+          "company_parent_id": "56",
+          "id": "C93",
+          "text": "KHU VỰC QUẢNG BÌNH ",
+          "state": "open",
+          "iconCls": "tree-folder",
+          "children": [
+            {
+              "agency_id": "129",
+              "agency_code": "DTG_NHAN_TRACH",
+              "agency_name": "ĐTG NHÂN TRẠCH",
+              "agency_company_id": "137",
+              "agency_region_id": null,
+              "id": "129",
+              "text": "ĐTG NHÂN TRẠCH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            },
+            {
+              "agency_id": "87",
+              "agency_code": "BCQB",
+              "agency_name": "BC QUẢNG BÌNH",
+              "agency_company_id": "94",
+              "agency_region_id": null,
+              "id": "87",
+              "text": "BC QUẢNG BÌNH",
+              "state": "open",
+              "iconCls": "icon-blank",
+              "checked": null
+            }
+          ],
+          "company_agency": null
+        }
+      ],
+      "company_agency": null
+    }
+  ],
+  "companies": [
+    {
+      "id": "49",
+      "text": "BP TỔNG ĐÀI",
+      "children": null,
+      "company_parent": null,
+      "state": "open",
+      "checked": false
+    },
+    {
+      "id": "106",
+      "text": "CỘNG TÁC VIÊN",
+      "children": [
+        {
+          "id": "107",
+          "text": "CTV BẮC NGHỆ AN",
+          "children": [
+            {
+              "id": "108",
+              "text": "CTV_01",
+              "children": null,
+              "company_parent": "107",
+              "state": "open",
+              "checked": false
+            }
+          ],
+          "company_parent": "106",
+          "state": "open",
+          "checked": false
+        }
+      ],
+      "company_parent": null,
+      "state": "open",
+      "checked": false
+    },
+    {
+      "id": "56",
+      "text": "CÔNG TY TNHH VĂN MINH",
+      "children": [
+        {
+          "id": "51",
+          "text": "KHU VỰC HÀ NỘI",
+          "children": [
+            {
+              "id": "129",
+              "text": "BC HOÀI ĐỨC",
+              "children": null,
+              "company_parent": "51",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "135",
+              "text": "BC THANH XUÂN",
+              "children": null,
+              "company_parent": "51",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "2",
+              "text": "BC NGỌC HỒI",
+              "children": null,
+              "company_parent": "51",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "4",
+              "text": "BC YÊN NGHĨA",
+              "children": null,
+              "company_parent": "51",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "5",
+              "text": "BC ĐỒNG XUÂN",
+              "children": null,
+              "company_parent": "51",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "6",
+              "text": "BC TRẦN DUY HƯNG",
+              "children": null,
+              "company_parent": "51",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "7",
+              "text": "BC XUÂN MAI",
+              "children": null,
+              "company_parent": "51",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "8",
+              "text": "BC GIẢI PHÓNG",
+              "children": null,
+              "company_parent": "51",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "9",
+              "text": "BC GIA LÂM",
+              "children": null,
+              "company_parent": "51",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "11",
+              "text": "BC XÃ ĐÀN",
+              "children": null,
+              "company_parent": "51",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "12",
+              "text": "BC MỸ ĐÌNH",
+              "children": null,
+              "company_parent": "51",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "15",
+              "text": "BC NINH HIỆP",
+              "children": null,
+              "company_parent": "51",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "16",
+              "text": "BC PHÚ LƯƠNG",
+              "children": null,
+              "company_parent": "51",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "65",
+              "text": "TTKT HÀ NỘI",
+              "children": null,
+              "company_parent": "51",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "70",
+              "text": "BC TÂY HỒ",
+              "children": null,
+              "company_parent": "51",
+              "state": "open",
+              "checked": false
+            }
+          ],
+          "company_parent": "56",
+          "state": "open",
+          "checked": false
+        },
+        {
+          "id": "52",
+          "text": "KHU VỰC BẮC NGHỆ AN",
+          "children": [
+            {
+              "id": "78",
+              "text": "ĐẠI LÝ YÊN THÀNH",
+              "children": null,
+              "company_parent": "52",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "79",
+              "text": "ĐẠI LÝ CHỢ NGHĨA THUẬN",
+              "children": null,
+              "company_parent": "52",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "88",
+              "text": "ĐẠI LÝ DIỄN THỌ",
+              "children": null,
+              "company_parent": "52",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "95",
+              "text": "ĐẠI LÝ NGỌC BÍCH",
+              "children": null,
+              "company_parent": "52",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "109",
+              "text": "BC CHÂU KỶ",
+              "children": null,
+              "company_parent": "52",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "110",
+              "text": "ĐTG DIỄN XUÂN",
+              "children": null,
+              "company_parent": "52",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "111",
+              "text": "ĐTG DIỄN THỊNH",
+              "children": null,
+              "company_parent": "52",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "112",
+              "text": "ĐTG SƠN HẢI",
+              "children": null,
+              "company_parent": "52",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "26",
+              "text": "BC YÊN LÝ",
+              "children": null,
+              "company_parent": "52",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "27",
+              "text": "BC CẦU GIÁT",
+              "children": null,
+              "company_parent": "52",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "29",
+              "text": "BC CHỢ BỘNG",
+              "children": null,
+              "company_parent": "52",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "67",
+              "text": "BC THÁI HÒA",
+              "children": null,
+              "company_parent": "52",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "68",
+              "text": "BC ĐÔ LƯƠNG",
+              "children": null,
+              "company_parent": "52",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "72",
+              "text": "BC THỊ XÃ HOÀNG MAI",
+              "children": null,
+              "company_parent": "52",
+              "state": "open",
+              "checked": false
+            }
+          ],
+          "company_parent": "56",
+          "state": "open",
+          "checked": false
+        },
+        {
+          "id": "53",
+          "text": "KHU VỰC HÀ TĨNH",
+          "children": [
+            {
+              "id": "103",
+              "text": "BC LÊ DUẨN",
+              "children": null,
+              "company_parent": "53",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "104",
+              "text": "ĐẠI LÝ BẮC TRANG",
+              "children": null,
+              "company_parent": "53",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "105",
+              "text": "ĐẠI LÝ BẮC HỒNG LĨNH",
+              "children": null,
+              "company_parent": "53",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "116",
+              "text": "ĐTG HÀ HUY TẬP",
+              "children": null,
+              "company_parent": "53",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "117",
+              "text": "ĐTG THẠCH HẠ",
+              "children": null,
+              "company_parent": "53",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "136",
+              "text": "ĐIỂM GỬI HÀNG VŨNG ÁNG",
+              "children": null,
+              "company_parent": "53",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "31",
+              "text": "BC HÀ HUY TẬP",
+              "children": null,
+              "company_parent": "53",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "32",
+              "text": "BC THẠCH HÀ",
+              "children": null,
+              "company_parent": "53",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "33",
+              "text": "BC CAN LỘC",
+              "children": null,
+              "company_parent": "53",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "34",
+              "text": "BC HỒNG LĨNH",
+              "children": null,
+              "company_parent": "53",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "41",
+              "text": "BC CƯƠNG GIÁN",
+              "children": null,
+              "company_parent": "53",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "58",
+              "text": "BC CẨM XUYÊN",
+              "children": null,
+              "company_parent": "53",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "59",
+              "text": "BC KỲ ANH",
+              "children": null,
+              "company_parent": "53",
+              "state": "open",
+              "checked": false
+            }
+          ],
+          "company_parent": "56",
+          "state": "open",
+          "checked": false
+        },
+        {
+          "id": "54",
+          "text": "KHU VỰC VINH",
+          "children": [
+            {
+              "id": "82",
+              "text": "ĐẠI LÝ THANH CHƯƠNG",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "83",
+              "text": "ĐẠI LÝ NAM GIANG",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "84",
+              "text": "BC TRƯỜNG CHINH",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "98",
+              "text": "CC TRUNG ĐÔ",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "99",
+              "text": "CC CỬA TIỀN A",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "100",
+              "text": "CC CỬA TIỀN B",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "102",
+              "text": "ĐẠI LÝ TRUNG ĐÔ",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "113",
+              "text": "ĐTG CC PHÚ MỸ TRUNG",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "114",
+              "text": "ĐTG NGỌC HÀ",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "115",
+              "text": "ĐTG XUÂN GIANG",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "118",
+              "text": "ĐTG VSIP 1 HƯNG NGUYÊN",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "119",
+              "text": "ĐTG CHUNG CƯ TÂN PHÁT",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "122",
+              "text": "ĐIỂM GỬI HÀNG NGÃ TƯ N5",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "123",
+              "text": "ĐIỂM GỬI HÀNG CỔNG C KCN NAM CẤM",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "124",
+              "text": "ĐIỂM GỬI HÀNG CHỢ SƠN",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "125",
+              "text": "ĐẠI LÝ HẠNH LÂM (THANH CHƯƠNG CS2)",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "127",
+              "text": "ĐẠI LÝ KIM LIÊN",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "128",
+              "text": "KHO ĐƯỜNG TRỤC TRƯỜNG CHINH",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "130",
+              "text": "ĐGH LÝ THƯỜNG KIỆT",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "132",
+              "text": "ĐIỂM GỬI HÀNG NGUYỄN DUY TRINH",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "19",
+              "text": "BC LÝ THƯỜNG KIỆT",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "20",
+              "text": "BC BẾN XE PHÍA ĐÔNG",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "35",
+              "text": "BC GIA LÁCH",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "74",
+              "text": "ĐẠI LÝ HƯNG NGUYÊN",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "76",
+              "text": "ĐẠI LÝ NGUYỄN SINH SẮC",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "77",
+              "text": "ĐẠI LÝ HƯNG HÒA",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "73",
+              "text": "ĐẠI LÝ QUÁN BÁNH",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "75",
+              "text": "ĐẠI LÝ NAM ĐÀN",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "80",
+              "text": "ĐẠI LÝ NGHI ĐỨC",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "48",
+              "text": "BC CHỢ VINH",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "50",
+              "text": "BP TỔNG ĐÀI",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "62",
+              "text": "TTKT VINH",
+              "children": null,
+              "company_parent": "54",
+              "state": "open",
+              "checked": false
+            }
+          ],
+          "company_parent": "56",
+          "state": "open",
+          "checked": false
+        },
+        {
+          "id": "85",
+          "text": "KHU VỰC ĐÀ NẴNG",
+          "children": [
+            {
+              "id": "86",
+              "text": "BC ĐÀ NẴNG",
+              "children": null,
+              "company_parent": "85",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "131",
+              "text": "ĐGH NAM TRÂN 1",
+              "children": null,
+              "company_parent": "85",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "133",
+              "text": "ĐGH NAM TRÂN 2",
+              "children": null,
+              "company_parent": "85",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "134",
+              "text": "ĐGH NAM TRÂN 3",
+              "children": null,
+              "company_parent": "85",
+              "state": "open",
+              "checked": false
+            }
+          ],
+          "company_parent": "56",
+          "state": "open",
+          "checked": false
+        },
+        {
+          "id": "55",
+          "text": "KHU VỰC CỪA LÒ",
+          "children": [
+            {
+              "id": "120",
+              "text": "ĐẠI LÝ XUÂN HỘI",
+              "children": null,
+              "company_parent": "55",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "23",
+              "text": "BC QUÁN HÀNH",
+              "children": null,
+              "company_parent": "55",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "13",
+              "text": "BC BX CỬA LÒ",
+              "children": null,
+              "company_parent": "55",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "21",
+              "text": "BC MAI TRANG (CỬA HỘI)",
+              "children": null,
+              "company_parent": "55",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "30",
+              "text": "BC CHỢ LÒ VÔI",
+              "children": null,
+              "company_parent": "55",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "90",
+              "text": "ĐẠI LÝ CHỢ HÔM",
+              "children": null,
+              "company_parent": "55",
+              "state": "open",
+              "checked": false
+            }
+          ],
+          "company_parent": "56",
+          "state": "open",
+          "checked": false
+        },
+        {
+          "id": "57",
+          "text": "KHU VỰC THANH HÓA",
+          "children": [
+            {
+              "id": "121",
+              "text": "ĐTG CHỢ MỚI THÀNH MAI",
+              "children": null,
+              "company_parent": "57",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "18",
+              "text": "BC THANH HÓA",
+              "children": null,
+              "company_parent": "57",
+              "state": "open",
+              "checked": false
+            }
+          ],
+          "company_parent": "56",
+          "state": "open",
+          "checked": false
+        },
+        {
+          "id": "93",
+          "text": "KHU VỰC QUẢNG BÌNH",
+          "children": [
+            {
+              "id": "137",
+              "text": "ĐTG NHÂN TRẠCH",
+              "children": null,
+              "company_parent": "93",
+              "state": "open",
+              "checked": false
+            },
+            {
+              "id": "94",
+              "text": "BC QUẢNG BÌNH",
+              "children": null,
+              "company_parent": "93",
+              "state": "open",
+              "checked": false
+            }
+          ],
+          "company_parent": "56",
+          "state": "open",
+          "checked": false
+        }
+      ],
+      "company_parent": null,
+      "state": "open",
+      "checked": false
+    }
+  ],
+  "serviceTypes": [
+    {
+      "id": "DOMESTIC_EXPRESS_STANDARD",
+      "text": "Tiêu chuẩn",
+      "state": "open",
+      "iconCls": "auto",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "DOMESTIC_EXPRESS_SAVING",
+      "text": "Tiết kiệm",
+      "state": "open",
+      "iconCls": "auto",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "DOMESTIC_EXPRESS_FAST",
+      "text": "Chuyển phát nhanh",
+      "state": "open",
+      "iconCls": "auto",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "DOMESTIC_EXPRESS_BY_ROAD",
+      "text": "Đường bộ",
+      "state": "open",
+      "iconCls": "auto",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "DOMESTIC_EXPRESS_TRANSFER_MONEY",
+      "text": "Chuyển tiền",
+      "state": "open",
+      "iconCls": "auto",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "DOMESTIC_EXPRESS_MOTORBIKE_TRANSPORT",
+      "text": "Vận chuyển xe máy",
+      "state": "open",
+      "iconCls": "auto",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "DOMESTIC_EXPRESS_ENDEMIC_PRODUCT",
+      "text": "Hàng đặc thù",
+      "state": "open",
+      "iconCls": "auto",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "DOMESTIC_CHUYEN_PHAT_TRUOC_48H",
+      "text": "Chuyển phát trước 48h",
+      "state": "open",
+      "iconCls": "auto",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "DOMESTIC_CHUYEN_PHAT_TRUOC_72H",
+      "text": "Chuyển phát trước 72h",
+      "state": "open",
+      "iconCls": "auto",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "DOMESTIC_DAC_BIET",
+      "text": "Vận chuyển Đặc biệt",
+      "state": "open",
+      "iconCls": "auto",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "DELIVERY_FAILED",
+      "text": "Chuyển hoàn",
+      "state": "open",
+      "iconCls": "auto",
+      "checked": false,
+      "children": null
+    }
+  ],
+  "products": [
+    {
+      "id": "120",
+      "text": "BƯỞI HƯƠNG KHÊ",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "119",
+      "text": "Xe tải 15T",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "118",
+      "text": "Xe tải 12T",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "117",
+      "text": "Xe tải 9T",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "116",
+      "text": "Xe tải 7T",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "115",
+      "text": "Xe tải 5T",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "114",
+      "text": "Xe tải 2.5 - 3.5T",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "113",
+      "text": "Xe tải 1.5T",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "112",
+      "text": "Xe tải 1.25T",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "111",
+      "text": "Xe tải 0.5T",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "110",
+      "text": "Giò me (Giò bê)",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "109",
+      "text": "Xe máy trên 110cc",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "108",
+      "text": "Xe máy trên 250cc",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "107",
+      "text": "Xe máy trên 175cc",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "106",
+      "text": "Xe máy trên 150cc",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "105",
+      "text": "Giày dép",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "104",
+      "text": "Giờ vàng: Quần áo, vải, giầy dép, túi xách",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "103",
+      "text": "Hàng đặc thù đi kèm",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "101",
+      "text": "Hàng đặc thù (Bánh ram, gạo, sơn, boong bia...)",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "100",
+      "text": "Xe máy điện",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "99",
+      "text": "Xe đạp người lớn",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "98",
+      "text": "Xe đạp trẻ em",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "97",
+      "text": "Xe đạp nhỏ trẻ tập đi",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "96",
+      "text": "Xe máy trên 125cc",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "95",
+      "text": "Xe máy đến 125cc",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "94",
+      "text": "Xe máy đến 110cc",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "93",
+      "text": "Xe đạp điện",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "92",
+      "text": "Tiền gửi",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "91",
+      "text": "Quần áo, vải, giầy dép, túi xách",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "31",
+      "text": "Bưu phẩm bưu kiện",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "24",
+      "text": "Trái Cây Tươi",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "9",
+      "text": "Hóa đơn",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "8",
+      "text": "Linh kiện điện tử",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "7",
+      "text": "Phụ Tùng Xe Hơi",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "5",
+      "text": "Thư từ/Tài liệu",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "2",
+      "text": "Bưu kiện",
+      "state": "open",
+      "iconCls": "",
+      "checked": false,
+      "children": null
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "5",
+      "text": "37C-309.80",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "6",
+      "text": "37C-275.62",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "7",
+      "text": "37C-276.77",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "8",
+      "text": "37C-282.50",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "10",
+      "text": "37H-238.59",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "12",
+      "text": "37C-321.63",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "13",
+      "text": "37C-321.72",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "29",
+      "text": "37C-273.12",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "30",
+      "text": "38C-035.84",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "31",
+      "text": "37C-275.61",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "32",
+      "text": "37C-282.66",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "33",
+      "text": "37C-282.86",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "34",
+      "text": "37C-281.69",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "35",
+      "text": "37C-282.05",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "36",
+      "text": "37C-282.29",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "37",
+      "text": "37C-276.71",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "38",
+      "text": "37H-203.01",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "39",
+      "text": "37C-309.29",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "40",
+      "text": "37C-309.41",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "41",
+      "text": "37C-276.64",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "48",
+      "text": "37H-178.31",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "52",
+      "text": "37H-239.23",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "53",
+      "text": "37C-213.27",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "57",
+      "text": "37C-309.71",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "58",
+      "text": "37C-302.21",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "59",
+      "text": "37C-304.01",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "65",
+      "text": "37C-304.52",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "66",
+      "text": "37C-243.41",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "70",
+      "text": "37C-275.92",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "71",
+      "text": "37C-315.95",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "72",
+      "text": "37H-001.33",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "73",
+      "text": "37C-301.80",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "100",
+      "text": "37F-000.88",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "101",
+      "text": "37F-000.60",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "134",
+      "text": "37F-003.35",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "136",
+      "text": "37F-003.34",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "137",
+      "text": "37F-006.44",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "138",
+      "text": "37F-006.42",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "139",
+      "text": "37F-006.43",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "140",
+      "text": "37H-039.65",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "141",
+      "text": "37H-038.85",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "142",
+      "text": "37H-038.93",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "143",
+      "text": "37H-107.94",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "144",
+      "text": "37H-153.84",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "145",
+      "text": "37F-003.31",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "146",
+      "text": "37H-105.23",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "147",
+      "text": "37H-096.59",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "148",
+      "text": "37H-097.42",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "149",
+      "text": "37H-154.32",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "150",
+      "text": "37H-098.70",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "151",
+      "text": "37H-170.01",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "152",
+      "text": "37H-169.40",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "153",
+      "text": "29E-653.30",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "154",
+      "text": "29E-391.80",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "155",
+      "text": "37H-192.85",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "156",
+      "text": "37H-105.13",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "157",
+      "text": "38H-035.83",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "158",
+      "text": "37H-153.41",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "159",
+      "text": "37H-154.85",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "160",
+      "text": "38H-073.90",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "161",
+      "text": "38H-073.21",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "162",
+      "text": "29E-653.26",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "163",
+      "text": "37G-000.52",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "164",
+      "text": "37H-054.95",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "165",
+      "text": "38H-028.47",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "166",
+      "text": "37H-110.03",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "167",
+      "text": "37H-106.56",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "168",
+      "text": "37H-054.91",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "169",
+      "text": "37H-097.15",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "170",
+      "text": "38H-018.96",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "171",
+      "text": "38H-028.81",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "172",
+      "text": "38H-028.13",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "173",
+      "text": "37H-195.36",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "174",
+      "text": "37H-195.31",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "175",
+      "text": "29E-373.09",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "176",
+      "text": "29E-379.71",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "177",
+      "text": "38H-035.51",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "178",
+      "text": "38H-035.97",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "179",
+      "text": "38H-050.22",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "180",
+      "text": "38H-051.56",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "181",
+      "text": "38H-050.54",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "182",
+      "text": "38H-049.18",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "183",
+      "text": "37H-191.02",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "184",
+      "text": "38H-036.92",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "185",
+      "text": "38H-036.64",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "186",
+      "text": "38H-036.63",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "187",
+      "text": "37H-192.33",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "188",
+      "text": "37H-191.12",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "189",
+      "text": "37H-147.54",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "190",
+      "text": "37H-145.41",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "191",
+      "text": "29K-130.14",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "192",
+      "text": "29K-130.32",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "193",
+      "text": "29K-131.51",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "194",
+      "text": "29K-132.32",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "195",
+      "text": "29K-133.51",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "196",
+      "text": "29K-133.21",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "197",
+      "text": "37H-156.09",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "198",
+      "text": "37H-157.95",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "199",
+      "text": "29E-652.22",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "200",
+      "text": "29E-652.10",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "201",
+      "text": "29E-549.21",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "202",
+      "text": "29H-802.04",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "203",
+      "text": "29H-802.60",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "204",
+      "text": "29H-802.59",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "205",
+      "text": "37H-208.70",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "206",
+      "text": "37H-190.43",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "207",
+      "text": "37H-110.51",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "208",
+      "text": "37H-105.73",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "209",
+      "text": "37H-170.68",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "210",
+      "text": "37H-031.69",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "211",
+      "text": "37H-031.97",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "212",
+      "text": "37H-054.84",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "213",
+      "text": "37H-169.09",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "214",
+      "text": "37H-098.38",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "215",
+      "text": "37H-038.15",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "216",
+      "text": "37H-156.08",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "217",
+      "text": "37H-054.93",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "218",
+      "text": "37H-154.56",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "219",
+      "text": "37H-102.52",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "220",
+      "text": "37H-178.08",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "221",
+      "text": "37H-223.59",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "222",
+      "text": "38H-059.85",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "223",
+      "text": "37H-178.01",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "224",
+      "text": "37H-054.63",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "225",
+      "text": "37H-054.79",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "226",
+      "text": "37H-096.85",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "227",
+      "text": "37H-169.60",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "228",
+      "text": "37H-208.49",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "229",
+      "text": "37H-177.32",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "230",
+      "text": "37H-054.53",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "231",
+      "text": "37H-168.43",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "232",
+      "text": "37H-097.48",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "233",
+      "text": "38B-001.19",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "234",
+      "text": "XE THUÊ 01",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "235",
+      "text": "XE THUÊ 02",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "236",
+      "text": "XE THUÊ 03",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "237",
+      "text": "XE THUÊ 04",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "238",
+      "text": "XE THUÊ 05",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    },
+    {
+      "id": "239",
+      "text": "XE THUÊ 06",
+      "state": "open",
+      "iconCls": "fa fa-truck tree-file-none",
+      "checked": false,
+      "children": null
+    }
+  ],
+  "provinces": {
+    "STATUS": "OK",
+    "success": true,
+    "data": [],
+    "pagination": {
+      "current_page": 1,
+      "per_page": 50,
+      "total": 0
+    }
+  },
+  "regions": {
+    "STATUS": "OK",
+    "success": true,
+    "data": [],
+    "pagination": {
+      "current_page": "1",
+      "per_page": "100",
+      "total": 100
+    }
+  }
+}

@@ -75,15 +75,13 @@ export function NexusBrandLogo({
       {showLabel ? (
         <div className="nexus-brand-text">
           <div className="nexus-brand-title-line">
-            <strong className="nexus-brand-name">NEXUS</strong>
-            <span className="nexus-brand-logistics">Logistics</span>
-            <span className={`nexus-portal-tag ${portalConfig.badgeClass}`}>
-              {portalConfig.badge}
+            <strong className="nexus-brand-name" style={{ color: '#172B24', fontSize: '15px', fontWeight: 700 }}>
+              VĂN MINH
+            </strong>
+            <span className="nexus-brand-logistics" style={{ color: '#0C7D41', fontSize: '13px', fontWeight: 600 }}>
+              Bưu chính
             </span>
           </div>
-          <span className="nexus-brand-sub">
-            {subTitle ?? portalConfig.fallbackSub}
-          </span>
         </div>
       ) : null}
     </div>

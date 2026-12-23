@@ -1779,6 +1779,307 @@
   background: #166534;
 }
 
+/* ==========================================================================
+   MODERN ENTERPRISE SAAS REDESIGN (VĂN MINH POS)
+   ========================================================================== */
+.ops-branch-order-create {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  font-family: 'Be Vietnam Pro', 'Inter', 'Segoe UI', Arial, sans-serif;
+  color: #172b24;
+}
+
+.ops-branch-order-create__page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ops-branch-order-create__page-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #172b24;
+}
+
+.ops-branch-order-create__page-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: #64748b;
+}
+
+.ops-branch-order-create__layout {
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+}
+
+.ops-branch-order-create__main-col {
+  gap: 20px;
+}
+
+.ops-branch-order-create__panel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.ops-branch-order-create__panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 0 16px 0;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #f1f5f9;
+  background: transparent;
+}
+
+.ops-branch-order-create__panel-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #172b24;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+.ops-branch-order-create__collapse-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ops-branch-order-create__collapse-link:hover {
+  background: #f6f8fa;
+  color: #0c7d41;
+  border-color: #cbd5e1;
+}
+
+.ops-branch-order-create__form {
+  gap: 16px;
+  padding: 0;
+}
+
+.ops-branch-order-create__field > span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #172b24;
+  margin-bottom: 6px;
+}
+
+.ops-branch-order-create__field input,
+.ops-branch-order-create__field select {
+  height: 44px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #172b24;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0 12px;
+}
+
+.ops-branch-order-create__field textarea {
+  font-size: 15px;
+  font-weight: 400;
+  color: #172b24;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.ops-branch-order-create__field input:focus,
+.ops-branch-order-create__field select:focus,
+.ops-branch-order-create__field textarea:focus {
+  border-color: #0c7d41;
+  box-shadow: 0 0 0 3px rgba(12, 125, 65, 0.12);
+  outline: none;
+}
+
+.ops-branch-order-create__side-col {
+  position: sticky;
+  top: 88px;
+}
+
+.ops-branch-order-create__side-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  gap: 18px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.ops-branch-order-create__side-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #172b24;
+}
+
+.ops-branch-order-create__fee-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ops-branch-order-create__fee-item {
+  display: flex;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 14px;
+}
+
+.ops-branch-order-create__fee-label {
+  color: #64748b;
+}
+
+.ops-branch-order-create__fee-val {
+  color: #172b24;
+  font-weight: 600;
+}
+
+.ops-branch-order-create__fee-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 4px 0;
+}
+
+.ops-branch-order-create__fee-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ops-branch-order-create__fee-total-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #172b24;
+}
+
+.ops-branch-order-create__side-total-amount {
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: #0c7d41;
+}
+
+.ops-branch-order-create__payer-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #172b24;
+}
+
+.ops-branch-order-create__payer-opt {
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #172b24;
+  white-space: nowrap;
+  padding: 0 10px;
+}
+
+.ops-branch-order-create__payer-opt--selected {
+  background: #eaf7ef;
+  border-color: #0c7d41;
+  color: #0c7d41;
+  font-weight: 600;
+}
+
+.ops-branch-order-create__submit-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ops-branch-order-create__submit-btn {
+  height: 44px;
+  border-radius: 10px;
+  background: #0c7d41;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.ops-branch-order-create__submit-btn:hover:not(:disabled) {
+  background: #096333;
+}
+
+.ops-branch-order-create__submit-secondary-btn {
+  height: 44px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #0c7d41;
+  border: 1px solid #0c7d41;
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.ops-branch-order-create__submit-secondary-btn:hover:not(:disabled) {
+  background: #eaf7ef;
+}
+
+.ops-branch-order-create__formula-guide-box {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 12px;
+  background: transparent;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+}
+
+.ops-branch-order-create__formula-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.ops-branch-order-create__formula-toggle-btn:hover {
+  color: #0c7d41;
+}
+
 
 
 

@@ -1,31 +1,59 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
 
 :root {
-  --ops-font-family: 'Manrope', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-  --ops-font-weight-regular: 500;
-  --ops-font-weight-medium: 600;
+  --ops-font-family: 'Be Vietnam Pro', 'Inter', 'Segoe UI', Arial, sans-serif;
+  --ops-font-weight-regular: 400;
+  --ops-font-weight-medium: 500;
   --ops-font-weight-bold: 700;
-  /* Văn Minh Control Tower Palette */
-  --ops-bg: #f6f8f7;
+  /* Văn Minh Modern Enterprise SaaS Palette */
+  --ops-bg: #f6f8fa;
   --ops-surface: #ffffff;
-  --ops-surface-soft: #f1f6f3;
-  --ops-surface-muted: #e6efe9;
-  --ops-hover-bg: rgba(236, 253, 243, 0.72);
-  --ops-text: #15241c;
-  --ops-text-muted: #52616b;
-  --ops-border: #dee5e0;
-  --ops-border-strong: #c3d0c8;
+  --ops-surface-soft: #f9fafb;
+  --ops-surface-muted: #f1f5f9;
+  --ops-hover-bg: #f3f6f4;
+  --ops-text: #172b24;
+  --ops-text-muted: #64748b;
+  --ops-border: #e5e7eb;
+  --ops-border-strong: #d1d5db;
   --ops-primary: #0c7d41;
-  --ops-primary-dark: #166534;
-  --ops-primary-light: #00923f;
-  --ops-primary-soft: #ecfdf3;
-  --ops-yellow: #fee800;
+  --ops-primary-dark: #096333;
+  --ops-primary-light: #15803d;
+  --ops-primary-soft: #eaf7ef;
+  --ops-yellow: #fff300;
   --ops-cream: #fffde7;
-  --ops-success: #166534;
-  --ops-warning: #854d0e;
-  --ops-danger: #b42318;
-  --ops-shadow: none;
+  --ops-success: #0c7d41;
+  --ops-warning: #b45309;
+  --ops-danger: #dc2626;
+  --ops-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  /* Standardized Design System Tokens */
+  --brand-primary: #0c7d41;
+  --brand-primary-hover: #096635;
+  --brand-primary-soft: #eaf7ef;
+  --brand-yellow: #fff300;
+  --background: #f6f8fa;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --text-primary: #172b24;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border: #e5e7eb;
+  --border-focus: #0c7d41;
+  --header-height: 64px;
+  --sidebar-width: 248px;
+  --sidebar-collapsed-width: 72px;
+  --page-padding: 24px;
+  --section-gap: 20px;
+  --input-height: 42px;
+  --button-height: 42px;
+  --table-row-height: 52px;
+  --table-header-height: 46px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 4%);
 
   /* Stitch Design Tokens mapped to Văn Minh Ops variables */
   --stitch-surface: #f6f8f7;
@@ -873,13 +901,13 @@ th {
 }
 
 .ops-func-header {
-  height: 56px;
-  border-bottom: 1px solid #e2e8f0;
+  height: 64px;
+  border-bottom: 1px solid #e5e7eb;
   background: #ffffff;
-  padding: 0 16px;
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  padding: 0 24px;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   column-gap: 16px;
   position: sticky;
   top: 0;
@@ -1902,19 +1930,19 @@ th {
 }
 
 .ops-func-sidebar {
-  width: 17.5rem;
-  min-width: 17.5rem;
+  width: 248px;
+  min-width: 248px;
   flex-shrink: 0;
   background: #ffffff;
-  border-right: 1px solid #e2e8f0;
-  padding: 10px 10px 0 10px;
+  border-right: 1px solid #e5e7eb;
+  padding: 12px 12px 0 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.2s cubic-bezier(0.4, 0, 0.2, 1), padding 0.2s ease;
-  height: calc(100vh - 56px);
+  height: calc(100vh - 64px);
   position: sticky;
-  top: 56px;
+  top: 64px;
   overflow-y: auto;
   overflow-x: hidden;
   box-sizing: border-box;
@@ -3967,4 +3995,125 @@ th:hover .ops-col-copy-btn,
   color: rgba(255, 255, 255, 0.7);
 }
 
+/* Modern Enterprise SaaS Sidebar & Canvas Overrides (Văn Minh) */
+.ops-func-shell {
+  background: #f6f8fa;
+}
+
+.ops-func-sidebar--collapsed {
+  width: 72px;
+  min-width: 72px;
+}
+
+.ops-func-canvas {
+  background: #f6f8fa;
+  padding: 24px;
+}
+
+.ops-func-cluster .ops-func-cluster-icon {
+  background: transparent !important;
+  color: #64748b !important;
+  width: 24px;
+  height: 24px;
+}
+
+.ops-func-cluster .ops-func-cluster-header {
+  font-size: 14px;
+  font-weight: 600;
+  color: #172b24;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.ops-func-cluster .ops-func-cluster-header:hover {
+  background: #f3f6f4 !important;
+}
+
+.ops-func-cluster .ops-func-cluster-header--active {
+  background: #eaf7ef !important;
+  color: #0c7d41 !important;
+}
+
+.ops-func-cluster .ops-func-cluster-header--active .ops-func-cluster-icon {
+  color: #0c7d41 !important;
+}
+
+.ops-func-sidebar-item {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #475569;
+  border-radius: 8px;
+  height: 42px;
+  padding: 0 12px !important;
+}
+
+.ops-func-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #64748b;
+  padding-left: 14px;
+  border-left: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+.ops-func-breadcrumb strong {
+  color: #172b24;
+  font-weight: 600;
+}
+
+.ops-func-breadcrumb-sep {
+  color: #cbd5e1;
+}
+
+.ops-func-search {
+  width: 320px !important;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ops-func-search-kbd {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 5px;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+
+.ops-data-row {
+  transition: background-color 0.12s ease;
+}
+
+.ops-data-row:hover {
+  background-color: #f1f5f9 !important;
+}
+
+.ops-func-sidebar-item .ops-func-sidebar-icon {
+  color: #64748b;
+}
+
+.ops-func-sidebar-item:hover {
+  background: #f3f6f4;
+  color: #172b24;
+}
+
+.ops-func-sidebar-item--active {
+  background: #eaf7ef !important;
+  color: #0c7d41 !important;
+  font-weight: 600 !important;
+}
+
+.ops-func-sidebar-item--active .ops-func-sidebar-icon {
+  color: #0c7d41 !important;
+}
 

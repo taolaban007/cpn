@@ -55,7 +55,7 @@ export function useInventoryMonitorData({ session }: UseInventoryMonitorDataProp
 
   const [inventoryDate, setInventoryDate] = useState(today);
   const [hubFilter, setHubFilter] = useState('ALL');
-  const [auditStatusFilter, setAuditStatusFilter] = useState<InventoryFilter>('COURIER_PROBLEM');
+  const [auditStatusFilter, setAuditStatusFilter] = useState<InventoryFilter>('ALL');
   const [responsiblePartyFilter, setResponsiblePartyFilter] = useState<ResponsiblePartyFilter>('ALL');
   const [agingTierFilter, setAgingTierFilter] = useState<AgingTier>('ALL');
   const [courierFilter, setCourierFilter] = useState('ALL');

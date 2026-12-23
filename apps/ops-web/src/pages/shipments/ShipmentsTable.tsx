@@ -697,48 +697,46 @@ export function resolveInspectionPolicy(item: ShipmentListItemDto): string {
 }
 
 export function getOpsStatusBadgeStyle(status: string): React.CSSProperties {
-  let bg = '#eff6ff';
-  let color = '#166534';
-  let border = '#bfdbfe';
+  let bg = '#F1F5F9';
+  let color = '#475569';
 
   if (status === 'DELIVERED') {
-    bg = '#ecfdf5';
+    bg = '#D1FAE5';
     color = '#047857';
-    border = '#a7f3d0';
-  } else if (
-    status === 'CANCELLED' ||
-    status === 'DELIVERY_FAILED' ||
-    status === 'EXCEPTION'
-  ) {
-    bg = '#fef2f2';
-    color = '#b91c1c';
-    border = '#fecaca';
-  } else if (
-    status === 'WAITING_PICKUP' ||
-    status === 'CREATED' ||
-    status === 'UPDATED'
-  ) {
-    bg = '#fffbeb';
-    color = '#b45309';
-    border = '#fde68a';
+  } else if (status === 'PICKED_UP' || status === 'RECEIVED' || status === 'INBOUND_HUB') {
+    bg = '#DCFCE7';
+    color = '#166534';
+  } else if (status === 'IN_TRANSIT' || status === 'OUTBOUND_HUB' || status === 'BAGGED') {
+    bg = '#DBEAFE';
+    color = '#1D4ED8';
+  } else if (status === 'OUT_FOR_DELIVERY' || status === 'DELIVERING') {
+    bg = '#F3E8FF';
+    color = '#7E22CE';
+  } else if (status === 'WAITING_PICKUP' || status === 'PENDING') {
+    bg = '#FEF3C7';
+    color = '#92400E';
+  } else if (status === 'DELIVERY_FAILED' || status === 'EXCEPTION') {
+    bg = '#FEE2E2';
+    color = '#B91C1C';
   } else if (status.startsWith('RETURN')) {
-    bg = '#fdf4ff';
-    color = '#a21caf';
-    border = '#f5d0fe';
+    bg = '#FFEDD5';
+    color = '#C2410C';
+  } else if (status === 'CANCELLED') {
+    bg = '#F3F4F6';
+    color = '#4B5563';
   }
 
   return {
     display: 'inline-flex',
     alignItems: 'center',
-    padding: '2px 8px',
-    borderRadius: 4,
-    fontSize: 12,
-    fontWeight: 700,
+    padding: '3px 10px',
+    borderRadius: 999,
+    fontSize: 12.5,
+    fontWeight: 600,
     backgroundColor: bg,
     color: color,
-    border: `1px solid ${border}`,
     whiteSpace: 'nowrap',
-    lineHeight: 1.3,
+    lineHeight: 1.35,
   };
 }
 
@@ -798,6 +796,7 @@ export function ShipmentsTable({
   );
 
   const tableShellRef = React.useRef<HTMLDivElement>(null);
+  const [density, setDensity] = React.useState<'comfortable' | 'compact'>('comfortable');
   const { copyColumn, shouldSuppressRowClick, renderToast } = useColumnSelection(
     tableShellRef,
     { labels: mergedLabels },
@@ -933,14 +932,61 @@ export function ShipmentsTable({
             </span>
           ) : null}
         </div>
-        <ColumnVisibilityPicker
-          visibleColumns={visibleColumns}
-          labels={mergedLabels}
-          enabledKeys={enabledColumns}
-          onToggleColumn={toggleColumn}
-          onSetAllColumns={setAllColumns}
-          onResetColumns={resetColumns}
-        />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div
+            style={{
+              display: 'inline-flex',
+              border: '1px solid #E5E7EB',
+              borderRadius: 6,
+              overflow: 'hidden',
+              backgroundColor: '#FFFFFF',
+            }}
+            role="group"
+            aria-label="Mật độ hiển thị bảng"
+          >
+            <button
+              type="button"
+              onClick={() => setDensity('comfortable')}
+              style={{
+                height: 30,
+                padding: '0 10px',
+                border: 'none',
+                fontSize: 12,
+                fontWeight: 600,
+                cursor: 'pointer',
+                backgroundColor: density === 'comfortable' ? '#EAF7EF' : '#FFFFFF',
+                color: density === 'comfortable' ? '#0C7D41' : '#64748B',
+              }}
+            >
+              Thoáng
+            </button>
+            <button
+              type="button"
+              onClick={() => setDensity('compact')}
+              style={{
+                height: 30,
+                padding: '0 10px',
+                border: 'none',
+                borderLeft: '1px solid #E5E7EB',
+                fontSize: 12,
+                fontWeight: 600,
+                cursor: 'pointer',
+                backgroundColor: density === 'compact' ? '#EAF7EF' : '#FFFFFF',
+                color: density === 'compact' ? '#0C7D41' : '#64748B',
+              }}
+            >
+              Gọn
+            </button>
+          </div>
+          <ColumnVisibilityPicker
+            visibleColumns={visibleColumns}
+            labels={mergedLabels}
+            enabledKeys={enabledColumns}
+            onToggleColumn={toggleColumn}
+            onSetAllColumns={setAllColumns}
+            onResetColumns={resetColumns}
+          />
+        </div>
       </div>
 
       {/* Table Shell */}
@@ -1033,6 +1079,7 @@ export function ShipmentsTable({
                 <tr
                   key={item.id}
                   data-row-index={index}
+                  className="ops-data-row"
                   onClick={(e) => {
                     const target = e.target as HTMLElement;
                     if (target.tagName === 'INPUT' || target.closest('input')) return;
@@ -1041,6 +1088,7 @@ export function ShipmentsTable({
                   }}
                   style={{
                     ...(checked ? styles.selectedRow : undefined),
+                    height: density === 'compact' ? 42 : 54,
                     cursor: onRowClick ? 'pointer' : undefined,
                   }}
                 >
@@ -1495,10 +1543,10 @@ export const styles: Record<string, React.CSSProperties> = {
   tableShell: {
     marginTop: 4,
     overflow: 'auto',
-    border: '1px solid #d9def3',
-    borderRadius: 8,
+    border: '1px solid #e5e7eb',
+    borderRadius: 12,
     backgroundColor: '#ffffff',
-    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
+    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
   },
   table: {
     width: '100%',
@@ -1510,48 +1558,47 @@ export const styles: Record<string, React.CSSProperties> = {
     top: 0,
     zIndex: 10,
     textAlign: 'left',
-    padding: '7px 10px',
-    borderBottom: '2px solid #cbd5e1',
-    backgroundColor: '#f8faff',
-    color: '#1f2b6f',
-    fontSize: 12,
-    fontWeight: 800,
-    textTransform: 'uppercase',
+    padding: '12px 14px',
+    height: 46,
+    borderBottom: '1px solid #e5e7eb',
+    backgroundColor: '#f8fafc',
+    color: '#475569',
+    fontSize: 13,
+    fontWeight: 600,
     whiteSpace: 'nowrap',
     userSelect: 'none',
     WebkitUserSelect: 'none',
   },
   cell: {
-    padding: '6px 10px',
-    borderBottom: '1px solid #e7ebf8',
+    padding: '10px 14px',
+    borderBottom: '1px solid #e5e7eb',
     verticalAlign: 'middle',
-    color: '#152052',
-    fontSize: 13,
+    color: '#172b24',
+    fontSize: 14,
+    fontWeight: 400,
     whiteSpace: 'nowrap',
     userSelect: 'text',
     WebkitUserSelect: 'text',
-    height: 38,
   },
   shipmentCodeCell: {
-    padding: '6px 10px',
-    borderBottom: '1px solid #e7ebf8',
+    padding: '10px 14px',
+    borderBottom: '1px solid #e5e7eb',
     verticalAlign: 'middle',
-    color: '#152052',
-    fontSize: 13,
+    color: '#172b24',
+    fontSize: 14,
     userSelect: 'text',
     WebkitUserSelect: 'text',
     whiteSpace: 'nowrap',
     cursor: 'text',
-    height: 38,
   },
   selectCell: {
     width: 44,
     textAlign: 'center',
-    padding: '6px 8px',
+    padding: '8px 10px',
     verticalAlign: 'middle',
   },
   selectedRow: {
-    backgroundColor: '#f3f7ff',
+    backgroundColor: '#eaf7ef',
   },
   shipmentCodeLink: {
     color: 'var(--ops-primary-dark)',

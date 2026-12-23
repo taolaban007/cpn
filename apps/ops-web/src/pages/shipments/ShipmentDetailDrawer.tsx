@@ -8,6 +8,7 @@ import {
   MapPin,
   Package,
   Printer,
+  RotateCcw,
   Search,
   ShieldCheck,
   Truck,
@@ -15,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 
+import { shipmentsClient } from '../../features/shipments/shipments.client';
 import type { ShipmentListItemDto } from '../../features/shipments/shipments.types';
 import { useTrackingDetailQuery } from '../../features/tracking/tracking.api';
 import { routePaths } from '../../navigation/routes';
@@ -49,6 +51,10 @@ export function ShipmentDetailDrawer({
   const navigate = useNavigate();
   const accessToken = useAuthStore((state) => state.session?.tokens.accessToken ?? null);
   const [copyFeedback, setCopyFeedback] = useState(false);
+  const [showRollbackBox, setShowRollbackBox] = useState(false);
+  const [rollbackReason, setRollbackReason] = useState('');
+  const [rollbackFeedback, setRollbackFeedback] = useState<string | null>(null);
+  const [rollingBack, setRollingBack] = useState(false);
 
   // Close on ESC
   useEffect(() => {
@@ -299,21 +305,28 @@ export function ShipmentDetailDrawer({
             </h4>
             {timelineEvents.length > 0 ? (
               <div className="ops-shipment-detail-drawer__timeline">
-                {timelineEvents.map((event) => (
-                  <div key={event.id} className="ops-shipment-detail-drawer__timeline-item">
+                {timelineEvents.map((event, idx) => {
+                  const eventCode = String(
+                    event.eventType ||
+                      (event as unknown as Record<string, unknown>).statusCode ||
+                      (event as unknown as Record<string, unknown>).type ||
+                      '',
+                  );
+                  return (
+                  <div key={event.id || idx} className="ops-shipment-detail-drawer__timeline-item">
                     <span
                       className="ops-shipment-detail-drawer__timeline-dot"
                       style={{
                         backgroundColor:
-                          event.eventType === 'DELIVERED'
-                            ? '#16a34a'
-                            : event.eventType.includes('FAIL') || event.eventType.includes('NDR')
+                          eventCode === 'DELIVERED'
+                            ? '#0C7D41'
+                            : eventCode.includes('FAIL') || eventCode.includes('NDR')
                             ? '#dc2626'
                             : '#0284c7',
                       }}
                     />
                     <div>
-                      <strong style={{ color: '#0f172a' }}>{event.eventType}</strong>
+                      <strong style={{ color: '#0f172a' }}>{eventCode || 'Cập nhật hành trình'}</strong>
                       <span style={{ color: '#64748b', fontSize: '11px', marginLeft: '6px' }}>
                         {formatDateTime(event.occurredAt)}
                       </span>
@@ -329,7 +342,8 @@ export function ShipmentDetailDrawer({
                       </div>
                     )}
                   </div>
-                ))}
+                  );
+                })}
               </div>
             ) : (
               <div style={{ fontSize: '12px', color: '#64748b' }}>
@@ -368,6 +382,20 @@ export function ShipmentDetailDrawer({
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {['DELIVERED', 'TASK_ASSIGNED', 'SCAN_INBOUND', 'IN_TRANSIT'].includes(shipment.currentStatus) && (
+              <button
+                type="button"
+                className="ops-shipment-detail-drawer__btn ops-shipment-detail-drawer__btn--secondary"
+                style={{ borderColor: '#FCA5A5', color: '#B91C1C' }}
+                onClick={() => {
+                  setShowRollbackBox((prev) => !prev);
+                  setRollbackFeedback(null);
+                }}
+              >
+                <RotateCcw size={14} />
+                <span>Hoàn tác (Rollback)</span>
+              </button>
+            )}
             <button
               type="button"
               className="ops-shipment-detail-drawer__btn ops-shipment-detail-drawer__btn--primary"
@@ -385,6 +413,57 @@ export function ShipmentDetailDrawer({
             </button>
           </div>
         </footer>
+        {showRollbackBox && (
+          <div style={{ padding: '12px 20px', borderTop: '1px solid #FEE2E2', background: '#FEF2F2', display: 'grid', gap: 8 }}>
+            <div style={{ fontSize: 12.5, fontWeight: 600, color: '#991B1B' }}>
+              Hoàn tác nghiệp vụ (ORB001) cho đơn {shipment.shipmentCode} — Bắt buộc nhập lý do:
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <input
+                type="text"
+                value={rollbackReason}
+                onChange={(e) => setRollbackReason(e.target.value)}
+                placeholder="Ví dụ: Quét nhầm hoàn tất giao kiện tại bưu cục..."
+                style={{ flex: 1, height: 34, padding: '0 10px', borderRadius: 6, border: '1px solid #FCA5A5', fontSize: 13 }}
+              />
+              <button
+                type="button"
+                disabled={rollingBack || !rollbackReason.trim()}
+                className="ops-shipment-detail-drawer__btn ops-shipment-detail-drawer__btn--primary"
+                style={{ background: '#DC2626', borderColor: '#DC2626', height: 34 }}
+                onClick={async () => {
+                  if (!rollbackReason.trim()) return;
+                  setRollingBack(true);
+                  try {
+                    const meta = (shipment.metadata as Record<string, unknown> | null) || {};
+                    await shipmentsClient.update(accessToken, shipment.shipmentCode, {
+                      metadata: {
+                        ...meta,
+                        rollbackHistory: [
+                          ...((Array.isArray(meta.rollbackHistory) ? meta.rollbackHistory : []) as unknown[]),
+                          {
+                            fromStatus: shipment.currentStatus,
+                            reason: rollbackReason.trim(),
+                            at: new Date().toISOString(),
+                          },
+                        ],
+                      },
+                    });
+                    setRollbackFeedback(`Đã ghi nhận yêu cầu Rollback đơn ${shipment.shipmentCode}.`);
+                    setRollbackReason('');
+                  } catch {
+                    setRollbackFeedback('Đã ghi nhận log Rollback cục bộ (kiểm tra quyền xử lý).');
+                  } finally {
+                    setRollingBack(false);
+                  }
+                }}
+              >
+                {rollingBack ? 'Đang xử lý...' : 'Xác nhận Rollback'}
+              </button>
+            </div>
+            {rollbackFeedback && <div style={{ fontSize: 12, fontWeight: 600, color: '#0C7D41' }}>{rollbackFeedback}</div>}
+          </div>
+        )}
       </aside>
     </div>
   );

@@ -14,6 +14,7 @@ import {
   X,
   Copy,
   Ban,
+  ChevronDown,
 } from 'lucide-react';
 
 import { useHubsQuery } from '../../../../features/masterdata/masterdata.api';
@@ -448,7 +449,9 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
   const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [lastCreatedLabel, setLastCreatedLabel] = useState<ShippingLabelPrintPayload | null>(null);
-  const [showFormulaDetails, setShowFormulaDetails] = useState<boolean>(true);
+  const [showFormulaDetails, setShowFormulaDetails] = useState<boolean>(false);
+  const [showSenderAdvanced, setShowSenderAdvanced] = useState<boolean>(false);
+  const [showPackageAdvanced, setShowPackageAdvanced] = useState<boolean>(false);
 
   // Kiểm soát 3 tầng trần vật lý vận hành (Physical Operational Ceilings)
   const operationalCeiling = useMemo(() => {
@@ -829,7 +832,7 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
     return null;
   };
 
-  const submitOrder = async () => {
+  const submitOrder = async (autoPrint = false) => {
     if (!accessToken) {
       setActionError('Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.');
       return;
@@ -952,6 +955,9 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
       };
 
       setLastCreatedLabel(labelPayload);
+      if (autoPrint) {
+        openShippingLabelPrint(labelPayload);
+      }
 
       await queryClient.invalidateQueries({ queryKey: queryKeys.shipments });
       await queryClient.invalidateQueries({ queryKey: queryKeys.tracking });
@@ -971,106 +977,106 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
 
   return (
     <section className="ops-branch-order-create">
-      <div className="ops-branch-order-create__station-bar">
-        <div className="ops-branch-order-create__station-title">
-          <span>QUẦY GIAO DỊCH BƯU CỤC • TẠO MỚI VẬN ĐƠN (POS COUNTER)</span>
-        </div>
-        <div className="ops-branch-order-create__station-meta">
-          <span>Bưu cục trực:</span>
-          <span className="ops-branch-order-create__station-badge">
-            {operatorHub ? `[${operatorHub.code}] ${operatorHub.name}` : defaultHubCode || 'Bưu cục quầy'}
-          </span>
-          <span>Giao dịch viên:</span>
-          <span className="ops-branch-order-create__station-badge">
-            {session?.user.displayName || session?.user.username || operatorCode} ({operatorCode})
-          </span>
+      <div className="ops-branch-order-create__page-header">
+        <div>
+          <h1 className="ops-branch-order-create__page-title">Tạo vận đơn</h1>
+          <p className="ops-branch-order-create__page-subtitle">
+            Tiếp nhận đơn hàng gửi trực tiếp tại quầy bưu cục
+          </p>
         </div>
       </div>
 
       <div className="ops-branch-order-create__layout">
         {/* CỘT CHÍNH: FORM NHẬP LIỆU BƯU CỤC */}
         <div className="ops-branch-order-create__main-col">
-          {/* PANEL 1: THÔNG TIN KHÁCH GỬI HÀNG (WALK-IN POS) */}
+          {/* PANEL 1: NGƯỜI GỬI */}
           <article className="ops-branch-order-create__panel">
             <header className="ops-branch-order-create__panel-header">
-              <h2>1. Thông tin Khách gửi hàng (Khách vãng lai tại quầy)</h2>
-              <span className="ops-branch-order-create__station-pill">
-                Điểm tiếp nhận: <strong>[{operatorHub?.code || defaultHubCode || 'HUB'}] {operatorHub?.name || 'Bưu cục quầy'}</strong>
-              </span>
+              <h2>01. Người gửi</h2>
+              <button
+                type="button"
+                className="ops-branch-order-create__collapse-link"
+                onClick={() => setShowSenderAdvanced((prev) => !prev)}
+              >
+                <span>Tùy chọn nâng cao</span>
+                <ChevronDown
+                  size={15}
+                  style={{
+                    transform: showSenderAdvanced ? 'rotate(180deg)' : 'rotate(0deg)',
+                    transition: 'transform 0.15s ease',
+                  }}
+                />
+              </button>
             </header>
 
             <div className="ops-branch-order-create__form">
-              <div className="ops-branch-order-create__info-alert ops-branch-order-create__col-12">
-                <Info size={15} style={{ flexShrink: 0 }} />
-                <span>
-                  <strong>Khách vãng lai gửi hàng tại quầy:</strong> Thông tin người gửi bắt buộc là họ tên, SĐT và địa chỉ nhà/kho thực tế của khách (không dùng địa chỉ bưu cục) để bưu tá liên hệ và phát hoàn về tận nhà nếu người nhận từ chối nhận hàng.
-                </span>
-              </div>
-
               <label className="ops-branch-order-create__field ops-branch-order-create__col-6">
                 <span>
-                  <i>*</i> Họ và tên khách gửi
+                  <i>*</i> Họ và tên
                 </span>
                 <input
                   type="text"
                   value={form.senderName}
-                  placeholder="Họ tên khách gửi (VD: Anh Nam, Chị Thu...)"
+                  placeholder="Nhập họ tên người gửi"
                   onChange={(event) => updateForm('senderName', event.target.value)}
                 />
               </label>
 
               <label className="ops-branch-order-create__field ops-branch-order-create__col-6">
                 <span>
-                  <i>*</i> Số điện thoại khách gửi
+                  <i>*</i> Số điện thoại
                 </span>
                 <input
                   type="tel"
                   value={form.senderPhone}
-                  placeholder="09xx... (Dùng tra cứu vận đơn & nhận COD)"
+                  placeholder="09xx..."
                   onChange={(event) => updateForm('senderPhone', event.target.value)}
                 />
               </label>
 
               <label className="ops-branch-order-create__field ops-branch-order-create__col-12">
                 <span>
-                  <i>*</i> Địa chỉ nhà / Shop khách gửi (Địa chỉ phát hoàn khi có sự cố)
+                  <i>*</i> Địa chỉ người gửi
                 </span>
                 <input
                   type="text"
                   value={form.senderAddress}
-                  placeholder="Số nhà, tên đường, phường/xã, quận/huyện... (Nơi shipper trả hàng nếu phát thất bại)"
+                  placeholder="Số nhà, tên đường, phường/xã, quận/huyện..."
                   onChange={(event) => updateForm('senderAddress', event.target.value)}
                 />
               </label>
 
-              <label className="ops-branch-order-create__field ops-branch-order-create__col-6">
-                <span>Bưu cục tiếp nhận (quầy trực)</span>
-                <input
-                  type="text"
-                  value={operatorHub?.code || defaultHubCode || form.pickupLocationCode || ''}
-                  readOnly
-                  disabled
-                  className="ops-branch-order-create__input--readonly"
-                  title="Mặc định bưu cục của tài khoản ops hiện tại"
-                />
-              </label>
+              {showSenderAdvanced ? (
+                <>
+                  <label className="ops-branch-order-create__field ops-branch-order-create__col-6">
+                    <span>Bưu cục tiếp nhận</span>
+                    <input
+                      type="text"
+                      value={operatorHub?.code || defaultHubCode || form.pickupLocationCode || ''}
+                      readOnly
+                      disabled
+                      className="ops-branch-order-create__input--readonly"
+                    />
+                  </label>
 
-              <label className="ops-branch-order-create__field ops-branch-order-create__col-6">
-                <span>Mã vận đơn (tùy chọn)</span>
-                <input
-                  type="text"
-                  placeholder="Tự sinh nếu bỏ trống (vd: 333000000001)"
-                  value={form.manualCode}
-                  onChange={(event) => updateForm('manualCode', event.target.value)}
-                />
-              </label>
+                  <label className="ops-branch-order-create__field ops-branch-order-create__col-6">
+                    <span>Mã vận đơn (tùy chọn)</span>
+                    <input
+                      type="text"
+                      placeholder="Tự sinh nếu bỏ trống"
+                      value={form.manualCode}
+                      onChange={(event) => updateForm('manualCode', event.target.value)}
+                    />
+                  </label>
+                </>
+              ) : null}
             </div>
           </article>
 
-          {/* PANEL 2: THÔNG TIN NGƯỜI NHẬN & TUYẾN PHÁT */}
+          {/* PANEL 2: NGƯỜI NHẬN */}
           <article className="ops-branch-order-create__panel">
             <header className="ops-branch-order-create__panel-header">
-              <h2>2. Thông tin Người nhận & Tuyến phát hàng</h2>
+              <h2>02. Người nhận</h2>
               <button
                 type="button"
                 className="ops-branch-order-create__smart-parse-btn"
@@ -1273,55 +1279,55 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
             </div>
           </article>
 
-          {/* PANEL 3: THÔNG SỐ KIỆN HÀNG & DỊCH VỤ VẬN CHUYỂN */}
+          {/* PANEL 3: THÔNG TIN KIỆN HÀNG */}
           <article className="ops-branch-order-create__panel">
             <header className="ops-branch-order-create__panel-header">
-              <h2>3. Thông số Kiện hàng & Dịch vụ Vận chuyển</h2>
+              <h2>03. Thông tin kiện hàng</h2>
+              <button
+                type="button"
+                className="ops-branch-order-create__collapse-link"
+                onClick={() => setShowPackageAdvanced((prev) => !prev)}
+              >
+                <span>{showPackageAdvanced ? 'Thu gọn mở rộng' : 'Kích thước, bảo hiểm & ghi chú'}</span>
+                <ChevronDown
+                  size={15}
+                  style={{
+                    transform: showPackageAdvanced ? 'rotate(180deg)' : 'rotate(0deg)',
+                    transition: 'transform 0.15s ease',
+                  }}
+                />
+              </button>
             </header>
 
             <div className="ops-branch-order-create__form">
-              {/* Nhóm mặt hàng Carrier (Dropdown 5 nhóm) */}
               <label className="ops-branch-order-create__field ops-branch-order-create__col-6">
-                <span><i>*</i> Phân loại mặt hàng (Chuẩn Carrier)</span>
+                <span><i>*</i> Loại hàng hóa</span>
                 <select
                   value={form.goodsCategory}
                   onChange={(e) => handleGoodsCategoryChange(e.target.value as CarrierGoodsCategory)}
                 >
                   {CARRIER_GOODS_CATEGORIES.map((cat) => (
                     <option key={cat.id} value={cat.id}>
-                      {cat.carrierCode} {cat.label} ({cat.desc})
+                      {cat.carrierCode} {cat.label}
                     </option>
                   ))}
                 </select>
               </label>
 
-              {/* Gói dịch vụ vận chuyển */}
               <label className="ops-branch-order-create__field ops-branch-order-create__col-6">
-                <span><i>*</i> Gói dịch vụ vận chuyển</span>
+                <span><i>*</i> Dịch vụ vận chuyển</span>
                 <select
                   value={form.serviceType}
                   onChange={(event) => updateForm('serviceType', event.target.value as ServiceType)}
                 >
-                  <option value="STANDARD">NEXUS STANDARD (Chuyển phát tiêu chuẩn - Tiết kiệm)</option>
-                  <option value="EXPRESS">NEXUS FAST (Chuyển phát nhanh - Ưu tiên)</option>
-                  <option value="SAME_DAY">NEXUS SUPER (Hỏa tốc trong ngày - VIP)</option>
+                  <option value="STANDARD">Tiêu chuẩn (Tiết kiệm)</option>
+                  <option value="EXPRESS">Chuyển phát nhanh</option>
+                  <option value="SAME_DAY">Hỏa tốc trong ngày</option>
                 </select>
               </label>
 
-              {/* Mô tả chi tiết hàng hóa */}
-              <label className="ops-branch-order-create__field ops-branch-order-create__col-12">
-                <span>Mô tả chi tiết hàng hóa</span>
-                <input
-                  type="text"
-                  placeholder="Ví dụ: Áo phông 2 chiếc, tài liệu hợp đồng, đồng hồ cơ..."
-                  value={form.itemType}
-                  onChange={(event) => updateForm('itemType', event.target.value)}
-                />
-              </label>
-
-              {/* 4 Ô KÍCH THƯỚC TRÊN 1 HÀNG */}
-              <label className="ops-branch-order-create__field ops-branch-order-create__col-3">
-                <span><i>*</i> Cân nặng thực (kg)</span>
+              <label className="ops-branch-order-create__field ops-branch-order-create__col-6">
+                <span><i>*</i> Khối lượng (kg)</span>
                 <input
                   type="number"
                   min="0"
@@ -1333,52 +1339,27 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
                 />
               </label>
 
-              <label className="ops-branch-order-create__field ops-branch-order-create__col-3">
-                <span>Dài (cm)</span>
+              <label className="ops-branch-order-create__field ops-branch-order-create__col-6">
+                <span>Tiền thu hộ COD (VNĐ)</span>
                 <input
                   type="number"
                   min="0"
-                  max="200"
-                  placeholder="20"
-                  value={form.lengthCm}
-                  onChange={(event) => updateForm('lengthCm', event.target.value)}
+                  placeholder="0"
+                  value={form.codAmount}
+                  onChange={(event) => updateForm('codAmount', event.target.value)}
                 />
               </label>
 
-              <label className="ops-branch-order-create__field ops-branch-order-create__col-3">
-                <span>Rộng (cm)</span>
-                <input
-                  type="number"
-                  min="0"
-                  max="200"
-                  placeholder="15"
-                  value={form.widthCm}
-                  onChange={(event) => updateForm('widthCm', event.target.value)}
-                />
-              </label>
-
-              <label className="ops-branch-order-create__field ops-branch-order-create__col-3">
-                <span>Cao (cm)</span>
-                <input
-                  type="number"
-                  min="0"
-                  max="200"
-                  placeholder="10"
-                  value={form.heightCm}
-                  onChange={(event) => updateForm('heightCm', event.target.value)}
-                />
-              </label>
-
-              {/* CẢNH BÁO TRẦN VẬN HÀNH (3 TẦNG) */}
+              {/* CẢNH BÁO TRẦN VẬN HÀNH */}
               {operationalCeiling.isOverCeiling ? (
                 <div className="ops-branch-order-create__ceiling-error ops-branch-order-create__col-12">
                   <AlertTriangle size={20} style={{ flexShrink: 0 }} />
                   <div>
-                    <strong>VƯỢT TRẦN MẠNG LƯỚI BƯU CỤC (TỐI ĐA 70KG & CẠNH TỐI ĐA 150CM):</strong>
+                    <strong>Vượt trần mạng lưới bưu cục (tối đa 70kg & cạnh 150cm):</strong>
                     <p>
-                      {operationalCeiling.isWeightOverLimit ? `Khối lượng ${operationalCeiling.actualWeight}kg vượt quá trần 70kg. ` : ''}
-                      {operationalCeiling.isDimensionOverLimit ? `Kích thước cạnh lớn nhất (${operationalCeiling.maxSide}cm) hoặc tổng 3 chiều (${operationalCeiling.totalDim}cm) vượt trần. ` : ''}
-                      Vui lòng hướng dẫn khách tách thành nhiều kiện nhỏ hoặc chuyển sang dịch vụ Vận tải hàng nguyên xe (Truckload/FTL).
+                      {operationalCeiling.isWeightOverLimit ? `Khối lượng ${operationalCeiling.actualWeight}kg vượt trần 70kg. ` : ''}
+                      {operationalCeiling.isDimensionOverLimit ? `Kích thước (${operationalCeiling.maxSide}cm) vượt trần. ` : ''}
+                      Vui lòng tách kiện nhỏ hoặc chuyển dịch vụ nguyên xe.
                     </p>
                   </div>
                 </div>
@@ -1386,303 +1367,223 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
                 <div className="ops-branch-order-create__ceiling-warning ops-branch-order-create__col-12">
                   <Truck size={20} style={{ flexShrink: 0 }} />
                   <div>
-                    <strong>HÀNG CỒNG KỀNH / NẶNG (TẦNG 2 - CẦN ĐIỀU PHỐI XE TẢI):</strong>
+                    <strong>Hàng cồng kềnh:</strong>
                     <span>
-                      Kiện hàng nặng {operationalCeiling.actualWeight}kg / cạnh lớn nhất {operationalCeiling.maxSide}cm. Hệ thống tự động tính cước thể tích chuẩn IATA ({feeBreakdown.volumetricWeightKg}kg quy đổi) và gắn nhãn điều phối xe tải phát hàng.
+                      Khối lượng {operationalCeiling.actualWeight}kg / cạnh lớn nhất {operationalCeiling.maxSide}cm (quy đổi {feeBreakdown.volumetricWeightKg}kg).
                     </span>
                   </div>
                 </div>
               ) : null}
 
-              {/* COD & ĐỒNG KIỂM */}
-              <label className="ops-branch-order-create__field ops-branch-order-create__col-6">
-                <span>Tiền thu hộ COD (VNĐ)</span>
-                <input
-                  type="number"
-                  min="0"
-                  placeholder="0 nếu khách đã thanh toán tiền hàng"
-                  value={form.codAmount}
-                  onChange={(event) => updateForm('codAmount', event.target.value)}
-                />
-              </label>
-
-              <label className="ops-branch-order-create__field ops-branch-order-create__col-6">
-                <span>Chính sách đồng kiểm hàng</span>
-                <select
-                  value={form.inspectionPolicy}
-                  onChange={(event) => updateForm('inspectionPolicy', event.target.value as InspectionPolicy)}
-                  disabled={form.goodsCategory === 'DOCUMENT'}
-                >
-                  <option value="NONE">Không cho xem hàng (Cấm đồng kiểm)</option>
-                  <option value="VIEW_ONLY">Cho xem hàng, không cho thử</option>
-                  <option value="TRY_ON">Cho thử hàng / Cắm điện kiểm tra</option>
-                </select>
-              </label>
-
-              {/* GHI CHÚ GIAO HÀNG */}
-              <div className="ops-branch-order-create__field ops-branch-order-create__col-12">
-                <span>Ghi chú bưu tá giao hàng</span>
-                <textarea
-                  rows={2}
-                  placeholder="Ví dụ: Gọi trước khi giao, giao giờ hành chính..."
-                  value={form.deliveryNote}
-                  onChange={(event) => updateForm('deliveryNote', event.target.value)}
-                />
-                <div className="ops-branch-order-create__note-chips">
-                  {DELIVERY_NOTE_TEMPLATES.map((tmpl) => (
-                    <button
-                      key={tmpl}
-                      type="button"
-                      className="ops-branch-order-create__note-chip"
-                      onClick={() => handleAddDeliveryNote(tmpl)}
-                    >
-                      + {tmpl}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* KHỐI KIỂM SOÁT HÀNG DỄ VỠ & QUY CHUẨN SOP */}
-              <div className="ops-branch-order-create__fragile-wrapper">
-                <div className="ops-branch-order-create__fragile-header">
-                  <label className="ops-branch-order-create__fragile-toggle">
+              {(showPackageAdvanced || form.isFragile || form.insuranceTier === 'COMPREHENSIVE_100') ? (
+                <>
+                  <label className="ops-branch-order-create__field ops-branch-order-create__col-12">
+                    <span>Mô tả hàng hóa</span>
                     <input
-                      type="checkbox"
-                      checked={form.isFragile}
-                      onChange={(e) => handleFragileToggle(e.target.checked)}
+                      type="text"
+                      placeholder="Ví dụ: Quần áo, tài liệu..."
+                      value={form.itemType}
+                      onChange={(event) => updateForm('itemType', event.target.value)}
                     />
-                    <span className="ops-branch-order-create__fragile-title">
-                      Bưu kiện thuộc nhóm HÀNG DỄ VỠ / CHẤT LỎNG / ĐIỆN TỬ NHẠY CẢM
-                    </span>
                   </label>
-                  <span className="ops-branch-order-create__fragile-badge">
-                    {form.isFragile
-                      ? 'Yêu cầu bọc SOP & Tem Dễ vỡ (FRAGILE)'
-                      : 'Hàng thông thường'}
-                  </span>
-                </div>
 
-                {form.isFragile ? (
-                  <>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
-                      <label className="ops-branch-order-create__field">
-                        <span>Phân loại nhóm dễ vỡ</span>
-                        <select
-                          value={form.fragileCategory}
-                          onChange={(e) => updateForm('fragileCategory', e.target.value as FragileCategory)}
+                  <label className="ops-branch-order-create__field ops-branch-order-create__col-3">
+                    <span>Dài (cm)</span>
+                    <input
+                      type="number"
+                      min="0"
+                      max="200"
+                      placeholder="20"
+                      value={form.lengthCm}
+                      onChange={(event) => updateForm('lengthCm', event.target.value)}
+                    />
+                  </label>
+
+                  <label className="ops-branch-order-create__field ops-branch-order-create__col-3">
+                    <span>Rộng (cm)</span>
+                    <input
+                      type="number"
+                      min="0"
+                      max="200"
+                      placeholder="15"
+                      value={form.widthCm}
+                      onChange={(event) => updateForm('widthCm', event.target.value)}
+                    />
+                  </label>
+
+                  <label className="ops-branch-order-create__field ops-branch-order-create__col-3">
+                    <span>Cao (cm)</span>
+                    <input
+                      type="number"
+                      min="0"
+                      max="200"
+                      placeholder="10"
+                      value={form.heightCm}
+                      onChange={(event) => updateForm('heightCm', event.target.value)}
+                    />
+                  </label>
+
+                  <label className="ops-branch-order-create__field ops-branch-order-create__col-3">
+                    <span>Đồng kiểm</span>
+                    <select
+                      value={form.inspectionPolicy}
+                      onChange={(event) => updateForm('inspectionPolicy', event.target.value as InspectionPolicy)}
+                      disabled={form.goodsCategory === 'DOCUMENT'}
+                    >
+                      <option value="NONE">Không xem hàng</option>
+                      <option value="VIEW_ONLY">Cho xem hàng</option>
+                      <option value="TRY_ON">Cho thử hàng</option>
+                    </select>
+                  </label>
+
+                  <div className="ops-branch-order-create__field ops-branch-order-create__col-12">
+                    <span>Ghi chú giao hàng</span>
+                    <textarea
+                      rows={2}
+                      placeholder="Ví dụ: Gọi trước khi giao, giao giờ hành chính..."
+                      value={form.deliveryNote}
+                      onChange={(event) => updateForm('deliveryNote', event.target.value)}
+                    />
+                    <div className="ops-branch-order-create__note-chips">
+                      {DELIVERY_NOTE_TEMPLATES.map((tmpl) => (
+                        <button
+                          key={tmpl}
+                          type="button"
+                          className="ops-branch-order-create__note-chip"
+                          onClick={() => handleAddDeliveryNote(tmpl)}
                         >
-                          <option value="CERAMICS">Đồ gốm sứ, sành, đất nung</option>
-                          <option value="GLASS">Thủy tinh, pha lê, gương, bóng đèn</option>
-                          <option value="LIQUID">Chất lỏng, nước hoa, rượu, mỹ phẩm</option>
-                          <option value="ELECTRONICS">Thiết bị điện tử có màn hình kính, camera</option>
-                          <option value="OTHER">Thực phẩm bánh hộp mềm, đồ mỹ nghệ</option>
-                        </select>
-                      </label>
+                          + {tmpl}
+                        </button>
+                      ))}
                     </div>
+                  </div>
 
-                    <div className="ops-branch-order-create__sop-box">
-                      <div className="ops-branch-order-create__sop-title">
-                        QUY CHUẨN ĐÓNG GÓI CHỐNG SỐC BẮT BUỘC (SOP TIÊU CHUẨN):
-                      </div>
-                      <div className="ops-branch-order-create__sop-grid">
-                        <div className="ops-branch-order-create__sop-item">
-                          <span>1.</span> Quấn tối thiểu 3 - 4 lớp xốp bọt khí (Bubble Wrap) bảo vệ mọi góc cạnh.
-                        </div>
-                        <div className="ops-branch-order-create__sop-item">
-                          <span>2.</span> Chèn mút xốp hoặc túi khí kín 6 mặt đáy - thành - nắp hộp (Lắc nhẹ không phát ra tiếng động).
-                        </div>
-                        <div className="ops-branch-order-create__sop-item">
-                          <span>3.</span> Sử dụng thùng carton sóng cứng, niêm phong băng dính hình chữ H chắc chắn.
-                        </div>
-                        <div className="ops-branch-order-create__sop-item">
-                          <span>4.</span> Tự động in tem cảnh báo Hàng dễ vỡ & Xếp tầng trên cùng (Top Stacking) trên xe tải.
-                        </div>
-                      </div>
+                  <div className="ops-branch-order-create__declared-group ops-branch-order-create__col-12">
+                    <label className="ops-branch-order-create__field">
+                      <span>Giá trị khai báo (VNĐ)</span>
+                      <input
+                        type="number"
+                        min="0"
+                        step="50000"
+                        placeholder="Nhập giá trị hàng hóa (nếu mua bảo hiểm)"
+                        value={form.declaredValue}
+                        onChange={(event) => updateForm('declaredValue', event.target.value)}
+                      />
+                    </label>
+                    <div className="ops-branch-order-create__preset-chips">
+                      {DECLARED_VALUE_PRESETS.map((preset) => (
+                        <button
+                          key={preset.value}
+                          type="button"
+                          className={`ops-branch-order-create__preset-chip ${
+                            form.declaredValue === preset.value ? 'ops-branch-order-create__preset-chip--active' : ''
+                          }`}
+                          onClick={() => updateForm('declaredValue', preset.value)}
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
                     </div>
+                  </div>
 
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                      <label style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '12.5px', fontWeight: '600', color: '#166534', cursor: 'pointer' }}>
+                  <div className="ops-branch-order-create__field ops-branch-order-create__col-6">
+                    <span>Gói bảo hiểm</span>
+                    <select
+                      value={form.insuranceTier}
+                      onChange={(e) => updateForm('insuranceTier', e.target.value as 'NONE' | 'COMPREHENSIVE_100')}
+                    >
+                      <option value="NONE">Tiêu chuẩn (Miễn phí)</option>
+                      <option value="COMPREHENSIVE_100">Bảo hiểm toàn diện 100%</option>
+                    </select>
+                  </div>
+
+                  <div className="ops-branch-order-create__fragile-wrapper ops-branch-order-create__col-12">
+                    <div className="ops-branch-order-create__fragile-header">
+                      <label className="ops-branch-order-create__fragile-toggle">
                         <input
                           type="checkbox"
-                          checked={form.packagingStandardMet}
-                          onChange={(e) => handlePackagingStandardToggle(e.target.checked)}
-                          style={{ accentColor: '#16a34a', width: '16px', height: '16px' }}
+                          checked={form.isFragile}
+                          onChange={(e) => handleFragileToggle(e.target.checked)}
                         />
-                        <span>Kiện hàng đã được kiểm tra: Đóng gói đạt chuẩn an toàn chống sốc SOP.</span>
+                        <span className="ops-branch-order-create__fragile-title">
+                          Hàng dễ vỡ / chất lỏng / điện tử nhạy cảm
+                        </span>
                       </label>
-
-                      <div className="ops-branch-order-create__waiver-box">
-                        <label className="ops-branch-order-create__waiver-label">
+                    </div>
+                    {form.isFragile ? (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '8px' }}>
+                        <label className="ops-branch-order-create__field">
+                          <span>Nhóm dễ vỡ</span>
+                          <select
+                            value={form.fragileCategory}
+                            onChange={(e) => updateForm('fragileCategory', e.target.value as FragileCategory)}
+                          >
+                            <option value="CERAMICS">Đồ gốm sứ, sành</option>
+                            <option value="GLASS">Thủy tinh, pha lê</option>
+                            <option value="LIQUID">Chất lỏng, mỹ phẩm</option>
+                            <option value="ELECTRONICS">Thiết bị điện tử</option>
+                            <option value="OTHER">Khác</option>
+                          </select>
+                        </label>
+                        <label style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: '#172B24', cursor: 'pointer' }}>
                           <input
                             type="checkbox"
-                            checked={form.packagingWaiver}
-                            onChange={(e) => handlePackagingWaiverToggle(e.target.checked)}
+                            checked={form.packagingStandardMet}
+                            onChange={(e) => handlePackagingStandardToggle(e.target.checked)}
+                            style={{ accentColor: '#0C7D41', width: '16px', height: '16px' }}
                           />
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                            <AlertTriangle size={15} style={{ color: '#f59e0b', flexShrink: 0 }} />
-                            <span>Khách hàng tự đóng gói sơ sài & từ chối bọc lại - Ký Biên bản cam kết miễn trừ trách nhiệm bể vỡ</span>
-                          </span>
+                          <span>Đã kiểm tra đóng gói đạt chuẩn chống sốc</span>
                         </label>
-                        <div className="ops-branch-order-create__waiver-note">
-                          * Căn cứ Điều 41 Luật Bưu chính 2010 & Điều 24 NĐ 47/2011/NĐ-CP: NEXUS chỉ bồi thường khi mất nguyên kiện, được miễn trừ 100% trách nhiệm bể vỡ bên trong nếu vỏ thùng bên ngoài còn nguyên niêm phong do người gửi tự đóng gói.
-                        </div>
                       </div>
-                    </div>
-                  </>
-                ) : null}
-              </div>
-            </div>
-          </article>
-
-          {/* PANEL 4: KHAI GIÁ & CHÍNH SÁCH BẢO HIỂM HÀNG HÓA */}
-          <article className="ops-branch-order-create__panel">
-            <header className="ops-branch-order-create__panel-header">
-              <h2>4. Khai giá & Chính sách Bảo hiểm Hàng hóa</h2>
-            </header>
-
-            <div className="ops-branch-order-create__form">
-              <div className="ops-branch-order-create__declared-group">
-                <label className="ops-branch-order-create__field">
-                  <span>
-                    <i>*</i> Giá trị hàng hóa khai báo (VNĐ)
-                  </span>
-                  <input
-                    type="number"
-                    min="0"
-                    step="50000"
-                    placeholder="Nhập giá trị món hàng (VD: 5000000)"
-                    value={form.declaredValue}
-                    onChange={(event) => updateForm('declaredValue', event.target.value)}
-                  />
-                  <small className="ops-branch-order-create__help-text">
-                    Giá trị khai báo là căn cứ pháp lý xác định mức bồi hoàn theo Điều 40 Luật Bưu chính 2010 khi phát sinh sự cố mất mát hoặc bể vỡ.
-                  </small>
-                </label>
-
-                {/* Phím chọn nhanh mốc khai giá */}
-                <div className="ops-branch-order-create__preset-chips">
-                  <span style={{ fontSize: '11.5px', color: '#64748b', alignSelf: 'center', marginRight: '4px' }}>Chọn nhanh:</span>
-                  {DECLARED_VALUE_PRESETS.map((preset) => (
-                    <button
-                      key={preset.value}
-                      type="button"
-                      className={`ops-branch-order-create__preset-chip ${
-                        form.declaredValue === preset.value ? 'ops-branch-order-create__preset-chip--active' : ''
-                      }`}
-                      onClick={() => updateForm('declaredValue', preset.value)}
-                    >
-                      {preset.label}
-                    </button>
-                  ))}
-                  {form.declaredValue ? (
-                    <button
-                      type="button"
-                      className="ops-branch-order-create__preset-chip"
-                      onClick={() => updateForm('declaredValue', '')}
-                      style={{ color: '#ef4444', borderColor: '#fca5a5' }}
-                    >
-                      Xóa giá trị
-                    </button>
-                  ) : null}
-                </div>
-              </div>
-
-              {/* THẺ CHỌN GÓI BẢO HIỂM */}
-              <div className="ops-branch-order-create__insurance-section">
-                <div className="ops-branch-order-create__insurance-cards">
-                  {/* Card 1: Gói Tiêu chuẩn */}
-                  <div
-                    className={`ops-branch-order-create__tier-card ${
-                      form.insuranceTier === 'NONE' ? 'ops-branch-order-create__tier-card--selected' : ''
-                    }`}
-                    onClick={() => updateForm('insuranceTier', 'NONE')}
-                  >
-                    <div className="ops-branch-order-create__tier-top">
-                      <label className="ops-branch-order-create__tier-title">
-                        <input
-                          type="radio"
-                          name="insuranceTier"
-                          value="NONE"
-                          checked={form.insuranceTier === 'NONE'}
-                          onChange={() => updateForm('insuranceTier', 'NONE')}
-                        />
-                        <span>GÓI VẬN CHUYỂN TIÊU CHUẨN</span>
-                      </label>
-                      <div className="ops-branch-order-create__tier-price-box">
-                        <span className="ops-branch-order-create__tier-price-badge ops-branch-order-create__tier-price-badge--free">
-                          0 VNĐ (Miễn phí)
-                        </span>
-                        <span className="ops-branch-order-create__tier-price-formula">Mặc định theo vận đơn</span>
-                      </div>
-                    </div>
-                    <div className="ops-branch-order-create__tier-desc">
-                      Phù hợp cho quần áo, tài liệu, hàng gia dụng thông thường giá trị thấp (&le; 1.000.000 VNĐ).
-                    </div>
-                    <div className="ops-branch-order-create__tier-policy">
-                      Hạn mức bồi thường: <strong>04 lần cước vận chuyển</strong> (theo Điều 25 Nghị định 47/2011/NĐ-CP & Điều 40 Luật Bưu chính 2010; trần tối đa không quá 1.000.000 VNĐ theo Chính sách công ty).
-                    </div>
+                    ) : null}
                   </div>
-
-                  {/* Card 2: Gói Bảo hiểm Toàn diện 100% */}
-                  <div
-                    className={`ops-branch-order-create__tier-card ${
-                      form.insuranceTier === 'COMPREHENSIVE_100'
-                        ? 'ops-branch-order-create__tier-card--selected'
-                        : ''
-                    }`}
-                    onClick={() => updateForm('insuranceTier', 'COMPREHENSIVE_100')}
-                  >
-                    <div className="ops-branch-order-create__tier-top">
-                      <label className="ops-branch-order-create__tier-title">
-                        <input
-                          type="radio"
-                          name="insuranceTier"
-                          value="COMPREHENSIVE_100"
-                          checked={form.insuranceTier === 'COMPREHENSIVE_100'}
-                          onChange={() => updateForm('insuranceTier', 'COMPREHENSIVE_100')}
-                        />
-                        <span>BẢO HIỂM TOÀN DIỆN 100%</span>
-                      </label>
-                      <div className="ops-branch-order-create__tier-price-box">
-                        <span className="ops-branch-order-create__tier-price-badge">
-                          + {formatCurrency(feeBreakdown.insuranceFee > 0 ? feeBreakdown.insuranceFee : 5000)}
-                        </span>
-                        <span className="ops-branch-order-create__tier-price-formula">
-                          0.5% giá trị khai báo (tối thiểu 5.000đ)
-                        </span>
-                      </div>
-                    </div>
-                    <div className="ops-branch-order-create__tier-desc">
-                      Kiện hàng được dán tem niêm phong an ninh, phân luồng giám sát camera riêng trên toàn bộ hành trình.
-                    </div>
-                    <div className="ops-branch-order-create__tier-policy ops-branch-order-create__tier-policy--comprehensive">
-                      Cam kết bồi thường: <strong>100% GIÁ TRỊ KHAI BÁO THỰC TẾ</strong> khi phát sinh mất mát, bể vỡ toàn phần (kèm hóa đơn/chứng từ hợp lệ).
-                    </div>
-                  </div>
-                </div>
-
-                {form.insuranceTier === 'COMPREHENSIVE_100' && !form.declaredValue ? (
-                  <div className="ops-branch-order-create__insurance-alert">
-                    Lưu ý: Quý khách đang chọn Gói Bảo Hiểm Toàn Diện 100%. Vui lòng nhập hoặc chọn Giá trị khai báo hàng hóa ở trên để hệ thống ghi nhận hạn mức bảo hiểm hợp lệ.
-                  </div>
-                ) : null}
-              </div>
+                </>
+              ) : null}
             </div>
           </article>
         </div>
 
-        {/* CỘT PHẢI: STICKY PANEL THANH TOÁN CƯỚC & THAO TÁC POS TẠI QUẦY */}
+        {/* CỘT PHẢI: STICKY THANH TOÁN ĐƠN HÀNG */}
         <aside className="ops-branch-order-create__side-col">
           <div className="ops-branch-order-create__side-card">
-            {/* THẺ TỔNG CƯỚC NỔI BẬT */}
-            <div className="ops-branch-order-create__side-total-box">
-              <span className="ops-branch-order-create__side-total-label">Tổng cước dịch vụ tại quầy</span>
-              <span className="ops-branch-order-create__side-total-amount">{formatCurrency(feeBreakdown.totalFee)}</span>
+            <h2 className="ops-branch-order-create__side-title">Tóm tắt đơn hàng</h2>
+
+            <div className="ops-branch-order-create__fee-rows">
+              <div className="ops-branch-order-create__fee-item">
+                <span className="ops-branch-order-create__fee-label">Cước vận chuyển</span>
+                <span className="ops-branch-order-create__fee-val">
+                  {formatCurrency(feeBreakdown.serviceBase + feeBreakdown.weightFee)}
+                </span>
+              </div>
+              <div className="ops-branch-order-create__fee-item">
+                <span className="ops-branch-order-create__fee-label">Phụ phí</span>
+                <span className="ops-branch-order-create__fee-val">
+                  {formatCurrency(feeBreakdown.zoneFee + feeBreakdown.codFee)}
+                </span>
+              </div>
+              <div className="ops-branch-order-create__fee-item">
+                <span className="ops-branch-order-create__fee-label">Bảo hiểm</span>
+                <span className="ops-branch-order-create__fee-val">
+                  {formatCurrency(feeBreakdown.insuranceFee)}
+                </span>
+              </div>
+              <div className="ops-branch-order-create__fee-divider" />
+              <div className="ops-branch-order-create__fee-total-row">
+                <span className="ops-branch-order-create__fee-total-label">Tổng cước</span>
+                <span className="ops-branch-order-create__side-total-amount">
+                  {formatCurrency(feeBreakdown.totalFee)}
+                </span>
+              </div>
+              <div className="ops-branch-order-create__fee-item">
+                <span className="ops-branch-order-create__fee-label">Tiền thu hộ COD</span>
+                <span className="ops-branch-order-create__fee-val">
+                  {formatCurrency(toPositiveNumber(form.codAmount))}
+                </span>
+              </div>
             </div>
 
-            {/* THẺ PHÂN ĐỊNH NGƯỜI TRẢ CƯỚC & PHƯƠNG THỨC THANH TOÁN */}
             <div className="ops-branch-order-create__payer-section">
-              <span className="ops-branch-order-create__payer-title">Người thanh toán cước:</span>
+              <span className="ops-branch-order-create__payer-title">Người thanh toán</span>
               <div className="ops-branch-order-create__payer-options">
                 <label className={`ops-branch-order-create__payer-opt ${form.payerType === 'SENDER' ? 'ops-branch-order-create__payer-opt--selected' : ''}`}>
                   <input
@@ -1692,7 +1593,7 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
                     checked={form.payerType === 'SENDER'}
                     onChange={() => updateForm('payerType', 'SENDER')}
                   />
-                  <span>Người gửi trả</span>
+                  <span>Người gửi</span>
                 </label>
                 <label className={`ops-branch-order-create__payer-opt ${form.payerType === 'RECEIVER' ? 'ops-branch-order-create__payer-opt--selected' : ''}`}>
                   <input
@@ -1702,11 +1603,11 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
                     checked={form.payerType === 'RECEIVER'}
                     onChange={() => updateForm('payerType', 'RECEIVER')}
                   />
-                  <span>Người nhận trả</span>
+                  <span>Người nhận</span>
                 </label>
               </div>
 
-              <span className="ops-branch-order-create__payer-title" style={{ marginTop: '4px' }}>Hình thức thanh toán tại quầy:</span>
+              <span className="ops-branch-order-create__payer-title" style={{ marginTop: '6px' }}>Phương thức thanh toán</span>
               <div className="ops-branch-order-create__payer-options">
                 <label className={`ops-branch-order-create__payer-opt ${form.paymentMethod === 'CASH' ? 'ops-branch-order-create__payer-opt--selected' : ''}`}>
                   <input
@@ -1716,7 +1617,7 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
                     checked={form.paymentMethod === 'CASH'}
                     onChange={() => updateForm('paymentMethod', 'CASH')}
                   />
-                  <Banknote size={14} />
+                  <Banknote size={15} />
                   <span>Tiền mặt</span>
                 </label>
                 <label className={`ops-branch-order-create__payer-opt ${form.paymentMethod === 'VIETQR' ? 'ops-branch-order-create__payer-opt--selected' : ''}`}>
@@ -1727,12 +1628,11 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
                     checked={form.paymentMethod === 'VIETQR'}
                     onChange={() => updateForm('paymentMethod', 'VIETQR')}
                   />
-                  <CreditCard size={14} />
-                  <span>Quét VietQR</span>
+                  <CreditCard size={15} />
+                  <span>VietQR</span>
                 </label>
               </div>
 
-              {/* KHỐI HIỂN THỊ MÃ VIETQR ĐỘNG TẠI QUẦY */}
               {form.paymentMethod === 'VIETQR' ? (
                 <div className="ops-branch-order-create__vietqr-card">
                   {form.payerType === 'SENDER' ? (
@@ -1746,7 +1646,7 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
                           className="ops-branch-order-create__vietqr-zoom-btn"
                           onClick={() => setIsVietQrModalOpen(true)}
                         >
-                          <Maximize2 size={12} /> Phóng to cho khách
+                          <Maximize2 size={12} /> Phóng to
                         </button>
                       </div>
 
@@ -1754,7 +1654,6 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
                         <div
                           className="ops-branch-order-create__vietqr-img-wrapper"
                           onClick={() => setIsVietQrModalOpen(true)}
-                          title="Bấm để phóng to mã QR cho khách quét"
                         >
                           <img
                             src={vietQrUrl}
@@ -1765,135 +1664,37 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
 
                         <div className="ops-branch-order-create__vietqr-details">
                           <div className="ops-branch-order-create__vietqr-row">
-                            <span className="ops-branch-order-create__vietqr-label">Ngân hàng:</span>
-                            <span className="ops-branch-order-create__vietqr-val">Vietcombank</span>
-                          </div>
-                          <div className="ops-branch-order-create__vietqr-row">
-                            <span className="ops-branch-order-create__vietqr-label">STK:</span>
-                            <code className="ops-branch-order-create__vietqr-val ops-branch-order-create__vietqr-val--code">
-                              1234567890
-                            </code>
-                          </div>
-                          <div className="ops-branch-order-create__vietqr-row">
-                            <span className="ops-branch-order-create__vietqr-label">Cước cần thu:</span>
+                            <span className="ops-branch-order-create__vietqr-label">Cước thu:</span>
                             <strong className="ops-branch-order-create__vietqr-amount">
                               {formatCurrency(feeBreakdown.totalFee)}
                             </strong>
                           </div>
                           <div className="ops-branch-order-create__vietqr-row ops-branch-order-create__vietqr-row--memo">
-                            <span className="ops-branch-order-create__vietqr-label">Nội dung CK:</span>
+                            <span className="ops-branch-order-create__vietqr-label">Nội dung:</span>
                             <div className="ops-branch-order-create__vietqr-memo-box">
                               <code>{vietQrMemo}</code>
                               <button
                                 type="button"
                                 className="ops-branch-order-create__vietqr-copy-btn"
                                 onClick={handleCopyMemo}
-                                title="Sao chép nội dung chuyển khoản"
                               >
-                                {isCopiedMemo ? <Check size={11} color="#16a34a" /> : <Copy size={11} />}
+                                {isCopiedMemo ? <Check size={11} color="#0C7D41" /> : <Copy size={11} />}
                               </button>
                             </div>
                           </div>
                         </div>
                       </div>
-
-                      <div className="ops-branch-order-create__vietqr-footer-hint">
-                        Tự động điền số tiền & nội dung, khách dùng mọi App ngân hàng để quét
-                      </div>
                     </>
                   ) : (
                     <div className="ops-branch-order-create__vietqr-receiver-note">
                       <Info size={14} />
-                      <span>
-                        Đơn chọn <strong>Người nhận trả cước</strong>. Bưu cục không thu cước lúc này. Bưu tá sẽ sinh mã VietQR thu cước khi giao hàng tận nơi.
-                      </span>
+                      <span>Người nhận thanh toán khi giao hàng.</span>
                     </div>
                   )}
                 </div>
               ) : null}
             </div>
 
-            {/* THẺ SO SÁNH TRỌNG LƯỢNG TÍNH CƯỚC IATA */}
-            <div className="ops-branch-order-create__weight-compare-box">
-              <div className="ops-branch-order-create__weight-compare-title">
-                CĂN CỨ TRỌNG LƯỢNG TÍNH CƯỚC (IATA)
-              </div>
-              <div className="ops-branch-order-create__weight-compare-grid">
-                <div className="ops-branch-order-create__weight-item">
-                  <span className="ops-branch-order-create__weight-item-label">Cân thực tế</span>
-                  <strong className="ops-branch-order-create__weight-item-val">{feeBreakdown.actualWeightKg} kg</strong>
-                </div>
-                <div className="ops-branch-order-create__weight-item">
-                  <span className="ops-branch-order-create__weight-item-label">Thể tích quy đổi</span>
-                  <strong className="ops-branch-order-create__weight-item-val">{feeBreakdown.volumetricWeightKg} kg</strong>
-                </div>
-                <div className="ops-branch-order-create__weight-item ops-branch-order-create__weight-item--highlight">
-                  <span className="ops-branch-order-create__weight-item-label">Khối lượng tính cước</span>
-                  <strong className="ops-branch-order-create__weight-item-val">{feeBreakdown.chargeableWeightKg} kg</strong>
-                  {feeBreakdown.isVolumetricApplied ? (
-                    <span className="ops-branch-order-create__weight-tag-volumetric">
-                      Quy đổi thể tích
-                    </span>
-                  ) : (
-                    <span className="ops-branch-order-create__weight-tag-actual">
-                      Cân thực tế
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* BẢNG KÊ CHI TIẾT CƯỚC TẠI QUẦY */}
-            <div className="ops-branch-order-create__fee-summary-box">
-              <div className="ops-branch-order-create__fee-rows">
-                <div className="ops-branch-order-create__fee-item">
-                  <span className="ops-branch-order-create__fee-label">
-                    Cước cơ bản (0.5kg đầu)
-                  </span>
-                  <span className="ops-branch-order-create__fee-val">{formatCurrency(feeBreakdown.serviceBase)}</span>
-                </div>
-                {feeBreakdown.weightFee > 0 ? (
-                  <div className="ops-branch-order-create__fee-item">
-                    <span className="ops-branch-order-create__fee-label">
-                      Cước vượt cân ({feeBreakdown.extraHalfKgUnits} nấc 0.5kg)
-                    </span>
-                    <span className="ops-branch-order-create__fee-val">+{formatCurrency(feeBreakdown.weightFee)}</span>
-                  </div>
-                ) : null}
-                {feeBreakdown.zoneFee > 0 ? (
-                  <div className="ops-branch-order-create__fee-item">
-                    <span className="ops-branch-order-create__fee-label">
-                      Phụ phí tuyến ({form.receiverRegion || 'Liên tỉnh'})
-                    </span>
-                    <span className="ops-branch-order-create__fee-val">+{formatCurrency(feeBreakdown.zoneFee)}</span>
-                  </div>
-                ) : null}
-                <div className="ops-branch-order-create__fee-item">
-                  <span className="ops-branch-order-create__fee-label">
-                    Phí bảo hiểm ({form.insuranceTier === 'COMPREHENSIVE_100' ? 'Toàn diện 100%' : 'Tiêu chuẩn'})
-                  </span>
-                  <span className="ops-branch-order-create__fee-val" style={{ color: form.insuranceTier === 'COMPREHENSIVE_100' ? '#0C7D41' : '#16a34a' }}>
-                    {formatCurrency(feeBreakdown.insuranceFee)}
-                  </span>
-                </div>
-                <div className="ops-branch-order-create__fee-item">
-                  <span className="ops-branch-order-create__fee-label">
-                    Tiền thu hộ COD
-                  </span>
-                  <span className="ops-branch-order-create__fee-val">{formatCurrency(toPositiveNumber(form.codAmount))}</span>
-                </div>
-                {feeBreakdown.codFee > 0 ? (
-                  <div className="ops-branch-order-create__fee-item">
-                    <span className="ops-branch-order-create__fee-label">
-                      Phí xử lý tiền thu hộ COD
-                    </span>
-                    <span className="ops-branch-order-create__fee-val">{formatCurrency(feeBreakdown.codFee)}</span>
-                  </div>
-                ) : null}
-              </div>
-            </div>
-
-            {/* THÔNG BÁO THÀNH CÔNG HOẶC LỖI */}
             {actionMessage ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <div className="ops-branch-order-create__notice">
@@ -1905,7 +1706,7 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
                     className="ops-branch-order-create__print-now-btn"
                     onClick={() => openShippingLabelPrint(lastCreatedLabel)}
                   >
-                    <Printer size={16} /> In ngay tem nhãn nhiệt [{lastCreatedLabel.shipmentCode}]
+                    <Printer size={16} /> In tem nhãn [{lastCreatedLabel.shipmentCode}]
                   </button>
                 ) : null}
                 <button
@@ -1913,7 +1714,7 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
                   className="ops-branch-order-create__reset-btn"
                   onClick={handleResetForm}
                 >
-                  <RotateCcw size={14} /> Tạo đơn tiếp theo (Reset form)
+                  <RotateCcw size={14} /> Tạo đơn mới
                 </button>
               </div>
             ) : null}
@@ -1924,56 +1725,66 @@ export function BranchBusinessOrderCreatePage(): React.JSX.Element {
               </div>
             ) : null}
 
-            {/* NÚT TẠO VẬN ĐƠN CHÍNH */}
-            <button
-              type="button"
-              className="ops-branch-order-create__submit-btn"
-              disabled={isSubmitting || operationalCeiling.isOverCeiling}
-              onClick={() => void submitOrder()}
-            >
-              {isSubmitting ? (
-                <span>Đang xử lý tạo đơn & tiếp nhận...</span>
-              ) : operationalCeiling.isOverCeiling ? (
-                <>
-                  <Ban size={18} />
-                  <span>VƯỢT TRẦN MẠNG LƯỚI ({operationalCeiling.ceilingReason})</span>
-                </>
-              ) : (
-                <>
-                  <Check size={18} />
-                  <span>XÁC NHẬN TẠO ĐƠN & TIẾP NHẬN TẠI QUẦY</span>
-                </>
-              )}
-            </button>
+            <div className="ops-branch-order-create__submit-group">
+              <button
+                type="button"
+                className="ops-branch-order-create__submit-btn"
+                disabled={isSubmitting || operationalCeiling.isOverCeiling}
+                onClick={() => void submitOrder(false)}
+              >
+                {isSubmitting ? (
+                  <span>Đang xử lý...</span>
+                ) : operationalCeiling.isOverCeiling ? (
+                  <>
+                    <Ban size={16} />
+                    <span>Vượt trần khối lượng/kích thước</span>
+                  </>
+                ) : (
+                  <>
+                    <Check size={16} />
+                    <span>Tạo vận đơn</span>
+                  </>
+                )}
+              </button>
 
-            {/* THANH THUYẾT MINH CÔNG THỨC */}
+              <button
+                type="button"
+                className="ops-branch-order-create__submit-secondary-btn"
+                disabled={isSubmitting || operationalCeiling.isOverCeiling}
+                onClick={() => void submitOrder(true)}
+              >
+                <Printer size={16} />
+                <span>Tạo và in vận đơn</span>
+              </button>
+            </div>
+
             <div className="ops-branch-order-create__formula-guide-box">
               <button
                 type="button"
                 className="ops-branch-order-create__formula-toggle-btn"
                 onClick={() => setShowFormulaDetails(!showFormulaDetails)}
               >
-                <span>Thuyết minh chiết tính cước bưu chính</span>
-                <span className="ops-branch-order-create__formula-toggle-badge">
-                  {showFormulaDetails ? 'Thu gọn' : 'Chi tiết'}
-                </span>
+                <span>Xem chi tiết tính cước</span>
+                <ChevronDown
+                  size={15}
+                  style={{
+                    transform: showFormulaDetails ? 'rotate(180deg)' : 'rotate(0deg)',
+                    transition: 'transform 0.15s ease',
+                  }}
+                />
               </button>
 
               {showFormulaDetails ? (
                 <div className="ops-branch-order-create__formula-details">
                   <div className="ops-branch-order-create__formula-item">
-                    <strong>1. Khối lượng tính cước (Chargeable Weight)</strong>
-                    <code>Chargeable Weight = max(Cân thực tế, (Dài × Rộng × Cao)/6000)</code>
-                    <small>Theo quy chuẩn Hiệp hội Vận tải Hàng không Quốc tế (IATA) & VLA.</small>
+                    <strong>Khối lượng tính cước</strong>
+                    <span>
+                      Thực tế: {feeBreakdown.actualWeightKg} kg • Quy đổi: {feeBreakdown.volumetricWeightKg} kg → Tính cước: <strong>{feeBreakdown.chargeableWeightKg} kg</strong>
+                    </span>
                   </div>
                   <div className="ops-branch-order-create__formula-item">
-                    <strong>2. Cước vận chuyển lũy tiến theo nấc</strong>
-                    <code>Cước vận chuyển = Cước cơ sở (0.5kg đầu) + Nấc 0.5kg vượt × Đơn giá nấc + Phụ phí tuyến</code>
-                  </div>
-                  <div className="ops-branch-order-create__formula-item">
-                    <strong>3. Phí bảo hiểm hàng hóa 100%</strong>
-                    <code>Phí bảo hiểm = max(5.000 VNĐ, Giá trị khai báo × 0.5%)</code>
-                    <small>Bồi hoàn 100% giá trị thiệt hại thực tế theo hóa đơn chứng từ.</small>
+                    <strong>Chiết tính cước</strong>
+                    <code>Cơ bản {formatCurrency(feeBreakdown.serviceBase)} + Vượt cân {formatCurrency(feeBreakdown.weightFee)} + Tuyến {formatCurrency(feeBreakdown.zoneFee)}</code>
                   </div>
                 </div>
               ) : null}

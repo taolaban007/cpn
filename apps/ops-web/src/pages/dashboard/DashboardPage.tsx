@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 
 import { useManifestsQuery } from '../../features/manifests/manifests.api';
 import { useHubsQuery } from '../../features/masterdata/masterdata.api';
@@ -14,6 +14,7 @@ import { formatHubFullAddress } from '../../utils/locationScope';
 import { useHubScope } from '../../hooks/useHubScope';
 import { isShipmentInHubScope } from '../../utils/hubScopeResolver';
 import { AnalyticsDashboardPage } from './analytics/AnalyticsDashboardPage';
+import { DebtAndCashflowReportPage } from '../function-groups/finance-settlement/DebtAndCashflowReportPage';
 import {
   Globe2,
   Store,
@@ -189,6 +190,12 @@ function HeroTagIcon({ icon }: { icon: string }): React.JSX.Element {
 }
 
 export function DashboardPage(): React.JSX.Element {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeView = searchParams.get('tab') === 'reconcile'
+    ? 'reconcile'
+    : searchParams.get('tab') === 'reports'
+      ? 'reports'
+      : 'overview';
   const session = useAuthStore((state) => state.session);
   const accessToken = session?.tokens.accessToken ?? null;
   const currentRoles = session?.user.roles ?? [];
@@ -387,6 +394,8 @@ export function DashboardPage(): React.JSX.Element {
           icon: 'operations_metrics',
           accent: 'analytics',
           quickLinks: [
+            { label: 'Báo cáo Ban Giám đốc', to: routePaths.analyticsDashboard, icon: 'bar_chart' },
+            { label: 'Công nợ & COD 6 cấp', to: routePaths.comingSoonDebtReport, icon: 'payments' },
             { label: 'Báo cáo vận hành', to: routePaths.opsMetricsReport, icon: 'bar_chart' },
             { label: 'Kiểm kê tồn kho', to: routePaths.opsMetricsDeadlineInventory, icon: 'inventory' },
           ],
@@ -744,6 +753,45 @@ export function DashboardPage(): React.JSX.Element {
         </div>
       </section>
 
+      {/* Quick View Switcher right on http://localhost:5173/ */}
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', padding: '0 4px' }}>
+        <button
+          type="button"
+          className={`vm-exec-tab ${activeView === 'overview' ? 'is-active' : ''}`}
+          style={{ background: activeView === 'overview' ? '#EAF7EF' : '#FFFFFF', border: '1px solid #E5E7EB' }}
+          onClick={() => setSearchParams({})}
+        >
+          Tổng quan Điều hành
+        </button>
+        <button
+          type="button"
+          className={`vm-exec-tab ${activeView === 'reports' ? 'is-active' : ''}`}
+          style={{ background: activeView === 'reports' ? '#EAF7EF' : '#FFFFFF', border: '1px solid #E5E7EB' }}
+          onClick={() => setSearchParams({ tab: 'reports' })}
+        >
+          Báo cáo Ban Giám đốc (Bưu cục • Đơn • Sự cố • Tồn kho)
+        </button>
+        <button
+          type="button"
+          className={`vm-exec-tab ${activeView === 'reconcile' ? 'is-active' : ''}`}
+          style={{ background: activeView === 'reconcile' ? '#EAF7EF' : '#FFFFFF', border: '1px solid #E5E7EB' }}
+          onClick={() => setSearchParams({ tab: 'reconcile' })}
+        >
+          Công nợ &amp; Nộp tiền COD 6 cấp
+        </button>
+      </div>
+
+      {activeView === 'reports' ? (
+        <section className="ops-dashboard__content ops-dashboard__content--analytics">
+          <AnalyticsDashboardPage />
+        </section>
+      ) : activeView === 'reconcile' ? (
+        <section className="ops-dashboard__content ops-dashboard__content--analytics">
+          <DebtAndCashflowReportPage />
+        </section>
+      ) : (
+        <>
+
       {/* 2. Middle Section: Functional Operations Modules + Live Dispatch Notices */}
       <section className="ops-dashboard__menu-layout">
         <section className="ops-dashboard__function-groups" aria-label="Nhóm chức năng">
@@ -829,6 +877,8 @@ export function DashboardPage(): React.JSX.Element {
       <section className="ops-dashboard__content ops-dashboard__content--analytics">
         <AnalyticsDashboardPage />
       </section>
+        </>
+      )}
     </div>
   );
 }

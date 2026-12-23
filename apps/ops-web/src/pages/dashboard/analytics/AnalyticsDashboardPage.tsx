@@ -1,10 +1,34 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  AlertOctagon,
+  AlertTriangle,
+  ArrowUpRight,
+  BarChart3,
+  Building2,
+  CheckCircle2,
+  Clock,
+  CreditCard,
+  Download,
+  FileWarning,
+  Filter,
+  Layers,
+  Package,
+  RefreshCw,
+  Search,
+  ShieldAlert,
+  TrendingUp,
+  Truck,
+  Wallet,
+  Warehouse,
+  X,
+} from 'lucide-react';
 import {
   Bar,
   BarChart,
   CartesianGrid,
   Cell,
+  Legend,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -13,808 +37,1018 @@ import {
   YAxis,
 } from 'recharts';
 
-import { useRegionalHierarchyQuery } from '../../../features/masterdata/masterdata.api';
-import { useManifestsQuery } from '../../../features/manifests/manifests.api';
+import { useHubsQuery } from '../../../features/masterdata/masterdata.api';
 import { useNdrCasesQuery } from '../../../features/ndr/ndr.api';
 import { useShipmentsQuery } from '../../../features/shipments/shipments.api';
 import type { ShipmentListItemDto } from '../../../features/shipments/shipments.types';
 import { useTasksQuery } from '../../../features/tasks/tasks.api';
 import { routePaths } from '../../../navigation/routes';
-import { getErrorMessage } from '../../../services/api/errors';
 import { useAuthStore } from '../../../store/authStore';
 import { formatShipmentStatusLabel } from '../../../utils/logisticsLabels';
 import { CopyableShipmentCode } from '../../shared/CopyableShipmentCode';
-import { useHubScope } from '../../../hooks/useHubScope';
-import {
-  isShipmentInHubScope,
-  groupShipmentsByChildHubs,
-} from '../../../utils/hubScopeResolver';
-import {
-  BarChart3,
-  Clock,
-  Filter,
-  Globe2,
-  Building,
-  Building2,
-  Warehouse,
-  CreditCard,
-  Package,
-  Truck,
-  CheckCircle2,
-  AlertTriangle,
-  ArrowRight,
-} from 'lucide-react';
 import './AnalyticsDashboard.css';
 
-function AnalyticsIcon({ name, size = 18 }: { name: string; size?: number }) {
-  switch (name) {
-    case 'analytics':
-      return <BarChart3 size={size} />;
-    case 'schedule':
-    case 'alarm':
-      return <Clock size={size} />;
-    case 'filter_alt':
-      return <Filter size={size} />;
-    case 'public':
-      return <Globe2 size={size} />;
-    case 'apartment':
-      return <Building2 size={size} />;
-    case 'domain':
-      return <Building size={size} />;
-    case 'location_city':
-      return <Building size={size} />;
-    case 'warehouse':
-      return <Warehouse size={size} />;
-    case 'payments':
-      return <CreditCard size={size} />;
-    case 'inventory_2':
-      return <Package size={size} />;
-    case 'two_wheeler':
-    case 'local_shipping':
-      return <Truck size={size} />;
-    case 'task_alt':
-      return <CheckCircle2 size={size} />;
-    case 'warning_amber':
-      return <AlertTriangle size={size} />;
-    case 'arrow_forward':
-      return <ArrowRight size={size} />;
-    default:
-      return <Package size={size} />;
-  }
+type ExecutiveTab = 'overview' | 'finance' | 'incidents' | 'inventory';
+type DateRangeKey = '7d' | '14d' | '30d' | 'all';
+
+const SERVICE_LABELS: Record<string, string> = {
+  STANDARD: 'Chuyển phát tiêu chuẩn',
+  EXPRESS: 'Hỏa tốc Văn Minh',
+  SAVING: 'Chuyển phát tiết kiệm',
+  BULK: 'Hàng lô / Tải nhanh',
+  COD_PRIORITY: 'Thu hộ COD ưu tiên',
+};
+
+const PAYMENT_LABELS: Record<string, string> = {
+  CASH: 'Tiền mặt tại quầy',
+  VIETQR: 'VietQR / QR Code',
+  BANK_TRANSFER: 'Chuyển khoản',
+  MONTHLY_DEBT: 'Công nợ tháng',
+};
+
+const CHART_COLORS = ['#0C7D41', '#16A34A', '#0284C7', '#D97706', '#7C3AED', '#DC2626'];
+const DELIVERED_STATUSES = new Set(['DELIVERED']);
+const INCIDENT_STATUSES = new Set(['NDR_CREATED', 'DELIVERY_FAILED', 'EXCEPTION', 'RETURN_STARTED']);
+const INVENTORY_STATUSES = new Set(['CREATED', 'PICKUP_COMPLETED', 'SCAN_INBOUND', 'IN_TRANSIT', 'TASK_ASSIGNED']);
+const SHIPPER_DEBT_LIMIT = 15000000;
+
+function formatCurrency(value: number): string {
+  return `${new Intl.NumberFormat('vi-VN').format(Math.round(value || 0))} ₫`;
 }
 
-const NDR_COLORS = ['var(--ops-primary)', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444'];
-
-type AnalyticsAccent = 'primary' | 'info' | 'success' | 'danger' | 'warning';
-
-function normalizeCode(value: string | null | undefined): string {
-  return (value ?? '').trim().toUpperCase();
+function formatShortNumber(value: number): string {
+  if (value >= 1000000) return `${(value / 1000000).toFixed(1)}M`;
+  if (value >= 1000) return `${Math.round(value / 1000)}k`;
+  return String(value);
 }
 
-function toDateInputValue(date: Date): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+function getMeta(shipment: ShipmentListItemDto): Record<string, unknown> {
+  return (shipment.metadata as Record<string, unknown> | null) || {};
 }
 
-function toShortDate(value: string): string {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) {
-    return value;
-  }
-  return `${String(date.getDate()).padStart(2, '0')}/${String(date.getMonth() + 1).padStart(2, '0')}`;
+function resolveHubCode(shipment: ShipmentListItemDto): string {
+  const meta = getMeta(shipment);
+  return String(
+    shipment.originHubCode ||
+      meta.originHubCode ||
+      shipment.senderHubCode ||
+      shipment.currentLocation ||
+      shipment.receiverHubCode ||
+      'CHUA_GAN_HUB',
+  )
+    .trim()
+    .toUpperCase();
 }
 
-function ageHours(value: string | null | undefined): number | null {
-  if (!value) {
-    return null;
-  }
-  const timestamp = new Date(value).getTime();
-  return Number.isNaN(timestamp) ? null : Math.max(0, Math.floor((Date.now() - timestamp) / 3600000));
+function resolveHoldingHubCode(shipment: ShipmentListItemDto): string {
+  const meta = getMeta(shipment);
+  return String(
+    shipment.currentLocation ||
+      meta.currentLocation ||
+      shipment.receiverHubCode ||
+      shipment.originHubCode ||
+      'CHUA_XAC_DINH',
+  )
+    .trim()
+    .toUpperCase();
 }
 
-function resolveShipmentHub(shipment: ShipmentListItemDto): string {
-  return (
-    normalizeCode(shipment.currentLocation) ||
-    normalizeCode(shipment.receiverHubCode) ||
-    normalizeCode(shipment.destinationHubCode) ||
-    normalizeCode(shipment.originHubCode) ||
-    normalizeCode(shipment.senderHubCode) ||
-    'CHUA_XAC_DINH'
-  );
+function resolveFee(shipment: ShipmentListItemDto): number {
+  const meta = getMeta(shipment);
+  const fee = shipment.shippingFee ?? (typeof meta.shippingFee === 'number' ? meta.shippingFee : Number(meta.shippingFee || 0));
+  return Number.isFinite(fee) ? fee : 0;
 }
 
-function buildDateWindow(): string[] {
-  return Array.from({ length: 7 }).map((_, index) => {
-    const date = new Date();
-    date.setDate(date.getDate() - (6 - index));
-    return toDateInputValue(date);
-  });
+function resolveCod(shipment: ShipmentListItemDto): number {
+  const meta = getMeta(shipment);
+  const cod = shipment.codAmount ?? (typeof meta.codAmount === 'number' ? meta.codAmount : Number(meta.codAmount || 0));
+  return Number.isFinite(cod) ? cod : 0;
 }
 
-export function AnalyticsDashboardPage(): React.JSX.Element {
-  const accessToken = useAuthStore((state) => state.session?.tokens.accessToken ?? null);
-  const hubScope = useHubScope();
-  const [selectedScope, setSelectedScope] = React.useState<string>('ALL');
+function resolveService(shipment: ShipmentListItemDto): string {
+  const meta = getMeta(shipment);
+  return String(shipment.serviceType || meta.serviceType || 'STANDARD').toUpperCase();
+}
 
-  const shipmentsQuery = useShipmentsQuery(
-    accessToken,
-    hubScope.scopedHubCodes.length > 0 ? { hubCodes: hubScope.scopedHubCodes } : {},
-    { refetchInterval: 15000 },
-  );
-  const tasksQuery = useTasksQuery(accessToken, {}, { refetchInterval: 15000 });
-  const manifestsQuery = useManifestsQuery(accessToken);
-  const ndrQuery = useNdrCasesQuery(accessToken);
-  const regionalHierarchyQuery = useRegionalHierarchyQuery(accessToken);
+function resolvePaymentMethod(shipment: ShipmentListItemDto): string {
+  const meta = getMeta(shipment);
+  return String(meta.paymentMethod || 'CASH').toUpperCase();
+}
 
-  const rawShipments = useMemo(() => {
-    const data = shipmentsQuery.data ?? [];
-    if (hubScope.isAllSystem || hubScope.scopedHubCodes.length === 0) {
-      return data;
-    }
-    return data.filter((s) => isShipmentInHubScope(s, hubScope.scopedHubCodes));
-  }, [shipmentsQuery.data, hubScope.isAllSystem, hubScope.scopedHubCodes]);
+function resolveAgeHours(iso: string): number {
+  const ts = new Date(iso).getTime();
+  if (Number.isNaN(ts)) return 0;
+  return Math.max(0, Math.floor((Date.now() - ts) / 3600000));
+}
 
-  const rawTasks = tasksQuery.data ?? [];
-  const manifests = manifestsQuery.data ?? [];
-  const ndrCases = ndrQuery.data ?? [];
-  const regionalHierarchy = regionalHierarchyQuery.data ?? [];
+function exportCsv(filename: string, headers: string[], rows: (string | number)[][]) {
+  const escape = (cell: string | number) => `"${String(cell ?? '').replace(/"/g, '""')}"`;
+  const csv = '\uFEFF' + [headers.map(escape).join(','), ...rows.map((r) => r.map(escape).join(','))].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
 
-  // Child Hub Breakdown (Tỉnh cho Miền, Phường cho Tỉnh)
-  const childHubBreakdowns = useMemo(() => {
-    if (hubScope.childHubs.length === 0) return [];
-    return groupShipmentsByChildHubs(rawShipments, hubScope.childHubs, hubScope.allHubs);
-  }, [rawShipments, hubScope.childHubs, hubScope.allHubs]);
+export function AnalyticsDashboardPage() {
+  const accessToken = useAuthStore((s) => s.session?.tokens.accessToken ?? null);
+  const [activeTab, setActiveTab] = useState<ExecutiveTab>('overview');
+  const [dateRange, setDateRange] = useState<DateRangeKey>('30d');
+  const [selectedHub, setSelectedHub] = useState<string>('ALL');
+  const [selectedService, setSelectedService] = useState<string>('ALL');
+  const [searchTerm, setSearchTerm] = useState<string>('');
+  const [drawerHubCode, setDrawerHubCode] = useState<string | null>(null);
 
-  // Regional 3-Miền Breakdown Calculations (dùng cho cấp HQ / Level 0)
-  const regionalBreakdown = useMemo(() => {
-    const north = rawShipments.filter((s) => resolveShipmentHub(s).startsWith('001') || resolveShipmentHub(s).includes('HN'));
-    const central = rawShipments.filter((s) => resolveShipmentHub(s).startsWith('002'));
-    const south = rawShipments.filter((s) => resolveShipmentHub(s).startsWith('003') || resolveShipmentHub(s).includes('HCM'));
-    const other = rawShipments.length - north.length - central.length - south.length;
+  const shipmentsQuery = useShipmentsQuery(accessToken, {});
+  const hubsQuery = useHubsQuery(accessToken, {});
+  const ndrQuery = useNdrCasesQuery(accessToken, {});
+  const tasksQuery = useTasksQuery(accessToken, {});
 
-    const northInfo = regionalHierarchy.find((r) => r.regionKey === 'NORTH');
-    const centralInfo = regionalHierarchy.find((r) => r.regionKey === 'CENTRAL');
-    const southInfo = regionalHierarchy.find((r) => r.regionKey === 'SOUTH');
-
-    return {
-      north: { count: north.length, info: northInfo },
-      central: { count: central.length, info: centralInfo },
-      south: { count: south.length, info: southInfo },
-      total: rawShipments.length,
-    };
-  }, [rawShipments, regionalHierarchy]);
-
-  // Filter shipments by selected scope
-  const shipments = useMemo(() => {
-    if (selectedScope === 'ALL') return rawShipments;
-
-    if (hubScope.hubLevel === 0) {
-      const prefix = selectedScope === 'NORTH' ? '001' : selectedScope === 'CENTRAL' ? '002' : '003';
-      return rawShipments.filter((s) => {
-        const hub = resolveShipmentHub(s);
-        return hub.startsWith(prefix) || (selectedScope === 'NORTH' && hub.includes('HN')) || (selectedScope === 'SOUTH' && hub.includes('HCM'));
+  const hubNameMap = useMemo(() => {
+    const map = new Map<string, { name: string; district: string; phone: string; addressLine: string }>();
+    const rawHubs = Array.isArray(hubsQuery.data) ? hubsQuery.data : ((hubsQuery.data as { items?: typeof hubsQuery.data } | undefined)?.items || []);
+    for (const h of rawHubs) {
+      let parsed: Record<string, string> = {};
+      try {
+        parsed = JSON.parse(h.address || '{}');
+      } catch {
+        parsed = {};
+      }
+      map.set(h.code.toUpperCase(), {
+        name: h.name,
+        district: h.district || parsed.province || '',
+        phone: parsed.phone || '1900 6762',
+        addressLine: parsed.addressLine || h.address || '',
       });
     }
+    return map;
+  }, [hubsQuery.data]);
 
-    const childHub = hubScope.childHubs.find((c) => c.code === selectedScope);
-    if (!childHub) return rawShipments;
+  const vmHubOptions = useMemo(() => {
+    const rawHubs = Array.isArray(hubsQuery.data) ? hubsQuery.data : ((hubsQuery.data as { items?: typeof hubsQuery.data } | undefined)?.items || []);
+    return rawHubs
+      .filter((h) => h.level === 3)
+      .sort((a, b) => a.code.localeCompare(b.code));
+  }, [hubsQuery.data]);
 
-    const targetCodes = new Set<string>([childHub.code.toUpperCase()]);
-    hubScope.allHubs
-      .filter((h) => (h.parentCode ?? '').toUpperCase() === childHub.code.toUpperCase())
-      .forEach((h) => targetCodes.add(h.code.toUpperCase()));
+  const filteredShipments = useMemo(() => {
+    const all = Array.isArray(shipmentsQuery.data)
+      ? shipmentsQuery.data
+      : ((shipmentsQuery.data as { items?: ShipmentListItemDto[] } | undefined)?.items || []);
+    const cutoffMs =
+      dateRange === '7d'
+        ? Date.now() - 7 * 86400000
+        : dateRange === '14d'
+          ? Date.now() - 14 * 86400000
+          : dateRange === '30d'
+            ? Date.now() - 30 * 86400000
+            : 0;
+    const kw = searchTerm.trim().toLowerCase();
 
-    return rawShipments.filter((s) => {
-      const codes = [s.senderHubCode, s.originHubCode, s.receiverHubCode, s.destinationHubCode]
-        .map((c) => (c ?? '').toUpperCase())
-        .filter(Boolean);
-      return codes.some((c) => targetCodes.has(c));
-    });
-  }, [rawShipments, selectedScope, hubScope]);
-
-  const tasks = rawTasks;
-
-  const today = toDateInputValue(new Date());
-  const todaysShipments = shipments.filter((shipment) => toDateInputValue(new Date(shipment.createdAt)) === today);
-  const activeDelivery = shipments.filter((shipment) =>
-    ['TASK_ASSIGNED', 'OUT_FOR_DELIVERY', 'DELIVERY_FAILED', 'NDR_CREATED'].includes(
-      normalizeCode(shipment.currentStatus),
-    ),
-  );
-  const delivered = shipments.filter((shipment) => normalizeCode(shipment.currentStatus) === 'DELIVERED');
-  const abnormal = shipments.filter((shipment) =>
-    ['DELIVERY_FAILED', 'NDR_CREATED', 'RETURN_STARTED'].includes(normalizeCode(shipment.currentStatus)),
-  );
-
-  // Total COD Financial Calculation
-  const codFinancials = useMemo(() => {
-    const totalCod = shipments.reduce((sum, s) => sum + (s.codAmount ?? 0), 0);
-    const deliveredCod = delivered.reduce((sum, s) => sum + (s.codAmount ?? 0), 0);
-    const pendingCod = totalCod - deliveredCod;
-
-    return { totalCod, deliveredCod, pendingCod };
-  }, [shipments, delivered]);
-
-  const hubThroughputData = useMemo(() => {
-    const dateWindow = buildDateWindow();
-    const hubs = Array.from(new Set(shipments.map(resolveShipmentHub))).filter(Boolean).slice(0, 5);
-
-    return dateWindow.map((dateKey) => {
-      const row: Record<string, string | number> = { date: toShortDate(dateKey) };
-      for (const hub of hubs) {
-        row[hub] = shipments.filter(
-          (shipment) => toDateInputValue(new Date(shipment.createdAt)) === dateKey && resolveShipmentHub(shipment) === hub,
-        ).length;
+    return all.filter((s) => {
+      if (cutoffMs > 0) {
+        const ts = new Date(s.createdAt).getTime();
+        if (!Number.isNaN(ts) && ts < cutoffMs) return false;
       }
-      return row;
+      const origin = resolveHubCode(s);
+      const holding = resolveHoldingHubCode(s);
+      if (selectedHub !== 'ALL' && origin !== selectedHub && holding !== selectedHub) return false;
+      if (selectedService !== 'ALL' && resolveService(s) !== selectedService) return false;
+      if (kw) {
+        const hubInfo = hubNameMap.get(origin);
+        const hay = `${s.shipmentCode} ${origin} ${holding} ${hubInfo?.name || ''} ${s.senderName || ''} ${s.receiverName || ''}`.toLowerCase();
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
     });
-  }, [shipments]);
-  const hubKeys = useMemo(
-    () => Object.keys(hubThroughputData[0] ?? {}).filter((key) => key !== 'date'),
-    [hubThroughputData],
-  );
-  const hubTotals = useMemo(() => {
-    return hubKeys
-      .map((hub, index) => {
-        const total = hubThroughputData.reduce((sum, row) => {
-          const value = row[hub];
-          return sum + (typeof value === 'number' ? value : 0);
-        }, 0);
+  }, [shipmentsQuery.data, dateRange, selectedHub, selectedService, searchTerm, hubNameMap]);
 
-        return {
-          hub,
-          total,
-          color: NDR_COLORS[index % NDR_COLORS.length],
-        };
-      })
-      .sort((left, right) => right.total - left.total);
-  }, [hubKeys, hubThroughputData]);
-  const totalCreatedInWindow = hubTotals.reduce((sum, item) => sum + item.total, 0);
-  const topHub = hubTotals[0] ?? null;
-  const ndrReasonData = useMemo(() => {
-    const groups = new Map<string, number>();
-    for (const ndr of ndrCases) {
-      const key = ndr.reasonCode ?? 'Chưa phân loại';
-      groups.set(key, (groups.get(key) ?? 0) + 1);
-    }
-    if (groups.size === 0) {
-      for (const shipment of abnormal) {
-        const key = formatShipmentStatusLabel(shipment.currentStatus);
-        groups.set(key, (groups.get(key) ?? 0) + 1);
+  const summary = useMemo(() => {
+    let totalRevenue = 0;
+    let totalCod = 0;
+    let collectedCod = 0;
+    let pendingCod = 0;
+    let deliveredCount = 0;
+    let inventoryCount = 0;
+    let overdueInventoryCount = 0;
+    let incidentCount = 0;
+    let zeroFeeCount = 0;
+    let cashRevenue = 0;
+    let digitalRevenue = 0;
+
+    for (const s of filteredShipments) {
+      const fee = resolveFee(s);
+      const cod = resolveCod(s);
+      const pm = resolvePaymentMethod(s);
+      totalRevenue += fee;
+      totalCod += cod;
+
+      if (pm === 'CASH') cashRevenue += fee;
+      else digitalRevenue += fee;
+
+      if (fee === 0 && s.currentStatus !== 'CANCELLED') zeroFeeCount += 1;
+      if (DELIVERED_STATUSES.has(s.currentStatus)) {
+        deliveredCount += 1;
+        collectedCod += cod;
+      } else if (s.currentStatus !== 'CANCELLED') {
+        pendingCod += cod;
+      }
+      if (INCIDENT_STATUSES.has(s.currentStatus)) incidentCount += 1;
+      if (INVENTORY_STATUSES.has(s.currentStatus)) {
+        inventoryCount += 1;
+        if (resolveAgeHours(s.createdAt) >= 48) overdueInventoryCount += 1;
       }
     }
-    return Array.from(groups.entries()).map(([name, value], index) => ({
-      name,
-      value,
-      color: NDR_COLORS[index % NDR_COLORS.length],
-    }));
-  }, [abnormal, ndrCases]);
-  const urgentAlerts = useMemo(() => {
-    return shipments
-      .filter((shipment) => normalizeCode(shipment.currentStatus) !== 'DELIVERED')
-      .map((shipment) => ({
-        shipment,
-        elapsedHours: ageHours(shipment.updatedAt) ?? 0,
+
+    const total = filteredShipments.length;
+    const deliveryRate = total > 0 ? Number(((deliveredCount / total) * 100).toFixed(1)) : 0;
+    return {
+      total,
+      totalRevenue,
+      cashRevenue,
+      digitalRevenue,
+      totalCod,
+      collectedCod,
+      pendingCod,
+      deliveredCount,
+      deliveryRate,
+      inventoryCount,
+      overdueInventoryCount,
+      incidentCount,
+      zeroFeeCount,
+    };
+  }, [filteredShipments]);
+
+  const dailySeries = useMemo(() => {
+    const map = new Map<string, { date: string; orders: number; delivered: number; revenue: number; cod: number }>();
+    for (const s of filteredShipments) {
+      const d = new Date(s.createdAt);
+      if (Number.isNaN(d.getTime())) continue;
+      const key = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+      const row = map.get(key) || { date: key, orders: 0, delivered: 0, revenue: 0, cod: 0 };
+      row.orders += 1;
+      if (DELIVERED_STATUSES.has(s.currentStatus)) row.delivered += 1;
+      row.revenue += resolveFee(s);
+      row.cod += resolveCod(s);
+      map.set(key, row);
+    }
+    return Array.from(map.values()).slice(-12);
+  }, [filteredShipments]);
+
+  const serviceBreakdown = useMemo(() => {
+    const map = new Map<string, { code: string; name: string; count: number; revenue: number }>();
+    for (const s of filteredShipments) {
+      const code = resolveService(s);
+      const cur = map.get(code) || { code, name: SERVICE_LABELS[code] || code, count: 0, revenue: 0 };
+      cur.count += 1;
+      cur.revenue += resolveFee(s);
+      map.set(code, cur);
+    }
+    return Array.from(map.values()).sort((a, b) => b.count - a.count);
+  }, [filteredShipments]);
+
+  const hubMatrix = useMemo(() => {
+    const map = new Map<
+      string,
+      {
+        hubCode: string;
+        hubName: string;
+        district: string;
+        total: number;
+        delivered: number;
+        inProgress: number;
+        inventory: number;
+        overdue48: number;
+        incidents: number;
+        zeroFee: number;
+        revenue: number;
+        codTotal: number;
+        codCollected: number;
+      }
+    >();
+
+    for (const s of filteredShipments) {
+      const hubCode = resolveHubCode(s);
+      const info = hubNameMap.get(hubCode);
+      const row = map.get(hubCode) || {
+        hubCode,
+        hubName: info?.name || hubCode,
+        district: info?.district || 'Hệ thống Văn Minh',
+        total: 0,
+        delivered: 0,
+        inProgress: 0,
+        inventory: 0,
+        overdue48: 0,
+        incidents: 0,
+        zeroFee: 0,
+        revenue: 0,
+        codTotal: 0,
+        codCollected: 0,
+      };
+      row.total += 1;
+      const fee = resolveFee(s);
+      const cod = resolveCod(s);
+      row.revenue += fee;
+      row.codTotal += cod;
+      if (fee === 0 && s.currentStatus !== 'CANCELLED') row.zeroFee += 1;
+      if (DELIVERED_STATUSES.has(s.currentStatus)) {
+        row.delivered += 1;
+        row.codCollected += cod;
+      } else if (INCIDENT_STATUSES.has(s.currentStatus)) {
+        row.incidents += 1;
+      } else {
+        row.inProgress += 1;
+      }
+      if (INVENTORY_STATUSES.has(s.currentStatus)) {
+        row.inventory += 1;
+        if (resolveAgeHours(s.createdAt) >= 48) row.overdue48 += 1;
+      }
+      map.set(hubCode, row);
+    }
+
+    return Array.from(map.values()).sort((a, b) => b.total - a.total);
+  }, [filteredShipments, hubNameMap]);
+
+  const paymentMethodRows = useMemo(() => {
+    const map = new Map<string, { method: string; label: string; count: number; fee: number; cod: number }>();
+    for (const s of filteredShipments) {
+      const method = resolvePaymentMethod(s);
+      const row = map.get(method) || { method, label: PAYMENT_LABELS[method] || method, count: 0, fee: 0, cod: 0 };
+      row.count += 1;
+      row.fee += resolveFee(s);
+      row.cod += resolveCod(s);
+      map.set(method, row);
+    }
+    return Array.from(map.values()).sort((a, b) => b.fee - a.fee);
+  }, [filteredShipments]);
+
+  const courierCodRows = useMemo(() => {
+    const map = new Map<string, { courierName: string; hubName: string; deliveredCount: number; codHolding: number; feeHolding: number }>();
+    for (const s of filteredShipments) {
+      if (!DELIVERED_STATUSES.has(s.currentStatus)) continue;
+      const meta = getMeta(s);
+      const courierName = String(meta.assignedCourierName || 'Bưu tá Văn Minh');
+      const hubCode = resolveHoldingHubCode(s);
+      const hubName = hubNameMap.get(hubCode)?.name || hubCode;
+      const key = `${courierName}__${hubCode}`;
+      const row = map.get(key) || { courierName, hubName, deliveredCount: 0, codHolding: 0, feeHolding: 0 };
+      row.deliveredCount += 1;
+      row.codHolding += resolveCod(s);
+      if (resolvePaymentMethod(s) === 'CASH') row.feeHolding += resolveFee(s);
+      map.set(key, row);
+    }
+    return Array.from(map.values()).sort((a, b) => b.codHolding - a.codHolding);
+  }, [filteredShipments, hubNameMap]);
+
+  const incidentShipments = useMemo(() => {
+    return filteredShipments
+      .filter((s) => INCIDENT_STATUSES.has(s.currentStatus) || (resolveFee(s) === 0 && s.currentStatus !== 'CANCELLED'))
+      .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
+  }, [filteredShipments]);
+
+  const ndrReasonBreakdown = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const s of filteredShipments) {
+      if (!INCIDENT_STATUSES.has(s.currentStatus)) continue;
+      const meta = getMeta(s);
+      const reason = String(meta.ndrReason || 'Chưa cập nhật lý do sự cố');
+      map.set(reason, (map.get(reason) || 0) + 1);
+    }
+    return Array.from(map.entries())
+      .map(([name, value]) => ({ name, value }))
+      .sort((a, b) => b.value - a.value);
+  }, [filteredShipments]);
+
+  const inventoryItems = useMemo(() => {
+    return filteredShipments
+      .filter((s) => INVENTORY_STATUSES.has(s.currentStatus))
+      .map((s) => ({
+        shipment: s,
+        ageHours: resolveAgeHours(s.createdAt),
+        holdingHub: resolveHoldingHubCode(s),
       }))
-      .filter((row) => row.elapsedHours >= 24)
-      .sort((left, right) => right.elapsedHours - left.elapsedHours)
-      .slice(0, 8);
-  }, [shipments]);
-  const loadError = shipmentsQuery.error ?? tasksQuery.error ?? manifestsQuery.error ?? ndrQuery.error ?? null;
-  const kpiCards: Array<{
-    label: string;
-    value: number;
-    accent: AnalyticsAccent;
-    icon: string;
-    description: string;
-    to: string;
-  }> = [
-    {
-      label: 'Đơn mới hôm nay',
-      value: todaysShipments.length,
-      accent: 'primary',
-      icon: 'inventory_2',
-      description: 'Mở danh sách vận đơn để rà soát đơn mới phát sinh.',
-      to: routePaths.shipments,
-    },
-    {
-      label: 'Đang đi giao',
-      value: activeDelivery.length,
-      accent: 'info',
-      icon: 'two_wheeler',
-      description: 'Theo dõi các vận đơn đang ở bước phát hàng.',
-      to: routePaths.shipments,
-    },
-    {
-      label: 'Đã giao thành công',
-      value: delivered.length,
-      accent: 'success',
-      icon: 'task_alt',
-      description: 'Xem hiệu quả phát và đối chiếu SLA giao hàng.',
-      to: routePaths.opsMetricsReport,
-    },
-    {
-      label: 'Cần can thiệp',
-      value: abnormal.length + urgentAlerts.length,
-      accent: 'danger',
-      icon: 'warning_amber',
-      description: 'Đi tới nhóm xử lý bất thường và cảnh báo quá hạn.',
-      to: routePaths.serviceQualityAbnormalManagement,
-    },
-  ];
-  const supportActions: Array<{
-    title: string;
-    summary: string;
-    meta: string;
-    icon: string;
-    to: string;
-    accent: AnalyticsAccent;
-  }> = [
-    {
-      title: 'Xử lý cảnh báo quá hạn',
-      summary: 'Ưu tiên các vận đơn chưa hoàn tất sau 24h.',
-      meta: `${urgentAlerts.length} cảnh báo`,
-      icon: 'alarm',
-      to: routePaths.opsMetricsDeadlineInventory,
-      accent: 'danger',
-    },
-    {
-      title: 'Điều phối vận đơn',
-      summary: 'Mở màn điều phối lấy hàng/phát hàng cho đội vận hành.',
-      meta: `${tasks.length} task`,
-      icon: 'two_wheeler',
-      to: routePaths.operationsPlatformPickupDispatch,
-      accent: 'primary',
-    },
-    {
-      title: 'Kiện bất thường / NDR',
-      summary: 'Mở màn quản lý ca lỗi, giao thất bại và ngoại lệ.',
-      meta: `${abnormal.length} kiện`,
-      icon: 'warning_amber',
-      to: routePaths.serviceQualityAbnormalManagement,
-      accent: 'warning',
-    },
-    {
-      title: 'Quản lý chuyến / bao',
-      summary: 'Kiểm tra manifest và luồng bàn giao tuyến.',
-      meta: `${manifests.length} manifest`,
-      icon: 'local_shipping',
-      to: routePaths.linehaulTripDataMonitor,
-      accent: 'info',
-    },
-  ];
+      .sort((a, b) => b.ageHours - a.ageHours);
+  }, [filteredShipments]);
+
+  const inventoryBuckets = useMemo(() => {
+    const buckets = [
+      { label: 'Bình thường (<24h)', count: 0, tone: 'success' },
+      { label: 'Theo dõi (24–48h)', count: 0, tone: 'info' },
+      { label: 'Cảnh báo (48–72h)', count: 0, tone: 'warning' },
+      { label: 'Quá hạn (>72h)', count: 0, tone: 'danger' },
+    ];
+    for (const item of inventoryItems) {
+      if (item.ageHours < 24) buckets[0].count += 1;
+      else if (item.ageHours < 48) buckets[1].count += 1;
+      else if (item.ageHours <= 72) buckets[2].count += 1;
+      else buckets[3].count += 1;
+    }
+    return buckets;
+  }, [inventoryItems]);
+
+  const drawerData = useMemo(() => {
+    if (!drawerHubCode) return null;
+    const info = hubNameMap.get(drawerHubCode);
+    const items = filteredShipments.filter(
+      (s) => resolveHubCode(s) === drawerHubCode || resolveHoldingHubCode(s) === drawerHubCode,
+    );
+    return {
+      hubCode: drawerHubCode,
+      hubName: info?.name || drawerHubCode,
+      district: info?.district || '',
+      phone: info?.phone || '1900 6762',
+      addressLine: info?.addressLine || '',
+      items,
+      incidents: items.filter((s) => INCIDENT_STATUSES.has(s.currentStatus)),
+      inventory: items.filter((s) => INVENTORY_STATUSES.has(s.currentStatus)),
+    };
+  }, [drawerHubCode, hubNameMap, filteredShipments]);
+
+  const handleExportHubReport = () => {
+    exportCsv(
+      `bao-cao-tong-quan-buu-cuc-${new Date().toISOString().slice(0, 10)}.csv`,
+      ['Mã Bưu Cục', 'Tên Bưu Cục', 'Tỉnh/Khu vực', 'Tổng đơn', 'Giao thành công', 'Đang xử lý', 'Tồn kho', 'Quá hạn >48h', 'Sự cố/NDR', 'Đơn 0đ', 'Tổng cước', 'Tổng COD'],
+      hubMatrix.map((h) => [
+        h.hubCode,
+        h.hubName,
+        h.district,
+        h.total,
+        h.delivered,
+        h.inProgress,
+        h.inventory,
+        h.overdue48,
+        h.incidents,
+        h.zeroFee,
+        h.revenue,
+        h.codTotal,
+      ]),
+    );
+  };
 
   return (
-    <div className="analytics-dash">
+    <div className="analytics-dash vm-exec-report">
+      {/* Header */}
       <header className="analytics-dash__header">
         <div>
+          <div className="vm-exec-breadcrumb">Báo cáo điều hành • Bưu Chính Văn Minh</div>
           <h1 className="analytics-dash__title">
             <span className="analytics-dash__title-icon">
-              <AnalyticsIcon name="analytics" size={20} />
+              <BarChart3 size={20} />
             </span>
-            {hubScope.hubLevel === 0
-              ? 'Bảng phân tích vận hành toàn hệ thống'
-              : hubScope.hubLevel === 1
-              ? `Bảng phân tích vận hành · Hub Miền ${hubScope.scopeLabel}`
-              : hubScope.hubLevel === 2
-              ? `Bảng phân tích vận hành · Bưu cục ${hubScope.scopeLabel}`
-              : `Bảng phân tích vận hành · ${hubScope.scopeLabel}`}
+            Trung tâm Báo cáo Tổng hợp Ban Giám đốc
           </h1>
-          <p className="analytics-dash__subtitle">
-            {hubScope.hubLevel === 0
-              ? 'Giám sát real-time luồng đơn hàng, chuyển xe trung chuyển Linehaul 3 miền và đối soát COD toàn bộ bưu cục.'
-              : hubScope.hubLevel === 1
-              ? 'Thống kê tổng hợp các tỉnh trong khu vực miền và chi tiết từng bưu cục cấp tỉnh trực thuộc.'
-              : hubScope.hubLevel === 2
-              ? 'Thống kê tổng hợp các phường trong tỉnh/thành và chi tiết từng bưu cục phường cơ sở quản lý.'
-              : 'Thống kê các đơn hàng và luồng phát bưu gửi trong phạm vi bưu cục phường cơ sở.'}
+          <p className="vm-exec-subtitle">
+            Theo dõi toàn cảnh sản lượng sinh ra tại các bưu cục, cơ cấu dịch vụ, dòng tiền COD 6 cấp, tồn kho SLA và cảnh báo sự cố thất thoát.
           </p>
         </div>
-        <span className="analytics-dash__date-badge">
-          <AnalyticsIcon name="schedule" size={14} />
-          <span>Dữ liệu thời gian thực · {new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</span>
-        </span>
+        <div className="vm-exec-actions">
+          <button
+            type="button"
+            className="vm-btn vm-btn--ghost"
+            onClick={() => {
+              shipmentsQuery.refetch();
+              ndrQuery.refetch();
+              tasksQuery.refetch();
+            }}
+          >
+            <RefreshCw size={15} />
+            Làm mới
+          </button>
+          <button type="button" className="vm-btn vm-btn--primary" onClick={handleExportHubReport}>
+            <Download size={15} />
+            Xuất Excel Báo cáo
+          </button>
+        </div>
       </header>
 
-      {/* Scope Switcher Toolbar */}
-      <div className="analytics-dash__scope-tabs" role="tablist" aria-label="Phạm vi vận hành">
-        <span className="analytics-dash__scope-label">
-          <AnalyticsIcon name="filter_alt" size={14} />
-          <span>Phạm vi ({hubScope.scopeLabel}):</span>
-        </span>
+      {/* Filter Bar */}
+      <section className="vm-exec-filters">
+        <div className="vm-exec-filter-field vm-exec-filter-field--search">
+          <Search size={15} />
+          <input
+            type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Tìm mã vận đơn, tên bưu cục, khách hàng..."
+          />
+        </div>
+        <div className="vm-exec-filter-field">
+          <Filter size={14} />
+          <select value={dateRange} onChange={(e) => setDateRange(e.target.value as DateRangeKey)}>
+            <option value="7d">7 ngày gần nhất</option>
+            <option value="14d">14 ngày gần nhất</option>
+            <option value="30d">30 ngày gần nhất</option>
+            <option value="all">Toàn bộ dữ liệu</option>
+          </select>
+        </div>
+        <div className="vm-exec-filter-field">
+          <Building2 size={14} />
+          <select value={selectedHub} onChange={(e) => setSelectedHub(e.target.value)}>
+            <option value="ALL">Tất cả bưu cục ({vmHubOptions.length})</option>
+            {vmHubOptions.map((h) => (
+              <option key={h.code} value={h.code}>
+                {h.code} — {h.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="vm-exec-filter-field">
+          <Layers size={14} />
+          <select value={selectedService} onChange={(e) => setSelectedService(e.target.value)}>
+            <option value="ALL">Tất cả dạng đơn / dịch vụ</option>
+            {Object.entries(SERVICE_LABELS).map(([k, label]) => (
+              <option key={k} value={k}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </section>
+
+      {/* 5 Executive KPI Cards */}
+      <section className="vm-exec-kpi-grid">
+        <article className="vm-kpi-card">
+          <div className="vm-kpi-card__top">
+            <span>Tổng sản lượng đơn</span>
+            <Package size={18} className="vm-kpi-icon vm-kpi-icon--green" />
+          </div>
+          <strong className="vm-kpi-value">{summary.total.toLocaleString('vi-VN')}</strong>
+          <div className="vm-kpi-sub">
+            Giao thành công: <b>{summary.deliveredCount}</b> ({summary.deliveryRate}%)
+          </div>
+        </article>
+
+        <article className="vm-kpi-card">
+          <div className="vm-kpi-card__top">
+            <span>Tổng doanh thu cước</span>
+            <TrendingUp size={18} className="vm-kpi-icon vm-kpi-icon--green" />
+          </div>
+          <strong className="vm-kpi-value">{formatCurrency(summary.totalRevenue)}</strong>
+          <div className="vm-kpi-sub">
+            Tiền mặt: {formatShortNumber(summary.cashRevenue)} • QR/CK: {formatShortNumber(summary.digitalRevenue)}
+          </div>
+        </article>
+
+        <article className="vm-kpi-card">
+          <div className="vm-kpi-card__top">
+            <span>Dòng tiền Thu hộ COD</span>
+            <Wallet size={18} className="vm-kpi-icon vm-kpi-icon--blue" />
+          </div>
+          <strong className="vm-kpi-value">{formatCurrency(summary.totalCod)}</strong>
+          <div className="vm-kpi-sub">
+            Đã thu: <b>{formatShortNumber(summary.collectedCod)}</b> • Chờ thu: {formatShortNumber(summary.pendingCod)}
+          </div>
+        </article>
+
+        <article className="vm-kpi-card">
+          <div className="vm-kpi-card__top">
+            <span>Tồn kho tại Bưu cục</span>
+            <Warehouse size={18} className="vm-kpi-icon vm-kpi-icon--amber" />
+          </div>
+          <strong className="vm-kpi-value">{summary.inventoryCount}</strong>
+          <div className="vm-kpi-sub vm-kpi-sub--danger">
+            Quá hạn SLA &gt;48h: <b>{summary.overdueInventoryCount} kiện</b>
+          </div>
+        </article>
+
+        <article className="vm-kpi-card">
+          <div className="vm-kpi-card__top">
+            <span>Sự cố & Cảnh báo thất thoát</span>
+            <ShieldAlert size={18} className="vm-kpi-icon vm-kpi-icon--red" />
+          </div>
+          <strong className="vm-kpi-value">{summary.incidentCount + summary.zeroFeeCount}</strong>
+          <div className="vm-kpi-sub vm-kpi-sub--danger">
+            NDR/Sự cố: <b>{summary.incidentCount}</b> • Đơn 0đ: <b>{summary.zeroFeeCount}</b>
+          </div>
+        </article>
+      </section>
+
+      {/* Navigation Tabs */}
+      <nav className="vm-exec-tabs">
         <button
           type="button"
-          role="tab"
-          aria-selected={selectedScope === 'ALL'}
-          onClick={() => setSelectedScope('ALL')}
-          className={`analytics-scope-tab ${selectedScope === 'ALL' ? 'analytics-scope-tab--active' : ''}`}
+          className={`vm-exec-tab ${activeTab === 'overview' ? 'is-active' : ''}`}
+          onClick={() => setActiveTab('overview')}
         >
-          <AnalyticsIcon
-            name={hubScope.hubLevel === 0 ? 'public' : hubScope.hubLevel === 1 ? 'domain' : hubScope.hubLevel === 2 ? 'apartment' : 'warehouse'}
-            size={14}
-          />
-          <span>
-            {hubScope.hubLevel === 0
-              ? `Toàn Quốc (${rawShipments.length} đơn)`
-              : hubScope.hubLevel === 1
-              ? `Toàn Miền (${rawShipments.length} đơn)`
-              : hubScope.hubLevel === 2
-              ? `Toàn Tỉnh/Thành (${rawShipments.length} đơn)`
-              : `Bưu cục (${rawShipments.length} đơn)`}
-          </span>
+          <Building2 size={16} />
+          Tổng quan Bưu cục & Dạng đơn ({hubMatrix.length})
         </button>
+        <button
+          type="button"
+          className={`vm-exec-tab ${activeTab === 'finance' ? 'is-active' : ''}`}
+          onClick={() => setActiveTab('finance')}
+        >
+          <CreditCard size={16} />
+          Doanh thu, Thanh toán & Nộp tiền COD
+        </button>
+        <button
+          type="button"
+          className={`vm-exec-tab ${activeTab === 'incidents' ? 'is-active' : ''}`}
+          onClick={() => setActiveTab('incidents')}
+        >
+          <AlertTriangle size={16} />
+          Sự cố NDR & Cảnh báo Thất thoát ({incidentShipments.length})
+        </button>
+        <button
+          type="button"
+          className={`vm-exec-tab ${activeTab === 'inventory' ? 'is-active' : ''}`}
+          onClick={() => setActiveTab('inventory')}
+        >
+          <Clock size={16} />
+          Tồn kho & Tuổi tồn SLA ({inventoryItems.length})
+        </button>
+      </nav>
 
-        {hubScope.hubLevel === 0 ? (
-          <>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={selectedScope === 'NORTH'}
-              onClick={() => setSelectedScope('NORTH')}
-              className={`analytics-scope-tab ${selectedScope === 'NORTH' ? 'analytics-scope-tab--active' : ''}`}
-            >
-              <AnalyticsIcon name="apartment" size={14} />
-              <span>Hub Miền Bắc (001N001 · {regionalBreakdown.north.count} đơn)</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={selectedScope === 'CENTRAL'}
-              onClick={() => setSelectedScope('CENTRAL')}
-              className={`analytics-scope-tab ${selectedScope === 'CENTRAL' ? 'analytics-scope-tab--active' : ''}`}
-            >
-              <AnalyticsIcon name="domain" size={14} />
-              <span>Hub Miền Trung (002C001 · {regionalBreakdown.central.count} đơn)</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={selectedScope === 'SOUTH'}
-              onClick={() => setSelectedScope('SOUTH')}
-              className={`analytics-scope-tab ${selectedScope === 'SOUTH' ? 'analytics-scope-tab--active' : ''}`}
-            >
-              <AnalyticsIcon name="location_city" size={14} />
-              <span>Hub Miền Nam (003S001 · {regionalBreakdown.south.count} đơn)</span>
-            </button>
-          </>
-        ) : (
-          hubScope.childHubs.map((child) => {
-            const count = childHubBreakdowns.find((b) => b.hubCode === child.code)?.totalShipments ?? 0;
-            return (
-              <button
-                key={child.code}
-                type="button"
-                role="tab"
-                aria-selected={selectedScope === child.code}
-                onClick={() => setSelectedScope(child.code)}
-                className={`analytics-scope-tab ${selectedScope === child.code ? 'analytics-scope-tab--active' : ''}`}
-              >
-                <AnalyticsIcon name={child.level === 2 ? 'apartment' : 'warehouse'} size={14} />
-                <span>{child.name} ({count} đơn)</span>
-              </button>
-            );
-          })
-        )}
-      </div>
-
-      {/* Hub Level Hierarchy Summary & Breakdown Grid */}
-      <div className="analytics-region-grid">
-        {hubScope.hubLevel === 0 ? (
-          <>
-            <div className="analytics-region-card analytics-region-card--north">
-              <div className="analytics-region-card__header">
-                <span className="analytics-region-card__icon-box">
-                  <AnalyticsIcon name="apartment" size={18} />
-                </span>
-                <div className="analytics-region-card__tag">Zone 001 · Miền Bắc</div>
+      {/* TAB 1: OVERVIEW */}
+      {activeTab === 'overview' && (
+        <div className="vm-exec-tab-body">
+          <div className="vm-charts-grid">
+            <div className="vm-panel">
+              <div className="vm-panel__head">
+                <h3>Sản lượng đơn phát sinh & Giao thành công theo ngày</h3>
+                <span className="vm-badge vm-badge--green">Theo thời gian thực</span>
               </div>
-              <div className="analytics-region-card__title">Hub Hà Nội (001N001)</div>
-              <div className="analytics-region-card__meta">
-                Phủ sóng: <strong>15 Tỉnh</strong> · Bưu cục: <strong>{regionalBreakdown.north.info?.branchHubsCount ?? 15} trạm</strong>
-              </div>
-              <div className="analytics-region-card__metric">
-                Sản lượng: <strong>{regionalBreakdown.north.count} đơn</strong> ({regionalBreakdown.total > 0 ? Math.round((regionalBreakdown.north.count / regionalBreakdown.total) * 100) : 0}%)
+              <div style={{ width: '100%', height: 270 }}>
+                <ResponsiveContainer>
+                  <BarChart data={dailySeries}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
+                    <XAxis dataKey="date" tick={{ fontSize: 12, fill: '#64748B' }} />
+                    <YAxis tick={{ fontSize: 12, fill: '#64748B' }} />
+                    <Tooltip />
+                    <Legend />
+                    <Bar dataKey="orders" name="Đơn phát sinh" fill="#0C7D41" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="delivered" name="Giao thành công" fill="#86EFAC" radius={[4, 4, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
               </div>
             </div>
 
-            <div className="analytics-region-card analytics-region-card--central">
-              <div className="analytics-region-card__header">
-                <span className="analytics-region-card__icon-box">
-                  <AnalyticsIcon name="domain" size={18} />
-                </span>
-                <div className="analytics-region-card__tag">Zone 002 · Miền Trung</div>
+            <div className="vm-panel">
+              <div className="vm-panel__head">
+                <h3>Cơ cấu Các dạng đơn hàng & Dịch vụ</h3>
+                <span className="vm-badge vm-badge--neutral">{serviceBreakdown.length} loại dịch vụ</span>
               </div>
-              <div className="analytics-region-card__title">Hub Đà Nẵng (002C001)</div>
-              <div className="analytics-region-card__meta">
-                Phủ sóng: <strong>11 Tỉnh</strong> · Bưu cục: <strong>{regionalBreakdown.central.info?.branchHubsCount ?? 11} trạm</strong>
+              <div style={{ width: '100%', height: 270 }}>
+                <ResponsiveContainer>
+                  <PieChart>
+                    <Pie
+                      data={serviceBreakdown}
+                      dataKey="count"
+                      nameKey="name"
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={55}
+                      outerRadius={92}
+                      paddingAngle={3}
+                    >
+                      {serviceBreakdown.map((entry, idx) => (
+                        <Cell key={entry.code} fill={CHART_COLORS[idx % CHART_COLORS.length]} />
+                      ))}
+                    </Pie>
+                    <Tooltip formatter={(val) => [`${val} đơn`, 'Sản lượng']} />
+                    <Legend />
+                  </PieChart>
+                </ResponsiveContainer>
               </div>
-              <div className="analytics-region-card__metric">
-                Sản lượng: <strong>{regionalBreakdown.central.count} đơn</strong> ({regionalBreakdown.total > 0 ? Math.round((regionalBreakdown.central.count / regionalBreakdown.total) * 100) : 0}%)
+            </div>
+          </div>
+
+          {/* Hub Matrix Table */}
+          <div className="vm-panel">
+            <div className="vm-panel__head">
+              <div>
+                <h3>Ma trận Hiệu suất Toàn bộ Bưu cục Văn Minh</h3>
+                <p>Click vào một bưu cục để xem chi tiết đơn sinh ra, tồn kho và sự cố của bưu cục đó.</p>
+              </div>
+              <Link to={routePaths.opsMetricsReport} className="vm-link-pill">
+                Xem Báo cáo vận hành chi tiết <ArrowUpRight size={14} />
+              </Link>
+            </div>
+            <div className="vm-table-wrap">
+              <table className="vm-table">
+                <thead>
+                  <tr>
+                    <th>Bưu cục</th>
+                    <th>Khu vực / Tỉnh</th>
+                    <th className="num">Tổng đơn</th>
+                    <th className="num">Thành công</th>
+                    <th className="num">Tồn kho</th>
+                    <th className="num">Quá hạn &gt;48h</th>
+                    <th className="num">Sự cố NDR</th>
+                    <th className="num">Doanh thu cước</th>
+                    <th className="num">Thu hộ COD</th>
+                    <th className="num">Tỷ lệ đạt</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {hubMatrix.map((h) => {
+                    const rate = h.total > 0 ? Math.round((h.delivered / h.total) * 100) : 0;
+                    return (
+                      <tr key={h.hubCode} className="vm-table-row-clickable" onClick={() => setDrawerHubCode(h.hubCode)}>
+                        <td>
+                          <div className="vm-cell-strong">{h.hubName}</div>
+                          <div className="vm-cell-muted">{h.hubCode}</div>
+                        </td>
+                        <td>{h.district}</td>
+                        <td className="num"><b>{h.total}</b></td>
+                        <td className="num"><span className="vm-badge vm-badge--green">{h.delivered}</span></td>
+                        <td className="num">{h.inventory}</td>
+                        <td className="num">
+                          {h.overdue48 > 0 ? <span className="vm-badge vm-badge--red">{h.overdue48}</span> : '0'}
+                        </td>
+                        <td className="num">
+                          {h.incidents > 0 ? <span className="vm-badge vm-badge--amber">{h.incidents}</span> : '0'}
+                        </td>
+                        <td className="num">{formatCurrency(h.revenue)}</td>
+                        <td className="num">{formatCurrency(h.codTotal)}</td>
+                        <td className="num"><b>{rate}%</b></td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: FINANCE & COD */}
+      {activeTab === 'finance' && (
+        <div className="vm-exec-tab-body">
+          <div className="vm-charts-grid">
+            <div className="vm-panel">
+              <div className="vm-panel__head">
+                <h3>Doanh thu theo Phương thức Thanh toán</h3>
+                <Link to={routePaths.comingSoonDebtReport} className="vm-link-pill">
+                  Mở Báo cáo Công nợ &amp; Nộp tiền 6 cấp <ArrowUpRight size={14} />
+                </Link>
+              </div>
+              <div className="vm-table-wrap">
+                <table className="vm-table">
+                  <thead>
+                    <tr>
+                      <th>Phương thức</th>
+                      <th className="num">Số vận đơn</th>
+                      <th className="num">Tổng cước vận chuyển</th>
+                      <th className="num">Tổng tiền thu hộ COD</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {paymentMethodRows.map((row) => (
+                      <tr key={row.method}>
+                        <td><b>{row.label}</b></td>
+                        <td className="num">{row.count}</td>
+                        <td className="num">{formatCurrency(row.fee)}</td>
+                        <td className="num">{formatCurrency(row.cod)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
 
-            <div className="analytics-region-card analytics-region-card--south">
-              <div className="analytics-region-card__header">
-                <span className="analytics-region-card__icon-box">
-                  <AnalyticsIcon name="location_city" size={18} />
-                </span>
-                <div className="analytics-region-card__tag">Zone 003 · Miền Nam</div>
+            <div className="vm-panel">
+              <div className="vm-panel__head">
+                <h3>Kiểm soát Hạn mức Nộp tiền COD của Bưu tá</h3>
+                <span className="vm-badge vm-badge--amber">Ngưỡng cảnh báo: {formatCurrency(SHIPPER_DEBT_LIMIT)}</span>
               </div>
-              <div className="analytics-region-card__title">Hub TP.HCM (003S001)</div>
-              <div className="analytics-region-card__meta">
-                Phủ sóng: <strong>8 Tỉnh</strong> · Bưu cục: <strong>{regionalBreakdown.south.info?.branchHubsCount ?? 8} trạm</strong>
-              </div>
-              <div className="analytics-region-card__metric">
-                Sản lượng: <strong>{regionalBreakdown.south.count} đơn</strong> ({regionalBreakdown.total > 0 ? Math.round((regionalBreakdown.south.count / regionalBreakdown.total) * 100) : 0}%)
+              <div className="vm-table-wrap">
+                <table className="vm-table">
+                  <thead>
+                    <tr>
+                      <th>Nhân viên giao</th>
+                      <th>Bưu cục</th>
+                      <th className="num">Đơn đã giao</th>
+                      <th className="num">COD đang giữ</th>
+                      <th>Trạng thái hạn mức</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {courierCodRows.slice(0, 12).map((c) => {
+                      const overLimit = c.codHolding > SHIPPER_DEBT_LIMIT;
+                      return (
+                        <tr key={`${c.courierName}-${c.hubName}`}>
+                          <td><b>{c.courierName}</b></td>
+                          <td>{c.hubName}</td>
+                          <td className="num">{c.deliveredCount}</td>
+                          <td className="num"><b>{formatCurrency(c.codHolding)}</b></td>
+                          <td>
+                            {overLimit ? (
+                              <span className="vm-badge vm-badge--red">Vượt hạn mức nộp tiền</span>
+                            ) : (
+                              <span className="vm-badge vm-badge--green">Trong hạn mức</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
               </div>
             </div>
-          </>
-        ) : hubScope.childHubs.length > 0 ? (
-          childHubBreakdowns.map((b) => (
-            <div key={b.hubCode} className="analytics-region-card analytics-region-card--north">
-              <div className="analytics-region-card__header">
-                <span className="analytics-region-card__icon-box">
-                  <AnalyticsIcon name={b.level === 2 ? 'apartment' : 'warehouse'} size={18} />
-                </span>
-                <div className="analytics-region-card__tag">
-                  {b.level === 2 ? 'Bưu cục Tỉnh' : 'Bưu cục Phường'} · {b.hubCode}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: INCIDENTS & LOSS ALERTS */}
+      {activeTab === 'incidents' && (
+        <div className="vm-exec-tab-body">
+          <div className="vm-charts-grid">
+            <div className="vm-panel">
+              <div className="vm-panel__head">
+                <h3>Phân tích Nguyên nhân Sự cố / Giao thất bại (NDR)</h3>
+                <Link to={routePaths.serviceQualityAbnormalManagement} className="vm-link-pill">
+                  Quản lý hàng bất thường <ArrowUpRight size={14} />
+                </Link>
+              </div>
+              <div className="vm-reason-list">
+                {ndrReasonBreakdown.length === 0 ? (
+                  <p className="vm-empty">Không có sự cố NDR trong bộ lọc hiện tại.</p>
+                ) : (
+                  ndrReasonBreakdown.map((item) => (
+                    <div key={item.name} className="vm-reason-row">
+                      <span>{item.name}</span>
+                      <span className="vm-badge vm-badge--red">{item.value} đơn</span>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+
+            <div className="vm-panel">
+              <div className="vm-panel__head">
+                <h3>Cảnh báo Thất thoát &amp; Đơn bất thường</h3>
+                <span className="vm-badge vm-badge--red">{summary.zeroFeeCount} đơn 0đ</span>
+              </div>
+              <div className="vm-alert-summary">
+                <div className="vm-alert-box vm-alert-box--danger">
+                  <FileWarning size={18} />
+                  <div>
+                    <b>Đơn chưa có cước phí (0 ₫): {summary.zeroFeeCount} đơn</b>
+                    <p>Cần kiểm tra đối chiếu lại bảng giá trước khi chốt ca và đối soát công nợ.</p>
+                  </div>
+                </div>
+                <div className="vm-alert-box vm-alert-box--warning">
+                  <AlertOctagon size={18} />
+                  <div>
+                    <b>Hồ sơ tra soát &amp; khiếu nại: {ndrQuery.data?.items?.length || summary.incidentCount} vụ việc</b>
+                    <p>Bao gồm các kiện chậm phát, từ chối nhận và nghi hư hỏng bao bì cần xử lý.</p>
+                  </div>
                 </div>
               </div>
-              <div className="analytics-region-card__title">{b.hubName}</div>
-              <div className="analytics-region-card__meta">
-                Đang chuyển: <strong>{b.inTransitCount}</strong> · Sự cố/NDR: <strong>{b.incidentCount}</strong>
-              </div>
-              <div className="analytics-region-card__metric">
-                Sản lượng: <strong>{b.totalShipments} đơn</strong> · Đạt chuẩn: <strong>{b.successRate}%</strong>
-              </div>
-            </div>
-          ))
-        ) : (
-          <div className="analytics-region-card analytics-region-card--north">
-            <div className="analytics-region-card__header">
-              <span className="analytics-region-card__icon-box">
-                <AnalyticsIcon name="warehouse" size={18} />
-              </span>
-              <div className="analytics-region-card__tag">
-                Bưu cục cơ sở · {hubScope.primaryHub?.code ?? hubScope.scopedHubCodes[0] ?? 'N/A'}
-              </div>
-            </div>
-            <div className="analytics-region-card__title">
-              {hubScope.primaryHub?.name ?? hubScope.scopeLabel}
-            </div>
-            <div className="analytics-region-card__meta">
-              Đang phát: <strong>{activeDelivery.length}</strong> · Đã giao: <strong>{delivered.length}</strong>
-            </div>
-            <div className="analytics-region-card__metric">
-              Tổng bưu gửi: <strong>{rawShipments.length} đơn</strong>
             </div>
           </div>
-        )}
 
-        <div className="analytics-region-card analytics-region-card--cod">
-          <div className="analytics-region-card__header">
-            <span className="analytics-region-card__icon-box">
-              <AnalyticsIcon name="payments" size={18} />
-            </span>
-            <div className="analytics-region-card__tag">Tài Chính & Đối Soát</div>
-          </div>
-          <div className="analytics-region-card__title">{codFinancials.totalCod.toLocaleString('vi-VN')} đ</div>
-          <div className="analytics-region-card__meta-success">
-            Đã thu: <strong>{codFinancials.deliveredCod.toLocaleString('vi-VN')} đ</strong>
-          </div>
-          <div className="analytics-region-card__meta-pending">
-            Chờ nộp/đang phát: <strong>{codFinancials.pendingCod.toLocaleString('vi-VN')} đ</strong>
-          </div>
-        </div>
-      </div>
-
-      {loadError ? (
-        <p className="analytics-derived-error" role="alert">
-          {getErrorMessage(loadError)}
-        </p>
-      ) : null}
-
-      <section className="analytics-kpi-row" aria-label="Chỉ số vận hành chính">
-        {kpiCards.map((kpi) => (
-          <Link key={kpi.label} to={kpi.to} className={`analytics-kpi-card analytics-kpi-card--${kpi.accent}`}>
-            <div className="analytics-kpi-card__top">
-              <span className="analytics-kpi-card__label">{kpi.label}</span>
-              <span className="analytics-kpi-card__icon-box">
-                <AnalyticsIcon name={kpi.icon} size={18} />
-              </span>
+          <div className="vm-panel">
+            <div className="vm-panel__head">
+              <h3>Danh sách Chi tiết Đơn Sự cố &amp; Cảnh báo Cước 0đ</h3>
             </div>
-            <div className="analytics-kpi-card__value-row">
-              <span className="analytics-kpi-card__value">{kpi.value}</span>
-              <span className="analytics-kpi-card__unit">đơn</span>
-            </div>
-            <span className="analytics-kpi-card__description">{kpi.description}</span>
-            <span className="analytics-kpi-card__action">
-              <span>Mở chức năng</span>
-              <AnalyticsIcon name="arrow_forward" size={14} />
-            </span>
-          </Link>
-        ))}
-      </section>
-
-      <section className="analytics-support-grid" aria-label="Chức năng hỗ trợ vận hành">
-        <div className="analytics-support-intro">
-          <span className="analytics-support-intro__eyebrow">Cần làm tiếp</span>
-          <h2>Chọn vấn đề rồi đi thẳng tới màn xử lý</h2>
-          <p>
-            Các lối tắt này bám theo dữ liệu hiện tại để đội ops không phải đoán nên mở chức năng nào trước.
-          </p>
-        </div>
-        <div className="analytics-support-actions">
-          {supportActions.map((action) => (
-            <Link
-              key={action.title}
-              to={action.to}
-              className={`analytics-support-card analytics-support-card--${action.accent}`}
-            >
-              <div className="analytics-support-card__top">
-                <span className="analytics-support-card__icon-box">
-                  <AnalyticsIcon name={action.icon} size={18} />
-                </span>
-                <span className="analytics-support-card__meta">{action.meta}</span>
-              </div>
-              <strong>{action.title}</strong>
-              <span>{action.summary}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="analytics-charts-row" aria-label="Charts">
-        <article className="analytics-chart-card">
-          <header className="analytics-chart-card__header">
-            <div>
-              <h3 className="analytics-chart-card__title">
-                <span className="analytics-chart-card__title-dot analytics-chart-card__title-dot--bar" />
-                Sản lượng tạo vận đơn theo hub
-              </h3>
-              <p className="analytics-chart-card__hint">
-                7 ngày gần nhất · tổng {totalCreatedInWindow} đơn
-                {topHub ? ` · hub cao nhất ${topHub.hub}` : ''}
-              </p>
-            </div>
-            <Link className="analytics-chart-card__link" to={routePaths.opsMetricsReport}>
-              Xem báo cáo vận hành
-            </Link>
-          </header>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={hubThroughputData} barGap={2} barCategoryGap="18%">
-              <CartesianGrid strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="date" tick={{ fill: '#64748b', fontSize: 12 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: '#64748b', fontSize: 12 }} axisLine={false} tickLine={false} width={40} />
-              <Tooltip />
-              {hubKeys.map((key, index) => (
-                <Bar
-                  key={key}
-                  dataKey={key}
-                  fill={NDR_COLORS[index % NDR_COLORS.length]}
-                  radius={[4, 4, 0, 0]}
-                  maxBarSize={36}
-                />
-              ))}
-            </BarChart>
-          </ResponsiveContainer>
-          {hubTotals.length > 0 ? (
-            <div className="analytics-bar-legend" aria-label="Chú giải hub">
-              {hubTotals.map((item) => (
-                <span key={item.hub} className="analytics-bar-legend__item">
-                  <span className="analytics-bar-legend__swatch" style={{ background: item.color }} />
-                  {item.hub}: {item.total}
-                </span>
-              ))}
-            </div>
-          ) : null}
-          {hubKeys.length === 0 ? <p className="analytics-empty-note">Chưa có dữ liệu hub.</p> : null}
-        </article>
-
-        <article className="analytics-chart-card">
-          <header className="analytics-chart-card__header">
-            <div>
-              <h3 className="analytics-chart-card__title">
-                <span className="analytics-chart-card__title-dot analytics-chart-card__title-dot--donut" />
-                Lý do bất thường / NDR
-              </h3>
-              <p className="analytics-chart-card__hint">Nhóm nguyên nhân cần ưu tiên xử lý chất lượng dịch vụ.</p>
-            </div>
-            <Link className="analytics-chart-card__link" to={routePaths.serviceQualityAbnormalManagement}>
-              Mở xử lý
-            </Link>
-          </header>
-          <ResponsiveContainer width="100%" height={300}>
-            <PieChart>
-              <Pie
-                data={ndrReasonData}
-                cx="50%"
-                cy="50%"
-                innerRadius={68}
-                outerRadius={100}
-                paddingAngle={3}
-                dataKey="value"
-                stroke="none"
-              >
-                {ndrReasonData.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={entry.color} />
-                ))}
-              </Pie>
-            </PieChart>
-          </ResponsiveContainer>
-          {ndrReasonData.length > 0 ? (
-            <div className="analytics-donut-legend" aria-label="Chú giải lý do NDR">
-              {ndrReasonData.map((entry) => (
-                <span key={entry.name} className="analytics-donut-legend__item">
-                  <span className="analytics-donut-legend__swatch" style={{ background: entry.color }} />
-                  <span>{entry.name}</span>
-                  <strong>{entry.value}</strong>
-                </span>
-              ))}
-            </div>
-          ) : null}
-          {ndrReasonData.length === 0 ? <p className="analytics-empty-note">Chưa có dữ liệu NDR.</p> : null}
-        </article>
-      </section>
-
-      <section className="analytics-alerts-section" aria-label="Urgent alerts">
-        <div className="analytics-alerts-card">
-          <header className="analytics-alerts-card__header">
-            <h3 className="analytics-alerts-card__title">Cảnh báo cần xử lý gấp</h3>
-            <span className="analytics-alerts-card__badge">
-              {urgentAlerts.length} cảnh báo · {tasks.length} task · {manifests.length} manifest
-            </span>
-          </header>
-          <div className="analytics-alerts-table-wrap">
-            <table className="analytics-alerts-table">
-              <thead>
-                <tr>
-                  <th>Mã vận đơn</th>
-                  <th>Vấn đề</th>
-                  <th>Hub</th>
-                  <th>Mức độ</th>
-                  <th>Thời gian</th>
-                  <th>Khách</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                {urgentAlerts.map(({ shipment, elapsedHours }) => (
-                  <tr key={shipment.id}>
-                    <td>
-                      <CopyableShipmentCode code={shipment.shipmentCode} className="analytics-alert-code" />
-                    </td>
-                    <td>{formatShipmentStatusLabel(shipment.currentStatus)}</td>
-                    <td>{resolveShipmentHub(shipment)}</td>
-                    <td>
-                      <span className={`analytics-severity analytics-severity--${elapsedHours >= 48 ? 'critical' : 'high'}`}>
-                        <span className="analytics-severity__dot" />
-                        {elapsedHours >= 48 ? 'Nghiêm trọng' : 'Cao'}
-                      </span>
-                    </td>
-                    <td>
-                      <span className="analytics-elapsed">{elapsedHours}h</span>
-                    </td>
-                    <td>{shipment.receiverName ?? shipment.senderName ?? 'Không có'}</td>
-                    <td>
-                      <div className="analytics-row-actions">
-                        <Link className="analytics-action-btn analytics-action-btn--secondary" to={routePaths.operationsPlatformDeliveryDispatch}>
-                          Điều phối
-                        </Link>
-                      </div>
-                    </td>
+            <div className="vm-table-wrap">
+              <table className="vm-table">
+                <thead>
+                  <tr>
+                    <th>Mã vận đơn</th>
+                    <th>Trạng thái / Cảnh báo</th>
+                    <th>Bưu cục phát sinh</th>
+                    <th>Bưu cục giữ hàng</th>
+                    <th>Nguyên nhân / Ghi chú</th>
+                    <th className="num">Cước phí</th>
+                    <th className="num">Thu hộ COD</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {incidentShipments.slice(0, 30).map((s) => {
+                    const fee = resolveFee(s);
+                    const meta = getMeta(s);
+                    const originCode = resolveHubCode(s);
+                    const holdCode = resolveHoldingHubCode(s);
+                    return (
+                      <tr key={s.id}>
+                        <td>
+                          <CopyableShipmentCode code={s.shipmentCode} />
+                        </td>
+                        <td>
+                          {fee === 0 ? (
+                            <span className="vm-badge vm-badge--red">Cảnh báo cước 0đ</span>
+                          ) : (
+                            <span className="vm-badge vm-badge--amber">{formatShipmentStatusLabel(s.currentStatus)}</span>
+                          )}
+                        </td>
+                        <td>{hubNameMap.get(originCode)?.name || originCode}</td>
+                        <td>{hubNameMap.get(holdCode)?.name || holdCode}</td>
+                        <td>{String(meta.ndrReason || (fee === 0 ? 'Thiếu cấu hình cước phí' : 'Cần điều phối giao lại'))}</td>
+                        <td className="num">{formatCurrency(fee)}</td>
+                        <td className="num">{formatCurrency(resolveCod(s))}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </div>
-          {urgentAlerts.length === 0 ? (
-            <p className="analytics-empty-note">Không có cảnh báo quá hạn từ dữ liệu hiện tại.</p>
-          ) : null}
         </div>
-      </section>
+      )}
+
+      {/* TAB 4: INVENTORY & SLA */}
+      {activeTab === 'inventory' && (
+        <div className="vm-exec-tab-body">
+          <div className="vm-bucket-grid">
+            {inventoryBuckets.map((b) => (
+              <div key={b.label} className={`vm-bucket-card vm-bucket-card--${b.tone}`}>
+                <span>{b.label}</span>
+                <strong>{b.count} kiện</strong>
+              </div>
+            ))}
+          </div>
+
+          <div className="vm-panel">
+            <div className="vm-panel__head">
+              <div>
+                <h3>Danh sách Hàng tồn kho lâu nhất tại các Bưu cục</h3>
+                <p>Ưu tiên xử lý các kiện tồn kho vượt SLA 48 giờ và 72 giờ.</p>
+              </div>
+              <Link to={routePaths.opsMetricsDeadlineInventory} className="vm-link-pill">
+                Mở Module Kiểm kê kho chuyên sâu <ArrowUpRight size={14} />
+              </Link>
+            </div>
+            <div className="vm-table-wrap">
+              <table className="vm-table">
+                <thead>
+                  <tr>
+                    <th>Mã vận đơn</th>
+                    <th>Trạng thái</th>
+                    <th>Bưu cục đang giữ</th>
+                    <th>Dịch vụ</th>
+                    <th className="num">Tuổi tồn (giờ)</th>
+                    <th className="num">COD</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {inventoryItems.slice(0, 35).map(({ shipment: s, ageHours, holdingHub }) => (
+                    <tr key={s.id}>
+                      <td><CopyableShipmentCode code={s.shipmentCode} /></td>
+                      <td>{formatShipmentStatusLabel(s.currentStatus)}</td>
+                      <td>
+                        <b>{hubNameMap.get(holdingHub)?.name || holdingHub}</b>
+                        <div className="vm-cell-muted">{holdingHub}</div>
+                      </td>
+                      <td>{SERVICE_LABELS[resolveService(s)] || resolveService(s)}</td>
+                      <td className="num">
+                        <span className={`vm-badge ${ageHours > 72 ? 'vm-badge--red' : ageHours >= 48 ? 'vm-badge--amber' : 'vm-badge--green'}`}>
+                          {ageHours}h
+                        </span>
+                      </td>
+                      <td className="num">{formatCurrency(resolveCod(s))}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Hub Detail Drawer */}
+      {drawerData && (
+        <div className="vm-drawer-backdrop" onClick={() => setDrawerHubCode(null)}>
+          <aside className="vm-drawer" onClick={(e) => e.stopPropagation()}>
+            <div className="vm-drawer__head">
+              <div>
+                <span className="vm-badge vm-badge--green">{drawerData.hubCode}</span>
+                <h2>{drawerData.hubName}</h2>
+                <p>{drawerData.addressLine || drawerData.district}</p>
+                <p>Hotline bưu cục: <b>{drawerData.phone}</b></p>
+              </div>
+              <button type="button" className="vm-drawer__close" onClick={() => setDrawerHubCode(null)}>
+                <X size={18} />
+              </button>
+            </div>
+            <div className="vm-drawer__stats">
+              <div><span>Tổng đơn liên quan</span><b>{drawerData.items.length}</b></div>
+              <div><span>Đang tồn kho</span><b>{drawerData.inventory.length}</b></div>
+              <div><span>Sự cố / NDR</span><b>{drawerData.incidents.length}</b></div>
+            </div>
+            <div className="vm-drawer__list">
+              <h4>Đơn hàng gần nhất tại bưu cục</h4>
+              {drawerData.items.slice(0, 15).map((s) => (
+                <div key={s.id} className="vm-drawer__item">
+                  <div>
+                    <CopyableShipmentCode code={s.shipmentCode} />
+                    <div className="vm-cell-muted">{SERVICE_LABELS[resolveService(s)]}</div>
+                  </div>
+                  <div style={{ textAlign: 'right' }}>
+                    <span className="vm-badge vm-badge--neutral">{formatShipmentStatusLabel(s.currentStatus)}</span>
+                    <div className="vm-cell-muted">{formatCurrency(resolveFee(s))}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </aside>
+        </div>
+      )}
     </div>
   );
 }

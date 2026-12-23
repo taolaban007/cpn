@@ -14,7 +14,7 @@ docs/
 ├── CHUC-NANG-THEO-TUNG-ACTOR.md        # 👥 Đặc tả toàn bộ chức năng theo từng Actor & Bảng phân loại
 ├── PROJECT-OVERVIEW.md                 # 🏗️ [GỐC] Bức tranh kỹ thuật chi tiết 15 microservices & 6 client apps
 ├── AI-REPORT-HANDOFF.md                # ✍️ [GỐC] Cẩm nang viết báo cáo khóa luận không sai lệch kiến trúc
-├── demo-script.md                      # 🎬 Kịch bản thực hành demo hệ thống khi bảo vệ
+├── demo-script.md                      # 🎬 Kịch bản thực hành demo hệ thống
 │
 ├── architecture/                       # 🏛️ Thiết kế kiến trúc, microservices & sơ đồ tuần tự
 │   ├── ai-chatbot-service-architecture.md # Báo cáo học thuật & kiến trúc AI Chatbot RAG
@@ -83,7 +83,7 @@ docs/
 | **Quy trình tiếp nhận hàng dễ vỡ & bồi thường Điều 25** | [`docs/business-sop/NGHIEP-VU-TIEP-NHAN-HANG-DE-VO-VA-BAO-HIEM.md`](business-sop/NGHIEP-VU-TIEP-NHAN-HANG-DE-VO-VA-BAO-HIEM.md) |
 | **Mạng lưới Hub 4 cấp & Quản lý xe tải Linehaul** | [`docs/PROJECT-OVERVIEW.md#158-mạng-lưới-hub-4-cấp--chuyến-xe-trung-chuyển-linehaul-4-tier-hub-network`](PROJECT-OVERVIEW.md) |
 | **Sơ đồ Mermaid quy trình luồng của từng ứng dụng** | [`docs/architecture/diagrams/`](architecture/diagrams/) |
-| **Kịch bản thực hành demo hệ thống khi bảo vệ** | [`docs/demo-script.md`](demo-script.md) |
+| **Kịch bản thực hành demo hệ thống** | [`docs/demo-script.md`](demo-script.md) |
 | **Hướng dẫn chạy hệ thống ở máy cá nhân (Local Dev)** | [`docs/runbook/local-dev.md`](runbook/local-dev.md) |
 | **Tài khoản mật khẩu đăng nhập các vai trò (Ops, Merchant, Admin)** | [`docs/runbook/test-accounts.md`](runbook/test-accounts.md) |
 | **Lý thuyết học thuật về RAG (Hybrid Search, RRF, Cross-Encoder)** | [`docs/research/AIO2026-RAG-System-Reading.pdf`](research/AIO2026-RAG-System-Reading.pdf) |

@@ -13,13 +13,16 @@ export interface VmDataTableProps<T extends object> extends Omit<TableProps<T>, 
   defaultDensity?: 'middle' | 'small';
 }
 
+/**
+ * Smartpost Văn Minh 14px rounded white sheet table (1px solid #E4EAE7, #F4F7F6 header)
+ */
 export function VmDataTable<T extends object>({
   title,
   subtitle,
   totalBadge,
   toolbarExtra,
   onExportCsv,
-  exportLabel = 'Xuất Excel',
+  exportLabel = 'Xuất CSV',
   defaultDensity = 'middle',
   pagination,
   ...tableProps
@@ -30,9 +33,10 @@ export function VmDataTable<T extends object>({
     <Card
       styles={{ body: { padding: 0 } }}
       style={{
-        borderRadius: 10,
+        borderRadius: 14,
         borderColor: VANMINH_COLORS.border,
         overflow: 'hidden',
+        boxShadow: 'none',
       }}
     >
       {(title || toolbarExtra || onExportCsv) && (
@@ -43,26 +47,34 @@ export function VmDataTable<T extends object>({
             justifyContent: 'space-between',
             gap: 12,
             flexWrap: 'wrap',
-            padding: '14px 18px',
-            borderBottom: `1px solid ${VANMINH_COLORS.borderSubtle}`,
+            padding: '14px 20px',
+            borderBottom: `1px solid ${VANMINH_COLORS.border}`,
             background: VANMINH_COLORS.bgContainer,
           }}
         >
           <div>
             {title && (
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontSize: 15.5, fontWeight: 600, color: VANMINH_COLORS.textPrimary }}>
+                <span style={{ fontSize: 15, fontWeight: 600, color: VANMINH_COLORS.textPrimary }}>
                   {title}
                 </span>
                 {typeof totalBadge === 'number' && (
-                  <Tag color="green" style={{ margin: 0, fontWeight: 600 }}>
+                  <Tag
+                    style={{
+                      margin: 0,
+                      fontWeight: 600,
+                      background: VANMINH_COLORS.primarySoft,
+                      color: VANMINH_COLORS.primary,
+                      border: 'none',
+                    }}
+                  >
                     {totalBadge.toLocaleString('vi-VN')}
                   </Tag>
                 )}
               </div>
             )}
             {subtitle && (
-              <div style={{ marginTop: 2, fontSize: 12.5, color: VANMINH_COLORS.textMuted }}>
+              <div style={{ marginTop: 2, fontSize: 13, color: VANMINH_COLORS.textMuted }}>
                 {subtitle}
               </div>
             )}

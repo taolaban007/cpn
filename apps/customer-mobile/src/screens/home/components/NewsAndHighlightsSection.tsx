@@ -29,8 +29,8 @@ export function NewsAndHighlightsSection({
     {
       id: 'n1',
       tag: 'VẬN CHUYỂN',
-      tagBg: '#ECFDF3',
-      tagColor: '#0C7D41',
+      tagBg: '#E7F4EE',
+      tagColor: '#00674B',
       title: 'Vận chuyển hàng lớn & gom hàng toàn quốc',
       desc: 'Giải pháp tối ưu cước phí dành riêng cho doanh nghiệp & shop online lớn',
       image: newsTruckImg,

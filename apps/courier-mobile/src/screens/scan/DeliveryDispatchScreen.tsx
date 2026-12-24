@@ -1291,7 +1291,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: 1,
     borderColor: theme.colors.primary,
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
   },
   selfPickButtonActive: {
     backgroundColor: theme.colors.primary,
@@ -1417,7 +1417,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: theme.radius.sm,
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     borderWidth: 1,
     borderColor: '#A7F3D0',
   },

@@ -533,7 +533,7 @@ export function OrderDetailScreen({ route, navigation }: Props): React.JSX.Eleme
                   </TouchableOpacity>
 
                   <TouchableOpacity
-                    style={[styles.receiptBtn, { backgroundColor: '#F1F5F9', borderWidth: 1, borderColor: '#CBD5E1', flex: 1 }]}
+                    style={[styles.receiptBtn, { backgroundColor: '#F1F5F9', borderWidth: 1, borderColor: '#CFDAD5', flex: 1 }]}
                     activeOpacity={0.8}
                     onPress={() => setShowComplaintsModal(true)}
                   >
@@ -940,7 +940,7 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
   },
   receiverNoticeCard: {
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     borderRadius: 16,
     padding: spacing.md,
     marginBottom: spacing.lg,
@@ -1014,7 +1014,7 @@ const styles = StyleSheet.create({
   inTransitHubRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 8,
@@ -1024,12 +1024,12 @@ const styles = StyleSheet.create({
   inTransitHubLabel: {
     fontSize: 11.5,
     fontWeight: '700',
-    color: '#166534',
+    color: '#004E3C',
   },
   inTransitHubVal: {
     fontSize: 12,
     fontWeight: '800',
-    color: '#0C7D41',
+    color: '#00674B',
   },
   courierCardContent: {
     flexDirection: 'row',
@@ -1040,7 +1040,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,

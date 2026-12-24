@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
     borderRadius: 24,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     borderWidth: 1,
     borderColor: '#A7F3D0',
     marginBottom: theme.spacing.md,

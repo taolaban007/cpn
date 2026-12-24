@@ -349,7 +349,7 @@ export function ScanScreen(): React.JSX.Element {
           onScanned={handleScanned}
         />
 
-        <View style={[styles.headerWrap, { backgroundColor: '#0C7D41' }]}>
+        <View style={[styles.headerWrap, { backgroundColor: '#00674B' }]}>
           <View style={styles.headerContent}>
             <View style={styles.headerTopRow}>
               <View style={styles.userBlock}>
@@ -359,7 +359,7 @@ export function ScanScreen(): React.JSX.Element {
               </View>
 
               <View style={styles.scanBadge}>
-                <Ionicons name="scan" size={20} color="#FEE800" />
+                <Ionicons name="scan" size={20} color="#FFDB4D" />
                 <Text style={styles.scanBadgeText}>Scan Ops</Text>
               </View>
             </View>

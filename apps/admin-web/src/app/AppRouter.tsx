@@ -24,8 +24,10 @@ import {
   LogoutOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
+  PlusOutlined,
   RobotOutlined,
   SafetyCertificateOutlined,
+  SearchOutlined,
   ShopOutlined,
   TeamOutlined,
   UserOutlined,
@@ -186,7 +188,7 @@ function AdminLayout(): React.JSX.Element {
   return (
     <Layout style={{ minHeight: '100vh', background: VANMINH_COLORS.bgLayout }}>
       <Sider
-        width={256}
+        width={252}
         collapsedWidth={72}
         collapsible
         trigger={null}
@@ -202,23 +204,55 @@ function AdminLayout(): React.JSX.Element {
       >
         <div
           style={{
-            height: 60,
+            height: 58,
             display: 'flex',
             alignItems: 'center',
-            justifyContent: collapsed ? 'center' : 'space-between',
+            justifyContent: collapsed ? 'center' : 'flex-start',
             padding: collapsed ? '0 12px' : '0 16px',
-            borderBottom: `1px solid ${VANMINH_COLORS.borderSubtle}`,
           }}
         >
           <NexusBrandLogo size={32} portal="admin" showLabel={!collapsed} />
         </div>
+
+        {!collapsed && (
+          <div style={{ padding: '4px 12px 10px', display: 'grid', gap: 10 }}>
+            <Button
+              block
+              className="vm-cta-yellow"
+              icon={<PlusOutlined />}
+              style={{ height: 40 }}
+              onClick={() => navigate(routePaths.masterdataHubs)}
+            >
+              Quản lý Bưu cục
+            </Button>
+            <Button
+              block
+              onClick={() => setCmdOpen(true)}
+              style={{
+                height: 36,
+                background: VANMINH_COLORS.bgLayout,
+                borderColor: VANMINH_COLORS.border,
+                color: VANMINH_COLORS.textMuted,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '0 10px',
+              }}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13 }}>
+                <SearchOutlined /> Tìm chức năng
+              </span>
+              <Tag style={{ margin: 0, fontSize: 11, background: '#FFFFFF', borderColor: VANMINH_COLORS.border }}>/</Tag>
+            </Button>
+          </div>
+        )}
 
         <Menu
           mode="inline"
           selectedKeys={[location.pathname]}
           items={menuItems}
           onClick={({ key }) => navigate(key)}
-          style={{ borderRight: 0, padding: '8px 6px' }}
+          style={{ borderRight: 0, padding: '4px 6px 16px' }}
         />
       </Sider>
 
@@ -228,6 +262,8 @@ function AdminLayout(): React.JSX.Element {
             background: VANMINH_COLORS.bgContainer,
             borderBottom: `1px solid ${VANMINH_COLORS.border}`,
             padding: '0 24px',
+            height: 58,
+            lineHeight: '58px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -242,38 +278,76 @@ function AdminLayout(): React.JSX.Element {
               icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
               onClick={() => setCollapsed((c) => !c)}
             />
-            <div>
-              <span style={{ fontWeight: 700, fontSize: 15, color: VANMINH_COLORS.textPrimary }}>
-                Quản trị Hệ thống Bưu Chính Văn Minh
-              </span>
-              <Tag color="green" style={{ marginLeft: 10, fontWeight: 600 }}>
-                ADMIN CONSOLE
-              </Tag>
-            </div>
-          </Space>
-
-          <Space size={12}>
             <Button
-              size="middle"
               onClick={() => setCmdOpen(true)}
-              style={{ color: VANMINH_COLORS.textMuted, width: 230, textAlign: 'left', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+              style={{
+                width: 280,
+                height: 36,
+                background: VANMINH_COLORS.bgContainer,
+                borderColor: VANMINH_COLORS.borderStrong,
+                color: VANMINH_COLORS.textMuted,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '0 12px',
+              }}
             >
-              <span>Tìm nhanh chức năng...</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 13.5 }}>
+                <SearchOutlined /> Tra mã bưu cục, nhân sự, nhật ký...
+              </span>
               <Tag style={{ margin: 0, fontSize: 11 }}>Ctrl K</Tag>
             </Button>
+          </Space>
+
+          <Space size={16}>
+            <div style={{ textAlign: 'right', lineHeight: 1.25 }}>
+              <div style={{ fontWeight: 700, fontSize: 13.5, color: VANMINH_COLORS.textPrimary, fontVariantNumeric: 'tabular-nums' }}>
+                {new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}
+              </div>
+              <Text type="secondary" style={{ fontSize: 11.5 }}>
+                {new Date().toLocaleDateString('vi-VN')}
+              </Text>
+            </div>
+
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                height: 36,
+                padding: '0 12px',
+                borderRadius: 9,
+                border: `1px solid ${VANMINH_COLORS.borderStrong}`,
+                background: VANMINH_COLORS.bgContainer,
+                fontWeight: 600,
+                fontSize: 13.5,
+                color: VANMINH_COLORS.textPrimary,
+              }}
+            >
+              <ApartmentOutlined style={{ color: VANMINH_COLORS.primary }} />
+              <span>Toàn quốc</span>
+            </div>
+
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Avatar style={{ backgroundColor: VANMINH_COLORS.primary, fontWeight: 700 }}>
-                {(session?.user.username ?? 'A')[0].toUpperCase()}
+              <Avatar
+                style={{
+                  backgroundColor: VANMINH_COLORS.brandYellowSoft,
+                  color: VANMINH_COLORS.textPrimary,
+                  fontWeight: 700,
+                }}
+              >
+                {(session?.user.username ?? 'A').slice(0, 2).toUpperCase()}
               </Avatar>
               <div style={{ lineHeight: 1.25 }}>
                 <div style={{ fontWeight: 600, fontSize: 13.5, color: VANMINH_COLORS.textPrimary }}>
                   {session?.user.username ?? 'admin'}
                 </div>
                 <Text type="secondary" style={{ fontSize: 11.5 }}>
-                  {(session?.user.roles ?? ['SYSTEM_ADMIN']).join(', ')}
+                  Quản trị viên hệ thống
                 </Text>
               </div>
             </div>
+
             <Button
               data-testid="admin-logout"
               icon={<LogoutOutlined />}

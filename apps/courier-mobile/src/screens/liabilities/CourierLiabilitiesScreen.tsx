@@ -192,9 +192,9 @@ export function CourierLiabilitiesScreen(): React.JSX.Element {
                       <Text style={[styles.statusText, { color: '#C2410C' }]}>Chờ giải trình</Text>
                     </View>
                   ) : isAppealed ? (
-                    <View style={[styles.statusBadge, { backgroundColor: '#ECFDF3', borderColor: '#D1FAE5' }]}>
+                    <View style={[styles.statusBadge, { backgroundColor: '#E7F4EE', borderColor: '#D1FAE5' }]}>
                       <View style={[styles.statusDot, { backgroundColor: '#2563EB' }]} />
-                      <Text style={[styles.statusText, { color: '#0C7D41' }]}>Đang kháng cáo</Text>
+                      <Text style={[styles.statusText, { color: '#00674B' }]}>Đang kháng cáo</Text>
                     </View>
                   ) : isDeducted ? (
                     <View style={[styles.statusBadge, { backgroundColor: '#FEF2F2', borderColor: '#FEE2E2' }]}>
@@ -704,7 +704,7 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   appealResultBox: {
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     borderRadius: 8,
     padding: 10,
     marginBottom: 12,
@@ -720,12 +720,12 @@ const styles = StyleSheet.create({
   appealResultTitle: {
     fontSize: 11.5,
     fontWeight: '700',
-    color: '#0C7D41',
+    color: '#00674B',
   },
   appealReasonText: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#166534',
+    color: '#004E3C',
   },
   appealNotesText: {
     fontSize: 11.5,
@@ -735,7 +735,7 @@ const styles = StyleSheet.create({
   },
   appealTimeText: {
     fontSize: 10,
-    color: '#00923F',
+    color: '#007652',
     marginTop: 4,
   },
   cardFooter: {
@@ -767,7 +767,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     backgroundColor: '#F1F5F9',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
   },
   acceptBtnText: {
     fontSize: 11.5,
@@ -848,7 +848,7 @@ const styles = StyleSheet.create({
   },
   reasonOptionSelected: {
     borderColor: '#2563EB',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
   },
   reasonText: {
     fontSize: 12.5,
@@ -857,11 +857,11 @@ const styles = StyleSheet.create({
   },
   reasonTextSelected: {
     fontWeight: '600',
-    color: '#0C7D41',
+    color: '#00674B',
   },
   modalTextarea: {
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     borderRadius: 8,
     padding: 10,
     fontSize: 13,
@@ -872,7 +872,7 @@ const styles = StyleSheet.create({
   },
   modalInput: {
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     borderRadius: 8,
     paddingHorizontal: 10,
     paddingVertical: 8,

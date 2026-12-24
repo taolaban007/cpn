@@ -243,7 +243,7 @@ export function CreateOrderSuccessScreen({ route, navigation }: Props): React.JS
               onPress={() => setShowVietQrModal(true)}
             >
               <View style={styles.payNowLeft}>
-                <Ionicons name="qr-code" size={22} color="#0C7D41" />
+                <Ionicons name="qr-code" size={22} color="#00674B" />
                 <View style={{ flex: 1 }}>
                   <Text style={styles.payNowTitle}>
                     Thanh toán cước VietQR ({shippingFeeVnd.toLocaleString('vi-VN')}đ)
@@ -255,7 +255,7 @@ export function CreateOrderSuccessScreen({ route, navigation }: Props): React.JS
                   </Text>
                 </View>
               </View>
-              <Ionicons name="chevron-forward" size={18} color="#0C7D41" />
+              <Ionicons name="chevron-forward" size={18} color="#00674B" />
             </TouchableOpacity>
           )
         ) : null}
@@ -389,7 +389,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     borderWidth: 1.5,
     borderColor: '#93C5FD',
     borderRadius: 14,
@@ -410,7 +410,7 @@ const styles = StyleSheet.create({
   },
   payNowSub: {
     fontSize: 11,
-    color: '#0C7D41',
+    color: '#00674B',
     marginTop: 2,
   },
   paidBadgeBox: {

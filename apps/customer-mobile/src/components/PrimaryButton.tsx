@@ -41,7 +41,7 @@ export function PrimaryButton({
     if (isOutline) return 'transparent';
     if (isSecondary) return colors.primaryLight;
     if (isDanger) return colors.danger;
-    return '#FEE800';
+    return '#FFDB4D';
   };
 
   const getTextColor = () => {
@@ -49,7 +49,7 @@ export function PrimaryButton({
     if (isOutline) return colors.primary;
     if (isSecondary) return colors.primary;
     if (isDanger) return colors.surface;
-    return '#15241C';
+    return '#182F32';
   };
 
   const height = size === 'sm' ? 38 : size === 'lg' ? 50 : 46;
@@ -64,7 +64,7 @@ export function PrimaryButton({
         {
           backgroundColor: getBackgroundColor(),
           height,
-          borderColor: isOutline ? colors.primary : (!disabled && !isSecondary && !isDanger ? '#166534' : 'transparent'),
+          borderColor: isOutline ? colors.primary : (!disabled && !isSecondary && !isDanger ? '#004E3C' : 'transparent'),
           borderWidth: isOutline || (!disabled && !isSecondary && !isDanger) ? 1.5 : 0,
         },
         style,

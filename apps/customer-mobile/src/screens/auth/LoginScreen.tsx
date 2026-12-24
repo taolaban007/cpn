@@ -341,7 +341,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     backgroundColor: '#FFFFFF',
     borderWidth: 1.5,
-    borderColor: '#DEE5E0',
+    borderColor: '#E4EAE7',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: spacing.md,
@@ -421,7 +421,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   demoChip: {
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     paddingVertical: 5,
     paddingHorizontal: 10,
     borderRadius: 8,
@@ -432,11 +432,11 @@ const styles = StyleSheet.create({
   demoChipName: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#0C7D41',
+    color: '#00674B',
   },
   demoChipPhone: {
     fontSize: 10,
-    color: '#166534',
+    color: '#004E3C',
   },
   registerRow: {
     flexDirection: 'row',

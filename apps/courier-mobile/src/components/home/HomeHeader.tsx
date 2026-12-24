@@ -76,7 +76,7 @@ export function HomeHeader({
 
         <View style={styles.metaRow}>
           <View style={styles.statusPill}>
-            <Ionicons name="navigate-outline" size={14} color="#FEE800" />
+            <Ionicons name="navigate-outline" size={14} color="#FFDB4D" />
             <Text style={styles.statusText}>Sẵn sàng giao nhận</Text>
           </View>
         </View>
@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
   container: {
     borderBottomLeftRadius: 28,
     borderBottomRightRadius: 28,
-    backgroundColor: '#0C7D41',
+    backgroundColor: '#00674B',
     overflow: 'hidden',
     minHeight: 168,
     ...theme.shadow.md,

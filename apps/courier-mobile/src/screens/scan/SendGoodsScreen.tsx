@@ -871,7 +871,7 @@ const styles = StyleSheet.create({
   vehicleCard: {
     marginTop: 10,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     borderRadius: 12,
     backgroundColor: '#F8FAFC',
     padding: 10,
@@ -901,7 +901,7 @@ const styles = StyleSheet.create({
     lineHeight: 16,
   },
   resetText: {
-    color: '#0C7D41',
+    color: '#00674B',
     fontWeight: '800',
     fontSize: 12,
   },
@@ -942,7 +942,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#D1FAE5',
     borderRadius: 10,
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     padding: 10,
   },
   vehicleScanIcon: {
@@ -1023,7 +1023,7 @@ const styles = StyleSheet.create({
   emptyState: {
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     borderRadius: 10,
     minHeight: 94,
     alignItems: 'center',
@@ -1046,7 +1046,7 @@ const styles = StyleSheet.create({
   },
   listItemSelected: {
     borderColor: '#93C5FD',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
   },
   checkbox: {
     width: 22,

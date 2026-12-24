@@ -496,7 +496,7 @@ export function GoodsArrivalScreen({
             onPress={() => setIsCameraCollapsed(false)}
             style={styles.collapsedCameraBar}
           >
-            <Ionicons name="camera-outline" size={20} color="#0C7D41" />
+            <Ionicons name="camera-outline" size={20} color="#00674B" />
             <Text style={styles.collapsedCameraBarText}>Bật camera để quét/chụp</Text>
             <Ionicons name="chevron-down" size={16} color="#64748B" style={styles.expandIcon} />
           </Pressable>
@@ -842,7 +842,7 @@ const styles = StyleSheet.create({
   vehicleCard: {
     marginTop: 10,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     borderRadius: 12,
     backgroundColor: '#F8FAFC',
     padding: 10,
@@ -863,7 +863,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   resetText: {
-    color: '#0C7D41',
+    color: '#00674B',
     fontWeight: '800',
     fontSize: 12,
   },
@@ -980,7 +980,7 @@ const styles = StyleSheet.create({
     ...theme.shadow.sm,
   },
   collapsedCameraBarText: {
-    color: '#0C7D41',
+    color: '#00674B',
     fontWeight: '700',
     fontSize: 14,
   },
@@ -1008,7 +1008,7 @@ const styles = StyleSheet.create({
   emptyState: {
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     borderRadius: 10,
     minHeight: 94,
     alignItems: 'center',
@@ -1031,7 +1031,7 @@ const styles = StyleSheet.create({
   },
   listItemSelected: {
     borderColor: '#93C5FD',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
   },
   checkbox: {
     width: 22,

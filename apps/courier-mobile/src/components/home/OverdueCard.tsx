@@ -41,7 +41,7 @@ export function OverdueCard({
       : 'checkmark-circle';
 
   const iconColor = hasOverdue ? '#DC2626' : hasAlerts ? '#D97706' : '#15803D';
-  const titleColor = hasOverdue ? '#991B1B' : hasAlerts ? '#92400E' : '#166534';
+  const titleColor = hasOverdue ? '#991B1B' : hasAlerts ? '#92400E' : '#004E3C';
   const subtitleColor = hasOverdue ? '#B91C1C' : hasAlerts ? '#A16207' : '#15803D';
 
   return (

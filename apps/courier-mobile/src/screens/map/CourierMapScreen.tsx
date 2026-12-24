@@ -2335,7 +2335,7 @@ export function CourierMapScreen(): React.JSX.Element {
                               <Ionicons
                                 name="chevron-up"
                                 size={14}
-                                color={canMoveUp ? theme.colors.primary : '#CBD5E1'}
+                                color={canMoveUp ? theme.colors.primary : '#CFDAD5'}
                               />
                             </Pressable>
                             <Pressable
@@ -2354,7 +2354,7 @@ export function CourierMapScreen(): React.JSX.Element {
                               <Ionicons
                                 name="chevron-down"
                                 size={14}
-                                color={canMoveDown ? theme.colors.primary : '#CBD5E1'}
+                                color={canMoveDown ? theme.colors.primary : '#CFDAD5'}
                               />
                             </Pressable>
                           </View>
@@ -2444,7 +2444,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.pill,
     borderWidth: 1,
     borderColor: '#A7F3D0',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     paddingHorizontal: theme.spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
@@ -2734,7 +2734,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: theme.radius.pill,
@@ -2781,7 +2781,7 @@ const styles = StyleSheet.create({
   activeStopBtnSecondary: {
     backgroundColor: '#F8FAFC',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
   },
   activeStopBtnSecondaryText: {
     fontSize: 12,
@@ -2932,7 +2932,7 @@ const styles = StyleSheet.create({
   },
   markerRouted: {
     borderColor: theme.colors.primary,
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
   },
   markerPressed: {
     opacity: 0.85,
@@ -2985,7 +2985,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.pill,
     borderWidth: 1,
     borderColor: '#A7F3D0',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     paddingHorizontal: theme.spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
@@ -3021,7 +3021,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.lg,
     borderWidth: 1,
     borderColor: '#D1FAE5',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     padding: theme.spacing.md,
     gap: theme.spacing.sm,
   },
@@ -3071,7 +3071,7 @@ const styles = StyleSheet.create({
   },
   routeStepRowActive: {
     borderColor: '#93C5FD',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
   },
   routeStepNumber: {
     width: 36,
@@ -3346,7 +3346,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.md,
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     alignItems: 'center',
     justifyContent: 'center',
   },

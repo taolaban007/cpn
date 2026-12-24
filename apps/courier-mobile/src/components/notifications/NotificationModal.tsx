@@ -394,7 +394,7 @@ const styles = StyleSheet.create({
   dragHandle: {
     width: 38,
     height: 4,
-    backgroundColor: '#CBD5E1',
+    backgroundColor: '#CFDAD5',
     borderRadius: 2,
     alignSelf: 'center',
     marginTop: 10,
@@ -418,7 +418,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -544,7 +544,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   badgeTypeNew: {
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
   },
   badgeTypeTransfer: {
     backgroundColor: '#FEF3C7',

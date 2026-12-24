@@ -329,13 +329,13 @@ export function IssueEvidenceSection({
             <Text style={styles.sectionTitle}>Minh chứng hiện trường</Text>
             <View style={styles.counterBadgesRow}>
               <View style={[styles.counterBadge, photoCount >= MAX_ISSUE_PHOTOS && styles.counterBadgeFull]}>
-                <Ionicons name="image-outline" size={12} color={photoCount >= MAX_ISSUE_PHOTOS ? '#B45309' : '#0C7D41'} />
+                <Ionicons name="image-outline" size={12} color={photoCount >= MAX_ISSUE_PHOTOS ? '#B45309' : '#00674B'} />
                 <Text style={[styles.counterBadgeText, photoCount >= MAX_ISSUE_PHOTOS && styles.counterBadgeTextFull]}>
                   Ảnh {photoCount}/{MAX_ISSUE_PHOTOS}
                 </Text>
               </View>
               <View style={[styles.counterBadge, videoCount >= MAX_ISSUE_VIDEOS && styles.counterBadgeFull]}>
-                <Ionicons name="videocam-outline" size={12} color={videoCount >= MAX_ISSUE_VIDEOS ? '#B45309' : '#0C7D41'} />
+                <Ionicons name="videocam-outline" size={12} color={videoCount >= MAX_ISSUE_VIDEOS ? '#B45309' : '#00674B'} />
                 <Text style={[styles.counterBadgeText, videoCount >= MAX_ISSUE_VIDEOS && styles.counterBadgeTextFull]}>
                   Video {videoCount}/{MAX_ISSUE_VIDEOS}
                 </Text>
@@ -613,7 +613,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 999,
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     borderWidth: 1,
     borderColor: '#A7F3D0',
   },
@@ -624,7 +624,7 @@ const styles = StyleSheet.create({
   counterBadgeText: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#0C7D41',
+    color: '#00674B',
   },
   counterBadgeTextFull: {
     color: '#B45309',
@@ -640,7 +640,7 @@ const styles = StyleSheet.create({
     borderRadius: theme.radius.md,
     borderWidth: 1,
     borderColor: '#A7F3D0',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     paddingHorizontal: theme.spacing.sm,
     flexDirection: 'row',
     alignItems: 'center',
@@ -683,7 +683,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#E2E8F0',
     position: 'relative',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
   },
   videoAttachmentItem: {
     backgroundColor: '#0F172A',

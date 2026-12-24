@@ -5,13 +5,6 @@ import { Toaster, toast as vmToast } from 'sonner';
 
 export { vmToast };
 
-/**
- * Ant Design Proximity Specification (https://ant.design/docs/spec/proximity)
- * Base unit = 8px (y = 8 + 8n):
- * - TIGHT (8px): micro-unit elements (icon + label, title + subtitle)
- * - STANDARD (16px): sibling components, card padding, form fields
- * - WIDE (24px): distinct major sections, page padding, layout blocks
- */
 export const VM_SPACING = {
   tight: 8,
   standard: 16,
@@ -19,41 +12,53 @@ export const VM_SPACING = {
   section: 32,
 } as const;
 
+/**
+ * 100% Exact Smartpost Văn Minh Palette (https://cpn-overview.vercel.app)
+ */
 export const VANMINH_COLORS = {
-  primary: '#0C7D41',
-  primaryHover: '#096635',
-  primarySoft: '#EAF7EF',
-  primaryBorder: '#BBF7D0',
-  brandYellow: '#FFF300',
-  bgLayout: '#F6F8FA',
+  primary: '#00674B',
+  primaryHover: '#007652',
+  primaryDeep: '#004E3C',
+  primarySoft: '#E7F4EE',
+  primaryBorder: '#B9E2D2',
+  brandYellow: '#FFDB4D',
+  brandYellowDeep: '#F5CB25',
+  brandYellowSoft: '#FFE99A',
+  bgLayout: '#F4F7F6',
   bgContainer: '#FFFFFF',
-  bgSubtle: '#F8FAFC',
-  textPrimary: '#172B24',
-  textSecondary: '#475569',
-  textMuted: '#64748B',
-  border: '#E5E7EB',
-  borderSubtle: '#F1F5F9',
-  success: '#16A34A',
-  warning: '#D97706',
-  error: '#DC2626',
-  info: '#0284C7',
+  bgSubtle: '#F4F7F6',
+  textPrimary: '#182F32',
+  textSecondary: '#3D5553',
+  textMuted: '#5B716C',
+  border: '#E4EAE7',
+  borderStrong: '#CFDAD5',
+  borderSubtle: '#E6ECEA',
+  success: '#058464',
+  warning: '#E0A020',
+  warningText: '#8A5A00',
+  warningTint: '#FFF1CC',
+  error: '#D4483A',
+  errorText: '#B9392A',
+  errorTint: '#FFE6E1',
+  info: '#3F7FD6',
+  infoText: '#2A61AB',
+  infoTint: '#E4EEFF',
 } as const;
 
 export const vanMinhAntdTheme: ThemeConfig = {
   token: {
     colorPrimary: VANMINH_COLORS.primary,
-    colorInfo: VANMINH_COLORS.primary,
+    colorInfo: VANMINH_COLORS.info,
     colorSuccess: VANMINH_COLORS.success,
     colorWarning: VANMINH_COLORS.warning,
     colorError: VANMINH_COLORS.error,
     colorBgLayout: VANMINH_COLORS.bgLayout,
     colorBgContainer: VANMINH_COLORS.bgContainer,
-    colorBorder: VANMINH_COLORS.border,
-    colorBorderSecondary: VANMINH_COLORS.borderSubtle,
+    colorBorder: VANMINH_COLORS.borderStrong,
+    colorBorderSecondary: VANMINH_COLORS.border,
     colorText: VANMINH_COLORS.textPrimary,
     colorTextSecondary: VANMINH_COLORS.textSecondary,
     colorTextTertiary: VANMINH_COLORS.textMuted,
-    // AntD Proximity 8px-grid tokens
     marginXS: VM_SPACING.tight,
     marginSM: 12,
     margin: VM_SPACING.standard,
@@ -64,64 +69,74 @@ export const vanMinhAntdTheme: ThemeConfig = {
     padding: VM_SPACING.standard,
     paddingMD: 20,
     paddingLG: VM_SPACING.wide,
-    borderRadius: 8,
-    borderRadiusLG: 12,
+    borderRadius: 9,
+    borderRadiusLG: 14,
     borderRadiusSM: 6,
     controlHeight: 38,
     fontSize: 14,
     fontFamily:
-      "'Inter', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    boxShadowSecondary: '0 4px 12px rgba(15, 23, 42, 0.06)',
+      "'Inter Variable', 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif",
+    boxShadowSecondary: '0 1px 2px rgba(24, 47, 50, 0.06), 0 12px 32px -8px rgba(24, 47, 50, 0.14)',
   },
   components: {
     Layout: {
       bodyBg: VANMINH_COLORS.bgLayout,
       headerBg: VANMINH_COLORS.bgContainer,
       siderBg: VANMINH_COLORS.bgContainer,
-      headerHeight: 64,
+      headerHeight: 58,
       headerPadding: '0 24px',
     },
     Menu: {
       itemBg: 'transparent',
-      itemColor: VANMINH_COLORS.textSecondary,
-      itemHoverBg: '#F1F5F9',
-      itemHoverColor: VANMINH_COLORS.textPrimary,
-      itemSelectedBg: VANMINH_COLORS.primarySoft,
-      itemSelectedColor: VANMINH_COLORS.primary,
-      itemBorderRadius: 8,
+      itemColor: VANMINH_COLORS.textPrimary,
+      itemHoverBg: VANMINH_COLORS.bgLayout,
+      itemHoverColor: VANMINH_COLORS.primary,
+      itemSelectedBg: VANMINH_COLORS.primary,
+      itemSelectedColor: '#FFFFFF',
+      itemBorderRadius: 9,
       itemHeight: 40,
       itemMarginInline: 8,
+      groupTitleColor: VANMINH_COLORS.textMuted,
       subMenuItemBg: 'transparent',
     },
     Card: {
       headerBg: VANMINH_COLORS.bgContainer,
-      paddingLG: VM_SPACING.wide,
-      padding: VM_SPACING.standard,
-      borderRadiusLG: 12,
-      boxShadowTertiary: '0 1px 2px rgba(15, 23, 42, 0.04)',
+      paddingLG: 20,
+      padding: 16,
+      borderRadiusLG: 14,
+      boxShadowTertiary: 'none',
     },
     Table: {
-      headerBg: VANMINH_COLORS.bgSubtle,
+      headerBg: VANMINH_COLORS.bgLayout,
       headerColor: VANMINH_COLORS.textSecondary,
-      headerSplitColor: VANMINH_COLORS.borderSubtle,
-      rowHoverBg: '#F4FBF7',
+      headerSplitColor: 'transparent',
+      rowHoverBg: '#F8FBFA',
       rowSelectedBg: VANMINH_COLORS.primarySoft,
-      rowSelectedHoverBg: '#DCFCE7',
-      borderColor: VANMINH_COLORS.borderSubtle,
-      cellPaddingBlock: 12,
+      rowSelectedHoverBg: '#DCF0E7',
+      borderColor: VANMINH_COLORS.border,
+      cellPaddingBlock: 13,
       cellPaddingInline: 16,
     },
     Button: {
       fontWeight: 600,
+      borderRadius: 9,
       primaryShadow: 'none',
       defaultShadow: 'none',
+    },
+    Input: {
+      borderRadius: 9,
+      activeBorderColor: VANMINH_COLORS.primary,
+      hoverBorderColor: VANMINH_COLORS.primaryHover,
+    },
+    Select: {
+      borderRadius: 9,
     },
     Tabs: {
       inkBarColor: VANMINH_COLORS.primary,
       itemActiveColor: VANMINH_COLORS.primary,
       itemSelectedColor: VANMINH_COLORS.primary,
       itemHoverColor: VANMINH_COLORS.primaryHover,
-      horizontalItemPadding: '12px 4px',
+      horizontalItemPadding: '10px 4px',
     },
     Tag: {
       borderRadiusSM: 6,
@@ -147,8 +162,7 @@ export function VanMinhThemeProvider({ children }: VanMinhThemeProviderProps): R
           closeButton
           toastOptions={{
             style: {
-              fontFamily:
-                "'Inter', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+              fontFamily: "'Inter Variable', 'Inter', 'Be Vietnam Pro', system-ui, sans-serif",
               borderRadius: '10px',
             },
           }}

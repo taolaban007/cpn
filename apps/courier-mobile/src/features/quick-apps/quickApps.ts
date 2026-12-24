@@ -132,8 +132,8 @@ export const QUICK_APP_CATALOG: QuickAppItem[] = [
     label: 'Thống kê',
     description: 'Xem hiệu suất cá nhân',
     iconName: 'stats-chart-outline',
-    iconColor: '#0C7D41',
-    iconBgColor: '#ECFDF3',
+    iconColor: '#00674B',
+    iconBgColor: '#E7F4EE',
   },
   {
     id: 'scan',
@@ -148,8 +148,8 @@ export const QUICK_APP_CATALOG: QuickAppItem[] = [
     label: 'Chat hỗ trợ',
     description: 'Trao đổi với điều phối',
     iconName: 'chatbubble-ellipses-outline',
-    iconColor: '#0C7D41',
-    iconBgColor: '#ECFDF3',
+    iconColor: '#00674B',
+    iconBgColor: '#E7F4EE',
   },
   {
     id: 'send-goods',

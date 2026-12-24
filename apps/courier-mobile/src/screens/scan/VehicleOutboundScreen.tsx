@@ -560,7 +560,7 @@ export function VehicleOutboundScreen(): React.JSX.Element {
             onPress={() => setIsCameraCollapsed(false)}
             style={styles.collapsedCameraBar}
           >
-            <Ionicons name="camera-outline" size={20} color="#0C7D41" />
+            <Ionicons name="camera-outline" size={20} color="#00674B" />
             <Text style={styles.collapsedCameraBarText}>Bật camera để quét/chụp</Text>
             <Ionicons name="chevron-down" size={16} color="#64748B" style={styles.expandIcon} />
           </Pressable>
@@ -789,7 +789,7 @@ export function VehicleOutboundScreen(): React.JSX.Element {
                     <Ionicons
                       name="scan-outline"
                       size={16}
-                      color={currentStep === 'SEAL' ? '#FFFFFF' : '#0C7D41'}
+                      color={currentStep === 'SEAL' ? '#FFFFFF' : '#00674B'}
                     />
                     <Text
                       style={[
@@ -1026,14 +1026,14 @@ const styles = StyleSheet.create({
     color: '#0F172A',
   },
   resetText: {
-    color: '#0C7D41',
+    color: '#00674B',
     fontWeight: '800',
     fontSize: 12,
   },
   vehicleCard: {
     marginTop: 10,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     borderRadius: 12,
     backgroundColor: '#F8FAFC',
     padding: 10,
@@ -1046,7 +1046,7 @@ const styles = StyleSheet.create({
   proofCard: {
     marginTop: 8,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     borderRadius: 12,
     backgroundColor: '#F8FAFC',
     padding: 10,
@@ -1054,7 +1054,7 @@ const styles = StyleSheet.create({
   },
   proofCardReady: {
     borderColor: '#A7F3D0',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
   },
   proofHeader: {
     flexDirection: 'row',
@@ -1101,7 +1101,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   proofReadyText: {
-    color: '#166534',
+    color: '#004E3C',
     fontSize: 12,
     fontWeight: '700',
   },
@@ -1141,7 +1141,7 @@ const styles = StyleSheet.create({
     borderColor: '#0F766E',
   },
   sealModeButtonText: {
-    color: '#0C7D41',
+    color: '#00674B',
     fontSize: 12,
     fontWeight: '700',
   },
@@ -1210,7 +1210,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: '#E2E8F0',
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     position: 'relative',
   },
   proofPhotoTileImage: {
@@ -1305,7 +1305,7 @@ const styles = StyleSheet.create({
   emptyState: {
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     borderRadius: 10,
     minHeight: 88,
     alignItems: 'center',
@@ -1328,7 +1328,7 @@ const styles = StyleSheet.create({
   },
   listItemSelected: {
     borderColor: '#93C5FD',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
   },
   checkbox: {
     width: 22,
@@ -1414,7 +1414,7 @@ const styles = StyleSheet.create({
     ...theme.shadow.sm,
   },
   collapsedCameraBarText: {
-    color: '#0C7D41',
+    color: '#00674B',
     fontWeight: '700',
     fontSize: 14,
   },

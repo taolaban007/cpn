@@ -75,7 +75,7 @@ export function QuickStatsRow({
           value={waitingPickup}
           iconName="cube-outline"
           iconBgColor="#E4F0FF"
-          iconColor="#0C7D41"
+          iconColor="#00674B"
           active={activeStat === 'PICKUP'}
           onPress={onPressWaitingPickup}
         />
@@ -85,8 +85,8 @@ export function QuickStatsRow({
           label="Đợi phát"
           value={waitingDelivery}
           iconName="paper-plane-outline"
-          iconBgColor="#ECFDF3"
-          iconColor="#0C7D41"
+          iconBgColor="#E7F4EE"
+          iconColor="#00674B"
           active={activeStat === 'DELIVERY'}
           onPress={onPressWaitingDelivery}
         />

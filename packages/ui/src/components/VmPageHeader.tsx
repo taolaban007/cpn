@@ -12,6 +12,9 @@ export interface VmPageHeaderProps {
   badge?: React.ReactNode;
 }
 
+/**
+ * Smartpost Văn Minh airy Page Header (sits directly on #F4F7F6 ground, no boxed card wrapper)
+ */
 export function VmPageHeader({
   breadcrumb,
   title,
@@ -20,54 +23,49 @@ export function VmPageHeader({
   badge,
 }: VmPageHeaderProps): React.JSX.Element {
   const breadcrumbItems = breadcrumb
-    ? breadcrumb.split('•').map((part) => ({ title: part.trim() }))
+    ? breadcrumb.split('•').map((part, idx) => ({
+        title: (
+          <span
+            style={{
+              color: idx === 0 ? VANMINH_COLORS.primary : VANMINH_COLORS.textSecondary,
+              fontWeight: idx === 0 ? 600 : 500,
+            }}
+          >
+            {part.trim()}
+          </span>
+        ),
+      }))
     : [];
 
   return (
     <div
       style={{
         display: 'flex',
-        alignItems: 'center',
+        alignItems: 'flex-end',
         justifyContent: 'space-between',
         gap: VM_SPACING.standard,
         flexWrap: 'wrap',
-        background: VANMINH_COLORS.bgContainer,
-        border: `1px solid ${VANMINH_COLORS.border}`,
-        borderLeft: `4px solid ${VANMINH_COLORS.primary}`,
-        borderRadius: 12,
-        padding: `${VM_SPACING.standard}px ${VM_SPACING.wide}px`,
+        padding: '2px 0 4px',
       }}
     >
-      <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: VM_SPACING.tight / 2 }}>
+      <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
         {breadcrumbItems.length > 0 && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: VM_SPACING.tight }}>
-            <span
-              style={{
-                width: 8,
-                height: 8,
-                borderRadius: 2,
-                background: VANMINH_COLORS.brandYellow,
-                border: `1px solid ${VANMINH_COLORS.primary}`,
-                display: 'inline-block',
-                flexShrink: 0,
-              }}
-            />
-            <Breadcrumb
-              items={breadcrumbItems}
-              style={{ fontSize: 12, fontWeight: 500 }}
-            />
-          </div>
+          <Breadcrumb
+            separator="›"
+            items={breadcrumbItems}
+            style={{ fontSize: 13 }}
+          />
         )}
-        <div style={{ display: 'flex', alignItems: 'center', gap: VM_SPACING.tight, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <Title
-            level={4}
+            level={3}
             style={{
               margin: 0,
-              fontSize: 22,
+              fontSize: 25,
               fontWeight: 700,
               color: VANMINH_COLORS.textPrimary,
-              letterSpacing: '-0.015em',
-              lineHeight: 1.3,
+              letterSpacing: '-0.02em',
+              lineHeight: 1.25,
             }}
           >
             {title}
@@ -77,7 +75,7 @@ export function VmPageHeader({
         {subtitle && (
           <Text
             style={{
-              fontSize: 13.5,
+              fontSize: 14,
               color: VANMINH_COLORS.textMuted,
               lineHeight: 1.45,
             }}

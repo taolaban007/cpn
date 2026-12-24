@@ -97,20 +97,20 @@ export function ScanHomeScreen(_: Props): React.JSX.Element {
         </Card>
       ) : null}
 
-      <Card style={{ backgroundColor: '#ECFDF3', borderColor: '#A7F3D0' }}>
+      <Card style={{ backgroundColor: '#E7F4EE', borderColor: '#A7F3D0' }}>
         <View style={styles.rowBetween}>
           <View style={{ flex: 1 }}>
-            <Text style={{ color: '#166534', fontSize: 16, fontWeight: '700' }}>
+            <Text style={{ color: '#004E3C', fontSize: 16, fontWeight: '700' }}>
               📬 Yêu cầu nhận chuyển đơn mới
             </Text>
-            <Text style={{ color: '#0C7D41', fontSize: 13, marginTop: 4 }}>
+            <Text style={{ color: '#00674B', fontSize: 13, marginTop: 4 }}>
               Courier 30000001 (Nguyễn Văn Minh) chuyển giao 1 đơn hàng (NXS000001) cho bạn.
             </Text>
           </View>
           <StatusBadge label="Chờ xác nhận" variant="warning" />
         </View>
         <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
-          <View style={{ flex: 1, backgroundColor: '#166534', paddingVertical: 10, borderRadius: 8, alignItems: 'center' }}>
+          <View style={{ flex: 1, backgroundColor: '#004E3C', paddingVertical: 10, borderRadius: 8, alignItems: 'center' }}>
             <Text style={{ color: '#ffffff', fontWeight: '700', fontSize: 13 }}>✅ Chấp nhận</Text>
           </View>
           <View style={{ flex: 1, backgroundColor: '#991b1b', paddingVertical: 10, borderRadius: 8, alignItems: 'center' }}>

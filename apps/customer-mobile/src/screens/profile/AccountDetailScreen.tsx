@@ -495,7 +495,7 @@ const styles = StyleSheet.create({
     maxWidth: 160,
   },
   roleTag: {
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     paddingHorizontal: spacing.sm + 2,
     paddingVertical: 3,
     borderRadius: 8,
@@ -505,7 +505,7 @@ const styles = StyleSheet.create({
   roleTagText: {
     fontSize: 11.5,
     fontWeight: '800',
-    color: '#0C7D41',
+    color: '#00674B',
   },
   statusTag: {
     flexDirection: 'row',

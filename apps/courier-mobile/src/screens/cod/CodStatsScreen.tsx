@@ -294,7 +294,7 @@ export function CodStatsScreen({ navigation }: Props): React.JSX.Element {
               <BreakdownRow
                 label={`Đã nộp (${countByStatus(cashRecords, 'REMITTED')})`}
                 value={formatVnd(cashRemitted)}
-                color="#00923F"
+                color="#007652"
               />
             </View>
 
@@ -413,7 +413,7 @@ export function CodStatsScreen({ navigation }: Props): React.JSX.Element {
               <BreakdownRow
                 label={`Đã đối soát (${countByStatus(bankRecords, 'REMITTED')})`}
                 value={formatVnd(bankRemitted)}
-                color="#00923F"
+                color="#007652"
               />
             </View>
 
@@ -655,7 +655,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
     marginTop: 8,
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 8,

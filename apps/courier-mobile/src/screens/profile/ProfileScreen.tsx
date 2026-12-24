@@ -257,7 +257,7 @@ export function ProfileScreen(): React.JSX.Element {
                   <Text style={styles.routeProfileTitle} numberOfLines={1} ellipsizeMode="tail">
                     Thống kê hiệu suất & COD
                   </Text>
-                  <View style={[styles.routeHubTag, { backgroundColor: '#ECFDF3', borderColor: '#A7F3D0' }]}>
+                  <View style={[styles.routeHubTag, { backgroundColor: '#E7F4EE', borderColor: '#A7F3D0' }]}>
                     <Text style={[styles.routeHubTagText, { color: '#2563EB' }]}>Báo cáo</Text>
                   </View>
                 </View>
@@ -273,9 +273,9 @@ export function ProfileScreen(): React.JSX.Element {
             <View style={styles.routeProfileDivider} />
 
             <View style={styles.routeProfileFooter}>
-              <View style={[styles.routeProfileTag, { backgroundColor: '#ECFDF3' }]}>
+              <View style={[styles.routeProfileTag, { backgroundColor: '#E7F4EE' }]}>
                 <Ionicons name="stats-chart" size={13} color="#2563EB" />
-                <Text style={[styles.routeProfileTagText, { color: '#0C7D41' }]} numberOfLines={1} ellipsizeMode="tail">
+                <Text style={[styles.routeProfileTagText, { color: '#00674B' }]} numberOfLines={1} ellipsizeMode="tail">
                   Theo dõi chỉ số KPI
                 </Text>
               </View>
@@ -782,7 +782,7 @@ const styles = StyleSheet.create({
     width: 26,
     height: 26,
     borderRadius: 7,
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     alignItems: 'center',
     justifyContent: 'center',
   },

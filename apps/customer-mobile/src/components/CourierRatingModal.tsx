@@ -151,7 +151,7 @@ export function CourierRatingModal({
                 <Ionicons
                   name={num <= stars ? 'star' : 'star-outline'}
                   size={36}
-                  color={num <= stars ? '#EAB308' : '#CBD5E1'}
+                  color={num <= stars ? '#EAB308' : '#CFDAD5'}
                 />
               </TouchableOpacity>
             ))}
@@ -355,7 +355,7 @@ const styles = StyleSheet.create({
     borderColor: '#E2E8F0',
   },
   tagChipActive: {
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     borderColor: '#0052CC',
   },
   tagText: {

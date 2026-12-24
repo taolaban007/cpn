@@ -301,7 +301,7 @@ const styles = StyleSheet.create({
   },
   toggleButtonActive: {
     borderColor: theme.colors.primary,
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
   },
   toggleButtonText: {
     ...theme.typography.body.md,

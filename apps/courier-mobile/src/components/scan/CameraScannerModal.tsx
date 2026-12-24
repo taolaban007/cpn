@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
   },
   secondaryButton: {
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     backgroundColor: '#FFFFFF',
     borderRadius: 10,
     paddingHorizontal: 14,

@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
     width: 68,
     height: 68,
     borderRadius: 34,
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: spacing.md,

@@ -1,113 +1,164 @@
 /* ============================================================================
- * Bưu Chính Văn Minh — Unified Ant Design v5 Enterprise Harmonization Layer
- * Applied globally across ops-web (5173) and admin-web (5175) so every screen
- * (including legacy tables/forms) matches AntD v5 corporate SaaS aesthetics.
+ * Smartpost Văn Minh — 100% Exact Theme Layer (https://cpn-overview.vercel.app)
+ * Applied globally across ops-web (5173) and admin-web (5175)
  * ============================================================================ */
 
 :root {
-  --vm-primary: #0C7D41;
-  --vm-primary-hover: #096635;
-  --vm-primary-soft: #EAF7EF;
-  --vm-yellow: #FFF300;
-  --vm-bg: #F6F8FA;
-  --vm-surface: #FFFFFF;
-  --vm-surface-muted: #F8FAFC;
-  --vm-border: #E5E7EB;
-  --vm-border-subtle: #F1F5F9;
-  --vm-text: #172B24;
-  --vm-text-secondary: #475569;
-  --vm-text-muted: #64748B;
+  --ink: #182f32;
+  --ink-soft: #3d5553;
+  --muted: #5b716c;
+  --paper: #ffffff;
+  --ground: #f4f7f6;
+  --line: #e4eae7;
+  --line-strong: #cfdad5;
+  --green: #00674b;
+  --green-bright: #007652;
+  --green-deep: #004e3c;
+  --green-tint: #e7f4ee;
+  --yellow: #ffdb4d;
+  --yellow-deep: #f5cb25;
+  --yellow-soft: #ffe99a;
+  --good: #058464;
+  --waiting: #e0a020;
+  --waiting-text: #8a5a00;
+  --waiting-tint: #fff1cc;
+  --late: #d4483a;
+  --late-text: #b9392a;
+  --late-tint: #ffe6e1;
+
+  /* Map legacy CSS vars seamlessly to Smartpost Văn Minh */
+  --vm-primary: var(--green);
+  --vm-primary-hover: var(--green-bright);
+  --vm-primary-soft: var(--green-tint);
+  --vm-yellow: var(--yellow);
+  --vm-bg: var(--ground);
+  --vm-surface: var(--paper);
+  --vm-surface-muted: var(--ground);
+  --vm-border: var(--line);
+  --vm-border-subtle: var(--line);
+  --vm-text: var(--ink);
+  --vm-text-secondary: var(--ink-soft);
+  --vm-text-muted: var(--muted);
+  --ops-primary: var(--green);
+  --ops-bg: var(--ground);
+  --ops-border: var(--line);
+  --ops-text: var(--ink);
 }
 
 body {
-  background-color: var(--vm-bg) !important;
-  color: var(--vm-text);
-  font-family: 'Inter', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--ground) !important;
+  color: var(--ink) !important;
+  font-family: 'Inter Variable', 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Harmonize AntD Table & Card aesthetics */
+/* Smartpost Văn Minh Yellow CTA button helper */
+.vm-cta-yellow,
+.ant-btn-yellow {
+  background: var(--yellow) !important;
+  border-color: var(--yellow) !important;
+  color: var(--ink) !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+.vm-cta-yellow:hover,
+.ant-btn-yellow:hover {
+  background: var(--yellow-deep) !important;
+  border-color: var(--yellow-deep) !important;
+  color: var(--ink) !important;
+}
+
+/* Harmonize AntD Card & Table sheets to 14px flat Smartpost style */
 .ant-card {
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  border-color: var(--line) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
 }
 
 .ant-table-wrapper .ant-table-thead > tr > th {
   font-size: 13px !important;
   font-weight: 600 !important;
-  color: var(--vm-text-secondary) !important;
-  background: var(--vm-surface-muted) !important;
+  color: var(--ink-soft) !important;
+  background: var(--ground) !important;
+  border-bottom: 1px solid var(--line) !important;
 }
 
 .ant-table-wrapper .ant-table-tbody > tr > td {
-  font-size: 13.5px;
-  color: var(--vm-text);
+  font-size: 14px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line) !important;
 }
 
-/* Harmonize legacy pages across ops-web & admin-web to flat enterprise look */
+.ant-table-wrapper .ant-table-tbody > tr:hover > td {
+  background: #f8fbfa !important;
+}
+
+/* Solid #00674B active pill in ops-web sidebar & AntD menu */
+.ops-sidebar-sublink.is-active,
+.ops-sidebar-item.is-active,
+.ant-menu-light .ant-menu-item-selected {
+  background-color: var(--green) !important;
+  color: #ffffff !important;
+  border-radius: 9px !important;
+  font-weight: 600 !important;
+}
+
+.ops-sidebar-sublink.is-active svg,
+.ops-sidebar-item.is-active svg,
+.ant-menu-light .ant-menu-item-selected .anticon {
+  color: #ffffff !important;
+}
+
+.ops-sidebar,
+.ops-shell-sidebar {
+  background: var(--paper) !important;
+  border-right: 1px solid var(--line) !important;
+}
+
+.ops-header,
+.ops-shell-header {
+  background: var(--paper) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+/* Harmonize legacy pages across ops-web & admin-web */
 .ops-page-card,
 .admin-panel,
 .admin-card,
 .ops-card,
 .ops-panel,
 .ops-monitor-card {
-  background: var(--vm-surface) !important;
-  border: 1px solid var(--vm-border) !important;
-  border-radius: 10px !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+  background: var(--paper) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
 }
 
-/* Clean uniform inputs & selects on legacy screens */
 .admin-main-panel input:not([type='checkbox']):not([type='radio']):not(.ant-input):not(.ant-select-selection-search-input),
 .admin-main-panel select:not(.ant-select-selector) {
   height: 38px;
-  border: 1px solid var(--vm-border);
-  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
   padding: 0 12px;
-  font-size: 13.5px;
-  background: var(--vm-surface);
-  color: var(--vm-text);
+  font-size: 14px;
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .admin-main-panel input:focus,
 .admin-main-panel select:focus {
-  border-color: var(--vm-primary);
+  border-color: var(--green);
   outline: none;
-  box-shadow: 0 0 0 2px rgba(12, 125, 65, 0.12);
+  box-shadow: 0 0 0 2px rgba(0, 103, 75, 0.14);
 }
 
-/* Crisp enterprise tables on legacy admin/ops pages */
-.admin-table,
-.ops-data-table {
-  border-collapse: collapse;
-  background: var(--vm-surface);
-}
-
-.admin-table th,
-.ops-data-table th {
-  background: var(--vm-surface-muted) !important;
-  color: var(--vm-text-secondary) !important;
-  font-size: 12.5px !important;
-  font-weight: 600 !important;
-  border-bottom: 1px solid var(--vm-border) !important;
-}
-
-.admin-table td,
-.ops-data-table td {
-  border-bottom: 1px solid var(--vm-border-subtle) !important;
-  font-size: 13.5px;
-}
-
-.admin-table tbody tr:hover td,
-.ops-data-table tbody tr:hover td {
-  background: #F4FBF7 !important;
-}
-
-
-/* CMDK Command Palette items */
+/* CMDK Command Palette */
 [cmdk-group-heading] {
   font-size: 11.5px;
   font-weight: 600;
-  color: var(--vm-text-muted);
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   padding: 6px 10px 4px;
@@ -121,13 +172,13 @@ body {
   border-radius: 8px;
   font-size: 13.5px;
   font-weight: 500;
-  color: var(--vm-text);
+  color: var(--ink);
   cursor: pointer;
   transition: background 0.12s ease;
 }
 
 .vm-cmdk-item[data-selected='true'],
 .vm-cmdk-item:hover {
-  background: var(--vm-primary-soft);
-  color: var(--vm-primary);
+  background: var(--green-tint);
+  color: var(--green);
 }

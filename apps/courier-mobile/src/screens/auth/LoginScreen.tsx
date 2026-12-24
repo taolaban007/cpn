@@ -68,11 +68,11 @@ export function LoginScreen(): React.JSX.Element {
 
             <View style={styles.heroMetaRow}>
               <View style={styles.heroPill}>
-                <Ionicons name="shield-checkmark-outline" size={14} color="#FEE800" />
+                <Ionicons name="shield-checkmark-outline" size={14} color="#FFDB4D" />
                 <Text style={styles.heroPillText}>Phiên an toàn</Text>
               </View>
               <View style={styles.heroPill}>
-                <Ionicons name="scan-outline" size={14} color="#FEE800" />
+                <Ionicons name="scan-outline" size={14} color="#FFDB4D" />
                 <Text style={styles.heroPillText}>Quét nhanh</Text>
               </View>
             </View>
@@ -98,17 +98,17 @@ export function LoginScreen(): React.JSX.Element {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#15241C',
+    backgroundColor: '#004E3C',
   },
   backgroundImage: {
     flex: 1,
   },
   backgroundImageInner: {
-    opacity: 0.85,
+    opacity: 0.25,
   },
   scrim: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(12, 90, 48, 0.72)',
+    backgroundColor: 'rgba(0, 103, 75, 0.90)',
   },
   scrollContent: {
     flexGrow: 1,
@@ -133,13 +133,13 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     backgroundColor: '#FFFFFF',
     borderWidth: 1.5,
-    borderColor: '#FEE800',
+    borderColor: '#FFDB4D',
     alignItems: 'center',
     justifyContent: 'center',
   },
   brandKicker: {
     ...theme.typography.caption.md,
-    color: '#FEE800',
+    color: '#FFDB4D',
     fontWeight: '800',
     letterSpacing: 0.6,
   },
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
   },
   heroSubtitle: {
     ...theme.typography.body.md,
-    color: '#ECFDF3',
+    color: '#E7F4EE',
     lineHeight: 21,
     maxWidth: 320,
   },
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   formCard: {
     borderRadius: 20,
     backgroundColor: 'rgba(255,255,255,0.98)',
-    borderColor: '#DEE5E0',
+    borderColor: '#E4EAE7',
     marginBottom: theme.spacing.lg,
   },
   formTitle: {

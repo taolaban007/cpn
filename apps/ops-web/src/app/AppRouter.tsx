@@ -76,6 +76,7 @@ import { formatHubFullAddress } from '../utils/locationScope';
 import { formatRoleLabel } from '../utils/logisticsLabels';
 import { OpsUserAccountMenu } from '../features/auth/components/OpsUserAccountMenu';
 import { OpsNotificationsModal, useOpsTodayNotifications } from '../features/notifications/OpsNotificationsModal';
+import { Layout } from 'antd';
 import { VmCommandPalette } from '@vm/ui';
 import { NexusBrandLogo } from './NexusBrandLogo';
 import {
@@ -112,6 +113,8 @@ import {
   LogOut,
   Map,
   Building,
+  PanelLeft,
+  Plus,
 } from 'lucide-react';
 
 function safeDynamicImport<T>(importer: () => Promise<T>): Promise<T> {
@@ -1101,6 +1104,14 @@ function DashboardLayout(): React.JSX.Element {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  const [clockNow, setClockNow] = useState<Date>(() => new Date());
+  useEffect(() => {
+    const timer = window.setInterval(() => setClockNow(new Date()), 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const headerTimeStr = clockNow.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', hour12: false });
+  const headerDateStr = clockNow.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
   const [menuSearchKeyword, setMenuSearchKeyword] = useState('');
   const normalizedSearch = menuSearchKeyword.trim().toLowerCase();
   const isSearching = Boolean(normalizedSearch);
@@ -1320,325 +1331,620 @@ function DashboardLayout(): React.JSX.Element {
     );
   }
 
-  return (
-    <>
-      <div className="ops-func-shell">
-        <header className="ops-func-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', minWidth: 0 }}>
-            <button
-              type="button"
-              className="ops-func-logo ops-func-logo--button"
-              onClick={() => navigate(routePaths.dashboard)}
-              aria-label="Go to dashboard"
-              style={{ background: 'none', border: 'none', padding: '0 4px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center' }}
-            >
-              <NexusBrandLogo size={32} portal="ops" showLabel={true} />
-            </button>
-            <nav className="ops-func-breadcrumb" aria-label="Breadcrumb">
-              <span>{menuClusters.find((c) => c.id === activeClusterId)?.label || 'Vận hành'}</span>
-              <span className="ops-func-breadcrumb-sep">/</span>
-              <strong>{activeTabLabel}</strong>
-            </nav>
-          </div>
+  const opsClusters = filteredClusters.filter((c) => !['planning', 'masterdata', 'system'].includes(c.id));
+  const mgmtClusters = filteredClusters.filter((c) => ['planning', 'masterdata', 'system'].includes(c.id));
 
-        <div className="ops-func-actions" style={{ marginLeft: 'auto' }}>
-          <form onSubmit={onQuickSearch} className="ops-func-search" role="search">
-            <Search size={16} strokeWidth={2} aria-hidden="true" />
-            <input
-              type="text"
-              value={quickSearchCode}
-              onChange={(event) => setQuickSearchCode(event.target.value)}
-              placeholder="Tra cứu mã vận đơn..."
-              aria-label="Tra cứu mã vận đơn"
-            />
-            <kbd className="ops-func-search-kbd">Ctrl K</kbd>
-          </form>
+  const renderSmartpostCluster = (cluster: (typeof filteredClusters)[number]) => {
+    const isOpen = isSearching || Boolean(openClusters[cluster.id]);
+    const isClusterCurrent = activeClusterId === cluster.id;
 
-          {currentOperatorHub && (
-            <div
-              className="ops-topbar-hub-pill"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                fontSize: '13px',
-                fontWeight: 500,
-                padding: '6px 12px',
-                borderRadius: '10px',
-                backgroundColor: '#F6F8FA',
-                color: '#172B24',
-                border: '1px solid #E5E7EB',
-                maxWidth: '300px',
-                overflow: 'hidden',
-                whiteSpace: 'nowrap',
-                textOverflow: 'ellipsis',
-              }}
-              title={`Bưu cục: ${currentOperatorHub.name} (${currentOperatorHub.code})\nĐịa chỉ: ${currentOperatorHubAddress || 'Đang cập nhật'}`}
-            >
-              <Building2 size={15} style={{ color: '#0C7D41', flexShrink: 0 }} aria-hidden="true" />
-              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                {currentOperatorHub.name}
-              </span>
-            </div>
-          )}
-
-          <button
-            ref={notificationsBellRef}
-            type="button"
-            className="ops-func-bell"
-            aria-label={`Thông báo mới trong ngày (${todayNotifs.totalCount})`}
-            aria-expanded={isNotificationsOpen}
-            aria-haspopup="dialog"
-            onClick={() => setIsNotificationsOpen((prev) => !prev)}
-            title="Thông báo mới trong ngày"
-            style={{ position: 'relative' }}
+    return (
+      <div key={cluster.id} style={{ marginBottom: 4 }}>
+        <button
+          type="button"
+          onClick={() => {
+            if (!isSearching) {
+              setOpenClusters((prev) => ({
+                ...prev,
+                [cluster.id]: !prev[cluster.id],
+              }));
+            }
+          }}
+          aria-expanded={isOpen}
+          style={{
+            width: '100%',
+            height: 40,
+            padding: '0 12px',
+            borderRadius: 10,
+            border: 'none',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10,
+            background: isClusterCurrent ? '#00674B' : 'transparent',
+            color: isClusterCurrent ? '#FFFFFF' : '#182F32',
+            fontWeight: isClusterCurrent ? 600 : 500,
+            fontSize: 13.5,
+            transition: 'background 0.15s ease, color 0.15s ease',
+            textAlign: 'left',
+          }}
+          onMouseEnter={(e) => {
+            if (!isClusterCurrent) e.currentTarget.style.background = '#F4F7F6';
+          }}
+          onMouseLeave={(e) => {
+            if (!isClusterCurrent) e.currentTarget.style.background = 'transparent';
+          }}
+        >
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: isClusterCurrent ? '#FFFFFF' : '#3D5553',
+              flexShrink: 0,
+            }}
           >
-            <Bell size={17} strokeWidth={2} aria-hidden="true" />
-            {todayNotifs.totalCount > 0 && (
-              <span className="ops-bell-count-badge">
-                {todayNotifs.totalCount > 99 ? '99+' : todayNotifs.totalCount}
-              </span>
-            )}
-          </button>
+            <SidebarIcon name={cluster.icon} />
+          </span>
+          <span
+            style={{
+              flex: 1,
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {cluster.label}
+          </span>
+          <span
+            style={{
+              display: 'inline-flex',
+              color: isClusterCurrent ? 'rgba(255,255,255,0.85)' : '#5B716C',
+              transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+              transition: 'transform 0.18s ease',
+              flexShrink: 0,
+            }}
+            aria-hidden="true"
+          >
+            <ChevronDown size={15} strokeWidth={2} />
+          </span>
+        </button>
 
-          <OpsUserAccountMenu
-            session={session}
-            operatorName={operatorName}
-            operatorInitial={operatorInitial}
-            roleText={roleText}
-            opsTierMeta={opsTierMeta}
-            currentOperatorHub={currentOperatorHub}
-            currentOperatorHubAddress={currentOperatorHubAddress}
-            onLogout={onLogout}
-            isLoggingOut={logoutMutation.isPending}
-            variant="func"
-            isNotificationsOpen={isNotificationsOpen}
-            notificationCount={todayNotifs.totalCount}
-            onToggleNotifications={() => setIsNotificationsOpen((prev) => !prev)}
-          />
-        </div>
-      </header>
+        {isOpen ? (
+          <div
+            style={{
+              marginLeft: 18,
+              paddingLeft: 10,
+              marginTop: 4,
+              marginBottom: 8,
+              borderLeft: '1.5px solid #E4EAE7',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 2,
+            }}
+          >
+            {cluster.items.map((item) => {
+              const isItemActive = isRouteOrTabActive(
+                location.pathname,
+                location.search,
+                item.to,
+              );
 
-      <div className="ops-func-body">
-        <aside className={`ops-func-sidebar ${isSidebarCollapsed ? 'ops-func-sidebar--collapsed' : ''}`}>
-          {/* Top Bar with Collapse Toggle */}
-          <div className="ops-func-sidebar-top-bar">
-            {isSidebarCollapsed ? (
-              <button
-                type="button"
-                className="ops-func-sidebar-expand-btn"
-                onClick={toggleSidebar}
-                title="Mở rộng menu dọc (Phím tắt: Ctrl + B)"
-                aria-label="Mở rộng thanh điều hướng"
-              >
-                <ChevronRight size={17} strokeWidth={2.5} />
-              </button>
-            ) : (
-              <>
-                <div className="ops-func-sidebar-title-badge">
-                  <span>Phân hệ</span>
-                </div>
-                <button
-                  type="button"
-                  className="ops-func-sidebar-collapse-btn"
-                  onClick={toggleSidebar}
-                  title="Thu gọn menu dọc (Phím tắt: Ctrl + B)"
-                  aria-label="Thu gọn thanh điều hướng"
-                >
-                  <ChevronLeft size={15} strokeWidth={2.5} />
-                  <span>Thu gọn</span>
-                </button>
-              </>
-            )}
-          </div>
-
-          {/* Search bar */}
-          {isSidebarCollapsed ? (
-            <button
-              type="button"
-              className="ops-func-sidebar-search-mini-btn"
-              onClick={() => setIsSidebarCollapsed(false)}
-              title="Tra cứu menu nhanh (Click để mở rộng)"
-              aria-label="Tra cứu menu nhanh"
-            >
-              <Search size={16} strokeWidth={2.2} />
-            </button>
-          ) : (
-            <label className="ops-func-sidebar-search">
-              <Search size={14} strokeWidth={2} aria-hidden="true" />
-              <input
-                type="text"
-                value={menuSearchKeyword}
-                onChange={(e) => setMenuSearchKeyword(e.target.value)}
-                placeholder="Tra cứu menu nhanh..."
-                aria-label="Tra cứu menu"
-              />
-              {menuSearchKeyword ? (
-                <button
-                  type="button"
-                  className="ops-func-sidebar-search-clear"
-                  onClick={() => setMenuSearchKeyword('')}
-                  aria-label="Xoá tìm kiếm"
-                >
-                  <X size={13} strokeWidth={2.2} aria-hidden="true" />
-                </button>
-              ) : null}
-            </label>
-          )}
-
-          <nav className="ops-func-sidebar-nav" aria-label="Sidebar navigation">
-            {isSidebarCollapsed ? (
-              filteredClusters.map((cluster) => {
-                const isClusterCurrent = activeClusterId === cluster.id;
-                return (
-                  <div key={cluster.id} className="ops-func-cluster-mini-item">
-                    <button
-                      type="button"
-                      className={`ops-func-cluster-mini-btn ops-func-cluster-mini-btn--${cluster.colorTheme} ${
-                        isClusterCurrent ? 'ops-func-cluster-mini-btn--active' : ''
-                      }`}
-                      onClick={() => navigate(cluster.items[0]?.to || cluster.to)}
-                      title={cluster.label}
-                      aria-label={cluster.label}
-                    >
-                      <SidebarIcon name={cluster.icon} />
-                      {isClusterCurrent && <span className="ops-func-cluster-mini-dot" />}
-                    </button>
-
-                    <div className="ops-func-cluster-mini-flyout" role="menu" aria-label={cluster.label}>
-                      <div className="ops-func-cluster-flyout-header">
-                        <span className="ops-func-cluster-flyout-title">{cluster.label}</span>
-                        <span className="ops-func-cluster-flyout-count">{cluster.items.length}</span>
-                      </div>
-                      <div className="ops-func-cluster-flyout-items">
-                        {cluster.items.map((item) => {
-                          const isItemActive = isRouteOrTabActive(
-                            location.pathname,
-                            location.search,
-                            item.to,
-                          );
-                          return (
-                            <button
-                              key={item.to + item.label}
-                              type="button"
-                              className={`ops-func-cluster-flyout-item ${
-                                isItemActive ? "ops-func-cluster-flyout-item--active" : ""
-                              }`}
-                              onClick={() => navigate(item.to)}
-                            >
-                              <span className="ops-func-sidebar-icon">
-                                <SidebarIcon name={item.icon} />
-                              </span>
-                              <span>{item.label}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })
-            ) : filteredClusters.length === 0 ? (
-              <div className="ops-func-sidebar-search-empty">
-                Không tìm thấy menu khớp với "{menuSearchKeyword}"
-              </div>
-            ) : (
-              filteredClusters.map((cluster) => {
-                const isOpen = isSearching || Boolean(openClusters[cluster.id]);
-                const isClusterCurrent = activeClusterId === cluster.id;
-
-                return (
-                  <div key={cluster.id} className={`ops-func-cluster ops-func-cluster--${cluster.colorTheme}`}>
-                    <button
-                      type="button"
-                      className={`ops-func-cluster-header ${
-                        isClusterCurrent ? 'ops-func-cluster-header--active' : ''
-                      }`}
-                      onClick={() => {
-                        if (!isSearching) {
-                          setOpenClusters((prev) => ({
-                            ...prev,
-                            [cluster.id]: !prev[cluster.id],
-                          }));
-                        }
-                      }}
-                      aria-expanded={isOpen}
-                    >
-                      <span className="ops-func-cluster-icon">
-                        <SidebarIcon name={cluster.icon} />
-                      </span>
-                      <span className="ops-func-cluster-title">{cluster.label}</span>
-                      <span
-                        className={`ops-func-cluster-chevron ${
-                          isOpen ? 'ops-func-cluster-chevron--open' : ''
-                        }`}
-                        aria-hidden="true"
-                      >
-                        <ChevronDown size={15} strokeWidth={2} />
-                      </span>
-                    </button>
-
-                    {isOpen ? (
-                      <div className="ops-func-cluster-items">
-                        {cluster.items.map((item) => {
-                          const isItemActive = isRouteOrTabActive(
-                            location.pathname,
-                            location.search,
-                            item.to,
-                          );
-
-                          return (
-                            <button
-                              key={item.to + item.label}
-                              type="button"
-                              className={`ops-func-sidebar-item ${
-                                isItemActive ? "ops-func-sidebar-item--active" : ""
-                              }`}
-                              onClick={() => navigate(item.to)}
-                            >
-                              <span className="ops-func-sidebar-icon">
-                                <SidebarIcon name={item.icon} />
-                              </span>
-                              <span className="ops-func-sidebar-label">{item.label}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    ) : null}
-                  </div>
-                );
-              })
-            )}
-          </nav>
-
-          <div className="ops-func-quick-tools" aria-label="Tiện ích nhanh">
-            {quickTools.map((tool) => {
-              const isToolActive = pathMatches(location.pathname, tool.to);
               return (
                 <button
-                  key={tool.label}
+                  key={item.to + item.label}
                   type="button"
-                  className={`ops-func-quick-tool-btn ${
-                    isToolActive ? 'ops-func-quick-tool-btn--active' : ''
-                  }`}
-                  title={tool.title}
-                  onClick={() => navigate(tool.to)}
+                  onClick={() => navigate(item.to)}
+                  style={{
+                    position: 'relative',
+                    width: '100%',
+                    minHeight: 34,
+                    padding: '6px 12px',
+                    borderRadius: 8,
+                    border: 'none',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 8,
+                    background: isItemActive ? '#E7F4EE' : 'transparent',
+                    color: isItemActive ? '#00674B' : '#3D5553',
+                    fontWeight: isItemActive ? 600 : 400,
+                    fontSize: 13,
+                    textAlign: 'left',
+                    transition: 'background 0.14s ease, color 0.14s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!isItemActive) e.currentTarget.style.background = '#F4F7F6';
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!isItemActive) e.currentTarget.style.background = 'transparent';
+                  }}
                 >
-                  <SidebarIcon name={tool.icon} />
-                  <span>{tool.label}</span>
+                  {isItemActive && (
+                    <span
+                      style={{
+                        position: 'absolute',
+                        left: -14,
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        width: 6,
+                        height: 6,
+                        borderRadius: '50%',
+                        background: '#00674B',
+                      }}
+                    />
+                  )}
+                  <span
+                    style={{
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {item.label}
+                  </span>
                 </button>
               );
             })}
           </div>
-        </aside>
+        ) : null}
+      </div>
+    );
+  };
 
-        <main className="ops-func-main">
-          <section className="ops-func-canvas">
+  return (
+    <>
+      <Layout style={{ minHeight: '100vh', background: '#F4F7F6' }}>
+        {/* Full-Height Left Sidebar — 100% Smartpost Văn Minh (cpn-overview.vercel.app) */}
+        <Layout.Sider
+          width={248}
+          collapsedWidth={72}
+          collapsible
+          collapsed={isSidebarCollapsed}
+          trigger={null}
+          theme="light"
+          style={{
+            background: '#FFFFFF',
+            borderRight: '1px solid #E4EAE7',
+            position: 'sticky',
+            top: 0,
+            height: '100vh',
+            overflow: 'hidden',
+            zIndex: 30,
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+            {/* Brand Logo Header */}
+            <button
+              type="button"
+              onClick={() => navigate(routePaths.dashboard)}
+              aria-label="Về trang Tổng quan Văn Minh"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                padding: isSidebarCollapsed ? '14px 0' : '14px 16px 10px',
+                justifyContent: isSidebarCollapsed ? 'center' : 'flex-start',
+                background: 'transparent',
+                border: 'none',
+                cursor: 'pointer',
+                width: '100%',
+                textAlign: 'left',
+              }}
+            >
+              <div
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 8,
+                  background: '#FFDB4D',
+                  border: '1px solid #F5CB25',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  lineHeight: 1,
+                }}
+              >
+                <span style={{ fontSize: 13, fontWeight: 900, color: '#00674B', letterSpacing: -0.5 }}>VM</span>
+                <span style={{ fontSize: 6.5, fontWeight: 800, color: '#004E3C', marginTop: 1 }}>VĂN MINH</span>
+              </div>
+              {!isSidebarCollapsed && (
+                <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+                  <span style={{ fontSize: 16, fontWeight: 800, color: '#00674B', lineHeight: 1.15, letterSpacing: '-0.01em' }}>
+                    Văn Minh
+                  </span>
+                  <span style={{ fontSize: 11.5, color: '#5B716C', fontWeight: 500, lineHeight: 1.25 }}>
+                    Chuyển phát nhanh
+                  </span>
+                </div>
+              )}
+            </button>
+
+            {/* Primary Warm Yellow CTA: + Tạo đơn hàng */}
+            <div style={{ padding: isSidebarCollapsed ? '4px 14px 10px' : '4px 12px 10px' }}>
+              <button
+                type="button"
+                className="vm-cta-yellow"
+                onClick={() => navigate(routePaths.branchBusinessOrderCreate)}
+                title="Tạo đơn hàng mới"
+                style={{
+                  width: '100%',
+                  height: 40,
+                  borderRadius: 10,
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontSize: 13.5,
+                  fontWeight: 700,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 6,
+                }}
+              >
+                <Plus size={16} strokeWidth={2.5} />
+                {!isSidebarCollapsed && <span>Tạo đơn hàng</span>}
+              </button>
+            </div>
+
+            {/* Sidebar Search: Tìm chức năng / */}
+            {isSidebarCollapsed ? (
+              <div style={{ padding: '0 14px 10px', display: 'flex', justifyContent: 'center' }}>
+                <button
+                  type="button"
+                  onClick={() => setIsSidebarCollapsed(false)}
+                  title="Tìm chức năng"
+                  style={{
+                    width: 40,
+                    height: 36,
+                    borderRadius: 9,
+                    border: '1px solid #E4EAE7',
+                    background: '#F4F7F6',
+                    color: '#5B716C',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <Search size={15} />
+                </button>
+              </div>
+            ) : (
+              <div style={{ padding: '0 12px 10px' }}>
+                <label
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 8,
+                    height: 36,
+                    padding: '0 10px',
+                    borderRadius: 9,
+                    background: '#F4F7F6',
+                    border: '1px solid #E4EAE7',
+                    color: '#5B716C',
+                  }}
+                >
+                  <Search size={14} strokeWidth={2} aria-hidden="true" style={{ flexShrink: 0 }} />
+                  <input
+                    type="text"
+                    value={menuSearchKeyword}
+                    onChange={(e) => setMenuSearchKeyword(e.target.value)}
+                    placeholder="Tìm chức năng"
+                    aria-label="Tìm chức năng"
+                    style={{
+                      flex: 1,
+                      minWidth: 0,
+                      border: 'none',
+                      outline: 'none',
+                      background: 'transparent',
+                      fontSize: 13,
+                      color: '#182F32',
+                    }}
+                  />
+                  {menuSearchKeyword ? (
+                    <button
+                      type="button"
+                      onClick={() => setMenuSearchKeyword('')}
+                      aria-label="Xoá tìm kiếm"
+                      style={{
+                        border: 'none',
+                        background: 'transparent',
+                        color: '#5B716C',
+                        cursor: 'pointer',
+                        display: 'inline-flex',
+                        padding: 0,
+                      }}
+                    >
+                      <X size={13} />
+                    </button>
+                  ) : (
+                    <kbd
+                      style={{
+                        fontSize: 11,
+                        fontWeight: 600,
+                        color: '#5B716C',
+                        background: '#FFFFFF',
+                        border: '1px solid #E4EAE7',
+                        borderRadius: 5,
+                        padding: '1px 6px',
+                        lineHeight: 1.4,
+                      }}
+                    >
+                      /
+                    </kbd>
+                  )}
+                </label>
+              </div>
+            )}
+
+            {/* Scrollable Navigation Tree */}
+            <nav
+              aria-label="Điều hướng chính"
+              style={{
+                flex: 1,
+                overflowY: 'auto',
+                padding: isSidebarCollapsed ? '4px 12px 16px' : '2px 10px 16px',
+              }}
+            >
+              {isSidebarCollapsed ? (
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+                  {filteredClusters.map((cluster) => {
+                    const isClusterCurrent = activeClusterId === cluster.id;
+                    return (
+                      <button
+                        key={cluster.id}
+                        type="button"
+                        onClick={() => navigate(cluster.items[0]?.to || cluster.to)}
+                        title={cluster.label}
+                        aria-label={cluster.label}
+                        style={{
+                          width: 44,
+                          height: 40,
+                          borderRadius: 10,
+                          border: 'none',
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          background: isClusterCurrent ? '#00674B' : 'transparent',
+                          color: isClusterCurrent ? '#FFFFFF' : '#3D5553',
+                        }}
+                      >
+                        <SidebarIcon name={cluster.icon} />
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : filteredClusters.length === 0 ? (
+                <div style={{ padding: '16px 12px', fontSize: 12.5, color: '#5B716C', textAlign: 'center' }}>
+                  Không tìm thấy chức năng "{menuSearchKeyword}"
+                </div>
+              ) : (
+                <>
+                  {opsClusters.length > 0 && (
+                    <div style={{ marginBottom: 12 }}>
+                      <div
+                        style={{
+                          fontSize: 11.5,
+                          fontWeight: 600,
+                          color: '#5B716C',
+                          padding: '6px 12px 6px',
+                        }}
+                      >
+                        Vận hành
+                      </div>
+                      {opsClusters.map(renderSmartpostCluster)}
+                    </div>
+                  )}
+
+                  {mgmtClusters.length > 0 && (
+                    <div>
+                      <div
+                        style={{
+                          fontSize: 11.5,
+                          fontWeight: 600,
+                          color: '#5B716C',
+                          padding: '6px 12px 6px',
+                        }}
+                      >
+                        Quản lý
+                      </div>
+                      {mgmtClusters.map(renderSmartpostCluster)}
+                    </div>
+                  )}
+                </>
+              )}
+            </nav>
+          </div>
+        </Layout.Sider>
+
+        {/* Right Workspace Column */}
+        <Layout style={{ background: '#F4F7F6', minWidth: 0 }}>
+          {/* Top Header Bar (58px, sits ONLY above right workspace) */}
+          <Layout.Header
+            style={{
+              height: 58,
+              lineHeight: '58px',
+              background: '#FFFFFF',
+              borderBottom: '1px solid #E4EAE7',
+              padding: '0 22px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 16,
+              position: 'sticky',
+              top: 0,
+              zIndex: 20,
+            }}
+          >
+            {/* Left: Sidebar Toggle + Global Tracking Search */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, flex: 1 }}>
+              <button
+                type="button"
+                onClick={toggleSidebar}
+                title={isSidebarCollapsed ? 'Mở rộng menu (Ctrl+B)' : 'Thu gọn menu (Ctrl+B)'}
+                aria-label="Bật tắt thanh điều hướng"
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 8,
+                  border: 'none',
+                  background: 'transparent',
+                  color: '#5B716C',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  flexShrink: 0,
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = '#F4F7F6';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'transparent';
+                }}
+              >
+                <PanelLeft size={18} strokeWidth={1.8} />
+              </button>
+
+              <form
+                onSubmit={onQuickSearch}
+                role="search"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  width: '100%',
+                  maxWidth: 340,
+                  height: 36,
+                  padding: '0 12px',
+                  borderRadius: 10,
+                  border: '1px solid #E4EAE7',
+                  background: '#FFFFFF',
+                }}
+              >
+                <Search size={15} strokeWidth={2} style={{ color: '#5B716C', flexShrink: 0 }} aria-hidden="true" />
+                <input
+                  type="text"
+                  value={quickSearchCode}
+                  onChange={(event) => setQuickSearchCode(event.target.value)}
+                  placeholder="Tra mã đơn, số điện thoại"
+                  aria-label="Tra mã đơn, số điện thoại"
+                  style={{
+                    flex: 1,
+                    minWidth: 0,
+                    border: 'none',
+                    outline: 'none',
+                    background: 'transparent',
+                    fontSize: 13.5,
+                    color: '#182F32',
+                  }}
+                />
+              </form>
+            </div>
+
+            {/* Right: Live Clock + Hub Pill + Bell + Warm Yellow Avatar Menu */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0 }}>
+              <div
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'flex-end',
+                  lineHeight: 1.25,
+                  fontVariantNumeric: 'tabular-nums',
+                }}
+              >
+                <span style={{ fontSize: 13.5, fontWeight: 700, color: '#182F32' }}>{headerTimeStr}</span>
+                <span style={{ fontSize: 11.5, color: '#5B716C' }}>{headerDateStr}</span>
+              </div>
+
+              {currentOperatorHub && (
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 7,
+                    height: 36,
+                    padding: '0 12px',
+                    borderRadius: 10,
+                    background: '#FFFFFF',
+                    border: '1px solid #E4EAE7',
+                    color: '#182F32',
+                    fontSize: 13,
+                    fontWeight: 600,
+                    maxWidth: 240,
+                  }}
+                  title={`Bưu cục: ${currentOperatorHub.name} (${currentOperatorHub.code})\nĐịa chỉ: ${currentOperatorHubAddress || 'Đang cập nhật'}`}
+                >
+                  <Building2 size={15} style={{ color: '#00674B', flexShrink: 0 }} aria-hidden="true" />
+                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {currentOperatorHub.name}
+                  </span>
+                </div>
+              )}
+
+              <button
+                ref={notificationsBellRef}
+                type="button"
+                aria-label={`Thông báo mới trong ngày (${todayNotifs.totalCount})`}
+                aria-expanded={isNotificationsOpen}
+                aria-haspopup="dialog"
+                onClick={() => setIsNotificationsOpen((prev) => !prev)}
+                title="Thông báo mới trong ngày"
+                style={{
+                  position: 'relative',
+                  width: 36,
+                  height: 36,
+                  borderRadius: 10,
+                  border: '1px solid #E4EAE7',
+                  background: '#FFFFFF',
+                  color: '#3D5553',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                }}
+              >
+                <Bell size={16} strokeWidth={2} aria-hidden="true" />
+                {todayNotifs.totalCount > 0 && (
+                  <span className="ops-bell-count-badge">
+                    {todayNotifs.totalCount > 99 ? '99+' : todayNotifs.totalCount}
+                  </span>
+                )}
+              </button>
+
+              <OpsUserAccountMenu
+                session={session}
+                operatorName={operatorName}
+                operatorInitial={operatorInitial}
+                roleText={roleText}
+                opsTierMeta={opsTierMeta}
+                currentOperatorHub={currentOperatorHub}
+                currentOperatorHubAddress={currentOperatorHubAddress}
+                onLogout={onLogout}
+                isLoggingOut={logoutMutation.isPending}
+                variant="func"
+                isNotificationsOpen={isNotificationsOpen}
+                notificationCount={todayNotifs.totalCount}
+                onToggleNotifications={() => setIsNotificationsOpen((prev) => !prev)}
+              />
+            </div>
+          </Layout.Header>
+
+          {/* Main Workspace Canvas */}
+          <Layout.Content
+            style={{
+              background: '#F4F7F6',
+              minHeight: 'calc(100vh - 58px)',
+              padding: 0,
+            }}
+          >
             <Outlet />
-          </section>
-        </main>
-      </div>
-      </div>
+          </Layout.Content>
+        </Layout>
+      </Layout>
       <GlobalChatBubble />
       <OpsNotificationsModal
         isOpen={isNotificationsOpen}

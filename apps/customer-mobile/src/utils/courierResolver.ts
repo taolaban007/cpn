@@ -102,7 +102,7 @@ export function resolveCourierContextForOrder(params: CourierContextParams): Cou
     role: 'UNASSIGNED',
     cardTitle: deliveryPhase ? 'Thông tin bưu tá giao hàng' : 'Chờ điều phối lấy hàng',
     badgeLabel: deliveryPhase ? 'Chưa có thông tin phân công' : 'Chờ phân công',
-    badgeBg: '#F1F5F9', badgeTextColor: '#475569', badgeBorder: '#CBD5E1',
+    badgeBg: '#F1F5F9', badgeTextColor: '#475569', badgeBorder: '#CFDAD5',
     statusDescription: deliveryPhase ? 'Chưa có thông tin phân công bưu tá giao hàng cho đơn này.' : 'Đang chờ phân công bưu tá lấy hàng.',
     hubLabel,
     isPickup: false, isDelivery: false, isInTransit: false, isUnassigned: true,
@@ -113,7 +113,7 @@ export function resolveCourierContextForOrder(params: CourierContextParams): Cou
   if (!deliveryPhase && transitPhase) {
     return {
       ...base, role: 'IN_TRANSIT', cardTitle: 'Vận chuyển trung chuyển', badgeLabel: 'Đang chuyển Hub',
-      badgeBg: '#ECFDF3', badgeTextColor: '#0C7D41', badgeBorder: '#A7F3D0',
+      badgeBg: '#E7F4EE', badgeTextColor: '#00674B', badgeBorder: '#A7F3D0',
       statusDescription: 'Kiện hàng đang luân chuyển trên mạng lưới. Thông tin bưu tá giao hàng sẽ hiển thị khi có phân công.',
       hubLabel: text(params.currentHubCode) || text(params.receiverHubCode) || 'Bưu cục trung chuyển',
       isInTransit: true, isUnassigned: false,

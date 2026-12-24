@@ -241,7 +241,7 @@ export function HomeScreen({ navigation }: Props): React.JSX.Element {
             onPress={() => setIsChatOpen(true)}
           >
             <View style={styles.tagBadge}>
-              <MaterialCommunityIcons name="robot" size={12} color="#0C7D41" />
+              <MaterialCommunityIcons name="robot" size={12} color="#00674B" />
               <Text style={styles.tagBadgeText}>AI BOT</Text>
             </View>
             <Text style={styles.floatingTagText}>Hỗ trợ tra cứu vận đơn 24/7</Text>
@@ -312,7 +312,7 @@ const styles = StyleSheet.create({
   tagBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,
@@ -323,18 +323,18 @@ const styles = StyleSheet.create({
   tagBadgeText: {
     fontSize: 9.5,
     fontWeight: '800',
-    color: '#0C7D41',
+    color: '#00674B',
     letterSpacing: 0.5,
   },
   floatingTagText: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#15241C',
+    color: '#182F32',
   },
   floatingBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#0C7D41',
+    backgroundColor: '#00674B',
     paddingLeft: 8,
     paddingRight: 16,
     paddingVertical: 8,

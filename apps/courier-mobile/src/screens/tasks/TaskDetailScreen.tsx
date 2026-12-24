@@ -797,7 +797,7 @@ const styles = StyleSheet.create({
     color: theme.colors.textMuted,
   },
   heroCard: {
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     borderColor: '#A7F3D0',
     gap: theme.spacing.sm,
   },
@@ -934,7 +934,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   callActionButton: {
-    backgroundColor: '#0C7D41',
+    backgroundColor: '#00674B',
   },
   midActionButton: {
     backgroundColor: '#0F766E',

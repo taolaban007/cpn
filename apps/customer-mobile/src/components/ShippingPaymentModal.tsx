@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   amountCard: {
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     borderWidth: 1,
     borderColor: '#A7F3D0',
     borderRadius: 14,
@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 8,

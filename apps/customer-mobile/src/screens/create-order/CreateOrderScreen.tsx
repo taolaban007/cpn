@@ -2251,7 +2251,7 @@ const styles = StyleSheet.create({
     padding: 10,
     marginTop: 4,
     borderWidth: 1,
-    borderColor: '#cbd5e1',
+    borderColor: '#CFDAD5',
   },
   formulaHelpTitle: {
     fontSize: 11.5,
@@ -2519,7 +2519,7 @@ const styles = StyleSheet.create({
   },
   payerCardActive: {
     borderColor: colors.primary,
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
   },
   payerHeaderRow: {
     flexDirection: 'row',
@@ -2540,7 +2540,7 @@ const styles = StyleSheet.create({
     color: colors.textMuted,
   },
   payMethodBox: {
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     borderWidth: 1,
     borderColor: '#A7F3D0',
     borderRadius: 12,
@@ -2550,7 +2550,7 @@ const styles = StyleSheet.create({
   payMethodTitle: {
     fontSize: 11,
     fontWeight: '800',
-    color: '#166534',
+    color: '#004E3C',
   },
   payMethodRow: {
     flexDirection: 'row',
@@ -2583,7 +2583,7 @@ const styles = StyleSheet.create({
   },
   payMethodHint: {
     fontSize: 11,
-    color: '#166534',
+    color: '#004E3C',
     lineHeight: 16,
   },
   receiverPayNotice: {

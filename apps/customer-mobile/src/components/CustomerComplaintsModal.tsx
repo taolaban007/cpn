@@ -825,7 +825,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F8FAFC',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     padding: 12,
     fontSize: 13,
     color: '#0F172A',
@@ -841,7 +841,7 @@ const styles = StyleSheet.create({
   bankPayoutTitle: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#166534',
+    color: '#004E3C',
     marginBottom: 8,
   },
   categoryGrid: {
@@ -1053,7 +1053,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F8FAFC',
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 12,

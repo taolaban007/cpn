@@ -415,7 +415,7 @@ const styles = StyleSheet.create({
   modeButton: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#cbd5e1',
+    borderColor: '#CFDAD5',
     borderRadius: 10,
     backgroundColor: '#ffffff',
     alignItems: 'center',
@@ -443,7 +443,7 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#cbd5e1',
+    borderColor: '#CFDAD5',
     borderRadius: 10,
     backgroundColor: '#ffffff',
     paddingHorizontal: 12,
@@ -467,7 +467,7 @@ const styles = StyleSheet.create({
   secondaryButton: {
     backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: '#cbd5e1',
+    borderColor: '#CFDAD5',
     borderRadius: 10,
     paddingVertical: 12,
     alignItems: 'center',
@@ -496,7 +496,7 @@ const styles = StyleSheet.create({
   resultCard: {
     borderWidth: 1,
     borderColor: '#A7F3D0',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     borderRadius: 10,
     padding: 12,
     marginBottom: 12,
@@ -507,7 +507,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   resultText: {
-    color: '#166534',
+    color: '#004E3C',
     marginBottom: 4,
   },
   errorText: {
@@ -518,7 +518,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: '#cbd5e1',
+    borderColor: '#CFDAD5',
     borderRadius: 10,
     paddingVertical: 12,
     alignItems: 'center',

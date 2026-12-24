@@ -662,7 +662,7 @@ const styles = StyleSheet.create({
   emptyState: {
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     borderRadius: 10,
     minHeight: 94,
     alignItems: 'center',
@@ -685,7 +685,7 @@ const styles = StyleSheet.create({
   },
   listItemSelected: {
     borderColor: '#93C5FD',
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
   },
   checkbox: {
     width: 22,

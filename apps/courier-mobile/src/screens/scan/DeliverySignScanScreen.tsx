@@ -185,7 +185,7 @@ export function DeliverySignScanScreen({
           onPress={() => setIsCameraCollapsed(false)}
           style={styles.collapsedCameraBar}
         >
-          <Ionicons name="camera-outline" size={20} color="#0C7D41" />
+          <Ionicons name="camera-outline" size={20} color="#00674B" />
           <Text style={styles.collapsedCameraBarText}>Bật camera để quét ký nhận</Text>
           <Ionicons name="chevron-down" size={16} color="#64748B" style={styles.expandIcon} />
         </Pressable>
@@ -381,7 +381,7 @@ const styles = StyleSheet.create({
     marginTop: 14,
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: '#CBD5E1',
+    borderColor: '#CFDAD5',
     borderRadius: 10,
     minHeight: 112,
     alignItems: 'center',
@@ -411,7 +411,7 @@ const styles = StyleSheet.create({
     ...theme.shadow.sm,
   },
   collapsedCameraBarText: {
-    color: '#0C7D41',
+    color: '#00674B',
     fontWeight: '700',
     fontSize: 14,
   },

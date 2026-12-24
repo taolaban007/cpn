@@ -1,19 +1,19 @@
 export const palette = {
-  navy900: '#0C7D41',
-  navy800: '#166534',
-  navy700: '#00923F',
-  sky100: '#ECFDF3',
-  slate900: '#15241C',
-  slate700: '#52616B',
-  slate500: '#78858C',
-  slate300: '#CBD5E1',
-  slate200: '#DEE5E0',
-  slate100: '#F6F8F7',
+  navy900: '#00674B',
+  navy800: '#004E3C',
+  navy700: '#007652',
+  sky100: '#E7F4EE',
+  slate900: '#182F32',
+  slate700: '#3D5553',
+  slate500: '#5B716C',
+  slate300: '#CFDAD5',
+  slate200: '#E4EAE7',
+  slate100: '#F4F7F6',
   surface: '#FFFFFF',
-  background: '#F6F8F7',
-  success: '#166534',
-  warning: '#854D0E',
-  danger: '#B42318',
+  background: '#F4F7F6',
+  success: '#058464',
+  warning: '#8A5A00',
+  danger: '#D4483A',
 } as const;
 
 export const theme = {
@@ -49,7 +49,7 @@ export const theme = {
   },
   shadow: {
     card: {
-      shadowColor: '#1E1B4B',
+      shadowColor: '#182F32',
       shadowOpacity: 0.06,
       shadowOffset: { width: 0, height: 6 },
       shadowRadius: 12,

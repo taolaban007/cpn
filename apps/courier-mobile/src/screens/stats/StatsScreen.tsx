@@ -115,7 +115,7 @@ export function StatsScreen(): React.JSX.Element {
       value: `${completedCount} nhiệm vụ`,
       iconName: 'checkmark-circle-outline' as const,
       iconColor: '#2563EB',
-      iconBgColor: '#ECFDF3',
+      iconBgColor: '#E7F4EE',
       onPress: () =>
         navigation.navigate('TaskList', {
           initialTaskType: 'ALL',
@@ -180,7 +180,7 @@ export function StatsScreen(): React.JSX.Element {
                     <View
                       style={[
                         styles.progressSegment,
-                        { backgroundColor: '#00923F', flex: assignedCount },
+                        { backgroundColor: '#007652', flex: assignedCount },
                       ]}
                     />
                   ) : null}
@@ -206,7 +206,7 @@ export function StatsScreen(): React.JSX.Element {
               </View>
 
               <View style={styles.heroLegendItem}>
-                <View style={[styles.legendDot, { backgroundColor: '#00923F' }]} />
+                <View style={[styles.legendDot, { backgroundColor: '#007652' }]} />
                 <Text style={styles.legendText} numberOfLines={1}>
                   Đang xử lý: {assignedCount}
                 </Text>
@@ -373,7 +373,7 @@ export function StatsScreen(): React.JSX.Element {
                   trendType={assignedCount > 0 ? 'up' : 'neutral'}
                   iconName="time"
                   accentColor="#2563EB"
-                  accentBgColor="#ECFDF3"
+                  accentBgColor="#E7F4EE"
                 />
                 <StatsOverviewCard
                   label="Đã hủy"
@@ -403,7 +403,7 @@ export function StatsScreen(): React.JSX.Element {
               <Text style={styles.sectionTitle}>Phân loại vận hành</Text>
               <View style={styles.breakdownCard}>
                 <View style={styles.breakdownRow}>
-                  <View style={[styles.breakdownIconWrap, { backgroundColor: '#ECFDF3', borderColor: '#A7F3D0' }]}>
+                  <View style={[styles.breakdownIconWrap, { backgroundColor: '#E7F4EE', borderColor: '#A7F3D0' }]}>
                     <Ionicons name="paper-plane-outline" size={16} color="#2563EB" />
                   </View>
                   <View style={styles.breakdownTextWrap}>
@@ -670,7 +670,7 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   breakdownValueBadge: {
-    backgroundColor: '#ECFDF3',
+    backgroundColor: '#E7F4EE',
     borderWidth: 1,
     borderColor: '#A7F3D0',
     paddingHorizontal: 8,
@@ -755,7 +755,7 @@ const styles = StyleSheet.create({
   earningsNetLabel: {
     fontSize: 9.5,
     fontWeight: '700',
-    color: '#166534',
+    color: '#004E3C',
     textTransform: 'uppercase',
   },
   earningsNetValue: {

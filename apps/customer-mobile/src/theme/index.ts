@@ -1,25 +1,28 @@
+/**
+ * Synchronized with Smartpost Văn Minh palette (https://cpn-overview.vercel.app/don-hang/tao-don)
+ */
 export const colors = {
-  primary: '#0C7D41',
-  primaryLight: '#ECFDF3',
-  primaryDark: '#166534',
-  accent: '#FEE800',
-  background: '#F6F8F7',
+  primary: '#00674B',
+  primaryLight: '#E7F4EE',
+  primaryDark: '#004E3C',
+  accent: '#FFDB4D',
+  background: '#F4F7F6',
   surface: '#FFFFFF',
-  surfaceSubtle: '#F6F8F7',
-  textPrimary: '#15241C',
-  textSecondary: '#52616B',
-  textMuted: '#78858C',
-  border: '#DEE5E0',
-  borderSubtle: '#E8EEEA',
-  borderFocus: '#0C7D41',
-  success: '#166534',
-  successLight: '#ECFDF3',
-  warning: '#854D0E',
-  warningLight: '#FFF7DF',
-  danger: '#B42318',
-  dangerLight: '#FEF3F2',
-  info: '#175C99',
-  infoLight: '#ECFDF3',
+  surfaceSubtle: '#F4F7F6',
+  textPrimary: '#182F32',
+  textSecondary: '#3D5553',
+  textMuted: '#5B716C',
+  border: '#E4EAE7',
+  borderSubtle: '#E6ECEA',
+  borderFocus: '#00674B',
+  success: '#058464',
+  successLight: '#E0F4EB',
+  warning: '#8A5A00',
+  warningLight: '#FFF1CC',
+  danger: '#D4483A',
+  dangerLight: '#FFE6E1',
+  info: '#3F7FD6',
+  infoLight: '#E4EEFF',
 } as const;
 
 export const spacing = {
@@ -42,21 +45,21 @@ export const borderRadius = {
 
 export const shadows = {
   sm: {
-    shadowColor: '#0C7D41',
+    shadowColor: '#182F32',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
     shadowRadius: 3,
     elevation: 2,
   },
   md: {
-    shadowColor: '#0C7D41',
+    shadowColor: '#182F32',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.08,
     shadowRadius: 10,
     elevation: 4,
   },
   lg: {
-    shadowColor: '#0C7D41',
+    shadowColor: '#182F32',
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.12,
     shadowRadius: 16,

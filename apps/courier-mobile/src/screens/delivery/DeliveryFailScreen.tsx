@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
     backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: '#cbd5e1',
+    borderColor: '#CFDAD5',
     borderRadius: 10,
     paddingVertical: 12,
     alignItems: 'center',

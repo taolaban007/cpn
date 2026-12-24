@@ -111,34 +111,80 @@ export function OpsUserAccountMenu({
 
   return (
     <div className="ops-user-menu-wrapper" ref={containerRef}>
-      {/* Trigger Button */}
+      {/* Trigger Button — 100% Smartpost Văn Minh Warm Yellow Avatar */}
       <button
         type="button"
-        className={
-          isTopbar
-            ? 'ops-topbar-profile ops-topbar-profile--button'
-            : 'ops-func-user ops-func-user--button'
-        }
         onClick={() => setIsDropdownOpen((prev) => !prev)}
         aria-expanded={isDropdownOpen}
         aria-haspopup="true"
         aria-label="Tài khoản người dùng"
         title="Bấm để xem thông tin tài khoản, thông báo hoặc đăng xuất"
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 9,
+          padding: '4px 8px 4px 4px',
+          borderRadius: 10,
+          border: 'none',
+          background: 'transparent',
+          cursor: 'pointer',
+          lineHeight: 1.2,
+          textAlign: 'left',
+        }}
       >
-        <span className={isTopbar ? 'ops-topbar-avatar' : 'ops-func-user-avatar'}>
+        <span
+          style={{
+            width: 34,
+            height: 34,
+            borderRadius: '50%',
+            background: '#FFE99A',
+            color: '#182F32',
+            fontWeight: 700,
+            fontSize: 13,
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexShrink: 0,
+            border: '1px solid #F5CB25',
+          }}
+        >
           {operatorInitial}
         </span>
-        <span className={isTopbar ? 'ops-topbar-user' : 'ops-func-user-name'}>
-          {operatorName}
+        <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+          <span
+            style={{
+              fontSize: 13.5,
+              fontWeight: 700,
+              color: '#182F32',
+              maxWidth: 140,
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {session?.user.displayName || operatorName}
+          </span>
+          <span
+            style={{
+              fontSize: 11.5,
+              color: '#5B716C',
+              fontWeight: 500,
+              maxWidth: 140,
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {roleText.split(',')[0]}
+          </span>
         </span>
-        {isTopbar && <span className="ops-topbar-role">{roleText}</span>}
         <ChevronDown
-          className="ops-user-menu-chevron"
-          size={18}
+          size={15}
           style={{
-            color: '#64748b',
+            color: '#5B716C',
             transition: 'transform 0.2s ease',
             transform: isDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+            flexShrink: 0,
           }}
           aria-hidden="true"
         />

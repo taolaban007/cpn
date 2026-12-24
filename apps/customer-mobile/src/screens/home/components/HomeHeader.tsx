@@ -49,7 +49,7 @@ export function HomeHeader({
                 <Ionicons
                   name="checkmark-circle"
                   size={17}
-                  color="#FEE800"
+                  color="#FFDB4D"
                   style={styles.verifiedBadge}
                 />
               </View>
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   heroBackground: {
-    backgroundColor: '#0C7D41',
+    backgroundColor: '#00674B',
     paddingTop: spacing.xl + 20,
     paddingHorizontal: 0,
     paddingBottom: spacing.xxl + 24,
@@ -232,9 +232,9 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#FEE800',
+    backgroundColor: '#FFDB4D',
     borderWidth: 1.5,
-    borderColor: '#0C7D41',
+    borderColor: '#00674B',
   },
   badgeDot: {
     position: 'absolute',

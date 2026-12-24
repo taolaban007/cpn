@@ -238,19 +238,19 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   resultTitle: {
-    color: '#166534',
+    color: '#004E3C',
     fontWeight: '700',
     marginBottom: 6,
   },
   resultText: {
-    color: '#166534',
+    color: '#004E3C',
     marginBottom: 4,
   },
   retryButton: {
     marginTop: 12,
     backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: '#cbd5e1',
+    borderColor: '#CFDAD5',
     borderRadius: 10,
     paddingVertical: 12,
     alignItems: 'center',

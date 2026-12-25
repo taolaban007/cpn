@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import type { OtpRecord as PrismaOtpRecord, Prisma } from '@prisma/client';
 
 import type {
@@ -43,6 +43,14 @@ export class OtpRecordPrismaRepository extends OtpRecordRepository {
     const verifiedAt = input.verifiedAt ? new Date(input.verifiedAt) : new Date();
 
     if (latestRecord) {
+      const expectedCode = latestRecord.otpCode?.trim() ?? '';
+      const providedCode = input.otpCode?.trim() ?? '';
+      if (expectedCode.length > 0 && providedCode.length > 0 && expectedCode !== providedCode) {
+        throw new BadRequestException(
+          'Mã OTP không chính xác. Vui lòng kiểm tra lại mã OTP người nhận cung cấp.',
+        );
+      }
+
       const record = await this.prisma.otpRecord.update({
         where: { id: latestRecord.id },
         data: {

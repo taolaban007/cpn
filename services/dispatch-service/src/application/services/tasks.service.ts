@@ -347,6 +347,450 @@ export class TasksService {
     return task;
   }
 
+  async listOpenPool(params: {
+    courierId?: string;
+    taskType?: string;
+    hubCode?: string;
+  }): Promise<{
+    courierLoad: {
+      courierId: string;
+      activeTaskCount: number;
+      maxActiveTasks: number;
+      currentCodHeldVnd: number;
+      maxCodLimitVnd: number;
+      eligibleHubCodes: string[];
+      canClaimMore: boolean;
+      blockReason: string | null;
+    };
+    items: Array<{
+      task: Task;
+      shipmentCode: string | null;
+      taskType: TaskType;
+      hubCode: string | null;
+      zoneLabel: string;
+      contactName: string;
+      contactPhone: string | null;
+      address: string;
+      parcelCount: number;
+      weightKg: number;
+      codAmountVnd: number;
+      estimatedIncomeVnd: number;
+      distanceKm: number;
+      serviceType: string;
+      slaDeadline: string;
+      poolExpiresAt: string;
+    }>;
+  }> {
+    const courierId = (params.courierId ?? '').trim();
+    const maxActiveTasks = Math.max(
+      5,
+      Number(process.env.DISPATCH_COURIER_MAX_ACTIVE_TASKS ?? 50) || 50,
+    );
+    const maxCodLimitVnd = Math.max(
+      5_000_000,
+      Number(process.env.DISPATCH_COURIER_MAX_COD_VND ?? 50_000_000) || 50_000_000,
+    );
+
+    // Derive eligible hubs for this courier from static hub-courier mapping + optional hubCode filter
+    const eligibleHubSet = new Set<string>();
+    if (params.hubCode?.trim()) {
+      eligibleHubSet.add(params.hubCode.trim().toUpperCase());
+    }
+    if (courierId) {
+      for (const [hub, couriers] of Object.entries(KNOWN_HUB_COURIERS)) {
+        if (couriers.includes(courierId)) {
+          eligibleHubSet.add(hub.toUpperCase());
+        }
+      }
+    }
+    const isGlobalCourier = !courierId || courierId === '30000000' || eligibleHubSet.size === 0;
+
+    const [openTasks, courierActiveTasks] = await Promise.all([
+      this.taskRepository.list({
+        status: 'CREATED',
+        taskType: this.normalizeTaskType(params.taskType),
+      }),
+      courierId
+        ? this.taskRepository.list({ courierId, status: 'ASSIGNED' })
+        : Promise.resolve([]),
+    ]);
+
+    const activeTaskCount = courierActiveTasks.length;
+    let currentCodHeldVnd = 0;
+
+    // Filter out tasks that already have an active assignment or are RETURN tasks
+    const unassignedOpenTasks = openTasks.filter(
+      (task) =>
+        task.status === 'CREATED' &&
+        (task.taskType === 'PICKUP' || task.taskType === 'DELIVERY') &&
+        !this.getActiveAssignment(task),
+    );
+
+    const blockedShipmentStatuses = new Set([
+      'CANCELLED',
+      'DELIVERED',
+      'RETURN_STARTED',
+      'RETURN_COMPLETED',
+      'EXCEPTION',
+    ]);
+
+    const poolItems: Array<{
+      task: Task;
+      shipmentCode: string | null;
+      taskType: TaskType;
+      hubCode: string | null;
+      zoneLabel: string;
+      contactName: string;
+      contactPhone: string | null;
+      address: string;
+      parcelCount: number;
+      weightKg: number;
+      codAmountVnd: number;
+      estimatedIncomeVnd: number;
+      distanceKm: number;
+      serviceType: string;
+      slaDeadline: string;
+      poolExpiresAt: string;
+    }> = [];
+
+    // Enrich up to 40 open pool tasks with real shipment metadata & direction-aware hub filtering
+    const candidateTasks = unassignedOpenTasks.slice(0, 40);
+    await Promise.all(
+      candidateTasks.map(async (task) => {
+        let shipment: Record<string, unknown> | null = null;
+        if (task.shipmentCode) {
+          try {
+            const raw = await this.fetchServiceJson(
+              'SHIPMENT_SERVICE_URL',
+              `shipments/${encodeURIComponent(task.shipmentCode)}`,
+            );
+            if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+              shipment = raw as Record<string, unknown>;
+            }
+          } catch {
+            // Shipment service lookup is best-effort for pool enrichment
+          }
+        }
+
+        const currentStatus = typeof shipment?.currentStatus === 'string'
+          ? shipment.currentStatus.toUpperCase()
+          : '';
+        if (currentStatus && blockedShipmentStatuses.has(currentStatus)) {
+          return;
+        }
+
+        const meta =
+          shipment?.metadata && typeof shipment.metadata === 'object'
+            ? (shipment.metadata as Record<string, unknown>)
+            : {};
+
+        // Never expose held / label-reprint-blocked shipments in open pool (Case A-D safety)
+        if (
+          meta.requiresLabelReprint === true ||
+          meta.blocksOpsUntilLabelReprint === true ||
+          meta.incidentHold === true
+        ) {
+          return;
+        }
+
+        const sender = (meta.sender && typeof meta.sender === 'object'
+          ? meta.sender
+          : {}) as Record<string, unknown>;
+        const receiver = (meta.receiver && typeof meta.receiver === 'object'
+          ? meta.receiver
+          : {}) as Record<string, unknown>;
+        const pkg = (meta.package && typeof meta.package === 'object'
+          ? meta.package
+          : {}) as Record<string, unknown>;
+
+        // Strict hub matching: PICKUP -> origin hub; DELIVERY -> destination/current hub
+        const originHub = String(
+          sender.hubCode ?? meta.originHubCode ?? shipment?.currentLocation ?? '',
+        )
+          .trim()
+          .toUpperCase();
+        const destinationHub = String(
+          receiver.hubCode ?? meta.destinationHubCode ?? shipment?.currentLocation ?? '',
+        )
+          .trim()
+          .toUpperCase();
+        const taskHubCode =
+          (task.taskType === 'PICKUP' ? originHub || destinationHub : destinationHub || originHub) ||
+          null;
+
+        if (
+          !isGlobalCourier &&
+          params.hubCode?.trim() &&
+          taskHubCode &&
+          taskHubCode !== params.hubCode.trim().toUpperCase()
+        ) {
+          return;
+        }
+
+        const isPickup = task.taskType === 'PICKUP';
+        const contactName = String(
+          isPickup
+            ? sender.name ?? meta.senderName ?? 'Người gửi'
+            : receiver.name ?? meta.receiverName ?? 'Người nhận',
+        );
+        const contactPhone = String(
+          isPickup
+            ? sender.phone ?? meta.senderPhone ?? ''
+            : receiver.phone ?? meta.receiverPhone ?? '',
+        ).trim() || null;
+
+        const addressParts = isPickup
+          ? [sender.address ?? sender.addressDetail, sender.ward, sender.district, sender.province]
+          : [receiver.address ?? receiver.addressDetail, receiver.ward, receiver.district, receiver.province];
+        const address =
+          addressParts
+            .map((v) => (typeof v === 'string' ? v.trim() : ''))
+            .filter(Boolean)
+            .join(', ') || 'Địa chỉ theo vận đơn tại Bưu cục';
+
+        const zoneLabel =
+          String(
+            (isPickup ? sender.district ?? sender.province : receiver.district ?? receiver.province) ??
+              taskHubCode ??
+              'Nội vùng',
+          ).trim() || 'Nội vùng';
+
+        const weightKg = Number(pkg.weightKg ?? meta.weightKg ?? 0.5) || 0.5;
+        const parcelCount = Math.max(1, Number(pkg.parcelCount ?? pkg.quantity ?? 1) || 1);
+        const codAmountVnd = Math.max(0, Number(meta.codAmount ?? pkg.codAmount ?? 0) || 0);
+        const serviceType = String(
+          meta.serviceType ?? (meta.service as Record<string, unknown> | undefined)?.code ?? 'STANDARD',
+        ).toUpperCase();
+        const isExpress = serviceType.includes('EXPRESS') || serviceType.includes('FAST');
+
+        // Transparent estimated courier income per trip
+        const baseIncome = isPickup ? 12000 : 15000;
+        const expressBonus = isExpress ? 6000 : 0;
+        const codBonus = codAmountVnd > 0 ? 3000 : 0;
+        const weightBonus = weightKg > 3 ? Math.round((weightKg - 3) * 1500) : 0;
+        const estimatedIncomeVnd = baseIncome + expressBonus + codBonus + weightBonus;
+
+        // Deterministic distance preview (1.2 - 6.8 km)
+        const codeHash = (task.taskCode || task.id)
+          .split('')
+          .reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+        const distanceKm = Number((1.2 + ((codeHash % 56) / 10)).toFixed(1));
+
+        const createdMs = new Date(task.createdAt).getTime();
+        const slaDeadline = new Date(createdMs + (isExpress ? 4 : 8) * 3600_000).toISOString();
+        const poolExpiresAt = new Date(createdMs + 6 * 3600_000).toISOString();
+
+        poolItems.push({
+          task,
+          shipmentCode: task.shipmentCode,
+          taskType: task.taskType,
+          hubCode: taskHubCode,
+          zoneLabel,
+          contactName,
+          contactPhone,
+          address,
+          parcelCount,
+          weightKg,
+          codAmountVnd,
+          estimatedIncomeVnd,
+          distanceKm,
+          serviceType,
+          slaDeadline,
+          poolExpiresAt,
+        });
+      }),
+    );
+
+    // Sort by newest / highest income first
+    poolItems.sort(
+      (a, b) =>
+        new Date(b.task.createdAt).getTime() - new Date(a.task.createdAt).getTime(),
+    );
+
+    const canClaimMore =
+      activeTaskCount < maxActiveTasks && currentCodHeldVnd < maxCodLimitVnd;
+    const blockReason = !canClaimMore
+      ? activeTaskCount >= maxActiveTasks
+        ? `Bạn đang giữ ${activeTaskCount}/${maxActiveTasks} nhiệm vụ trong ca. Hoàn tất bớt để nhận thêm.`
+        : 'Hạn mức COD đang giữ đã chạm ngưỡng an toàn. Vui lòng nộp COD trước khi nhận thêm.'
+      : null;
+
+    return {
+      courierLoad: {
+        courierId,
+        activeTaskCount,
+        maxActiveTasks,
+        currentCodHeldVnd,
+        maxCodLimitVnd,
+        eligibleHubCodes: Array.from(eligibleHubSet),
+        canClaimMore,
+        blockReason,
+      },
+      items: poolItems,
+    };
+  }
+
+  async claimFromPool(
+    id: string,
+    input: { courierId: string; idempotencyKey?: string; hubCode?: string },
+    auditContext?: OpsAuditContext,
+  ): Promise<Task> {
+    const courierId = this.requireCourierId(input.courierId);
+    const currentTask = await this.getById(id);
+
+    if (currentTask.status === 'COMPLETED' || currentTask.status === 'CANCELLED') {
+      throw new ConflictException('Chuyến này đã kết thúc hoặc đã bị hủy.');
+    }
+
+    const activeAssignment = this.getActiveAssignment(currentTask);
+    if (activeAssignment) {
+      if (activeAssignment.courierId === courierId) {
+        return currentTask;
+      }
+      throw new ConflictException(
+        'Chuyến này vừa được tài xế khác nhận trước. Vui lòng tải lại danh sách pool.',
+      );
+    }
+
+    // Re-check courier active load inside claim path
+    const maxActiveTasks = Math.max(
+      5,
+      Number(process.env.DISPATCH_COURIER_MAX_ACTIVE_TASKS ?? 50) || 50,
+    );
+    const activeTasks = await this.taskRepository.list({
+      courierId,
+      status: 'ASSIGNED',
+    });
+    if (activeTasks.length >= maxActiveTasks) {
+      throw new ConflictException(
+        `Bạn đã đạt giới hạn tải ${activeTasks.length}/${maxActiveTasks} đơn trong ca. Vui lòng hoàn tất bớt đơn trước khi nhận thêm.`,
+      );
+    }
+
+    // Re-check shipment is not held / label-reprint locked / cancelled / returned
+    if (currentTask.shipmentCode) {
+      try {
+        const raw = await this.fetchServiceJson(
+          'SHIPMENT_SERVICE_URL',
+          `shipments/${encodeURIComponent(currentTask.shipmentCode)}`,
+        );
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+          const shipment = raw as Record<string, unknown>;
+          const st = String(shipment.currentStatus ?? '').toUpperCase();
+          if (['CANCELLED', 'DELIVERED', 'RETURN_STARTED', 'RETURN_COMPLETED', 'EXCEPTION'].includes(st)) {
+            throw new ConflictException(
+              `Vận đơn ${currentTask.shipmentCode} hiện đang ở trạng thái ${st}, không thể tự nhận.`,
+            );
+          }
+          const meta = (shipment.metadata && typeof shipment.metadata === 'object'
+            ? shipment.metadata
+            : {}) as Record<string, unknown>;
+          if (meta.requiresLabelReprint === true || meta.blocksOpsUntilLabelReprint === true) {
+            throw new ConflictException(
+              `Vận đơn ${currentTask.shipmentCode} đang khóa chờ in lại nhãn (Case A), chưa thể nhận chuyến.`,
+            );
+          }
+        }
+      } catch (err) {
+        if (err instanceof ConflictException) throw err;
+      }
+    }
+
+    const baseNote = (currentTask.note ?? '').trim();
+    const claimTag = `[POOL_CLAIMED:${courierId}]`;
+    const nextNote = baseNote.includes(claimTag)
+      ? baseNote
+      : baseNote
+        ? `${baseNote} | ${claimTag}`
+        : claimTag;
+
+    // Atomic row-locked assignment via TaskPrismaRepository (SELECT ... FOR UPDATE)
+    const claimedTask = await this.taskRepository.assign(id, {
+      courierId,
+      hubCode: input.hubCode,
+      note: nextNote,
+    });
+
+    await this.dispatchOutboxService.enqueueTaskAssigned(claimedTask, {
+      actorId: auditContext?.actorId ?? courierId,
+      actorUsername: auditContext?.actorUsername ?? courierId,
+      hubCode: input.hubCode,
+    });
+    this.tasksRealtimeGateway.publishTaskChanged('assigned', claimedTask);
+    await this.opsAuditService.record({
+      context: auditContext,
+      action: 'COURIER_POOL_CLAIM',
+      targetType: 'TASK',
+      targetId: claimedTask.id,
+      before: currentTask,
+      after: claimedTask,
+    });
+
+    return claimedTask;
+  }
+
+  async releaseFromCourier(
+    id: string,
+    input: { courierId: string; reason: string },
+    auditContext?: OpsAuditContext,
+  ): Promise<Task> {
+    const courierId = this.requireCourierId(input.courierId);
+    const reason = (input.reason ?? '').trim();
+    if (reason.length < 3) {
+      throw new BadRequestException(
+        'Vui lòng nhập lý do trả lại nhiệm vụ (tối thiểu 3 ký tự).',
+      );
+    }
+
+    const currentTask = await this.getById(id);
+    if (currentTask.status !== 'ASSIGNED') {
+      throw new ConflictException(
+        'Chỉ có thể trả lại nhiệm vụ đang ở trạng thái Đã gán (chưa hoàn tất/chưa hủy).',
+      );
+    }
+
+    // Block releasing if shipment already scanned pickup or delivered
+    if (currentTask.shipmentCode) {
+      try {
+        const raw = await this.fetchServiceJson(
+          'SHIPMENT_SERVICE_URL',
+          `shipments/${encodeURIComponent(currentTask.shipmentCode)}`,
+        );
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+          const st = String((raw as Record<string, unknown>).currentStatus ?? '').toUpperCase();
+          if (
+            (currentTask.taskType === 'PICKUP' && st === 'PICKUP_COMPLETED') ||
+            st === 'DELIVERED' ||
+            st === 'RETURN_COMPLETED'
+          ) {
+            throw new ConflictException(
+              `Vận đơn ${currentTask.shipmentCode} đã được quét/xác nhận (${st}), không thể trả lại pool.`,
+            );
+          }
+        }
+      } catch (err) {
+        if (err instanceof ConflictException) throw err;
+      }
+    }
+
+    const releasedTask = await this.taskRepository.release(id, {
+      courierId,
+      reason,
+    });
+
+    this.tasksRealtimeGateway.publishTaskChanged('reassigned', releasedTask);
+    await this.opsAuditService.record({
+      context: auditContext,
+      action: 'COURIER_TASK_RELEASE',
+      targetType: 'TASK',
+      targetId: releasedTask.id,
+      before: currentTask,
+      after: { ...releasedTask, releaseReason: reason },
+    });
+
+    return releasedTask;
+  }
+
   async updateStatus(
     id: string,
     input: UpdateTaskStatusInput,

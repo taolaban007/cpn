@@ -15,6 +15,10 @@ export abstract class TaskRepository {
   abstract create(input: CreateTaskInput): Promise<Task>;
   abstract assign(id: string, input: AssignTaskInput): Promise<Task>;
   abstract reassign(id: string, input: ReassignTaskInput): Promise<Task>;
+  abstract release(
+    id: string,
+    input: { courierId: string; reason: string },
+  ): Promise<Task>;
   abstract updateStatus(id: string, input: UpdateTaskStatusInput): Promise<Task>;
   abstract updatePickupRequestId(id: string, pickupRequestId: string): Promise<Task>;
 }

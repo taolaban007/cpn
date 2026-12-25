@@ -57,6 +57,25 @@ export class TasksController {
     return this.tasksService.listCouriers();
   }
 
+  @Get('open-pool')
+  listOpenPool(
+    @Query('courierId') courierId?: string,
+    @Query('taskType') taskType?: string,
+    @Query('hubCode') hubCode?: string,
+    @Req() request?: AuditRequest,
+  ) {
+    const resolvedCourierId =
+      courierId?.trim() ||
+      (request?.headers['x-courier-id'] as string | undefined)?.trim() ||
+      (request?.headers['x-ops-username'] as string | undefined)?.trim() ||
+      '';
+    return this.tasksService.listOpenPool({
+      courierId: resolvedCourierId,
+      taskType,
+      hubCode,
+    });
+  }
+
   @Get(':id')
   getById(@Param('id') id: string, @Req() request: AuditRequest): Promise<Task> {
     return this.tasksService.getById(id, getOpsTaskScopeContext(request));
@@ -91,6 +110,24 @@ export class TasksController {
     @Req() request: AuditRequest,
   ): Promise<Task> {
     return this.tasksService.reassign(id, body, getOpsAuditContext(request));
+  }
+
+  @Post(':id/claim')
+  claimFromPool(
+    @Param('id') id: string,
+    @Body() body: { courierId: string; idempotencyKey?: string; hubCode?: string },
+    @Req() request: AuditRequest,
+  ): Promise<Task> {
+    return this.tasksService.claimFromPool(id, body, getOpsAuditContext(request));
+  }
+
+  @Post(':id/release')
+  releaseFromCourier(
+    @Param('id') id: string,
+    @Body() body: { courierId: string; reason: string },
+    @Req() request: AuditRequest,
+  ): Promise<Task> {
+    return this.tasksService.releaseFromCourier(id, body, getOpsAuditContext(request));
   }
 
   @Patch(':id/status')

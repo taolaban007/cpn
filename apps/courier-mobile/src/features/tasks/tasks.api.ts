@@ -2,8 +2,11 @@ import { courierApiClient } from '../../services/api/client';
 import { courierEndpoints } from '../../services/api/endpoints';
 import type {
   AssignTaskInput,
+  ClaimTaskInput,
   CreateTaskInput,
+  OpenPoolResponseDto,
   OptimizeRoutePayloadDto,
+  ReleaseTaskInput,
   RouteOptimizationResultDto,
   TaskDto,
   TaskListFilters,
@@ -47,6 +50,40 @@ export const tasksApi = {
   ): Promise<TaskDto[]> =>
     courierApiClient.request<TaskDto[]>(courierEndpoints.tasks.list(courierId), {
       accessToken,
+    }),
+  listOpenPool: (
+    accessToken: string,
+    courierId: string,
+    taskType?: string,
+  ): Promise<OpenPoolResponseDto> =>
+    courierApiClient.request<OpenPoolResponseDto>(
+      courierEndpoints.tasks.openPool(courierId, taskType),
+      { accessToken },
+    ),
+  claimTaskFromPool: (
+    accessToken: string,
+    payload: ClaimTaskInput,
+  ): Promise<TaskDto> =>
+    courierApiClient.request<TaskDto>(courierEndpoints.tasks.claim(payload.taskId), {
+      method: 'POST',
+      accessToken,
+      body: {
+        courierId: payload.courierId,
+        ...(payload.idempotencyKey ? { idempotencyKey: payload.idempotencyKey } : {}),
+        ...(payload.hubCode ? { hubCode: payload.hubCode } : {}),
+      },
+    }),
+  releaseTask: (
+    accessToken: string,
+    payload: ReleaseTaskInput,
+  ): Promise<TaskDto> =>
+    courierApiClient.request<TaskDto>(courierEndpoints.tasks.release(payload.taskId), {
+      method: 'POST',
+      accessToken,
+      body: {
+        courierId: payload.courierId,
+        reason: payload.reason,
+      },
     }),
   getTaskDetail: (accessToken: string, taskId: string): Promise<TaskDto> =>
     courierApiClient.request<TaskDto>(courierEndpoints.tasks.detail(taskId), {

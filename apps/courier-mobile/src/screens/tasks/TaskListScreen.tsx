@@ -24,7 +24,11 @@ import { canAccessCourierFeature } from '../../features/permissions/courier-perm
 import { shipmentApi } from '../../features/shipment/shipment.api';
 import type { ShipmentDto, ShipmentMetadata } from '../../features/shipment/shipment.types';
 import { tasksApi } from '../../features/tasks/tasks.api';
-import { useAssignedTasksQuery } from '../../features/tasks/tasks.queries';
+import {
+  useAssignedTasksQuery,
+  useOpenPoolTasksQuery,
+} from '../../features/tasks/tasks.queries';
+import { OpenPoolPanel } from './components/OpenPoolPanel';
 import { useCodRecordsQuery } from '../../features/cod/cod.queries';
 import type { TaskDto, TaskStatus, TaskType } from '../../features/tasks/tasks.types';
 import type { AppNavigatorParamList } from '../../navigation/types';
@@ -268,6 +272,13 @@ export function TaskListScreen({ route }: Props = {}): React.JSX.Element {
     courierId,
   });
   const offlinePendingCount = useAppStore((state) => state.offlinePendingCount);
+  const [activeBoardTab, setActiveBoardTab] = useState<'MINE' | 'POOL'>('MINE');
+  const openPoolBadgeQuery = useOpenPoolTasksQuery({
+    accessToken: session?.tokens.accessToken ?? null,
+    courierId,
+    enabled: Boolean(session?.tokens.accessToken && courierId),
+  });
+  const openPoolCount = openPoolBadgeQuery.data?.items.length ?? 0;
 
   const refreshMobilePermissions = useAuthStore(
     (state) => state.refreshMobilePermissions,
@@ -702,6 +713,70 @@ export function TaskListScreen({ route }: Props = {}): React.JSX.Element {
           </View>
         </View>
 
+        {/* Segmented Switch: Nhiệm vụ của tôi (Quota nền) vs Pool nhận thêm */}
+        <View style={styles.boardTabRow}>
+          <Pressable
+            onPress={() => setActiveBoardTab('MINE')}
+            style={[
+              styles.boardTabBtn,
+              activeBoardTab === 'MINE' && styles.boardTabBtnActive,
+            ]}
+          >
+            <Ionicons
+              name="briefcase-outline"
+              size={14}
+              color={activeBoardTab === 'MINE' ? '#FFFFFF' : '#3D5553'}
+            />
+            <Text
+              style={[
+                styles.boardTabText,
+                activeBoardTab === 'MINE' && styles.boardTabTextActive,
+              ]}
+            >
+              Nhiệm vụ của tôi
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => setActiveBoardTab('POOL')}
+            style={[
+              styles.boardTabBtn,
+              activeBoardTab === 'POOL' && styles.boardTabBtnActive,
+            ]}
+          >
+            <Ionicons
+              name="flash-outline"
+              size={14}
+              color={activeBoardTab === 'POOL' ? '#FFFFFF' : '#00674B'}
+            />
+            <Text
+              style={[
+                styles.boardTabText,
+                activeBoardTab === 'POOL' && styles.boardTabTextActive,
+              ]}
+            >
+              Nhận thêm đơn
+            </Text>
+            {openPoolCount > 0 ? (
+              <View
+                style={[
+                  styles.boardTabBadge,
+                  activeBoardTab === 'POOL' && styles.boardTabBadgeActive,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.boardTabBadgeText,
+                    activeBoardTab === 'POOL' && styles.boardTabBadgeTextActive,
+                  ]}
+                >
+                  {openPoolCount}
+                </Text>
+              </View>
+            ) : null}
+          </Pressable>
+        </View>
+
+        {activeBoardTab === 'MINE' ? (
         <View style={styles.filterPanel}>
           {typeOptions.length > 1 ? (
             <View style={styles.filterSection}>
@@ -781,7 +856,9 @@ export function TaskListScreen({ route }: Props = {}): React.JSX.Element {
             </ScrollView>
           </View>
         </View>
+        ) : null}
 
+        {activeBoardTab === 'MINE' ? (
         <View style={styles.viewModeRow}>
           <Pressable
             onPress={() => setViewMode('ORDER')}
@@ -829,6 +906,7 @@ export function TaskListScreen({ route }: Props = {}): React.JSX.Element {
             </Text>
           </Pressable>
         </View>
+        ) : null}
 
         {isOverdueCodLocked ? (
           <View style={styles.overdueLockBar}>
@@ -859,7 +937,20 @@ export function TaskListScreen({ route }: Props = {}): React.JSX.Element {
         ) : null}
       </View>
 
-      {offlinePendingCount > 0 ? (
+      {activeBoardTab === 'POOL' ? (
+        <View style={{ paddingHorizontal: theme.spacing.md }}>
+          <OpenPoolPanel
+            accessToken={session?.tokens.accessToken ?? null}
+            courierId={courierId}
+            onClaimedSuccess={() => {
+              void tasksQuery.refetch();
+              void openPoolBadgeQuery.refetch();
+            }}
+          />
+        </View>
+      ) : null}
+
+      {activeBoardTab === 'MINE' && offlinePendingCount > 0 ? (
         <Card style={styles.offlineBanner}>
           <Text style={styles.offlineBannerTitle}>Đang có thao tác chờ đồng bộ offline</Text>
           <Text style={styles.offlineBannerText}>
@@ -868,14 +959,14 @@ export function TaskListScreen({ route }: Props = {}): React.JSX.Element {
         </Card>
       ) : null}
 
-      {tasksQuery.isLoading ? (
+      {activeBoardTab === 'MINE' && tasksQuery.isLoading ? (
         <View style={styles.centeredState}>
           <ActivityIndicator size="large" color={theme.colors.primary} />
           <Text style={styles.stateText}>Đang tải nhiệm vụ...</Text>
         </View>
       ) : null}
 
-      {tasksQuery.isError ? (
+      {activeBoardTab === 'MINE' && tasksQuery.isError ? (
         <Card style={styles.errorCard}>
           <Text style={styles.errorText}>
             {tasksQuery.error instanceof Error
@@ -888,14 +979,14 @@ export function TaskListScreen({ route }: Props = {}): React.JSX.Element {
         </Card>
       ) : null}
 
-      {!tasksQuery.isLoading && !tasksQuery.isError && filteredTasks.length === 0 ? (
+      {activeBoardTab === 'MINE' && !tasksQuery.isLoading && !tasksQuery.isError && filteredTasks.length === 0 ? (
         <Card style={styles.emptyCard}>
           <Text style={styles.emptyTitle}>Không có nhiệm vụ phù hợp</Text>
           <Text style={styles.stateText}>Thử đổi bộ lọc hoặc kéo để làm mới.</Text>
         </Card>
       ) : null}
 
-      {isOptimizedRoute && routeStats ? (
+      {activeBoardTab === 'MINE' && isOptimizedRoute && routeStats ? (
         <Card style={styles.routeBanner}>
           <View style={styles.routeBannerHeader}>
             <View style={styles.routeBannerTitleBlock}>
@@ -925,7 +1016,7 @@ export function TaskListScreen({ route }: Props = {}): React.JSX.Element {
         </Card>
       ) : null}
 
-      {!tasksQuery.isLoading && !tasksQuery.isError && viewMode === 'ORDER'
+      {activeBoardTab === 'MINE' && !tasksQuery.isLoading && !tasksQuery.isError && viewMode === 'ORDER'
         ? sortedDisplayItems.map((item, index) => (
             <Card
               key={item.task.id}
@@ -986,7 +1077,7 @@ export function TaskListScreen({ route }: Props = {}): React.JSX.Element {
           ))
         : null}
 
-      {!tasksQuery.isLoading && !tasksQuery.isError && viewMode === 'CUSTOMER'
+      {activeBoardTab === 'MINE' && !tasksQuery.isLoading && !tasksQuery.isError && viewMode === 'CUSTOMER'
         ? customerGroups.map((group, index) => (
             <Card
               key={group.id}
@@ -1172,6 +1263,56 @@ const styles = StyleSheet.create({
   viewModeTextActive: {
     color: theme.colors.primary,
     fontWeight: '800',
+  },
+  boardTabRow: {
+    flexDirection: 'row',
+    backgroundColor: '#F4F7F6',
+    borderRadius: 12,
+    padding: 4,
+    gap: 6,
+    borderWidth: 1,
+    borderColor: '#E4EAE7',
+  },
+  boardTabBtn: {
+    flex: 1,
+    minHeight: 38,
+    borderRadius: 9,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingHorizontal: 10,
+  },
+  boardTabBtnActive: {
+    backgroundColor: '#00674B',
+  },
+  boardTabText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#3D5553',
+  },
+  boardTabTextActive: {
+    color: '#FFFFFF',
+  },
+  boardTabBadge: {
+    minWidth: 20,
+    height: 20,
+    borderRadius: 999,
+    backgroundColor: '#FFDB4D',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 6,
+  },
+  boardTabBadgeActive: {
+    backgroundColor: '#FFDB4D',
+  },
+  boardTabBadgeText: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: '#182F32',
+  },
+  boardTabBadgeTextActive: {
+    color: '#182F32',
   },
   filterPanel: {
     gap: theme.spacing.sm,

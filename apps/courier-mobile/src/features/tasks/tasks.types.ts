@@ -67,3 +67,51 @@ export interface OptimizeRoutePayloadDto {
   taskIds?: string[];
   taskType?: TaskType;
 }
+
+export interface CourierLoadDto {
+  courierId: string;
+  activeTaskCount: number;
+  maxActiveTasks: number;
+  currentCodHeldVnd: number;
+  maxCodLimitVnd: number;
+  eligibleHubCodes: string[];
+  canClaimMore: boolean;
+  blockReason: string | null;
+}
+
+export interface OpenPoolTaskItemDto {
+  task: TaskDto;
+  shipmentCode: string | null;
+  taskType: TaskType;
+  hubCode: string | null;
+  zoneLabel: string;
+  contactName: string;
+  contactPhone: string | null;
+  address: string;
+  parcelCount: number;
+  weightKg: number;
+  codAmountVnd: number;
+  estimatedIncomeVnd: number;
+  distanceKm: number;
+  serviceType: string;
+  slaDeadline: string;
+  poolExpiresAt: string;
+}
+
+export interface OpenPoolResponseDto {
+  courierLoad: CourierLoadDto;
+  items: OpenPoolTaskItemDto[];
+}
+
+export interface ClaimTaskInput {
+  taskId: string;
+  courierId: string;
+  idempotencyKey?: string;
+  hubCode?: string | null;
+}
+
+export interface ReleaseTaskInput {
+  taskId: string;
+  courierId: string;
+  reason: string;
+}

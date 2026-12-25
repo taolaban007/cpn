@@ -19,11 +19,21 @@ export const courierEndpoints = {
       `${COURIER_PREFIX}/dispatch/tasks?courierId=${encodeURIComponent(
         courierId,
       )}`,
+    openPool: (courierId: string, taskType?: string) => {
+      const params = new URLSearchParams();
+      if (courierId.trim()) params.set('courierId', courierId.trim());
+      if (taskType && taskType !== 'ALL') params.set('taskType', taskType);
+      return `${COURIER_PREFIX}/dispatch/tasks/open-pool?${params.toString()}`;
+    },
     detail: (taskId: string) => `${COURIER_PREFIX}/dispatch/tasks/${taskId}`,
     assign: (taskId: string) =>
       `${COURIER_PREFIX}/dispatch/tasks/${taskId}/assign`,
     reassign: (taskId: string) =>
       `${COURIER_PREFIX}/dispatch/tasks/${taskId}/reassign`,
+    claim: (taskId: string) =>
+      `${COURIER_PREFIX}/dispatch/tasks/${taskId}/claim`,
+    release: (taskId: string) =>
+      `${COURIER_PREFIX}/dispatch/tasks/${taskId}/release`,
     updateStatus: (taskId: string) =>
       `${COURIER_PREFIX}/dispatch/tasks/${taskId}/status`,
     routeOptimization: `${COURIER_PREFIX}/dispatch/tasks/route-optimization`,

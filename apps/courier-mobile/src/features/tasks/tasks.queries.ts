@@ -26,3 +26,25 @@ export function useTaskDetailQuery(params: {
     enabled: Boolean(params.accessToken) && Boolean(params.taskId),
   });
 }
+
+export function useOpenPoolTasksQuery(params: {
+  accessToken: string | null;
+  courierId: string;
+  taskType?: string;
+  enabled?: boolean;
+}) {
+  return useQuery({
+    queryKey: ['tasks', 'open-pool', params.courierId, params.taskType ?? 'ALL'],
+    queryFn: () =>
+      tasksApi.listOpenPool(
+        params.accessToken as string,
+        params.courierId,
+        params.taskType,
+      ),
+    enabled:
+      Boolean(params.accessToken) &&
+      Boolean(params.courierId) &&
+      (params.enabled ?? true),
+    refetchInterval: 8000,
+  });
+}

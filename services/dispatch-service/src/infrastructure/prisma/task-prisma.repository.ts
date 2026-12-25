@@ -216,6 +216,48 @@ export class TaskPrismaRepository extends TaskRepository {
     return this.changeAssignment(id, input, true);
   }
 
+  async release(
+    id: string,
+    input: { courierId: string; reason: string },
+  ): Promise<Task> {
+    const record = await this.prisma.$transaction(async (tx) => {
+      await tx.$executeRaw`SELECT id FROM tasks WHERE id = ${id} FOR UPDATE`;
+      const include = { assignments: { orderBy: { assignedAt: 'desc' as const } } };
+      const current = await tx.task.findUnique({ where: { id }, include });
+      if (!current) {
+        throw new NotFoundException('Task not found.');
+      }
+      if (current.status === 'COMPLETED' || current.status === 'CANCELLED') {
+        throw new ConflictException(
+          'Nhiệm vụ đã hoàn tất hoặc đã hủy, không thể trả lại điều phối.',
+        );
+      }
+      const active = current.assignments.find((assignment) => assignment.unassignedAt === null);
+      if (!active || active.courierId !== input.courierId) {
+        throw new ConflictException(
+          'Nhiệm vụ hiện không thuộc phân công của bạn.',
+        );
+      }
+      await tx.taskAssignment.updateMany({
+        where: { taskId: id, unassignedAt: null },
+        data: { unassignedAt: new Date() },
+      });
+      const baseNote = (current.note ?? '').trim();
+      const releaseTag = `[COURIER_RELEASED:${input.courierId}] ${input.reason.trim()}`;
+      const nextNote = baseNote ? `${baseNote} | ${releaseTag}` : releaseTag;
+      return tx.task.update({
+        where: { id },
+        data: {
+          status: 'CREATED',
+          note: nextNote,
+        },
+        include,
+      });
+    });
+
+    return this.toEntity(record);
+  }
+
   private async changeAssignment(id: string, input: AssignTaskInput, replace: boolean): Promise<Task> {
     const record = await this.prisma.$transaction(async (tx) => {
       // Serialize the state check, release of the old courier, and new assignment.

@@ -9,7 +9,7 @@ import {
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { colors, shadows, spacing } from '../../../theme';
 
-const nexusHeroBannerImg = require('../../../../assets/vanminh/vm-banner-1.webp');
+const nexusHeroBannerImg = require('../../../../assets/vanminh/vm-home-hero-43.webp');
 
 interface HomeHeaderProps {
   userName: string;
@@ -82,18 +82,20 @@ export function HomeHeader({
           </View>
         </View>
 
-        {/* HERO BANNER IMAGE (FULL-WIDTH 100% EDGE-TO-EDGE) */}
-        <TouchableOpacity
-          activeOpacity={0.95}
-          style={styles.bannerWrapper}
-          onPress={onPressCreateOrder}
-        >
-          <Image
-            source={nexusHeroBannerImg}
-            style={styles.bannerImage}
-            resizeMode="cover"
-          />
-        </TouchableOpacity>
+        {/* HERO BANNER IMAGE (CLEAN ASPECT-RATIO CARD BELOW XIN CHÀO) */}
+        <View style={styles.bannerOuter}>
+          <TouchableOpacity
+            activeOpacity={0.95}
+            style={styles.bannerWrapper}
+            onPress={onPressCreateOrder}
+          >
+            <Image
+              source={nexusHeroBannerImg}
+              style={styles.bannerImage}
+              resizeMode="cover"
+            />
+          </TouchableOpacity>
+        </View>
       </View>
 
       {/* FLOATING SEARCH & ROUTE CARD */}
@@ -154,9 +156,9 @@ const styles = StyleSheet.create({
   },
   heroBackground: {
     backgroundColor: '#00674B',
-    paddingTop: spacing.xl + 20,
+    paddingTop: spacing.xl + 16,
     paddingHorizontal: 0,
-    paddingBottom: spacing.xxl + 24,
+    paddingBottom: spacing.xl + 20,
     borderBottomLeftRadius: 24,
     borderBottomRightRadius: 24,
   },
@@ -171,6 +173,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     flex: 1,
+    minWidth: 0,
+    marginRight: spacing.sm,
   },
   avatarCircle: {
     width: 48,
@@ -182,6 +186,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: spacing.sm + 2,
+    flexShrink: 0,
   },
   avatarInitial: {
     fontSize: 22,
@@ -190,6 +195,8 @@ const styles = StyleSheet.create({
   },
   greetingCol: {
     justifyContent: 'center',
+    flex: 1,
+    minWidth: 0,
   },
   greetingLabel: {
     fontSize: 12,
@@ -202,9 +209,10 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   userNameText: {
-    fontSize: 18,
+    fontSize: 17,
     fontWeight: '800',
     color: colors.surface,
+    flexShrink: 1,
   },
   verifiedBadge: {
     marginLeft: 5,
@@ -253,21 +261,27 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: colors.surface,
   },
+  bannerOuter: {
+    paddingHorizontal: spacing.lg,
+    marginTop: spacing.sm + 4,
+  },
   bannerWrapper: {
-    width: '110%',
-    alignSelf: 'center',
-    aspectRatio: 1.9,
-    marginTop: spacing.xs,
+    width: '100%',
+    aspectRatio: 1200 / 672,
+    borderRadius: 16,
     overflow: 'hidden',
+    backgroundColor: '#FFDB4D',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
+    ...shadows.sm,
   },
   bannerImage: {
-    width: '120%',
-    height: '110%',
-    transform: [{ scale: 1.12 }],
+    width: '100%',
+    height: '100%',
   },
   floatingCardContainer: {
     paddingHorizontal: spacing.lg,
-    marginTop: -60,
+    marginTop: -24,
     zIndex: 10,
   },
   floatingCard: {

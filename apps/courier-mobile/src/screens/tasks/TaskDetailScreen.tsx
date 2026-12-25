@@ -8,6 +8,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -21,9 +22,12 @@ import { Screen } from '../../components/ui/Screen';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 import { useShipmentDetailQuery } from '../../features/shipment/shipment.queries';
 import type { ShipmentMetadata } from '../../features/shipment/shipment.types';
+import { tasksApi } from '../../features/tasks/tasks.api';
 import { useTaskDetailQuery } from '../../features/tasks/tasks.queries';
 import type { AppNavigatorParamList } from '../../navigation/types';
 import { useAppStore } from '../../store/appStore';
+import { appEnv } from '../../utils/env';
+import { resolveCourierId } from '../../utils/courier';
 import { theme } from '../../theme';
 import {
   EXPRESS_PRIORITY_COLORS,
@@ -218,6 +222,10 @@ export function TaskDetailScreen({ navigation, route }: Props): React.JSX.Elemen
     taskId: route.params.taskId,
   });
   const [callOptionsVisible, setCallOptionsVisible] = React.useState(false);
+  const [releaseModalVisible, setReleaseModalVisible] = React.useState(false);
+  const [releaseReason, setReleaseReason] = React.useState('');
+  const [isReleasing, setIsReleasing] = React.useState(false);
+  const courierId = resolveCourierId(appEnv.courierId, session?.user.username);
 
   const task = taskQuery.data;
   const shipmentQuery = useShipmentDetailQuery({
@@ -512,7 +520,36 @@ export function TaskDetailScreen({ navigation, route }: Props): React.JSX.Elemen
             <View style={styles.heroMetaRow}>
               <StatusBadge label={toTaskStatusLabelVi(task.status)} variant="info" />
               <StatusBadge label={displayStatus} variant="neutral" />
+              <StatusBadge
+                label={task.note?.includes('[POOL_CLAIMED') ? 'Tự nhận thêm' : 'Điều phối gán'}
+                variant={task.note?.includes('[POOL_CLAIMED') ? 'success' : 'warning'}
+              />
             </View>
+            <View style={styles.stageBanner}>
+              <Ionicons
+                name={isPickupTask ? 'cube-outline' : isReturnTask ? 'return-up-back-outline' : 'bicycle-outline'}
+                size={14}
+                color="#00674B"
+              />
+              <Text style={styles.stageBannerText}>
+                {isPickupTask
+                  ? 'Chặng 1 (PICKUP): Quét nhận hàng → Bàn giao Hub (không tự tính đã giao).'
+                  : isReturnTask
+                    ? 'Chặng hoàn (RETURN): Xác minh & ký hoàn về người gửi/Hub.'
+                    : 'Chặng cuối (DELIVERY): Xác minh kiện, thu COD → Ký nhận (POD/OTP) hoặc báo NDR/Hoàn.'}
+              </Text>
+            </View>
+            {task.status === 'ASSIGNED' &&
+            !(isPickupTask && shipmentQuery.data?.currentStatus === 'PICKUP_COMPLETED') &&
+            shipmentQuery.data?.currentStatus !== 'DELIVERED' ? (
+              <Pressable
+                onPress={() => setReleaseModalVisible(true)}
+                style={styles.releaseTriggerBtn}
+              >
+                <Ionicons name="return-up-back-outline" size={14} color="#B9392A" />
+                <Text style={styles.releaseTriggerText}>Trả lại điều phối (Bỏ nhận chuyến)</Text>
+              </Pressable>
+            ) : null}
             {task.note &&
             (task.note.toLowerCase().includes('hẹn') ||
               task.note.toLowerCase().includes('reschedule') ||
@@ -722,6 +759,102 @@ export function TaskDetailScreen({ navigation, route }: Props): React.JSX.Elemen
           ) : null}
         </View>
       </View>
+
+      <Modal
+        visible={releaseModalVisible}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setReleaseModalVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <Pressable
+            style={styles.modalBackdrop}
+            onPress={() => setReleaseModalVisible(false)}
+          />
+          <View style={styles.modalCard}>
+            <Text style={styles.modalTitle}>Trả lại nhiệm vụ cho điều phối</Text>
+            <Text style={styles.releaseHelperText}>
+              Chỉ áp dụng khi chưa quét lấy hàng và chưa thu COD. Lý do sẽ được ghi nhận vào nhật ký điều phối.
+            </Text>
+            <View style={styles.reasonPresetRow}>
+              {[
+                'Hết tải xe / vượt sức chứa',
+                'Trùng lịch / sắp hết ca làm',
+                'Xe gặp sự cố trên đường',
+              ].map((preset) => (
+                <Pressable
+                  key={preset}
+                  onPress={() => setReleaseReason(preset)}
+                  style={[
+                    styles.reasonPresetChip,
+                    releaseReason === preset && styles.reasonPresetChipActive,
+                  ]}
+                >
+                  <Text
+                    style={[
+                      styles.reasonPresetText,
+                      releaseReason === preset && styles.reasonPresetTextActive,
+                    ]}
+                  >
+                    {preset}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
+            <TextInput
+              value={releaseReason}
+              onChangeText={setReleaseReason}
+              placeholder="Nhập lý do trả lại nhiệm vụ..."
+              placeholderTextColor="#5B716C"
+              multiline
+              style={styles.releaseInput}
+            />
+            <View style={styles.releaseModalActions}>
+              <Pressable
+                onPress={() => setReleaseModalVisible(false)}
+                style={styles.releaseCancelBtn}
+              >
+                <Text style={styles.releaseCancelText}>Đóng</Text>
+              </Pressable>
+              <Pressable
+                disabled={isReleasing || releaseReason.trim().length < 3}
+                onPress={async () => {
+                  if (!accessToken || !task) return;
+                  setIsReleasing(true);
+                  try {
+                    await tasksApi.releaseTask(accessToken, {
+                      taskId: task.id,
+                      courierId,
+                      reason: releaseReason.trim(),
+                    });
+                    setReleaseModalVisible(false);
+                    setReleaseReason('');
+                    Alert.alert('Đã trả nhiệm vụ', 'Đơn đã được trả về Điều phối để phân công lại.');
+                    navigation.goBack();
+                  } catch (err) {
+                    Alert.alert(
+                      'Không thể trả nhiệm vụ',
+                      err instanceof Error ? err.message : 'Vui lòng thử lại.',
+                    );
+                  } finally {
+                    setIsReleasing(false);
+                  }
+                }}
+                style={[
+                  styles.releaseConfirmBtn,
+                  (isReleasing || releaseReason.trim().length < 3) && { opacity: 0.5 },
+                ]}
+              >
+                {isReleasing ? (
+                  <ActivityIndicator size="small" color="#FFFFFF" />
+                ) : (
+                  <Text style={styles.releaseConfirmText}>Xác nhận trả</Text>
+                )}
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
 
       <Modal
         visible={callOptionsVisible}
@@ -1091,5 +1224,115 @@ const styles = StyleSheet.create({
   expressServiceValue: {
     color: EXPRESS_PRIORITY_COLORS.badgeText,
     fontWeight: '800',
+  },
+  stageBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: '#E7F4EE',
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    marginTop: 8,
+  },
+  stageBannerText: {
+    flex: 1,
+    fontSize: 12,
+    color: '#004E3C',
+    fontWeight: '600',
+    lineHeight: 17,
+  },
+  releaseTriggerBtn: {
+    marginTop: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 8,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#FECACA',
+    backgroundColor: '#FEF2F2',
+  },
+  releaseTriggerText: {
+    fontSize: 12.5,
+    fontWeight: '700',
+    color: '#B9392A',
+  },
+  releaseHelperText: {
+    fontSize: 12.5,
+    color: '#5B716C',
+    marginBottom: 10,
+    lineHeight: 18,
+  },
+  reasonPresetRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginBottom: 10,
+  },
+  reasonPresetChip: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: '#F4F7F6',
+    borderWidth: 1,
+    borderColor: '#E4EAE7',
+  },
+  reasonPresetChipActive: {
+    backgroundColor: '#E7F4EE',
+    borderColor: '#00674B',
+  },
+  reasonPresetText: {
+    fontSize: 12,
+    color: '#3D5553',
+    fontWeight: '600',
+  },
+  reasonPresetTextActive: {
+    color: '#00674B',
+    fontWeight: '700',
+  },
+  releaseInput: {
+    minHeight: 72,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#CFDAD5',
+    backgroundColor: '#F4F7F6',
+    padding: 10,
+    fontSize: 13.5,
+    color: '#182F32',
+    textAlignVertical: 'top',
+    marginBottom: 12,
+  },
+  releaseModalActions: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  releaseCancelBtn: {
+    flex: 1,
+    height: 42,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#CFDAD5',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  releaseCancelText: {
+    fontSize: 13.5,
+    fontWeight: '700',
+    color: '#3D5553',
+  },
+  releaseConfirmBtn: {
+    flex: 1,
+    height: 42,
+    borderRadius: 10,
+    backgroundColor: '#D4483A',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  releaseConfirmText: {
+    fontSize: 13.5,
+    fontWeight: '700',
+    color: '#FFFFFF',
   },
 });
